@@ -8,25 +8,26 @@
 
 ## Nome do grupo
 
-## :student: Integrantes: 
-- <a href="www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a">Enzo Ferrer Campoi </a>
-- <a href="https://www.linkedin.com/in/lucas-andrade-sva?utm_source=share_via&utm_content=profile&utm_medium=member_android">Lucas Andrade Silva </a>
-- <a href="www.linkedin.com/in/melissa-leonel-d-angelo-389845405">Melissa Leonel D'Angelo</a> 
-- <a href="https://www.linkedin.com/">Ana Camily Figueiredo dos Santos ADD LINK </a> 
-- <a href="www.linkedin.com/in/miguel-rodrigues-1b72863b0">Miguel Augusto Evelin Freire Rodrigues</a>
-- <a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/">Igor da Silva Rodrigues</a> 
-- <a href="www.linkedin.com/in/samuel-chen-7244893b6">Samuel Yenyu Chen </a>
+## 👨‍🎓 Integrantes: 
+- <a href="https://www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a/">Enzo Ferrer Campoi</a>
+- <a href="https://www.linkedin.com/in/lucas-andrade-sva?utm_source=share_via&utm_content=profile&utm_medium=member_android">Lucas Andrade Silva</a> 
+- <a href="https://www.linkedin.com/in/melissa-d’angelo-0008a63a0/">Melissa Leonel D’Angelo</a> 
+- <a href="https://www.linkedin.com/in/ana-camily-figueiredo-1125a83b1/">Ana Camily Figueiredo dos Santos</a>
+- <a href="https://www.linkedin.com/in/miguel-rodrigues-1b72863b0/">Miguel Augusto Evelin Freire Rodrigues</a> 
+- <a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/">Igor da Silva Rodrigues</a>
+- <a href="https://www.linkedin.com/in/samuel-chen-7244893b6/">Samuel Yenyu Chen</a>
 - <a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/">Raphaela Rodrigues Luvizotto</a>
 
-## :teacher: Professores:
+## 👩‍🏫 Professores:
 ### Orientador(a) 
-- <a href="https://www.linkedin.com/">Julia Stateri </a>
+- <a href="https://www.linkedin.com/in/juliastateri/">Julia Stateri</a>
 ### Instrutores
-- <a href="https://www.linkedin.com/in/zotovici/">Andrea Zotovici </a>
-- <a href="https://www.linkedin.com/in/fabiocassiosouza/">Fabio Cassio </a> 
-- <a href="https://www.linkedin.com/in/fernando-pizzo-208b526a/">Fernando Pizzo </a> 
-- <a href="https://www.linkedin.com/in/vanunes/">Vanessa Nunes </a>
-- <a href="https://www.linkedin.com/">Ana Cristina </a>
+- <a href="https://www.linkedin.com/in/zotovici/">Andréa Zotovici</a>
+- <a href="https://www.linkedin.com/in/fabiocassiosouza/">Fábio Cássio de Souza</a> 
+- <a href="https://www.linkedin.com/in/fernando-pizzo-208b526a/">Fernando Pizzo Ribeiro</a> 
+- <a href="https://www.linkedin.com/in/vanunes/">Vanessa Tavares Nunes</a>
+- <a href="https://www.linkedin.com/in/filipe-gon%C3%A7alves-08a55015b/">Ana Cristina dos Santos
+-FALTA O LINK DELA</a>
 
 
 ## 📝 Descrição
