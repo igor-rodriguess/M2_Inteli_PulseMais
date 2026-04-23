@@ -9,7 +9,7 @@
 ## Nome do grupo
 
 ## :student: Integrantes: 
-- <a href="www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a">Enzo Ferrer Campoi/a>
+- <a href="www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a">Enzo Ferrer Campoi </a>
 - <a href="https://www.linkedin.com/in/lucas-andrade-sva?utm_source=share_via&utm_content=profile&utm_medium=member_android">Lucas Andrade Silva </a>
 - <a href="www.linkedin.com/in/melissa-leonel-d-angelo-389845405">Melissa Leonel D'Angelo</a> 
 - <a href="https://www.linkedin.com/">Ana Camily Figueiredo dos Santos ADD LINK </a> 
