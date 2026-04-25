@@ -134,7 +134,20 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 
 *Numere e redija as RN de forma implementável e testável. Toda RN deve ter pelo menos um teste automatizado associado a partir da sprint 3.*
 
-
+| ID   | Descrição | RF associado |
+|------|-----------|--------------|
+| RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada, e não por escolha de cargo. Caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação e exibir uma mensagem de "Acesso Negado".  | RF001, RF002, RF003 |
+| RN002  | O usuário com perfil de aluno não tem permissão para visualizar o dashboard de indicadores gerais da equipe gestora, embora possa visualizar a progressão de sua própria jornada em seu portal.  | RF006 |
+| RN003 | Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos.  | RF009, RF010  |
+| RN004 | Não é possível registrar uma presença em data futura.  | RF008 |
+| RN005 | Um aluno só pode ter um emprego registrado com status ativo por vez no sistema.  | RF011 |
+| RN006 | O indicador de total de jovens empregados contabiliza apenas os vínculos com status ativo e que possuam data de início registrada, excluindo o histórico de empregos anteriores (inativos).  | RF012 |
+| RN007 | O aluno só pode atualizar seus dados cadastrais básicos (endereço, telefone e e-mail). Dados de jornada, frequência ou empregabilidade são bloqueados para edição pelo aluno, sendo geridos exclusivamente pela equipe.  | RF001  |
+| RN008 | O aluno deve manter a frequência igual ou superior ao limite de 90% das aulas e entregar as atividades propostas.  | RF013  |
+| RN009 | O prontuário de evolução do aluno é imutável após o registro. Novas informações ou atualizações clínicas devem ser feitas por meio de novas entradas, nunca editando ou apagando registros anteriores.  | RF009 |
+| RN010 | Quando o aluno atingir o critério de alerta de evasão, o sistema enviará uma notificação à equipe gestora para que ela entre em contato. | RF013 |
+| RN011 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico, mas deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão.  | RF012 |
+| RN012 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida.  | RF011 |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
