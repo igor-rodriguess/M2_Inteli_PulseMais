@@ -111,10 +111,24 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 
 *Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste.*
 
-| ID    | Descrição | Prioridade | Status       |
-|-------|-----------|------------|--------------|
-| RF001 | ...       | Alta       | Implementado |
-| RF002 | ...       | Média      | Planejado    |
+| ID    | Descrição | Prioridade | Status |
+|-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------------|
+| RF001 | O sistema deve identificar o perfil de estudante com base na rota de acesso definida previamente pelo gestor, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | alto | planejado |
+| RF002 | O sistema deve identificar o perfil de professor ou gestor com base na rota de acesso, concedendo permissão para registrar frequências, anotações qualitativas e dados de jornada dos alunos | alto | planejado |
+| RF003 | O sistema deve identificar o perfil de psicólogo com base na rota de acesso, concedendo permissão para registro de prontuários de saúde mental dos alunos | alto  | planejado |
+| RF004 | O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil | alto | planejado |
+| RF005 | O sistema deve permitir que gestores criem novos campos de dados nos perfis dos alunos, escolhendo o tipo do campo entre texto, número, data e lista de opções, sem necessidade de intervenção de um desenvolvedor | alto | planejado |
+| RF006 | O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade registrada pela equipe | alto | planejado |
+| RF007 | O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal | média | planejado |
+| RF008 | O sistema deve permitir que professores e gestores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade | alto | planejado |
+| RF009 | O sistema deve permitir que o psicólogo registre observações individuais sobre o aluno no prontuário de saúde mental, com data e identificação do profissional. | média | planejado |
+| RF010 | O sistema deve tornar o prontuário de saúde mental acessível apenas ao psicólogo, exibindo para os gestores somente a informação de dados gerais de condição de estabilidade emocional, sem acesso ao conteúdo das observações | média | planejado |
+| RF011 | O sistema deve permitir que gestores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez | alto | planejado |
+| RF012 | O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período | alto | planejado |
+| RF013 | O sistema deve gerar um alerta para a equipe gestora quando um aluno atingir mais de 5% de faltas em uma turma ou deixar de entregar duas ou mais atividades consecutivas, sinalizando risco de evasão | alto | planejado |
+| RF014 | O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero | média | planejado |
+| RF015 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | baixo | planejado |
+| RF016 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | baixo | planejado |                                          | Alta       | Planejado    |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -122,8 +136,18 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
-| RN01 | ...       | RF001        |
-| RN02 | ...       | RF001        |
+| RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada, e não por escolha de cargo. Caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação e exibir uma mensagem de "Acesso Negado".  | RF001, RF002, RF003 |
+| RN002  | O usuário com perfil de aluno não tem permissão para visualizar o dashboard de indicadores gerais da equipe gestora, embora possa visualizar a progressão de sua própria jornada em seu portal.  | RF006 |
+| RN003 | Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos.  | RF009, RF010  |
+| RN004 | Não é possível registrar uma presença em data futura.  | RF008 |
+| RN005 | Um aluno só pode ter um emprego registrado com status ativo por vez no sistema.  | RF011 |
+| RN006 | O indicador de total de jovens empregados contabiliza apenas os vínculos com status ativo e que possuam data de início registrada, excluindo o histórico de empregos anteriores (inativos).  | RF012 |
+| RN007 | O aluno só pode atualizar seus dados cadastrais básicos (endereço, telefone e e-mail). Dados de jornada, frequência ou empregabilidade são bloqueados para edição pelo aluno, sendo geridos exclusivamente pela equipe.  | RF001  |
+| RN008 | O aluno deve manter a frequência igual ou superior ao limite de 90% das aulas e entregar as atividades propostas.  | RF013  |
+| RN009 | O prontuário de evolução do aluno é imutável após o registro. Novas informações ou atualizações clínicas devem ser feitas por meio de novas entradas, nunca editando ou apagando registros anteriores.  | RF009 |
+| RN010 | Quando o aluno atingir o critério de alerta de evasão, o sistema enviará uma notificação à equipe gestora para que ela entre em contato. | RF013 |
+| RN011 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico, mas deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão.  | RF012 |
+| RN012 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida.  | RF011 |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
