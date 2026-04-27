@@ -131,10 +131,10 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
 |--------------------------|-----------|--------------------|---------------|
-| USAB — Usabilidade       | ...       | ...                | ...           |
+| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C os elementos e o fundo tem que seguir esse padrão para maior legibilidade           |
 | CONF — Confiabilidade    | ...       | ...                | ...           |
 | DES — Desempenho         | ...       | p95 < X ms         | ...           |
-| SUP — Suportabilidade    | ...       | ...                | ...           |
+| SUP — Suportabilidade    | Suporte a Resolução de Tela       | A interface deve renderizar corretamente em resoluções ≥ 360px de largura                | Consultando o DevTools existe um valor mínimo em pixels de largura           |
 | SEG — Segurança          | ...       | ...                | ...           |
 | CAP — Capacidade         | ...       | ...                | ...           |
 | REST — Restrições Design | ...       | ...                | ...           |
