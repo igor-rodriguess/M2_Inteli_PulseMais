@@ -132,13 +132,13 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
 |--------------------------|-----------|--------------------|---------------|
 | USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C os elementos e o fundo tem que seguir esse padrão para maior legibilidade           |
-| CONF — Confiabilidade    | ...       | ...                | ...           |
-| DES — Desempenho         | ...       | p95 < X ms         | ...           |
+| CONF — Confiabilidade    | Integridade dos dados       |   Uso de banco SQLite com validações e controle de escrita com base no padrão do método ACID define quatro propriedades essenciais (Atomicidade, Consistência, Isolamento, Durabilidade)              | ...           |
+| DES — Desempenho         | Tempo de carregamento da página       | p95 < X ms         | ...           |
 | SUP — Suportabilidade    | Suporte a Resolução de Tela       | A interface deve renderizar corretamente em resoluções ≥ 360px de largura                | Consultando o DevTools existe um valor mínimo em pixels de largura           |
-| SEG — Segurança          | ...       | ...                | ...           |
-| CAP — Capacidade         | ...       | ...                | ...           |
+| SEG — Segurança          | Proteção contra entrada inválida       | ...                | ...           |
+| CAP — Capacidade         | Volume de usuários       | ...                | ...           |
 | REST — Restrições Design | ...       | ...                | ...           |
-| ORG — Organizacionais    | ...       | ...                | ...           |
+| ORG — Organizacionais    | Metodologia de desenvolvimento       | Uso de sprints semanais                | Organização do desenvolvimento conforme a metodologia sprint.           |
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
@@ -370,11 +370,9 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 
 _Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
 
-LUCK, Heloisa. Liderança em gestão escolar. 4. ed. Petrópolis: Vozes, 2010. <br>
-SOBRENOME, Nome. Título do livro: subtítulo do livro. Edição. Cidade de publicação: Nome da editora, Ano de publicação. <br>
+Lawton, Shawn. Web Content – WCAG 2. W3C, 20 Outubro 2025. Disponível em: https://www.w3.org/. Acesso em 23 abr. 2026
 
-INTELI. Adalove. Disponível em: https://adalove.inteli.edu.br/feed. Acesso em: 1 out. 2023 <br>
-SOBRENOME, Nome. Título do site. Disponível em: link do site. Acesso em: Dia Mês Ano
+Barros, Pedro. O que é ACID?. Medium, 4 maio 2016. Disponível em: https://medium.com/opensanca/o-que-%C3%A9-acid-59b11a81e2c6. Acesso em 28 abr 2026
 
 # <a name="c9"></a>Anexos
 
