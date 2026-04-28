@@ -50,7 +50,11 @@
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-*Preencha com até 400 palavras*
+<div align="center">
+  <sub>Imagem 1 - Template 5 Forças de Porter </sub><br>
+  <img src="../assets/CincoForcas.png" width="100%" alt="Sitetização das 5 forças de Porter em template"><br>
+  <sup>Fonte: Autores</sup>
+</div>
 
 *Posicione aqui o modelo de 5 Forças de Porter para sustentar o contexto da indústria.*
 
