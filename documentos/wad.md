@@ -134,7 +134,7 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 | USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C os elementos e o fundo tem que seguir esse padrão para maior legibilidade           |
 | CONF — Confiabilidade    | Integridade dos dados       |   0 perda de dados em operações críticas              |   Uso de banco SQLite com validações e controle de escrita com base no padrão do método ACID define quatro propriedades essenciais (Atomicidade, Consistência, Isolamento, Durabilidade)         |
 | DES — Desempenho         | Tempo de carregamento da página       | p95 < X ms         | ...           |
-| SUP — Suportabilidade    | Suporte a Resolução de Tela       | A interface deve renderizar corretamente em resoluções ≥ 360px de largura                | Consultando o DevTools existe um valor mínimo em pixels de largura           |
+| SUP — Suportabilidade    | Suporte a Resolução de Tela       | A interface deve renderizar corretamente em resoluções ≥ 360px de largura                | Consultando o DevTools existe um valor mínimo em pixels de largura para o funcionamento da página          |
 | SEG — Segurança          | Proteção contra entrada inválida       | ...                | ...           |
 | CAP — Capacidade         | Volume de usuários       | ...                | ...           |
 | REST — Restrições Design | ...       | ...                | ...           |
