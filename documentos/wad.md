@@ -180,7 +180,12 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
-*Apresente o diagrama de casos de uso com atores (boneco), casos (elipse) e as relações `<<include>>` / `<<extend>>` com semântica correta. Consulte a notação de referência em `in02/suporte/use-case_3.0_v1.0.pdf`.*
+Figura: Diagrama de Caso de Uso
+
+
+<img src="assets/diagramaCasodeUso.png" width="70%">
+
+Fonte: G04, Inteli, 2025.
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
