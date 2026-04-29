@@ -73,9 +73,14 @@ A ameaça é baixa a moderada. IBM e Google expandiram formações gratuitas em 
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-*Preencha com até 100 palavras – sem necessidade de fonte*
+<p align="center">
+  <img src="./assets/AnaliseSwot.png" alt="Análise SWOT da Pulse Mais" width="600">
+</p>
 
-*Apresente uma visão geral da situação do parceiro com base na matriz SWOT (forças, fraquezas, oportunidades e ameaças). Foque na relação com os concorrentes e o posicionamento da instituição.*
+<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
+
+A Pulse Mais possui como forças um modelo de formação próprio com mentorias executivas e forte foco em empregabilidade, diferenciando-se de outros programas sociais de tecnologia. Como fraqueza, a fragmentação de dados em planilhas dificulta a gestão integrada da jornada dos alunos. Como oportunidade, destaca-se a centralização por meio da tecnologia e a ampliação de parcerias com empresas. Como ameaça, concorrentes com maior maturidade digital, sistemas mais estruturados de mensuração de impacto e maior disputa por investimento representam riscos ao posicionamento institucional.
+
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
