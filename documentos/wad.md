@@ -132,13 +132,13 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
 |--------------------------|-----------|--------------------|---------------|
 | USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C os elementos e o fundo tem que seguir esse padrão para maior legibilidade           |
-| CONF — Confiabilidade    | Integridade dos dados       |   0 perda de dados em operações críticas              |   Uso de banco SQLite com validações e controle de escrita com base no padrão do método ACID define quatro propriedades essenciais (Atomicidade, Consistência, Isolamento, Durabilidade)         |
-| DES — Desempenho         | Tempo de carregamento da página       | p95 < X ms         | ...           |
-| SUP — Suportabilidade    | Suporte a Resolução de Tela       | A interface deve renderizar corretamente em resoluções ≥ 360px de largura                | Consultando o DevTools existe um valor mínimo em pixels de largura para o funcionamento da página          |
-| SEG — Segurança          | Proteção contra entrada inválida       | ...                | ...           |
-| CAP — Capacidade         | Volume de usuários       | ...                | ...           |
-| REST — Restrições Design | ...       | ...                | ...           |
-| ORG — Organizacionais    | Metodologia de desenvolvimento       | Uso de sprints semanais                | Organização do desenvolvimento conforme a metodologia sprint.           |
+| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Implementação de conformidade ISO/IEC 25010 para qualidade de dados.         |
+| DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Otimização de imagens (WebP), minificação de JS/CSS e uso de CDN.           |
+| SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First Design e Breakpoints do Bootstrap/Material UI.          |
+| SEG — Segurança          | 	Escalabilidade       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
+| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  sem degradação.	Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
+| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost).           |
+| ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile utilizando o framework Scrum.           |
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
