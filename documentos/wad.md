@@ -73,9 +73,14 @@ A ameaça é baixa a moderada. IBM e Google expandiram formações gratuitas em 
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-*Preencha com até 100 palavras – sem necessidade de fonte*
+<p align="center">
+  <img src="./assets/AnaliseSwot.png" alt="Análise SWOT da Pulse Mais" width="600">
+</p>
 
-*Apresente uma visão geral da situação do parceiro com base na matriz SWOT (forças, fraquezas, oportunidades e ameaças). Foque na relação com os concorrentes e o posicionamento da instituição.*
+<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
+
+A Pulse Mais possui como forças um modelo de formação próprio com mentorias executivas e forte foco em empregabilidade, diferenciando-se de outros programas sociais de tecnologia. Como fraqueza, a fragmentação de dados em planilhas dificulta a gestão integrada da jornada dos alunos. Como oportunidade, destaca-se a centralização por meio da tecnologia e a ampliação de parcerias com empresas. Como ameaça, concorrentes com maior maturidade digital, sistemas mais estruturados de mensuração de impacto e maior disputa por investimento representam riscos ao posicionamento institucional.
+
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
@@ -97,9 +102,43 @@ A plataforma será alimentada pela migração das planilhas atuais da instituiç
 6- Critério de sucesso e como será avaliado: O sucesso será medido pela entrega de uma plataforma centralizada que execute todas as funcionalidades do MVP sem erros ou perda de informações, otimizando o serviço da instituição. Os critérios incluem eficiência operacional, redução da jornada de trabalho e melhoria na análise de métricas. A avaliação ocorrerá ao longo do desenvolvimento, por meio de testes e feedbacks com os pontos focais da Pulse Mais a cada sprint.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1): 
-*Sem limite de palavras – usar template do curso*
 
-*Elaborar o Value Proposition Canvas com base na proposta de solução definida.*
+<p align="center">
+  <img src="./assets/proposta-de-valor.png" alt="Canvas de Proposta de Valor da Pulse Mais" width="600">
+</p>
+
+<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
+
+#### A. Perfil do Cliente
+
+Público-alvo: Equipe interna da Pulse Mais (gestores de projetos, coordenação e diretoria), responsável pela gestão da jornada dos jovens atendidos pela ONG. Como público secundário, alunos e ex-alunos da rede.
+
+a) Tarefas do cliente
+
+A equipe da Pulse Mais precisa cadastrar e acompanhar dados de mais de 180 jovens, registrar frequência em aulas, participação em eventos e entregas de atividades. Também busca monitorar a empregabilidade dos formados, registrar mentorias e atendimentos, gerar relatórios de impacto para financiadores e identificar precocemente jovens em risco de evasão.
+
+b) Dores
+
+Os dados dos jovens estão fragmentados em múltiplas planilhas separadas por projeto e ano, e informações importantes ficam dispersas em conversas de WhatsApp. Isso gera tempo excessivo na busca por histórico, retrabalho de cadastro e dependência da memória individual da equipe. Como consequência, decisões são tomadas sem base em dados, o atendimento ao aluno perde personalização e há dificuldade em mensurar o impacto social da ONG.
+
+c) Ganhos
+
+A equipe valoriza ter uma fonte única de dados, dashboards visuais com indicadores automáticos e a possibilidade de identificar rapidamente jovens em risco. Também busca autonomia para criar novos campos sem depender de suporte técnico e maior capacidade de comprovar impacto para captação de recursos.
+
+#### B. Mapa de Valor
+
+a) Produtos e Serviços
+
+A solução é uma aplicação web centralizada para gestão da jornada dos jovens atendidos pela Pulse Mais, desde a entrada na formação até o acompanhamento depois de formados. A plataforma funciona como uma fonte única de dados, permitindo registrar frequência, atividades, eventos, mentorias e indicadores de empregabilidade, além de oferecer visualizações consolidadas da trajetória individual e do impacto coletivo da ONG.
+
+b) Aliviadores de Dores
+
+A plataforma substitui as múltiplas planilhas isoladas por um repositório central, onde todos os dados ficam reunidos e atualizados. Segundo Olavsrud (2023), a adoção de uma fonte única de dados reduz inconsistências e erros que surgem quando várias versões da mesma informação coexistem em sistemas diferentes. Conversas e registros que hoje se perdem em WhatsApp passam a ser feitos no prontuário digital, com permissões específicas para informações sensíveis, como observações de saúde mental acessíveis apenas pelo psicólogo. A página individual do aluno reúne em uma única tela seu histórico completo, eliminando o tempo gasto procurando informação em arquivos dispersos. Indicadores de impacto, antes calculados manualmente, passam a ser gerados automaticamente em dashboards, permitindo decisões baseadas em dados reais e não em memória da equipe.
+
+c) Criadores de Ganho
+
+Com o histórico completo acessível em poucos cliques, o atendimento aos jovens se torna mais próximo e personalizado. Os dashboards facilitam a apresentação de resultados a financiadores e parceiros, fortalecendo a captação de recursos. Filtros de busca permitem identificar rapidamente ex-alunos com potencial para se tornarem mentores ou indicações para vagas, fortalecendo a rede da ONG. O portal do aluno, onde o próprio jovem atualiza seus dados, reduz a carga operacional da equipe e mantém a base sempre atualizada.
+
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
