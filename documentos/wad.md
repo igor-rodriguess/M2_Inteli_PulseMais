@@ -56,19 +56,24 @@ As Cinco Forças de Porter são utilizadas para analisar a competitividade de um
   <sup>Fonte: Autores</sup>
 </div>
 
-1.Análise da rivalidade entre concorrentes existentes
+**1. Análise da rivalidade entre concorrentes existentes**
+
 A Pulse Mais concorre com instituições como Instituto PROA, Reprograma e Escola da Nuvem na capacitação tecnológica de jovens em vulnerabilidade. Seu diferencial está em oferecer uma jornada completa de formação técnica, mentoria com profissionais do mercado, apoio psicológico e doação de equipamentos(Material Pulse Mais). Segundo a Endeavor (2025) [[1]](#ref1), 80% das 154 iniciativas sociais de formação tecnológica no Brasil focam em cursos de curta duração, sem acompanhamento integral, resultando em uma concorrência moderada.
 
-2.Poder de barganha dos fornecedores
+**2. Poder de barganha dos fornecedores**
+
 Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM [[2]](#ref2). Segundo o Relatório BISC 2024 [[3]](#ref3), 62% dos investidores sociais preveem reduzir seus aportes  evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto.
 
-3.Poder de barganha dos clientes
+**3. Poder de barganha dos clientes**
+
 Os clientes são jovens entre 17 e 26 anos, de baixa renda, residentes em regiões periféricas de São Paulo. Pesquisa da Fundação Roberto Marinho e do Itaú Educação e Trabalho (2024) [[4]](#ref4) aponta que 9,8 milhões de jovens estão fora da escola, sendo 78% de famílias com renda de até um salário mínimo evidenciando a fragilidade desse público e sua dependência de iniciativas gratuitas, resultando em um baixo poder de negociação.
 
-4.Ameaça de novos entrantes
+**4. Ameaça de novos entrantes**
+
 A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários  barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos [[5]](#ref5), e vínculos territoriais com jovens periféricos não se replicam rapidamente.
 
-5.Ameaça de produtos substitutos
+**5. Ameaça de produtos substitutos**
+
 A ameaça é baixa a moderada. IBM e Google expandiram formações gratuitas em tecnologia  o IBM SkillsBuild oferece mais de 1.000 cursos [[6]](#ref6) e o Google firmou parceria com o CIEE para capacitar jovens de baixa renda [[7]](#ref7). No entanto, nenhuma dessas plataformas oferece apoio psicológico, mentoria e planejamento de carreira, limitando sua capacidade de substituir completamente a Pulse Mais.
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
@@ -84,22 +89,28 @@ A Pulse Mais possui como forças um modelo de formação próprio com mentorias 
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
-1 - Problema a ser resolvido:
+**1 - Problema a ser resolvido:**
+
 Com o crescimento dos programas e a alta rotatividade de participantes da Pulse Mais, a instituição enfrenta fragmentação de dados acadêmicos, de jornada e empregabilidade dos alunos em múltiplas planilhas isoladas. Isso dificulta a análise estratégica e o planejamento futuro, gera dependência da memória individual da equipe e aumenta o risco de registros desatualizados ou perda de informações críticas.
 
 2 - Dados disponíveis (mencionar fonte e conteúdo; se não houver, indicar “não se aplica”):
 Os dados foram fornecidos pela Pulse Mais e incluem: relatório de atividades  oficial da instituição, com informações sobre desempenho, doadores e participantes dos programas; apresentações institucionais, com detalhes sobre missão, serviços e público atendido; e o Planilhão de jovens do Framework, planilha atual que demonstra como os dados dos alunos são estruturados e servirá de referência para o desenvolvimento.
 
-3 - Solução proposta:
+**3 - Solução proposta:**
+
 A solução consiste no desenvolvimento de uma aplicação web integrada a um banco de dados, que substitui as planilhas atuais e centraliza os dados da instituição. A plataforma contará com dashboard de métricas de impacto, módulo de registro de jornada pela equipe, portal do aluno com histórico e evolução na instituição, prontuário digital exclusivo para o psicólogo e filtros avançados de segmentação.
 
-4 - Forma de utilização da solução:
+**4 - Forma de utilização da solução:**
+
 A plataforma será alimentada pela migração das planilhas atuais da instituição, popularizando o banco de dados centralizado. O acesso ocorre por perfis: gestores visualizam métricas de impacto; coordenadores registram desempenho, frequência e empregabilidade; psicólogos inserem registros exclusivos de saúde mental. Os alunos também acessam a plataforma para atualizar seus dados cadastrais e de perfil.
 
-5 - Benefícios esperados:
- Com o desenvolvimento dessa solução, a equipe pretende facilitar a análise de métricas institucionais, permitindo planejar ações futuras de forma mais eficiente. Espera-se reduzir a evasão, aumentar a empregabilidade dos alunos e eliminar a perda de informações, possibilitando maior acompanhamento tanto dos alunos ativos quanto dos ex-alunos, fortalecendo a transparência institucional junto aos parceiros.
+**5 - Benefícios esperados:**
 
-6- Critério de sucesso e como será avaliado: O sucesso será medido pela entrega de uma plataforma centralizada que execute todas as funcionalidades do MVP sem erros ou perda de informações, otimizando o serviço da instituição. Os critérios incluem eficiência operacional, redução da jornada de trabalho e melhoria na análise de métricas. A avaliação ocorrerá ao longo do desenvolvimento, por meio de testes e feedbacks com os pontos focais da Pulse Mais a cada sprint.
+Com o desenvolvimento dessa solução, a equipe pretende facilitar a análise de métricas institucionais, permitindo planejar ações futuras de forma mais eficiente. Espera-se reduzir a evasão, aumentar a empregabilidade dos alunos e eliminar a perda de informações, possibilitando maior acompanhamento tanto dos alunos ativos quanto dos ex-alunos, fortalecendo a transparência institucional junto aos parceiros.
+
+**6 - Critério de sucesso e como será avaliado:**
+
+O sucesso será medido pela entrega de uma plataforma centralizada que execute todas as funcionalidades do MVP sem erros ou perda de informações, otimizando o serviço da instituição. Os critérios incluem eficiência operacional, redução da jornada de trabalho e melhoria na análise de métricas. A avaliação ocorrerá ao longo do desenvolvimento, por meio de testes e feedbacks com os pontos focais da Pulse Mais a cada sprint.
 
 
 ### 2.1.4. Value Proposition Canvas (sprint 1): 
@@ -150,24 +161,24 @@ A Matriz de Riscos, também conhecida como Matriz de Probabilidade e Impacto, é
 </p>
 <p align="center"><b>Fonte:</b> Inteli, 2026.</p>
 
-1.Risco de Engajamento   
+**1. Risco de Engajamento**
 
 Trata-se de um risco de natureza humana e operacional.  Sua probabilidade de ocorrência foi estimada em 90%, pois a Pulse Mais é uma ONG com equipe reduzida e múltiplas demandas simultâneas, tornando altamente provável que os pontos focais não consigam participar ativamente de todas as validações ao longo da jornada. O impacto foi classificado como moderado porque, caso esse risco se concretize, o desenvolvimento pode avançar em uma direção equivocada, gerando retrabalho e entregas que não refletem a necessidade real da instituição. A combinação desses fatores resulta em uma classificação geral alta, tornando este um dos riscos mais críticos do projeto. Como plano de ação, a equipe deve estabelecer desde o início um calendário fixo de reuniões com os pontos focais, organização de dados, materiais objetivos para facilitar as validações e manter comunicação ativa para não travar o andamento entre encontros.
 
-2.Risco Pedagógico 
+**2. Risco Pedagógico**
 
 Trata-se de um risco de natureza acadêmica. Sua probabilidade de ocorrência foi estimada em 70%, pois algumas funcionalidades previstas no escopo, como filtros avançados, automação de formulários e módulo de comunicação, exigem um nível de maturidade técnica que pode estar além do momento atual da turma ou em casos especiais de alunos com alguns tipos de transtornos como TEA e TDAH. O impacto foi classificado como moderado porque, caso esse risco se concretize, o projeto pode precisar de adaptações e/ou simplificações que reduzam a qualidade da entrega ou deixem funcionalidades importantes de fora do MVP. A combinação desses fatores resulta em uma classificação geral alta. Como plano de ação, a equipe deve mapear antecipadamente quais funcionalidades exigem maior domínio técnico, filtrar os alunos especiais, com ajuda de profissionais, buscar orientação com os professores nas sprints iniciais e priorizar a entrega do núcleo do produto antes de avançar para funcionalidades mais complexas.
 
-3.Risco Tecnológico 
+**3. Risco Tecnológico**
 
 Trata-se de um risco de natureza técnica. Sua probabilidade de ocorrência foi estimada em 50%, pois a stack definida pelo Inteli, HTML/CSS/JavaScript, Node.js e SQL, pode apresentar limitações ao escalar funcionalidades mais sensíveis, como o controle de níveis de acesso entre equipe interna, psicólogo e alunos. O impacto foi classificado como muito alto porque, caso esse risco se concretize, funcionalidades centrais podem ser entregues de forma incompleta ou insegura, comprometendo a confiança da Pulse Mais na plataforma e inviabilizando sua adoção no ambiente real. A combinação desses fatores resulta em uma classificação geral alta, tornando este o risco de maior severidade potencial do projeto. Como plano de ação, a equipe deve definir a arquitetura do banco de dados nas primeiras sprints, realizando testes de integridade desde cedo.   
 
-4.Risco de UX 
+**4. Risco de UX**
 
 Trata-se de um risco de natureza de experiência do usuário. Sua probabilidade de ocorrência foi estimada em 30%, pois embora exista clareza sobre os dois perfis de usuário, equipe interna e alunos, há uma chance real de que a interface desenvolvida não reflita o fluxo de trabalho real da equipe da Pulse Mais, especialmente por se tratar de um contexto operacional muito específico. O impacto foi classificado como alto porque, caso esse risco se concretize, a plataforma pode ser tecnicamente funcional mas pouco utilizada na prática, desperdiçando todo o esforço de desenvolvimento. A combinação desses fatores resulta em uma classificação geral média. Como plano de ação, a equipe deve realizar ao menos uma sessão de observação do fluxo de trabalho atual da equipe Pulse Mais antes de prototipar as telas e aplicar testes de usabilidade antes da entrega final.
 
 
-5.Risco Estratégico 
+**5. Risco Estratégico**
 
 Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrência foi estimada em 10%, pois a Pulse Mais demonstra clareza sobre suas necessidades e os pontos focais estão bem definidos. No entanto, por se tratar de uma ONG em fase de crescimento, mudanças de prioridade institucional ao longo do semestre não podem ser completamente descartadas. O impacto foi classificado como baixo porque, mesmo que ocorra uma redefinição de escopo, o núcleo do produto (centralização de dados) tende a permanecer relevante independentemente de ajustes pontuais. A combinação desses fatores resulta em uma classificação geral média. Como plano de ação, a equipe deve documentar formalmente o escopo acordado no início do projeto, registrar todas as decisões tomadas nas sprints e comunicar qualquer mudança de direção. 
 
@@ -177,23 +188,23 @@ Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrênci
 </p>
 <p align="center"><b>Fonte:</b> Inteli, 2026.</p>
 
-1.Oportunidade de Escalabilidade    
+**1. Oportunidade de Escalabilidade**
 
 Trata-se de uma oportunidade de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 90%, pois a Pulse Mais está em plena fase de crescimento e a centralização de dados é exatamente o que uma organização precisa para escalar com consistência. O impacto foi classificado como alto porque, caso essa oportunidade se concretize, a plataforma desenvolvida pode se tornar a espinha dorsal operacional da ONG por muitos anos, indo além do escopo acadêmico original. A combinação desses fatores resulta em uma classificação geral alta, tornando esta a oportunidade de maior potencial do projeto. Como plano de ação, a equipe deve documentar o código de forma clara e organizada, construir uma arquitetura modular que facilite a adição de novas funcionalidades no futuro e apresentar à Pulse Mais um roteiro de evolução da plataforma ao final do projeto.
 
-2.Oportunidade de Melhoria na Tomada de Decisão
+**2. Oportunidade de Melhoria na Tomada de Decisão**
 
 Trata-se de uma oportunidade de natureza gerencial. Sua probabilidade de ocorrência foi estimada em 70%, pois ao substituir planilhas fragmentadas por um banco de dados centralizado, a equipe da Pulse Mais naturalmente passará a tomar decisões baseadas em dados reais, e não mais em memória individual ou intuição. O impacto foi classificado como alto porque, caso essa oportunidade se concretize, a instituição poderá identificar riscos de evasão precocemente, melhorar índices de retenção e construir estratégias de empregabilidade muito mais assertivas. A combinação desses fatores resulta em uma classificação geral alta. Como plano de ação, a equipe deve desenvolver dashboards intuitivos desde as primeiras sprints e garantir que os indicadores mais relevantes para a Pulse Mais estejam visíveis logo na tela principal da plataforma.
 
-3.Oportunidade de Fortalecimento Institucional     
+**3. Oportunidade de Fortalecimento Institucional**
 
 Trata-se de uma oportunidade de natureza organizacional. Sua probabilidade de ocorrência foi estimada em 50%, pois a existência de uma plataforma própria, com histórico centralizado e indicadores de impacto, aumenta significativamente a credibilidade da Pulse Mais perante doadores, parceiros e empresas patrocinadoras. O impacto foi classificado como muito alto porque, caso essa oportunidade se concretize, a ONG poderá apresentar dados concretos de impacto em eventos, captações e relatórios institucionais, atraindo novos investimentos e ampliando sua capacidade de atender mais jovens. A combinação desses fatores resulta em uma classificação geral alta, tornando esta a oportunidade de maior impacto potencial para a missão da organização. Como plano de ação, a equipe deve incluir no dashboard uma visão consolidada de impacto, como total de jovens formados, empregados e em ensino superior, pensada também para uso em apresentações externas.
 
-4.Oportunidade de Engajamento dos Alunos    
+**4. Oportunidade de Engajamento dos Alunos**
 
 Trata-se de uma oportunidade de natureza relacional. Sua probabilidade de ocorrência foi estimada em 30%, pois o Portal do Aluno, mesmo sendo uma entrega secundária no MVP, tem o potencial de transformar os jovens de usuários passivos em protagonistas ativos de sua própria jornada dentro da Pulse Mais. O impacto foi classificado como alto porque, caso essa oportunidade se concretize, o engajamento da rede de ex-alunos pode aumentar consideravelmente, gerando uma comunidade ativa de jovens multiplicadores que reforça o impacto da ONG. A combinação desses fatores resulta em uma classificação geral média. Como plano de ação, a equipe deve desenhar o Portal do Aluno com foco na simplicidade e no protagonismo, destacando conquistas e próximos passos na carreira de cada jovem.
 
-5.Oportunidade de Aprendizado Técnico da Equipe 
+**5. Oportunidade de Aprendizado Técnico da Equipe**
 
 Trata-se de uma oportunidade de natureza acadêmica. Sua probabilidade de ocorrência foi estimada em 90%, pois o projeto envolve desafios reais de arquitetura de banco de dados, design de interface e integração entre front-end e back-end em um contexto de produto com usuários reais. O impacto foi classificado como moderado porque, caso essa oportunidade se concretize, os desenvolvedores(nosso grupo) sairão do projeto com experiência prática muito mais sólida do que em projetos puramente hipotéticos, o que impacta diretamente na empregabilidade e maturidade profissional. A combinação desses fatores resulta em uma classificação geral alta. Como plano de ação, a equipe deve registrar aprendizados ao final de cada sprint, documentar decisões técnicas com suas justificativas e encarar cada obstáculo do projeto como parte intencional da formação.
 
