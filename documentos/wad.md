@@ -48,9 +48,28 @@ Para solucionar esse problema, a equipe Nexus propõe o desenvolvimento de uma a
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-*Preencha com até 400 palavras*
+As Cinco Forças de Porter são utilizadas para analisar a competitividade de um mercado através de cinco dimensões estratégicas. Nesta seção, essa metodologia foi aplicada para compreender o contexto da Pulse Mais e alinhar o desenvolvimento da solução ao seu ambiente competitivo. 
 
-*Posicione aqui o modelo de 5 Forças de Porter para sustentar o contexto da indústria.*
+<div align="center">
+  <sub>Imagem 1 - Template 5 Forças de Porter </sub><br>
+  <img src="../assets/CincoForcas.png" width="100%" alt="Sitetização das 5 forças de Porter em template"><br>
+  <sup>Fonte: Autores</sup>
+</div>
+
+1.Análise da rivalidade entre concorrentes existentes
+A Pulse Mais concorre com instituições como Instituto PROA, Reprograma e Escola da Nuvem na capacitação tecnológica de jovens em vulnerabilidade. Seu diferencial está em oferecer uma jornada completa de formação técnica, mentoria com profissionais do mercado, apoio psicológico e doação de equipamentos(Material Pulse Mais). Segundo a Endeavor (2025) [[1]](#ref1), 80% das 154 iniciativas sociais de formação tecnológica no Brasil focam em cursos de curta duração, sem acompanhamento integral, resultando em uma concorrência moderada.
+
+2.Poder de barganha dos fornecedores
+Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM [[2]](#ref2). Segundo o Relatório BISC 2024 [[3]](#ref3), 62% dos investidores sociais preveem reduzir seus aportes  evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto.
+
+3.Poder de barganha dos clientes
+Os clientes são jovens entre 17 e 26 anos, de baixa renda, residentes em regiões periféricas de São Paulo. Pesquisa da Fundação Roberto Marinho e do Itaú Educação e Trabalho (2024) [[4]](#ref4) aponta que 9,8 milhões de jovens estão fora da escola, sendo 78% de famílias com renda de até um salário mínimo evidenciando a fragilidade desse público e sua dependência de iniciativas gratuitas, resultando em um baixo poder de negociação.
+
+4.Ameaça de novos entrantes
+A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários  barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos [[5]](#ref5), e vínculos territoriais com jovens periféricos não se replicam rapidamente.
+
+5.Ameaça de produtos substitutos
+A ameaça é baixa a moderada. IBM e Google expandiram formações gratuitas em tecnologia  o IBM SkillsBuild oferece mais de 1.000 cursos [[6]](#ref6) e o Google firmou parceria com o CIEE para capacitar jovens de baixa renda [[7]](#ref7). No entanto, nenhuma dessas plataformas oferece apoio psicológico, mentoria e planejamento de carreira, limitando sua capacidade de substituir completamente a Pulse Mais.
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
