@@ -36,13 +36,11 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-*Preencha com até 300 palavras – sem necessidade de fonte*
-
-*Contextualize aqui a problemática trazida pelo parceiro de projeto.*
-
-*Descreva brevemente a solução desenvolvida para o parceiro de negócios. Descreva os aspectos essenciais para a criação de valor do produto, com o objetivo de ajudar a entender melhor a realidade do cliente e entregar uma solução que está alinhado com o que ele espera.*
-
-*Observe a seção 2 e verifique que ali é possível trazer mais detalhes, portanto seja objetivo aqui. Atualize esta descrição até a entrega final, conforme desenvolvimento.*
+No Brasil, o acesso desigual à educação de qualidade é um desafio estrutural, especialmente nas áreas tecnológicas, que demandam infraestrutura, equipamentos e materiais de difícil acesso para jovens de baixa renda. Esse cenário limita oportunidades de ascensão social e amplia a exclusão digital. Diante disso, foi fundada a Pulse Mais, organização sem fins lucrativos que capacita jovens em tecnologia, oferecendo aulas, materiais didáticos e bolsas de estudo, com o objetivo de promover inclusão e viabilizar o acesso ao mercado de trabalho.
+  
+ Apesar do impacto social relevante, a organização enfrenta desafios críticos na gestão de seus dados internos. As informações dos alunos estão fragmentadas em múltiplas planilhas, segmentadas por projeto e ano, sem integração entre si. Isso gera dependência da memória individual dos colaboradores, aumenta o tempo despendido na busca por informações e inviabiliza a análise de indicadores de impacto a longo prazo, comprometendo a tomada de decisões estratégicas.
+  
+Para solucionar esse problema, a equipe Nexus propõe o desenvolvimento de uma aplicação web que funcione como uma Single Source of Truth (SSOT) da instituição. A plataforma irá centralizar os dados de alunos e ex-alunos em um único ambiente, permitindo que docentes e gestores monitorem a trajetória de cada estudante, do ingresso à inserção no mercado de trabalho. Os principais elementos de criação de valor da solução incluem: facilidade na busca e consulta de informações, identificação antecipada de risco de evasão e suporte à tomada de decisões baseada em dados, contribuindo diretamente para a eficiência operacional e para o aumento do impacto social da organização.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
