@@ -120,7 +120,22 @@ Com o histórico completo acessível em poucos cliques, o atendimento aos jovens
 
 ## 2.2. Personas (sprint 1)
 
-*Posicione aqui suas Personas em forma de texto markdown com imagens, ou como imagem de template preenchido. Atualize esta seção ao longo do módulo se necessário.*
+Figura: Persona Coordenadora
+
+<img src="assets/personaCoordenadora.png" width="70%">
+
+Fonte: G04, Inteli, 2025.
+
+Figura: Persona Psicóloga
+
+<img src="assets/personaPsicologa.png" width="70%">
+
+Fonte: G04, Inteli, 2025.
+
+Figura: Persona Aluno
+<img src="assets/personaAluno.png" width="70%">
+
+Fonte: G04, Inteli, 2025.
 
 ## 2.3. User Stories (sprints 1 a 5)
 
@@ -283,7 +298,6 @@ Critério de aceite 2 | CR2: Dado que o arquivo CSV importado conflite com dados
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
 Figura: Diagrama de Caso de Uso
-
 
 <img src="assets/diagramaCasodeUso.png" width="70%">
 
