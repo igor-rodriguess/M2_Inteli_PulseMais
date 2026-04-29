@@ -50,9 +50,28 @@
 
 ### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
 
-*Preencha com até 400 palavras*
+As Cinco Forças de Porter são utilizadas para analisar a competitividade de um mercado através de cinco dimensões estratégicas. Nesta seção, essa metodologia foi aplicada para compreender o contexto da Pulse Mais e alinhar o desenvolvimento da solução ao seu ambiente competitivo. 
 
-*Posicione aqui o modelo de 5 Forças de Porter para sustentar o contexto da indústria.*
+<div align="center">
+  <sub>Imagem 1 - Template 5 Forças de Porter </sub><br>
+  <img src="../assets/CincoForcas.png" width="100%" alt="Sitetização das 5 forças de Porter em template"><br>
+  <sup>Fonte: Autores</sup>
+</div>
+
+1.Análise da rivalidade entre concorrentes existentes
+A Pulse Mais concorre com instituições como Instituto PROA, Reprograma e Escola da Nuvem na capacitação tecnológica de jovens em vulnerabilidade. Seu diferencial está em oferecer uma jornada completa de formação técnica, mentoria com profissionais do mercado, apoio psicológico e doação de equipamentos(Material Pulse Mais). Segundo a Endeavor (2025) [[1]](#ref1), 80% das 154 iniciativas sociais de formação tecnológica no Brasil focam em cursos de curta duração, sem acompanhamento integral, resultando em uma concorrência moderada.
+
+2.Poder de barganha dos fornecedores
+Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM [[2]](#ref2). Segundo o Relatório BISC 2024 [[3]](#ref3), 62% dos investidores sociais preveem reduzir seus aportes  evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto.
+
+3.Poder de barganha dos clientes
+Os clientes são jovens entre 17 e 26 anos, de baixa renda, residentes em regiões periféricas de São Paulo. Pesquisa da Fundação Roberto Marinho e do Itaú Educação e Trabalho (2024) [[4]](#ref4) aponta que 9,8 milhões de jovens estão fora da escola, sendo 78% de famílias com renda de até um salário mínimo evidenciando a fragilidade desse público e sua dependência de iniciativas gratuitas, resultando em um baixo poder de negociação.
+
+4.Ameaça de novos entrantes
+A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários  barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos [[5]](#ref5), e vínculos territoriais com jovens periféricos não se replicam rapidamente.
+
+5.Ameaça de produtos substitutos
+A ameaça é baixa a moderada. IBM e Google expandiram formações gratuitas em tecnologia  o IBM SkillsBuild oferece mais de 1.000 cursos [[6]](#ref6) e o Google firmou parceria com o CIEE para capacitar jovens de baixa renda [[7]](#ref7). No entanto, nenhuma dessas plataformas oferece apoio psicológico, mentoria e planejamento de carreira, limitando sua capacidade de substituir completamente a Pulse Mais.
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
@@ -62,13 +81,22 @@
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
-*Explique detalhadamente os seguintes aspectos (até 60 palavras por item):*
-1. Problema a ser resolvido
-2. Dados disponíveis (mencionar fonte e conteúdo; se não houver, indicar “não se aplica”)
-3. Solução proposta
-4. Forma de utilização da solução
-5. Benefícios esperados
-6. Critério de sucesso e como será avaliado
+1 - Problema a ser resolvido:
+Com o crescimento dos programas e a alta rotatividade de participantes da Pulse Mais, a instituição enfrenta fragmentação de dados acadêmicos, de jornada e empregabilidade dos alunos em múltiplas planilhas isoladas. Isso dificulta a análise estratégica e o planejamento futuro, gera dependência da memória individual da equipe e aumenta o risco de registros desatualizados ou perda de informações críticas.
+
+2 - Dados disponíveis (mencionar fonte e conteúdo; se não houver, indicar “não se aplica”):
+Os dados foram fornecidos pela Pulse Mais e incluem: relatório de atividades  oficial da instituição, com informações sobre desempenho, doadores e participantes dos programas; apresentações institucionais, com detalhes sobre missão, serviços e público atendido; e o Planilhão de jovens do Framework, planilha atual que demonstra como os dados dos alunos são estruturados e servirá de referência para o desenvolvimento.
+
+3 - Solução proposta:
+A solução consiste no desenvolvimento de uma aplicação web integrada a um banco de dados, que substitui as planilhas atuais e centraliza os dados da instituição. A plataforma contará com dashboard de métricas de impacto, módulo de registro de jornada pela equipe, portal do aluno com histórico e evolução na instituição, prontuário digital exclusivo para o psicólogo e filtros avançados de segmentação.
+
+4 - Forma de utilização da solução:
+A plataforma será alimentada pela migração das planilhas atuais da instituição, popularizando o banco de dados centralizado. O acesso ocorre por perfis: gestores visualizam métricas de impacto; coordenadores registram desempenho, frequência e empregabilidade; psicólogos inserem registros exclusivos de saúde mental. Os alunos também acessam a plataforma para atualizar seus dados cadastrais e de perfil.
+
+5 - Benefícios esperados:
+ Com o desenvolvimento dessa solução, a equipe pretende facilitar a análise de métricas institucionais, permitindo planejar ações futuras de forma mais eficiente. Espera-se reduzir a evasão, aumentar a empregabilidade dos alunos e eliminar a perda de informações, possibilitando maior acompanhamento tanto dos alunos ativos quanto dos ex-alunos, fortalecendo a transparência institucional junto aos parceiros.
+
+6- Critério de sucesso e como será avaliado: O sucesso será medido pela entrega de uma plataforma centralizada que execute todas as funcionalidades do MVP sem erros ou perda de informações, otimizando o serviço da instituição. Os critérios incluem eficiência operacional, redução da jornada de trabalho e melhoria na análise de métricas. A avaliação ocorrerá ao longo do desenvolvimento, por meio de testes e feedbacks com os pontos focais da Pulse Mais a cada sprint.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1): 
 *Sem limite de palavras – usar template do curso*
@@ -111,10 +139,24 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 
 *Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste.*
 
-| ID    | Descrição | Prioridade | Status       |
-|-------|-----------|------------|--------------|
-| RF001 | ...       | Alta       | Implementado |
-| RF002 | ...       | Média      | Planejado    |
+| ID    | Descrição | Prioridade | Status |
+|-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------------|
+| RF001 | O sistema deve identificar o perfil de estudante com base na rota de acesso definida previamente pelo gestor, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | alto | planejado |
+| RF002 | O sistema deve identificar o perfil de professor ou gestor com base na rota de acesso, concedendo permissão para registrar frequências, anotações qualitativas e dados de jornada dos alunos | alto | planejado |
+| RF003 | O sistema deve identificar o perfil de psicólogo com base na rota de acesso, concedendo permissão para registro de prontuários de saúde mental dos alunos | alto  | planejado |
+| RF004 | O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil | alto | planejado |
+| RF005 | O sistema deve permitir que gestores criem novos campos de dados nos perfis dos alunos, escolhendo o tipo do campo entre texto, número, data e lista de opções, sem necessidade de intervenção de um desenvolvedor | alto | planejado |
+| RF006 | O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade registrada pela equipe | alto | planejado |
+| RF007 | O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal | média | planejado |
+| RF008 | O sistema deve permitir que professores e gestores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade | alto | planejado |
+| RF009 | O sistema deve permitir que o psicólogo registre observações individuais sobre o aluno no prontuário de saúde mental, com data e identificação do profissional. | média | planejado |
+| RF010 | O sistema deve tornar o prontuário de saúde mental acessível apenas ao psicólogo, exibindo para os gestores somente a informação de dados gerais de condição de estabilidade emocional, sem acesso ao conteúdo das observações | média | planejado |
+| RF011 | O sistema deve permitir que gestores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez | alto | planejado |
+| RF012 | O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período | alto | planejado |
+| RF013 | O sistema deve gerar um alerta para a equipe gestora quando um aluno atingir mais de 5% de faltas em uma turma ou deixar de entregar duas ou mais atividades consecutivas, sinalizando risco de evasão | alto | planejado |
+| RF014 | O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero | média | planejado |
+| RF015 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | baixo | planejado |
+| RF016 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | baixo | planejado |                                          | Alta       | Planejado    |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -122,8 +164,18 @@ Critérios INVEST | *(Por que é Independente? Por que é Negociável? Por que �
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
-| RN01 | ...       | RF001        |
-| RN02 | ...       | RF001        |
+| RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada, e não por escolha de cargo. Caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação e exibir uma mensagem de "Acesso Negado".  | RF001, RF002, RF003 |
+| RN002  | O usuário com perfil de aluno não tem permissão para visualizar o dashboard de indicadores gerais da equipe gestora, embora possa visualizar a progressão de sua própria jornada em seu portal.  | RF006 |
+| RN003 | Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos.  | RF009, RF010  |
+| RN004 | Não é possível registrar uma presença em data futura.  | RF008 |
+| RN005 | Um aluno só pode ter um emprego registrado com status ativo por vez no sistema.  | RF011 |
+| RN006 | O indicador de total de jovens empregados contabiliza apenas os vínculos com status ativo e que possuam data de início registrada, excluindo o histórico de empregos anteriores (inativos).  | RF012 |
+| RN007 | O aluno só pode atualizar seus dados cadastrais básicos (endereço, telefone e e-mail). Dados de jornada, frequência ou empregabilidade são bloqueados para edição pelo aluno, sendo geridos exclusivamente pela equipe.  | RF001  |
+| RN008 | O aluno deve manter a frequência igual ou superior ao limite de 90% das aulas e entregar as atividades propostas.  | RF013  |
+| RN009 | O prontuário de evolução do aluno é imutável após o registro. Novas informações ou atualizações clínicas devem ser feitas por meio de novas entradas, nunca editando ou apagando registros anteriores.  | RF009 |
+| RN010 | Quando o aluno atingir o critério de alerta de evasão, o sistema enviará uma notificação à equipe gestora para que ela entre em contato. | RF013 |
+| RN011 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico, mas deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão.  | RF012 |
+| RN012 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida.  | RF011 |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
@@ -368,7 +420,21 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
+## Referências
+
+<a id="ref1"></a>[1] ENDEAVOR. 5 tendências de impacto social na área da tecnologia em 2025. Nidde Digital, 2025. Disponível em: https://niddedigital.com/formacao-empregabilidade-e-diversidade-conheca-5-tendencias-de-impacto-social-na-area-da-tecnologia-em-2025/. Acesso em: 28 abr. 2026.
+
+<a id="ref2"></a>[2] PULSE MAIS. Apresentação Institucional Pulse Mais 2026. São Paulo, 2026. Disponível em: https://pulsemais.org.br. Acesso em: 25 abr. 2026.
+
+<a id="ref3"></a>[3] BISC. Cenário financeiro das ONGs em 2025: como superar desafios e aproveitar oportunidades. Portal do Impacto, 2024. Disponível em: https://www.portaldoimpacto.com/cenario-financeiro-das-ongs-em-2025-como-superar-desafios-e-aproveitar-oportunidades. Acesso em: 23 abr. 2026.
+
+<a id="ref4"></a>[4] FUNDAÇÃO ROBERTO MARINHO; ITAÚ EDUCAÇÃO E TRABALHO. Juventudes fora da escola. Agência Brasil, 2024. Disponível em: https://agenciabrasil.ebc.com.br/educacao/noticia/2024-03/quase-10-milhoes-de-jovens-sem-ensino-basico-estao-fora-da-escola. Acesso em: 28 abr. 2026.
+
+<a id="ref5"></a>[5] FILANTROPIA.ORG. Diferentes formas de captação de recursos para ONGs. 2023. Disponível em: https://www.filantropia.ong/informacao/diferentes-formas-de-capta%C3%A7%C3%A3o-de-recursos-para-ongs. Acesso em: 25 abr. 2026.
+
+<a id="ref6"></a>[6] IBM. IBM SkillsBuild e CIEE oferecem cursos gratuitos de IA e outras tecnologias. IBM Newsroom Brasil, 2025. Disponível em: https://brasil.newsroom.ibm.com/news?item=122963. Acesso em: 28 abr. 2026.
+
+<a id="ref7"></a>[7] CNN BRASIL. CIEE e Google oferecem cursos gratuitos; saiba como se inscrever. 2024. Disponível em: https://www.cnnbrasil.com.br/educacao/ciee-e-google-oferecem-cursos-gratuitos-saiba-como-se-inscrever/. Acesso em: 22 abr. 2026.
 
 Lawton, Shawn. Web Content – WCAG 2. W3C, 20 Outubro 2025. Disponível em: https://www.w3.org/. Acesso em 23 abr. 2026
 
