@@ -143,9 +143,59 @@ Com o histórico completo acessível em poucos cliques, o atendimento aos jovens
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
 
-*Sem limite de palavras – usar template do curso*
+A Matriz de Riscos, também conhecida como Matriz de Probabilidade e Impacto, é uma ferramenta visual amplamente utilizada na gestão de riscos com o objetivo de priorizar os riscos identificados em um projeto. Ela apoia a tomada de decisões e a definição de medidas preventivas, além de promover o engajamento da equipe no processo de identificação, análise e controle dos riscos envolvidos. Sua estrutura é baseada em duas dimensões principais. A primeira é a probabilidade, que mede a chance de um risco ocorrer e costuma ser classificada em níveis como muito baixo, baixo, moderado, alto e muito alto, podendo também ser expressa em porcentagens. A segunda é o impacto, que representa as consequências caso o risco se concretize, seguindo a mesma escala de classificação (PROJECT MANAGEMENT INSTITUTE, 2017). A combinação entre essas duas dimensões resulta na classificação geral do risco, normalmente representada por cores na matriz, o que permite identificar rapidamente o nível de criticidade de cada item, entre alto, médio e baixo. Essa visualização facilita o foco da equipe nos riscos mais relevantes e orienta a construção de um plano de ações eficaz. Para cada risco identificado, é elaborado um plano de ação com medidas estratégicas voltadas a prevenir, minimizar ou responder à sua ocorrência, reduzindo os possíveis impactos no projeto. Esse planejamento orienta as decisões da equipe e contribui para uma gestão mais eficiente e proativa. No contexto do nosso projeto, a matriz de riscos foi utilizada para avaliar os riscos identificados ao longo do desenvolvimento da nova plataforma da Pulse Mais, considerando tanto aspectos internos, como desafios técnicos e pedagógicos da equipe, quanto aqueles relacionados à entrega do produto e ao alinhamento com o parceiro(Pulse Mais). 
 
-*Registre na matriz os riscos identificados no projeto.*
+<p align="center">
+  <img src="./assets/Captura_de_tela_2026-04-29_112540.png" alt="Ameaças matriz de risco" width="600">
+</p>
+<p align="center"><b>Fonte:</b> Inteli, 2026.</p>
+
+1.Risco de Engajamento   
+
+Trata-se de um risco de natureza humana e operacional.  Sua probabilidade de ocorrência foi estimada em 90%, pois a Pulse Mais é uma ONG com equipe reduzida e múltiplas demandas simultâneas, tornando altamente provável que os pontos focais não consigam participar ativamente de todas as validações ao longo da jornada. O impacto foi classificado como moderado porque, caso esse risco se concretize, o desenvolvimento pode avançar em uma direção equivocada, gerando retrabalho e entregas que não refletem a necessidade real da instituição. A combinação desses fatores resulta em uma classificação geral alta, tornando este um dos riscos mais críticos do projeto. Como plano de ação, a equipe deve estabelecer desde o início um calendário fixo de reuniões com os pontos focais, organização de dados, materiais objetivos para facilitar as validações e manter comunicação ativa para não travar o andamento entre encontros.
+
+2.Risco Pedagógico 
+
+Trata-se de um risco de natureza acadêmica. Sua probabilidade de ocorrência foi estimada em 70%, pois algumas funcionalidades previstas no escopo, como filtros avançados, automação de formulários e módulo de comunicação, exigem um nível de maturidade técnica que pode estar além do momento atual da turma ou em casos especiais de alunos com alguns tipos de transtornos como TEA e TDAH. O impacto foi classificado como moderado porque, caso esse risco se concretize, o projeto pode precisar de adaptações e/ou simplificações que reduzam a qualidade da entrega ou deixem funcionalidades importantes de fora do MVP. A combinação desses fatores resulta em uma classificação geral alta. Como plano de ação, a equipe deve mapear antecipadamente quais funcionalidades exigem maior domínio técnico, filtrar os alunos especiais, com ajuda de profissionais, buscar orientação com os professores nas sprints iniciais e priorizar a entrega do núcleo do produto antes de avançar para funcionalidades mais complexas.
+
+3.Risco Tecnológico 
+
+Trata-se de um risco de natureza técnica. Sua probabilidade de ocorrência foi estimada em 50%, pois a stack definida pelo Inteli, HTML/CSS/JavaScript, Node.js e SQL, pode apresentar limitações ao escalar funcionalidades mais sensíveis, como o controle de níveis de acesso entre equipe interna, psicólogo e alunos. O impacto foi classificado como muito alto porque, caso esse risco se concretize, funcionalidades centrais podem ser entregues de forma incompleta ou insegura, comprometendo a confiança da Pulse Mais na plataforma e inviabilizando sua adoção no ambiente real. A combinação desses fatores resulta em uma classificação geral alta, tornando este o risco de maior severidade potencial do projeto. Como plano de ação, a equipe deve definir a arquitetura do banco de dados nas primeiras sprints, realizando testes de integridade desde cedo.   
+
+4.Risco de UX 
+
+Trata-se de um risco de natureza de experiência do usuário. Sua probabilidade de ocorrência foi estimada em 30%, pois embora exista clareza sobre os dois perfis de usuário, equipe interna e alunos, há uma chance real de que a interface desenvolvida não reflita o fluxo de trabalho real da equipe da Pulse Mais, especialmente por se tratar de um contexto operacional muito específico. O impacto foi classificado como alto porque, caso esse risco se concretize, a plataforma pode ser tecnicamente funcional mas pouco utilizada na prática, desperdiçando todo o esforço de desenvolvimento. A combinação desses fatores resulta em uma classificação geral média. Como plano de ação, a equipe deve realizar ao menos uma sessão de observação do fluxo de trabalho atual da equipe Pulse Mais antes de prototipar as telas e aplicar testes de usabilidade antes da entrega final.
+
+
+5.Risco Estratégico 
+
+Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrência foi estimada em 10%, pois a Pulse Mais demonstra clareza sobre suas necessidades e os pontos focais estão bem definidos. No entanto, por se tratar de uma ONG em fase de crescimento, mudanças de prioridade institucional ao longo do semestre não podem ser completamente descartadas. O impacto foi classificado como baixo porque, mesmo que ocorra uma redefinição de escopo, o núcleo do produto (centralização de dados) tende a permanecer relevante independentemente de ajustes pontuais. A combinação desses fatores resulta em uma classificação geral média. Como plano de ação, a equipe deve documentar formalmente o escopo acordado no início do projeto, registrar todas as decisões tomadas nas sprints e comunicar qualquer mudança de direção. 
+
+
+<p align="center">
+  <img src="./assets/Captura_de_tela_2026-04-29_112602.png" alt="Ameaças matriz de risco" width="600">
+</p>
+<p align="center"><b>Fonte:</b> Inteli, 2026.</p>
+
+1.Oportunidade de Escalabilidade    
+
+Trata-se de uma oportunidade de natureza estratégica. Sua probabilidade de ocorrência foi estimada em 90%, pois a Pulse Mais está em plena fase de crescimento e a centralização de dados é exatamente o que uma organização precisa para escalar com consistência. O impacto foi classificado como alto porque, caso essa oportunidade se concretize, a plataforma desenvolvida pode se tornar a espinha dorsal operacional da ONG por muitos anos, indo além do escopo acadêmico original. A combinação desses fatores resulta em uma classificação geral alta, tornando esta a oportunidade de maior potencial do projeto. Como plano de ação, a equipe deve documentar o código de forma clara e organizada, construir uma arquitetura modular que facilite a adição de novas funcionalidades no futuro e apresentar à Pulse Mais um roteiro de evolução da plataforma ao final do projeto.
+
+2.Oportunidade de Melhoria na Tomada de Decisão
+
+Trata-se de uma oportunidade de natureza gerencial. Sua probabilidade de ocorrência foi estimada em 70%, pois ao substituir planilhas fragmentadas por um banco de dados centralizado, a equipe da Pulse Mais naturalmente passará a tomar decisões baseadas em dados reais, e não mais em memória individual ou intuição. O impacto foi classificado como alto porque, caso essa oportunidade se concretize, a instituição poderá identificar riscos de evasão precocemente, melhorar índices de retenção e construir estratégias de empregabilidade muito mais assertivas. A combinação desses fatores resulta em uma classificação geral alta. Como plano de ação, a equipe deve desenvolver dashboards intuitivos desde as primeiras sprints e garantir que os indicadores mais relevantes para a Pulse Mais estejam visíveis logo na tela principal da plataforma.
+
+3.Oportunidade de Fortalecimento Institucional     
+
+Trata-se de uma oportunidade de natureza organizacional. Sua probabilidade de ocorrência foi estimada em 50%, pois a existência de uma plataforma própria, com histórico centralizado e indicadores de impacto, aumenta significativamente a credibilidade da Pulse Mais perante doadores, parceiros e empresas patrocinadoras. O impacto foi classificado como muito alto porque, caso essa oportunidade se concretize, a ONG poderá apresentar dados concretos de impacto em eventos, captações e relatórios institucionais, atraindo novos investimentos e ampliando sua capacidade de atender mais jovens. A combinação desses fatores resulta em uma classificação geral alta, tornando esta a oportunidade de maior impacto potencial para a missão da organização. Como plano de ação, a equipe deve incluir no dashboard uma visão consolidada de impacto, como total de jovens formados, empregados e em ensino superior, pensada também para uso em apresentações externas.
+
+4.Oportunidade de Engajamento dos Alunos    
+
+Trata-se de uma oportunidade de natureza relacional. Sua probabilidade de ocorrência foi estimada em 30%, pois o Portal do Aluno, mesmo sendo uma entrega secundária no MVP, tem o potencial de transformar os jovens de usuários passivos em protagonistas ativos de sua própria jornada dentro da Pulse Mais. O impacto foi classificado como alto porque, caso essa oportunidade se concretize, o engajamento da rede de ex-alunos pode aumentar consideravelmente, gerando uma comunidade ativa de jovens multiplicadores que reforça o impacto da ONG. A combinação desses fatores resulta em uma classificação geral média. Como plano de ação, a equipe deve desenhar o Portal do Aluno com foco na simplicidade e no protagonismo, destacando conquistas e próximos passos na carreira de cada jovem.
+
+5.Oportunidade de Aprendizado Técnico da Equipe 
+
+Trata-se de uma oportunidade de natureza acadêmica. Sua probabilidade de ocorrência foi estimada em 90%, pois o projeto envolve desafios reais de arquitetura de banco de dados, design de interface e integração entre front-end e back-end em um contexto de produto com usuários reais. O impacto foi classificado como moderado porque, caso essa oportunidade se concretize, os desenvolvedores(nosso grupo) sairão do projeto com experiência prática muito mais sólida do que em projetos puramente hipotéticos, o que impacta diretamente na empregabilidade e maturidade profissional. A combinação desses fatores resulta em uma classificação geral alta. Como plano de ação, a equipe deve registrar aprendizados ao final de cada sprint, documentar decisões técnicas com suas justificativas e encarar cada obstáculo do projeto como parte intencional da formação.
 
 ## 2.2. Personas (sprint 1)
 
