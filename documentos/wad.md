@@ -52,7 +52,7 @@ As Cinco Forças de Porter são utilizadas para analisar a competitividade de um
 
 <div align="center">
   <sub>Imagem 1 - Template 5 Forças de Porter </sub><br>
-  <img src="../assets/CincoForcas.png" width="100%" alt="Sitetização das 5 forças de Porter em template"><br>
+  <img src="./assets/cincoForcas.png" width="100%" alt="Sitetização das 5 forças de Porter em template"><br>
   <sup>Fonte: Autores</sup>
 </div>
 
