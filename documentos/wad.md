@@ -72,6 +72,12 @@
 
 ### 2.1.4. Value Proposition Canvas (sprint 1): 
 
+<p align="center">
+  <img src="./assets/proposta-de-valor.png" alt="Canvas de Proposta de Valor da Pulse Mais" width="600">
+</p>
+
+<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
+
 #### A. Perfil do Cliente
 
 Público-alvo: Equipe interna da Pulse Mais (gestores de projetos, coordenação e diretoria), responsável pela gestão da jornada dos jovens atendidos pela ONG. Como público secundário, alunos e ex-alunos da rede.
