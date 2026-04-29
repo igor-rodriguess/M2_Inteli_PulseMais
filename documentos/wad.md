@@ -1,4 +1,6 @@
-<img src="../assets/logointeli.png">
+<div align="center">
+  <img src="../assets/logointeli.png" alt="Logo Inteli">
+</div>
 
 
 # WAD - Web Application Document - Módulo 2 - Inteli
@@ -51,9 +53,9 @@ Para solucionar esse problema, a equipe Nexus propõe o desenvolvimento de uma a
 As Cinco Forças de Porter são utilizadas para analisar a competitividade de um mercado através de cinco dimensões estratégicas. Nesta seção, essa metodologia foi aplicada para compreender o contexto da Pulse Mais e alinhar o desenvolvimento da solução ao seu ambiente competitivo. 
 
 <div align="center">
-  <sub>Imagem 1 - Template 5 Forças de Porter </sub><br>
-  <img src="./assets/cincoForcas.png" width="100%" alt="Sitetização das 5 forças de Porter em template"><br>
-  <sup>Fonte: Autores</sup>
+  <sub>Figura 1 — Modelo de 5 Forças de Porter</sub><br>
+  <img src="./assets/cincoForcas.png" width="100%" alt="Modelo de 5 Forças de Porter"><br>
+  <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 **1. Análise da rivalidade entre concorrentes existentes**
@@ -78,11 +80,11 @@ A ameaça é baixa a moderada. IBM e Google expandiram formações gratuitas em 
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
-<p align="center">
-  <img src="./assets/AnaliseSwot.png" alt="Análise SWOT da Pulse Mais" width="600">
-</p>
-
-<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
+<div align="center">
+  <sub>Figura 2 — Análise SWOT da Pulse Mais</sub><br>
+  <img src="./assets/AnaliseSwot.png" alt="Análise SWOT da Pulse Mais" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 A Pulse Mais possui como forças um modelo de formação próprio com mentorias executivas e forte foco em empregabilidade, diferenciando-se de outros programas sociais de tecnologia. Como fraqueza, a fragmentação de dados em planilhas dificulta a gestão integrada da jornada dos alunos. Como oportunidade, destaca-se a centralização por meio da tecnologia e a ampliação de parcerias com empresas. Como ameaça, concorrentes com maior maturidade digital, sistemas mais estruturados de mensuração de impacto e maior disputa por investimento representam riscos ao posicionamento institucional.
 
@@ -115,11 +117,11 @@ O sucesso será medido pela entrega de uma plataforma centralizada que execute t
 
 ### 2.1.4. Value Proposition Canvas (sprint 1): 
 
-<p align="center">
-  <img src="./assets/proposta-de-valor.png" alt="Canvas de Proposta de Valor da Pulse Mais" width="600">
-</p>
-
-<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
+<div align="center">
+  <sub>Figura 3 — Canvas de Proposta de Valor da Pulse Mais</sub><br>
+  <img src="./assets/proposta-de-valor.png" alt="Canvas de Proposta de Valor da Pulse Mais" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 #### A. Perfil do Cliente
 
@@ -156,10 +158,11 @@ Com o histórico completo acessível em poucos cliques, o atendimento aos jovens
 
 A Matriz de Riscos, também conhecida como Matriz de Probabilidade e Impacto, é uma ferramenta visual amplamente utilizada na gestão de riscos com o objetivo de priorizar os riscos identificados em um projeto. Ela apoia a tomada de decisões e a definição de medidas preventivas, além de promover o engajamento da equipe no processo de identificação, análise e controle dos riscos envolvidos. Sua estrutura é baseada em duas dimensões principais. A primeira é a probabilidade, que mede a chance de um risco ocorrer e costuma ser classificada em níveis como muito baixo, baixo, moderado, alto e muito alto, podendo também ser expressa em porcentagens. A segunda é o impacto, que representa as consequências caso o risco se concretize, seguindo a mesma escala de classificação (PROJECT MANAGEMENT INSTITUTE, 2017). A combinação entre essas duas dimensões resulta na classificação geral do risco, normalmente representada por cores na matriz, o que permite identificar rapidamente o nível de criticidade de cada item, entre alto, médio e baixo. Essa visualização facilita o foco da equipe nos riscos mais relevantes e orienta a construção de um plano de ações eficaz. Para cada risco identificado, é elaborado um plano de ação com medidas estratégicas voltadas a prevenir, minimizar ou responder à sua ocorrência, reduzindo os possíveis impactos no projeto. Esse planejamento orienta as decisões da equipe e contribui para uma gestão mais eficiente e proativa. No contexto do nosso projeto, a matriz de riscos foi utilizada para avaliar os riscos identificados ao longo do desenvolvimento da nova plataforma da Pulse Mais, considerando tanto aspectos internos, como desafios técnicos e pedagógicos da equipe, quanto aqueles relacionados à entrega do produto e ao alinhamento com o parceiro(Pulse Mais). 
 
-<p align="center">
-  <img src="./assets/Captura_de_tela_2026-04-29_112540.png" alt="Ameaças matriz de risco" width="600">
-</p>
-<p align="center"><b>Fonte:</b> Inteli, 2026.</p>
+<div align="center">
+  <sub>Figura 4 — Matriz de Riscos — Ameaças</sub><br>
+  <img src="./assets/Captura_de_tela_2026-04-29_112540.png" alt="Matriz de Riscos — Ameaças" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 **1. Risco de Engajamento**
 
@@ -183,10 +186,11 @@ Trata-se de um risco de natureza de experiência do usuário. Sua probabilidade 
 Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrência foi estimada em 10%, pois a Pulse Mais demonstra clareza sobre suas necessidades e os pontos focais estão bem definidos. No entanto, por se tratar de uma ONG em fase de crescimento, mudanças de prioridade institucional ao longo do semestre não podem ser completamente descartadas. O impacto foi classificado como baixo porque, mesmo que ocorra uma redefinição de escopo, o núcleo do produto (centralização de dados) tende a permanecer relevante independentemente de ajustes pontuais. A combinação desses fatores resulta em uma classificação geral média. Como plano de ação, a equipe deve documentar formalmente o escopo acordado no início do projeto, registrar todas as decisões tomadas nas sprints e comunicar qualquer mudança de direção. 
 
 
-<p align="center">
-  <img src="./assets/Captura_de_tela_2026-04-29_112602.png" alt="Ameaças matriz de risco" width="600">
-</p>
-<p align="center"><b>Fonte:</b> Inteli, 2026.</p>
+<div align="center">
+  <sub>Figura 5 — Matriz de Riscos — Oportunidades</sub><br>
+  <img src="./assets/Captura_de_tela_2026-04-29_112602.png" alt="Matriz de Riscos — Oportunidades" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 **1. Oportunidade de Escalabilidade**
 
@@ -210,22 +214,23 @@ Trata-se de uma oportunidade de natureza acadêmica. Sua probabilidade de ocorr�
 
 ## 2.2. Personas (sprint 1)
 
-Figura: Persona Coordenadora
+<div align="center">
+  <sub>Figura 6 — Persona Coordenadora</sub><br>
+  <img src="assets/personaCoordenadora.png" width="70%" alt="Persona Coordenadora"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
-<img src="assets/personaCoordenadora.png" width="70%">
+<div align="center">
+  <sub>Figura 7 — Persona Psicóloga</sub><br>
+  <img src="assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
-Fonte: G04, Inteli, 2025.
-
-Figura: Persona Psicóloga
-
-<img src="assets/personaPsicologa.png" width="70%">
-
-Fonte: G04, Inteli, 2025.
-
-Figura: Persona Aluno
-<img src="assets/personaAluno.png" width="70%">
-
-Fonte: G04, Inteli, 2025.
+<div align="center">
+  <sub>Figura 8 — Persona Aluno</sub><br>
+  <img src="assets/personaAluno.png" width="70%" alt="Persona Aluno"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 ## 2.3. User Stories (sprints 1 a 5)
 
@@ -387,11 +392,11 @@ Critério de aceite 2 | CR2: Dado que o arquivo CSV importado conflite com dados
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
-Figura: Diagrama de Caso de Uso
-
-<img src="assets/diagramaCasodeUso.png" width="70%">
-
-Fonte: G04, Inteli, 2025.
+<div align="center">
+  <sub>Figura 9 — Diagrama de Caso de Uso</sub><br>
+  <img src="assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
