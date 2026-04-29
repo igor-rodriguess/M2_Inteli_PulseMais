@@ -93,12 +93,7 @@ Persona | Denise Soares
 User Story | “Eu como coordenadora administrativa, quero centralizar as informações em uma única plataforma para um melhor gerenciamento da jornada dos alunos.”
 Critério de aceite 1 | CR1: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard então o sistema exibe os dados pessoais dos alunos.
 Critério de aceite 2 | CR2: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard então o sistema exibe a quantidade de alunos em cada jornada.
-Critérios INVEST | I: O cadastro e a exibição centralizada podem ser desenvolvidos de forma autônoma, com dados mockados se necessário, de forma que não depende de nenhuma outra US para ser implementada.
-N: Os dados exibidos no dashboard são abertos à discussão, além disso, os detalhes de UI também podem ser negociados. 
-V: Entrega valor imediato ao usuário ao eliminar planilhas fragmentadas, dessa forma, os gestores passam a ter visão completa sem retrabalho manual.
-E: O esforço é estimável pois envolve criação de tela de dashboard, conexão com banco de dados e exibição de indicadores simples.
-S: Escopo limitado ao dashboard de visualização central. Não inclui edição, filtros avançados ou perfis detalhados — essas funcionalidades são separadas em outras US. 
-T: Testável pela verificação de se os dados dos alunos aparecem no dashboard e se os contadores por etapa da jornada são exibidos corretamente. 
+Critérios INVEST | <ul><li>I: O cadastro e a exibição centralizada podem ser desenvolvidos de forma autônoma, com dados mockados se necessário, de forma que não depende de nenhuma outra US para ser implementada.</li><li>N: Os dados exibidos no dashboard são abertos à discussão, além disso, os detalhes de UI também podem ser negociados.</li><li>V: Entrega valor imediato ao usuário ao eliminar planilhas fragmentadas, dessa forma, os gestores passam a ter visão completa sem retrabalho manual.</li><li>E: O esforço é estimável pois envolve criação de tela de dashboard, conexão com banco de dados e exibição de indicadores simples.</li><li>S: Escopo limitado ao dashboard de visualização central. Não inclui edição, filtros avançados ou perfis detalhados — essas funcionalidades são separadas em outras US.</li><li>T: Testável pela verificação de se os dados dos alunos aparecem no dashboard e se os contadores por etapa da jornada são exibidos corretamente. 
 
 Identificação | US02
 --- | ---
@@ -106,12 +101,7 @@ Persona | Denise Soares
 User Story | “Eu como coordenadora administrativa, quero acessar o dashboard para atualizar os dados dos alunos.”
 Critério de aceite 1 | CR1: Dado que a coordenadora acesse a plataforma, quando ela abre o perfil do aluno então o sistema exibe informações sobre a carreira do aluno.
 Critério de aceite 2 | CR2: Dado que a coordenadora acesse o perfil do aluno, quando ela alterar os dados dos alunos então o sistema será completamente atualizado.
-Critérios INVEST | I: A funcionalidade de edição de perfil é isolada e não bloqueia outras histórias. 
-N: Quais campos são editáveis, a ordem de exibição, validações específicas são todos negociáveis. 
-V: Garante que a coordenadora possa corrigir e enriquecer dados sem recorrer a planilhas externas, eliminando o retrabalho.
-E: Esforço técnico necessário para a implementação do formulário de edição com validações e página de perfil.
-S: Cobre apenas visualização e edição de dados pessoais e de carreira, sem incluir histórico de alterações ou upload de documentos.
-T: Pode ser validada conferindo se os dados editados são salvos corretamente, se mensagens de erro aparecem para campos obrigatórios e se a atualização é refletida na interface. 
+Critérios INVEST | <ul><li>I: A funcionalidade de edição de perfil é isolada e não bloqueia outras histórias.</li><li>N: Quais campos são editáveis, a ordem de exibição, validações específicas são todos negociáveis.</li><li>V: Garante que a coordenadora possa corrigir e enriquecer dados sem recorrer a planilhas externas, eliminando o retrabalho.</li><li>E: Esforço técnico necessário para a implementação do formulário de edição com validações e página de perfil.</li><li>S: Cobre apenas visualização e edição de dados pessoais e de carreira, sem incluir histórico de alterações ou upload de documentos.</li><li>T: Pode ser validada conferindo se os dados editados são salvos corretamente, se mensagens de erro aparecem para campos obrigatórios e se a atualização é refletida na interface. 
 
 Identificação | US03
 --- | ---
@@ -119,12 +109,7 @@ Persona |  Carlos Sales
 User Story | “Eu como aluno, quero ter acesso ao meu histórico completo da minha jornada na Pulse Mais para acompanhar a minha trajetória.”
 Critério de aceite 1 | CR1: Dado que o aluno acessa a plataforma, quando abrir seu perfil então poderá ter acesso aos programas nos quais ele participou, com nome, período e status de conclusão.
 Critério de aceite 2 | CR2: Dado que a equipe registrou a situação de empregabilidade do aluno, quando o aluno acessa seu perfil, então o sistema exibe o status atual de empregabilidade.
-Critérios INVEST | I: O portal do aluno consome dados já existentes no sistema e pode ser implementado sem bloquear ou depender de histórias de gestão interna.
-N: O layout da seção, a forma de apresentação do histórico (linha do tempo, lista, cards) e quais informações são destacadas podem ser discutidos com a equipe de design e UX para melhor se adaptar à esse público.
-V: Devolve ao jovem a visibilidade da própria trajetória, aumentando o engajamento com a instituição e facilitando que ele use essas informações em processos seletivos. 
-E: O esforço é estimável pois a tela consome dados já gerenciados pelo lado administrativo, envolvendo principalmente criação de interface de visualização.
-S: É focada exclusivamente na visualização pelo aluno, sem incluir edição de dados de jornada 
-T: Pode ser testada verificando se os programas cursados aparecem com nome, período e status corretos, e se o status de empregabilidade registrado pela equipe é exibido no perfil do aluno. 
+Critérios INVEST | <ul><li>I: O portal do aluno consome dados já existentes no sistema e pode ser implementado sem bloquear ou depender de histórias de gestão interna.</li><li>N: O layout da seção, a forma de apresentação do histórico (linha do tempo, lista, cards) e quais informações são destacadas podem ser discutidos com a equipe de design e UX para melhor se adaptar à esse público.</li><li>V: Devolve ao jovem a visibilidade da própria trajetória, aumentando o engajamento com a instituição e facilitando que ele use essas informações em processos seletivos.</li><li>E: O esforço é estimável pois a tela consome dados já gerenciados pelo lado administrativo, envolvendo principalmente criação de interface de visualização.</li><li>S: É focada exclusivamente na visualização pelo aluno, sem incluir edição de dados de jornada.</li><li>T: Pode ser testada verificando se os programas cursados aparecem com nome, período e status corretos, e se o status de empregabilidade registrado pela equipe é exibido no perfil do aluno. 
 
 Identificação | US04
 --- | ---
@@ -132,12 +117,7 @@ Persona | Carlos Sales
 User Story |  “Eu como aluno, quero registrar um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário no meu perfil para não perder nenhuma informação importante.”
 Critério de aceite 1 | CR1: Dado que o aluno acessa a plataforma, quando ela editar seu perfil então o sistema possibilitará a opção de colocar mais de um celular e e-mail.
 Critério de aceite 2 | CR2: Dado que um gestor acesse o perfil de um aluno, quando for verificar seus dados, então será exibido o e-mail secundário e o celular secundário, caso o aluno tenha adicionado.
-Critérios INVEST | I: Trata exclusivamente de dados de contato no formulário de perfil, sem depender de histórico, empregabilidade ou saúde mental. 
-N: Limites de quantidade de contatos, obrigatoriedade do e-mail secundário podem ser ajustados.
-V: Reduz risco de perda de contato com o jovem, especialmente importante em momentos críticos como oportunidades de emprego, garantindo a eficiência da rede de relacionamento da Pulse Mais. 
-E: O esforço é estimável pois consiste na adição de campos secundários a um formulário já existente, com validações simples de formato.
-S: Consiste apenas na adição de campos de contato secundários. Não inclui qualquer outra lógica além do armazenamento. 
-T: Pode ser testada conferindo se os campos secundários aparecem na edição, se os dados são salvos e exibidos corretamente, e se formatos inválidos são rejeitados com mensagem de erro clara. 
+Critérios INVEST | <ul><li>I: Trata exclusivamente de dados de contato no formulário de perfil, sem depender de histórico, empregabilidade ou saúde mental. </li><li>N: Limites de quantidade de contatos, obrigatoriedade do e-mail secundário podem ser ajustados.</li><li>V: Reduz risco de perda de contato com o jovem, especialmente importante em momentos críticos como oportunidades de emprego, garantindo a eficiência da rede de relacionamento da Pulse Mais. </li><li>E: O esforço é estimável pois consiste na adição de campos secundários a um formulário já existente, com validações simples de formato.</li><li>S: Consiste apenas na adição de campos de contato secundários. Não inclui qualquer outra lógica além do armazenamento. </li><li>T: Pode ser testada conferindo se os campos secundários aparecem na edição, se os dados são salvos e exibidos corretamente, e se formatos inválidos são rejeitados com mensagem de erro clara. 
 
 Identificação | US05
 --- | ---
@@ -145,12 +125,7 @@ Persona | Gabriely Rodrigues
 User Story | “Eu como psicóloga, quero registrar e acessar os dados que abordam a saúde mental dos alunos de forma privada para acompanhar o emocional de cada jovem, enquanto os gestores visualizam apenas um indicador geral de estabilidade, sem acesso ao conteúdo das observações.”
 Critério de aceite 1 | CR1: Dado que a psicóloga acessa os dados de um aluno, quando ela abre a seção de saúde mental, então poderá visualizar o histórico completo de atendimentos e observações registradas, acessível somente aos psicólogos da Pulse Mais.
 Critério de aceite 2 | CR2: Dado que um usuário sem ser um psicólogo tenta acessar a seção de saúde mental, quando a requisição é feita, então o sistema nega o acesso.
-Critérios INVEST | I: Possui seu próprio modelo de dados e regras de permissão, podendo ser desenvolvida sem impactar ou depender dos demais módulos do sistema.
-N: Os níveis do indicador geral, a estrutura do prontuário e os campos obrigatórios são negociáveis.
-V: Protege a privacidade dos jovens, oferece à psicóloga um ambiente seguro para registros clínicos e dá à gestão visibilidade preventiva.
-E: O esforço é estimável pois envolve controle de permissões por perfil, formulário de prontuário e lógica de exibição diferenciada por tipo de usuário.
-S: Focada em registro, visualização e controle de acesso ao prontuário. Não inclui notificações automáticas de alerta à gestão, relatórios estatísticos de saúde mental ou integração com sistemas externos. 
-T: Pode ser validado se a psicóloga acessa o conteúdo completo e se o acesso sem permissão é bloqueado corretamente pelo sistema.
+Critérios INVEST |<ul><li>I: Possui seu próprio modelo de dados e regras de permissão, podendo ser desenvolvida sem impactar ou depender dos demais módulos do sistema.</li><li>N: Os níveis do indicador geral, a estrutura do prontuário e os campos obrigatórios são negociáveis.</li><li>V: Protege a privacidade dos jovens, oferece à psicóloga um ambiente seguro para registros clínicos e dá à gestão visibilidade preventiva.</li><li>E: O esforço é estimável pois envolve controle de permissões por perfil, formulário de prontuário e lógica de exibição diferenciada por tipo de usuário.</li><li>S: Focada em registro, visualização e controle de acesso ao prontuário. Não inclui notificações automáticas de alerta à gestão, relatórios estatísticos de saúde mental ou integração com sistemas externos. </li><li>T: Pode ser validado se a psicóloga acessa o conteúdo completo e se o acesso sem permissão é bloqueado corretamente pelo sistema.
 
 
 Identificação | US06
