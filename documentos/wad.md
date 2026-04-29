@@ -65,13 +65,23 @@ A Pulse Mais possui como forças um modelo de formação próprio com mentorias 
 
 ### 2.1.3. Solução (sprints 1 a 5)
 
-*Explique detalhadamente os seguintes aspectos (até 60 palavras por item):*
-1. Problema a ser resolvido
-2. Dados disponíveis (mencionar fonte e conteúdo; se não houver, indicar “não se aplica”)
-3. Solução proposta
-4. Forma de utilização da solução
-5. Benefícios esperados
-6. Critério de sucesso e como será avaliado
+1 - Problema a ser resolvido:
+Com o crescimento dos programas e a alta rotatividade de participantes da Pulse Mais, a instituição enfrenta fragmentação de dados acadêmicos, de jornada e empregabilidade dos alunos em múltiplas planilhas isoladas. Isso dificulta a análise estratégica e o planejamento futuro, gera dependência da memória individual da equipe e aumenta o risco de registros desatualizados ou perda de informações críticas.
+
+2 - Dados disponíveis (mencionar fonte e conteúdo; se não houver, indicar “não se aplica”):
+Os dados foram fornecidos pela Pulse Mais e incluem: relatório de atividades  oficial da instituição, com informações sobre desempenho, doadores e participantes dos programas; apresentações institucionais, com detalhes sobre missão, serviços e público atendido; e o Planilhão de jovens do Framework, planilha atual que demonstra como os dados dos alunos são estruturados e servirá de referência para o desenvolvimento.
+
+3 - Solução proposta:
+A solução consiste no desenvolvimento de uma aplicação web integrada a um banco de dados, que substitui as planilhas atuais e centraliza os dados da instituição. A plataforma contará com dashboard de métricas de impacto, módulo de registro de jornada pela equipe, portal do aluno com histórico e evolução na instituição, prontuário digital exclusivo para o psicólogo e filtros avançados de segmentação.
+
+4 - Forma de utilização da solução:
+A plataforma será alimentada pela migração das planilhas atuais da instituição, popularizando o banco de dados centralizado. O acesso ocorre por perfis: gestores visualizam métricas de impacto; coordenadores registram desempenho, frequência e empregabilidade; psicólogos inserem registros exclusivos de saúde mental. Os alunos também acessam a plataforma para atualizar seus dados cadastrais e de perfil.
+
+5 - Benefícios esperados:
+ Com o desenvolvimento dessa solução, a equipe pretende facilitar a análise de métricas institucionais, permitindo planejar ações futuras de forma mais eficiente. Espera-se reduzir a evasão, aumentar a empregabilidade dos alunos e eliminar a perda de informações, possibilitando maior acompanhamento tanto dos alunos ativos quanto dos ex-alunos, fortalecendo a transparência institucional junto aos parceiros.
+
+6- Critério de sucesso e como será avaliado: O sucesso será medido pela entrega de uma plataforma centralizada que execute todas as funcionalidades do MVP sem erros ou perda de informações, otimizando o serviço da instituição. Os critérios incluem eficiência operacional, redução da jornada de trabalho e melhoria na análise de métricas. A avaliação ocorrerá ao longo do desenvolvimento, por meio de testes e feedbacks com os pontos focais da Pulse Mais a cada sprint.
+
 
 ### 2.1.4. Value Proposition Canvas (sprint 1): 
 
