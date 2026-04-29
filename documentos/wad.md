@@ -56,6 +56,12 @@
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
+<p align="center">
+  <img src="./assets/AnaliseSwot.png" alt="Análise SWOT da Pulse Mais" width="600">
+</p>
+
+<p align="center"><b>Fonte:</b> Elaborado pelos autores, 2026.</p>
+
 A Pulse Mais possui como forças um modelo de formação próprio com mentorias executivas e forte foco em empregabilidade, diferenciando-se de outros programas sociais de tecnologia. Como fraqueza, a fragmentação de dados em planilhas dificulta a gestão integrada da jornada dos alunos. Como oportunidade, destaca-se a centralização por meio da tecnologia e a ampliação de parcerias com empresas. Como ameaça, concorrentes com maior maturidade digital, sistemas mais estruturados de mensuração de impacto e maior disputa por investimento representam riscos ao posicionamento institucional.
 
 
