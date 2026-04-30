@@ -216,19 +216,25 @@ Trata-se de uma oportunidade de natureza acadêmica. Sua probabilidade de ocorr�
 
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
-  <img src="assets/personaCoordenadora.png" width="70%" alt="Persona Coordenadora"><br>
+  <img src="assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 7 — Persona Psicóloga</sub><br>
-  <img src="assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
+  <img src="assets/personaPsicóloga.png" width="70%" alt="Persona Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 8 — Persona Aluno</sub><br>
   <img src="assets/personaAluno.png" width="70%" alt="Persona Aluno"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 9 — Persona Gestor</sub><br>
+  <img src="assets/personaGestor.png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -398,7 +404,7 @@ Critérios INVEST |<ul><li>I: Esta US pode ser construída e testada de forma is
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
 <div align="center">
-  <sub>Figura 9 — Diagrama de Caso de Uso</sub><br>
+  <sub>Figura 10 — Diagrama de Caso de Uso</sub><br>
   <img src="assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
