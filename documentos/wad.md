@@ -263,9 +263,10 @@ Critérios INVEST |<ul><li>I: Possui seu próprio modelo de dados e regras de pe
 Identificação | US06
 --- | ---
 Persona | Denise Soares
-User Story | “Eu, como coordenadora administrativa, quero um filtro que mostre apenas os alunos que correspondam ao mesmo grupo, como idade, situação de empregabilidade, gênero e entre outros, para facilitar a organização e economizar tempo.”
+User Story | “Eu, como coordenadora administrativa, quero um filtro que mostre apenas os alunos que correspondam ao mesmo grupo, como idade, situação de empregabilidade, gênero e entre outros, para identificar rapidamente perfis específicos para oportunidades de emprego ou no intuito de  reconhecer jovens multiplicadores na rede.”
 Critério de aceite 1 | CR1: Dado que a coordenadora busca por um grupo específico de alunos, quando ela aplica um ou mais filtros disponíveis, então o sistema retorna apenas os alunos que atendem aos critérios selecionados.
 Critério de aceite 2 | CR2: Dado que nenhum aluno corresponde aos filtros aplicados, quando a busca é executada, então o sistema informa que não há alunos correspondentes.
+Critérios INVEST |<ul><li>I: Opera sobre dados de alunos já existentes no sistema, sem criar ou modificar estruturas de outros módulos. Pode ser desenvolvida e testada de forma isolada, pois depende apenas do cadastro centralizado já definido.</li><li>N: Os filtros entregues na primeira versão, a ordem em que aparecem na interface e a possibilidade de exportação são negociáveis com o parceiro.</li><li>V: Elimina a necessidade de vasculhar planilhas manualmente para encontrar perfis específicos.</li><li>E: O escopo é claro e delimitado, envolvendo a aplicação de filtros combinados sobre campos já cadastrados.</li><li>S: Focada na filtragem e segmentação de perfis de alunos por critérios cadastrais e de jornada. Não inclui criação de novos campos de cadastro, envio de comunicações aos alunos filtrados ou geração de relatórios de impacto consolidados.</li><li>T: É possível verificar se a combinação de dois ou mais filtros retorna apenas alunos que atendem a todos os critérios simultaneamente e se a mensagem de ausência de resultados aparece corretamente.
 
 Identificação | US07
 --- | ---
