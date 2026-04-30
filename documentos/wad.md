@@ -279,9 +279,10 @@ Critérios INVEST |<ul><li>I: Opera sobre o perfil do aluno já existente no sis
 Identificação | US08
 --- | ---
 Persona | Carlos Sales
-User Story |  “Eu, como aluno, quero receber notificações na plataforma quando a equipe registrar uma nova oportunidade de emprego compatível com meu perfil, para não perder chances de colocação no mercado de trabalho.”
-Critério de aceite 1 | CR1: Dado que a gestora registra uma nova oportunidade de emprego na plataforma, quando ela conclui as informações da vaga, então o sistema notifica os alunos com status ativo cujo perfil seja compatível com a oportunidade.
-Critério de aceite 2 | CR2: Dado que o aluno acessa seu portal, quando ele visualiza a seção de notificações, então o sistema exibe as oportunidades recebidas. 
+User Story | "Eu, como aluno ativo na plataforma, quero receber por e-mail comunicados enviados pela equipe da Pulse Mais sobre eventos e oportunidades, para me manter informado sobre as iniciativas da instituição."
+Critério de aceite 1 | CR1: Dado que a equipe dispara um comunicado pela plataforma, quando o envio é confirmado, então o sistema encaminha o e-mail para todos os alunos com status ativo e e-mail cadastrado.
+Critério de aceite 2 | CR2: Dado que o aluno acessa seu portal, quando ele visualiza a seção de comunicados, então o sistema exibe o histórico de mensagens recebidas da equipe em ordem cronológica.
+Critérios INVEST |<ul><li>I: Esta US pode ser construída e testada de forma isolada, utilizando o cadastro de alunos ativos e e-mails já existentes no sistema. O disparo de e-mails pode ser implementado sem depender de outros módulos em desenvolvimento.</li><li>N: O conteúdo e o formato do e-mail (layout, campos exibidos, nome do remetente) são negociáveis.</li><li>V: Mantém o aluno informado sobre eventos e oportunidades da instituição, fortalecendo o vínculo com o programa e aumentando o engajamento com as iniciativas da Pulse Mais.</li><li>E: O escopo é claro e delimitado, com fluxo de disparo e visualização de histórico bem definidos nos critérios de aceite. A estimativa pode ser feita com segurança após validação do serviço de envio de e-mail a ser utilizado.</li><li>S: Focada exclusivamente no envio de comunicados por e-mail para alunos ativos e na exibição do histórico de mensagens no portal. Não inclui notificações por outros canais, segmentação de público por perfil nem agendamento de envios futuros.</li><li>T: É possível verificar se o sistema encaminha o e-mail a todos os alunos ativos com e-mail cadastrado após o disparo da equipe, e se o portal exibe o histórico de comunicados recebidos em ordem cronológica.</li></ul>
 
 Identificação | US09
 --- | ---
