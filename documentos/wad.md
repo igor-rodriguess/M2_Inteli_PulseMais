@@ -86,7 +86,7 @@ A ameaça é baixa a moderada. IBM e Google expandiram formações gratuitas em 
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Pulse Mais possui como forças um modelo de formação próprio com mentorias executivas e forte foco em empregabilidade, diferenciando-se de outros programas sociais de tecnologia. Como fraqueza, a fragmentação de dados em planilhas dificulta a gestão integrada da jornada dos alunos. Como oportunidade, destaca-se a centralização por meio da tecnologia e a ampliação de parcerias com empresas. Como ameaça, concorrentes com maior maturidade digital, sistemas mais estruturados de mensuração de impacto e maior disputa por investimento representam riscos ao posicionamento institucional.
+Entre as ONGs que formam jovens de baixa renda em tecnologia, a Pulse Mais entrega uma jornada completa, com metodologia própria, mentoria de executivos, apoio psicológico e doação de equipamentos, enquanto a maioria dos concorrentes aposta em cursos curtos. Esse diferencial se traduz em empregabilidade real: 75 dos 180 jovens formados foram contratados, num mercado de tecnologia que segue carente de profissionais. O ponto fraco está dentro de casa. A gestão ainda funciona em planilhas soltas, o que dificulta comprovar impacto para financiadores exigentes e enfraquece a ONG diante das formações gratuitas oferecidas por big techs.
 
 
 ### 2.1.3. Solução (sprints 1 a 5)
