@@ -391,9 +391,28 @@ Critérios INVEST |<ul><li>I: Esta US pode ser construída e testada de forma is
 
 *Matriz de cobertura mostrando quais RN e endpoints implementam cada RF.*
 
-| RF    | RN associadas | Endpoint    | Método |
-|-------|---------------|-------------|--------|
-| RF001 | RN01, RN02    | `/usuarios` | POST   |
+
+## Matriz 3.1.4 — RF → RN → Endpoint
+
+| RF | RN associadas | Endpoint | Método |
+|---|---|---|---|
+| RF001 | RN001, RN002, RN007 | `/aluno` | GET |
+| RF002 | RN001 | `/gestao/alunos` | GET, POST |
+| RF003 | RN001, RN003 | `/psicologo` | GET |
+| RF004 | RN007 | `/aluno` | PATCH |
+| RF005 | — | `/gestao/turmas` | GET, POST |
+| RF005 | — | `/gestao/turmas/:id` | GET, PUT |
+| RF006 | RN002 | `/aluno` | GET |
+| RF007 | RN004 | `/gestao/alunos/:id/frequencia` | POST |
+| RF008 | RN005, RN006, RN012 | `/gestao/alunos/:id/emprego` | POST, PATCH |
+| RF009 | RN006, RN011 | `/dashboard` | GET |
+| RF010 | RN008, RN010 | `/gestao/alertas` | GET |
+| RF011 | RN008 | `/aluno` | GET |
+| RF012 | RN003, RN009 | `/psicologo/alunos/:id/prontuario` | POST |
+| RF013 | RN003 | `/psicologo/alunos/:id/prontuario` | GET |
+| RF014 | — | `/gestao/alunos` | GET |
+| RF015 | — | `/gestao/comunicados` | POST |
+| RF016 | — | `/gestao/importacao` | POST |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
