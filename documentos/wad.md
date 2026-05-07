@@ -223,19 +223,19 @@ Durante essa seção, nossa equipe utilizou o conceito de proto-personas para id
 
 <div align="center">
   <sub>Figura 7 — Persona Psicóloga</sub><br>
-  <img src="assets/personaPsicóloga.png" width="70%" alt="Persona Psicóloga"><br>
+  <img src="assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 8 — Persona Aluno</sub><br>
-  <img src="assets/personaAluno.png" width="70%" alt="Persona Aluno"><br>
+  <img src="assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 9 — Persona Gestor</sub><br>
-  <img src="assets/personaGestor.png" width="70%" alt="Persona Aluno"><br>
+  <img src="assets/personaGestor (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
