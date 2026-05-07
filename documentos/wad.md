@@ -217,24 +217,35 @@ Durante essa seção, nossa equipe utilizou o conceito de proto-personas para id
 
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
+Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pelo acompanhamento diário dos alunos, desde o cadastro até o monitoramento da jornada e empregabilidade. Durante o seu dia a dia, lida com múltiplas turmas simultaneamente e precisa conhecer e acompanhar cada aluno de forma próxima com base em informações que hoje estão dispersas em planilhas separadas por projeto e ano, o que gera uma perda de tempo excessivo consolidando dados manualmente entre arquivos
+diferentes.
   <img src="assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 7 — Persona Psicóloga</sub><br>
+
+  Mariana atua como psicóloga na Pulse Mais. É responsável pelo acompanhamento emocional e psicológico dos jovens atendidos pela instituição, realizando atendimentos individuais e monitorando casos que exigem atenção prioritária. No seu dia a dia, lida com informações sensíveis de saúde mental que precisam ser registradas com sigilo e organizadas de forma que permitam um acompanhamento contínuo e seguro de cada aluno, tarefa que hoje é feita de forma manual e desorganizada, sem um ambiente específico para esse tipo de registro.
+
   <img src="assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 8 — Persona Aluno</sub><br>
+
+  Carlos é aluno ativo da Pulse Mais. Vem de família de baixa renda e enxerga na instituição uma oportunidade real de entrada no mercado de tecnologia. No seu dia a dia, concilia os estudos do programa com outras responsabilidades pessoais e familiares, e depende das informações e oportunidades oferecidas pela Pulse Mais para construir sua trajetória profissional. Por não ter experiência formal no mercado, sente insegurança em processos seletivos e precisa de visibilidade sobre sua própria jornada para se preparar melhor para as oportunidades que surgem.
+
   <img src="assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 9 — Persona Gestor</sub><br>
+
+  Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica da instituição, acompanhando os resultados dos programas e prestando contas a parceiros e investidores. No seu dia a dia, precisa ter acesso rápido a indicadores consolidados que demonstrem o impacto social gerado pela ONG, mas hoje depende de informações fragmentadas em múltiplas planilhas que dificultam a geração de relatórios estratégicos e comprometem a capacidade de apresentar resultados de forma clara e ágil.
+
   <img src="assets/personaGestor (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
