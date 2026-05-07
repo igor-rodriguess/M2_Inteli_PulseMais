@@ -160,7 +160,7 @@ A Matriz de Riscos é uma ferramenta visual utilizada para priorizar os riscos d
 
 <div align="center">
   <sub>Figura 4 — Matriz de Riscos — Ameaças</sub><br>
-  <img src="./assets/Captura_de_tela_2026-04-29_112540.png" alt="Matriz de Riscos — Ameaças" width="600"><br>
+  <img src="./assets/matrizAmeacas.png" alt="Matriz de Riscos — Ameaças" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -188,7 +188,7 @@ Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrênci
 
 <div align="center">
   <sub>Figura 5 — Matriz de Riscos — Oportunidades</sub><br>
-  <img src="./assets/Captura_de_tela_2026-04-29_112602.png" alt="Matriz de Riscos — Oportunidades" width="600"><br>
+  <img src="./assets/matrizOportunidades.png" alt="Matriz de Riscos — Oportunidades" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -485,7 +485,13 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-*Apresente o modelo ER conceitual com entidades, atributos e relacionamentos. Use notação consistente (Chen ou Crow's Foot — não misture).*
+Modelo Entidade Relacionamento é um conceitual que apresenta as entidades e como elas se relacionam com os atributos de acordo com o domínio de negócios. Apresenta a estrutura de uma forma abstrata que o banco de dados possuirá na aplicação, de forma inicial. (DevMedia, 2026)
+
+<div align="center">
+  <sub>Figura 11 — Modelo de Entidade-Relacionamento (ER)</sub><br>
+  <img src="assets/diagramaConceitual.jpg" width="70%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
@@ -645,11 +651,11 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
-
 Lawton, Shawn. Web Content – WCAG 2. W3C, 20 Outubro 2025. Disponível em: https://www.w3.org/. Acesso em 23 abr. 2026
 
 Barros, Pedro. O que é ACID?. Medium, 4 maio 2016. Disponível em: https://medium.com/opensanca/o-que-%C3%A9-acid-59b11a81e2c6. Acesso em 28 abr 2026
+
+DevMedia. MER e DER: Modelagem de Banco de Dados. Disponível em: https://www.devmedia.com.br/mer-e-der-modelagem-de-bancos-de-dados/14332#:~:text=O%20Modelo%20Entidade%20Relacionamento%20(tamb%C3%A9m,elas%20se%20relacionam%20entre%20si%20(. Acesso em 07 mai 2026.
 
 # <a name="c9"></a>Anexos
 
