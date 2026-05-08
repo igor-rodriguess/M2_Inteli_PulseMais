@@ -439,6 +439,12 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 *Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação.*
 
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes do Domínio</sub><br>
+  <img src="assets/diagramaClassesDominio.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
 *Ao menos um fluxo prioritário, mostrando a interação entre as camadas Controller → Service → Repository → Banco. Linhas de vida verticais, ativação correta, mensagens síncronas e assíncronas diferenciadas, retornos tracejados.*
