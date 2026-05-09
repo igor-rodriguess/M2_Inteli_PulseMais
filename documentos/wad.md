@@ -457,7 +457,32 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ## 3.3. Wireframes (sprint 2)
 
-*Posicione aqui as imagens do wireframe construído para sua solução e, opcionalmente, o link para acesso (mantenha o link sempre público para visualização)*
+<div align="center">
+  <sub>Figura 11 - Wireflow</sub><br>
+  <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do portal do aluno" width="600">
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 12- Wireframe Portal Do Aluno</sub><br>
+  <img src="./assets/PortalDoAluno-Dados.png" alt="Wireflow do portal do aluno" width="600">
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 12- Wireframe Portal Do Aluno</sub><br>
+  <img src="./assets/PortalDoAluno-Editar.png" alt="Wireflow do portal do aluno" width="600">
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+
+
+
+Caso o usuário seja o aluno, após realizar o login será direcionado à tela "Meus Dados", em que estarão disponíveis suas informações cadastrais, como contatos primários e secundários, além de dados pessoais. Em todas as telas do Portal do Aluno estará disponível o menu de navegação no lado esquerdo, que apresenta as opções Meus Dados, Jornada e Comunicados.
+Ao clicar no botão "Editar Perfil", o aluno será direcionado à tela de edição, na qual poderá atualizar seus e-mails e telefones primário e secundário. O sistema realiza a validação dos formatos inseridos, exibindo mensagem de erro quando o conteúdo é inválido, e disponibiliza os botões "Salvar" e "Cancelar" para finalizar a interação.
+Ao clicar em "Jornada" no menu lateral, o aluno será direcionado para outra tela, na qual será exibido seu histórico acadêmico em formato de linha do tempo vertical. Os programas e eventos são apresentados em cards organizados cronologicamente, com status identificado por etiquetas como "Em andamento" ou "Concluído", permitindo que o estudante acompanhe sua trajetória de forma clara.
+Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que será exibido o histórico de comunicados publicados pela equipe da Pulse Mais em formato de cards, com uma ferramenta de busca no topo para facilitar a localização.
 
 ## 3.4. Guia de estilos (sprint 3)
 
