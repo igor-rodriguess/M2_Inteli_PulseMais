@@ -486,7 +486,7 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
 <br><br>
 
 <div align="center">
-  <sub>Figura 12- Wireframe Portal Do Aluno</sub><br>
+  <sub>Figura 13- Wireframe Portal Do Aluno</sub><br>
   <img src="./assets/PortalDoAluno-Editar.png" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -494,7 +494,7 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
 <br><br>
 
 <div align="center">
-  <sub>Figura 12- Wireframe Portal Do Aluno</sub><br>
+  <sub>Figura 14- Wireframe Portal Do Aluno</sub><br>
   <img src="./assets/PortalDoAluno-Jornada.png" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -502,7 +502,7 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
 <br><br>
 
 <div align="center">
-  <sub>Figura 12- Wireframe Portal Do Aluno</sub><br>
+  <sub>Figura 15- Wireframe Portal Do Aluno</sub><br>
   <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
