@@ -491,7 +491,165 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
-*Posicione aqui os diagramas de modelos relacionais do banco de dados, apresentando todos os esquemas de tabelas e suas relações. Inclua as migrations DDL numeradas e reproduzíveis (`CREATE TABLE`, `CREATE INDEX`, constraints `NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`). Utilize texto para complementar suas explicações quando necessário.*
+Nessa seção desenvolvemos o Modelo Relacional e o Modelo Físico  que representam as etapas finais do processo de modelagem do banco de dados. Ambos os modelos consolidam as decisões conceituais e lógicas estabelecidas no Modelo ER Conceitual (seção 3.6.1) e no Diagrama Entidade-Relacionamento (seção 3.6.2), traduzindo-as em uma estrutura concreta, executável e reproduzível. A implementação foi realizada integralmente em PostgreSQL, por meio de um arquivo de migração DDL que define todas as tabelas, restrições e índices do sistema.
+
+```sql
+--  Criação das tabelas
+-- Migration 001 - Cria tabela Aluno
+CREATE TABLE Aluno (
+  id_certificado   INT,
+  id_relatorio     INT,
+  ra               SERIAL       PRIMARY KEY,
+  data_nasc        DATE         NOT NULL,
+  status           BOOLEAN      NOT NULL,
+  email_primario   VARCHAR(100) NOT NULL,
+  email_secundario VARCHAR(100),
+  cpf              VARCHAR(14)  NOT NULL,  
+  tel_primario     VARCHAR(20)  NOT NULL,
+  tel_secundario   VARCHAR(20),
+  genero           VARCHAR(20)  NOT NULL,
+  data_ingresso    DATE         NOT NULL,
+  nome             VARCHAR(100) NOT NULL,
+  categoria        VARCHAR(100) NOT NULL,
+  fotos            VARCHAR(50),
+  id_alerta        INT,
+  UNIQUE (cpf),                          
+  UNIQUE (email_primario)                  
+);
+
+-- Migration 002 - Cria tabela Certificado
+CREATE TABLE Certificado (
+  id_certificado SERIAL       PRIMARY KEY,
+  nome           VARCHAR(100) NOT NULL,
+  data           DATE         NOT NULL
+);
+
+
+-- Migration 003 - Cria tabela Turma
+CREATE TABLE Turma (
+  id_turma    SERIAL       PRIMARY KEY,
+  data_inicio DATE         NOT NULL,
+  data_fim    DATE         NOT NULL,
+  nome_turma  VARCHAR(100) NOT NULL,
+  CHECK (data_fim > data_inicio)         
+);
+
+
+-- Migration 004 - Cria tabela Aula
+CREATE TABLE Aula (
+  id_aula        SERIAL       PRIMARY KEY,
+  nome_professor VARCHAR(100) NOT NULL,
+  tema           VARCHAR(100) NOT NULL,
+  data           DATE         NOT NULL
+);
+
+
+-- Migration 005 - Cria tabela Alerta
+CREATE TABLE Alerta (
+  id_alerta   SERIAL      PRIMARY KEY,
+  tipo        INT         NOT NULL CHECK (tipo > 0),  
+  data_inicio DATE        NOT NULL,
+  motivo      VARCHAR(150),
+  status      BOOLEAN     NOT NULL
+);
+
+
+-- Migration 006 - Cria tabela Relatorio
+CREATE TABLE Relatorio (
+  id_relatorio      SERIAL       PRIMARY KEY,
+  info_simplificada VARCHAR(200) NOT NULL,
+  observacoes       VARCHAR(250) NOT NULL,
+  data              DATE         NOT NULL
+);
+
+
+-- Migration 007 - Cria tabela Evento
+CREATE TABLE Evento (
+  id_evento SERIAL       PRIMARY KEY,
+  sede      VARCHAR(50)  NOT NULL,
+  data      DATE         NOT NULL,
+  categoria VARCHAR(100) NOT NULL,
+  tema      VARCHAR(100) NOT NULL,
+  descricao VARCHAR(150)
+);
+
+
+-- Migration 008 - Cria tabela Coordenador (1:1 com Turma)
+CREATE TABLE Coordenador (
+  id_turma INT          PRIMARY KEY,      
+  rm       INT          NOT NULL,
+  nome     VARCHAR(100) NOT NULL,
+  email    VARCHAR(150) NOT NULL
+);
+
+
+-- Migration 009 - Cria tabela Psicologo (1:1 com Relatorio)
+CREATE TABLE Psicologo (
+  rm           SERIAL       PRIMARY KEY,
+  id_relatorio INT,
+  nome         VARCHAR(100) NOT NULL,
+  email        VARCHAR(150) NOT NULL,
+  cargo        VARCHAR(100) NOT NULL,
+  UNIQUE (email)
+);
+
+
+-- Migration 010 - Cria tabela Gestor
+CREATE TABLE Gestor (
+  rm        SERIAL       PRIMARY KEY,
+  nome      VARCHAR(100) NOT NULL,
+  email     VARCHAR(150) NOT NULL,
+  id_alerta INT
+);
+
+
+-- Migration 011 - Cria tabela Empregabilidade (1:N com Aluno)
+CREATE TABLE Empregabilidade (
+  id_emprego     SERIAL      PRIMARY KEY,
+  id_aluno       INT,
+  empresa        VARCHAR(70)  NOT NULL,
+  data_inicio    DATE         NOT NULL,
+  faixa_salarial VARCHAR(15)  NOT NULL,
+  cargo          VARCHAR(20)  NOT NULL
+);
+
+
+-- Migration 012 - Cria tabela associativa pertence (N:M entre Aluno e Turma)
+CREATE TABLE pertence (
+  id_aluno INT,
+  id_turma INT,
+  PRIMARY KEY (id_aluno, id_turma)
+);
+
+
+-- Migration 013 - Cria tabela associativa frequenta (N:M entre Aluno e Aula)
+CREATE TABLE frequenta (
+  id_aluno   INT     NOT NULL,
+  id_aula    INT     NOT NULL,
+  data       DATE    NOT NULL,
+  frequencia BOOLEAN NOT NULL,
+  PRIMARY KEY (id_aluno, id_aula)
+);
+
+
+-- Migration 014 - Cria tabela associativa contem (N:M entre Turma e Aula)
+CREATE TABLE contem (
+  id_turma INT,
+  id_aula  INT,
+  PRIMARY KEY (id_turma, id_aula)
+);
+
+
+-- Migration 015 - Cria tabela associativa participa (N:M entre Aluno e Evento)
+CREATE TABLE participa (
+  id_aluno   INT     NOT NULL,
+  id_evento  INT     NOT NULL,
+  data       DATE    NOT NULL,
+  frequencia BOOLEAN NOT NULL,         
+  PRIMARY KEY (id_aluno, id_evento)
+);
+```
+
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
 
