@@ -648,6 +648,83 @@ CREATE TABLE participa (
   frequencia BOOLEAN NOT NULL,         
   PRIMARY KEY (id_aluno, id_evento)
 );
+
+-- Relações entre as tabelas
+
+
+
+-- Aluno → Certificado (1:1)
+ALTER TABLE Aluno
+ADD CONSTRAINT fk_aluno_certificado
+FOREIGN KEY (id_certificado) REFERENCES Certificado(id_certificado);
+
+-- Aluno → Relatorio (1:1)
+ALTER TABLE Aluno
+ADD CONSTRAINT fk_aluno_relatorio
+FOREIGN KEY (id_relatorio) REFERENCES Relatorio(id_relatorio);
+
+-- Aluno → Alerta (1:N)
+ALTER TABLE Aluno
+ADD CONSTRAINT fk_aluno_alerta
+FOREIGN KEY (id_alerta) REFERENCES Alerta(id_alerta);
+
+-- Empregabilidade → Aluno (1:N)
+ALTER TABLE Empregabilidade
+ADD CONSTRAINT fk_empregabilidade_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+-- Psicologo → Relatorio (1:1)
+ALTER TABLE Psicologo
+ADD CONSTRAINT fk_psicologo_relatorio
+FOREIGN KEY (id_relatorio) REFERENCES Relatorio(id_relatorio);
+
+-- Gestor → Alerta (1:N)
+ALTER TABLE Gestor
+ADD CONSTRAINT fk_gestor_alerta
+FOREIGN KEY (id_alerta) REFERENCES Alerta(id_alerta);
+
+-- Coordenador → Turma (1:1)
+ALTER TABLE Coordenador
+ADD CONSTRAINT fk_coordenador_turma
+FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
+
+-- pertence → Aluno e Turma (N:M)
+ALTER TABLE pertence
+ADD CONSTRAINT fk_pertence_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+ALTER TABLE pertence
+ADD CONSTRAINT fk_pertence_turma
+FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
+
+-- frequenta → Aluno e Aula (N:M)
+ALTER TABLE frequenta
+ADD CONSTRAINT fk_frequenta_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+ALTER TABLE frequenta
+ADD CONSTRAINT fk_frequenta_aula
+FOREIGN KEY (id_aula) REFERENCES Aula(id_aula);
+
+-- contem → Turma e Aula (N:M)
+ALTER TABLE contem
+ADD CONSTRAINT fk_contem_turma
+FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
+
+ALTER TABLE contem
+ADD CONSTRAINT fk_contem_aula
+FOREIGN KEY (id_aula) REFERENCES Aula(id_aula);
+
+-- participa → Aluno e Evento (N:M)
+ALTER TABLE participa
+ADD CONSTRAINT fk_participa_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+ALTER TABLE participa
+ADD CONSTRAINT fk_participa_evento
+FOREIGN KEY (id_evento) REFERENCES Evento(id_evento);
+
+
 ```
 
 
