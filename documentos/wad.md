@@ -457,7 +457,59 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ## 3.3. Wireframes (sprint 2)
 
-*Posicione aqui as imagens do wireframe construído para sua solução e, opcionalmente, o link para acesso (mantenha o link sempre público para visualização)*
+<div align="center">
+  <sub>Figura 16 - Wireflow da Coordenadora </sub><br>
+  <img src="./assets/wireflowCoordenadora.jpeg" alt="Wireflow da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+<br><br>
+
+Caso o usuário seja a coordenadora pedagógica, após realizar o login será direcionado à tela com o dashboard, em que estarão disponíveis dados gerais dos estudantes, que poderão estar em tabelas, gráficos e etc. Além disso, nesta tela haverá a opção de importar ou exportar dados de arquivos CSV. Em todas as telas, estará disponível o menu de navegação no lado esquerdo da tela, que apresenta as opções Dashboard, Turmas e Comunicados, também terá uma ferramenta de busca e filtros, para facilitar a busca.
+Ao clicar em ‘Turmas’, o coordenador será direcionado para outra tela, que apresentará várias opções, incluindo as turmas disponíveis e uma opção geral, que mostra todos os alunos. Ao selecionar uma turma específica, o usuário é direcionado para outra tela, em que será exibido os alunos da turma correspondente. Os alunos estão separados em vários blocos, consistindo em uma foto e dados breves dos estudantes. Após escolher o perfil de um aluno, o sistema exibirá os dados do aluno, dos quais alguns poderão ser modificados , como atualizar a jornada, registrar um emprego e registrar um risco de evasão.
+Ao clicar em ‘Comunicados', o usuário será direcionado para outra tela, em que será exibido o histórico de comunicados e uma caixa de texto, na qual a coordenadora poderá criar comunicados gerais.
+
+
+#### Telas do Wireframe da Coordenadora Pedagógica
+
+
+<div align="center">
+  <sub>Figura 17- Wireframe Dashboard da Coordenadora</sub><br>
+  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe Dashboard da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<br><br>
+
+<div align="center">
+  <sub>Figura 18- Wireframe Turmas da Coordenadora</sub><br>
+  <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe Turmas Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<br><br>
+
+<div align="center">
+  <sub>Figura 19- Wireframe Alunos da Coordenadora</sub><br>
+  <img src="./assets/wireframeAlunosCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<br><br>
+
+<div align="center">
+  <sub>Figura 20- Wireframe Perfil de aluno da Coordenadora</sub><br>
+  <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 21- Wireframe Perfil de aluno da Coordenadora</sub><br>
+  <img src="./assets/wireframeComunicadosCoordenadora.png" alt="Wireflow Comunicados da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+<br><br>
 
 ## 3.4. Guia de estilos (sprint 3)
 
