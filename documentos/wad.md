@@ -724,7 +724,29 @@ ALTER TABLE participa
 ADD CONSTRAINT fk_participa_evento
 FOREIGN KEY (id_evento) REFERENCES Evento(id_evento);
 
+-- — Índices
 
+-- Aluno: campos usados em buscas e filtros frequentes
+CREATE INDEX idx_aluno_cpf            ON Aluno(cpf);
+CREATE INDEX idx_aluno_email          ON Aluno(email_primario);
+CREATE INDEX idx_aluno_status         ON Aluno(status);
+CREATE INDEX idx_aluno_categoria      ON Aluno(categoria);
+
+-- Empregabilidade: busca por aluno
+CREATE INDEX idx_empregabilidade_aluno ON Empregabilidade(id_aluno);
+
+-- Frequência: busca por aluno e por aula
+CREATE INDEX idx_frequenta_aluno      ON frequenta(id_aluno);
+CREATE INDEX idx_frequenta_aula       ON frequenta(id_aula);
+
+-- Participação em eventos: busca por aluno
+CREATE INDEX idx_participa_aluno      ON participa(id_aluno);
+
+-- Alerta: busca por status ativo
+CREATE INDEX idx_alerta_status        ON Alerta(status);
+
+-- Turma: busca por período
+CREATE INDEX idx_turma_data_inicio    ON Turma(data_inicio);
 ```
 
 
