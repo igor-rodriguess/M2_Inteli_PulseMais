@@ -538,6 +538,31 @@ Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de co
 
 <br><br>
 
+### Psicóloga
+
+<div align="center">
+  <sub>Figura 22 - Wireflow da Psicóloga </sub><br>
+  <img src="./assets/wireflowPsicologa.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alunos é iniciado pela tela de Relatório de alunos. Nessa interface, é apresentada uma listagem com os estudantes cadastrados, incluindo informações como nome e status. A tela também disponibiliza funcionalidades de organização e busca, como ordenação alfabética, filtro por registros recentes e uma barra de pesquisa, permitindo localizar alunos de forma rápida e eficiente.
+Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do aluno, onde são exibidas informações pessoais. Essa tela centraliza os dados do acompanhamento psicológico, facilitando o acesso ao histórico da consulta do estudante. Dentro do prontuário, destaca-se a seção de Relatório da consulta, que apresenta informações detalhadas do atendimento realizado, incluindo data e hora, profissional responsável, motivo da consulta e a análise ou diagnóstico elaborado.Também, há a seção de Descrição da consulta, que permite registrar, de forma estruturada e resumida, o que foi observado durante o atendimento. Essas informações também poderão ficar disponíveis para outros funcionários autorizados. Além disso, há a seção de Principais tópicos, que resume os pontos mais relevantes discutidos na consulta. Essa visão simplificada auxilia na rápida compreensão do caso.
+
+<div align="center">
+  <sub>Figura 23- Wireframe lista de alunos da Psicóloga</sub><br>
+  <img src="./assets/wireframeListaAlunosPsicologa.png" alt="Wireframe lista de alunos da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 24- Wireframe Prontuarios de alunos Psicóloga </sub><br>
+  <img src="./assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuarios de alunos Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<br><br>
+
 ## 3.4. Guia de estilos (sprint 3)
 
 *Descreva aqui orientações gerais para o leitor sobre como utilizar os componentes do guia de estilos de sua solução*
