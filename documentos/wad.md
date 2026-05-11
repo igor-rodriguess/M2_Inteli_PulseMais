@@ -502,10 +502,9 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Caso o usuário seja a coordenadora pedagógica, após realizar o login será direcionado à tela com o dashboard, em que estarão disponíveis dados gerais dos estudantes, que poderão estar em tabelas, gráficos e etc. Além disso, nesta tela haverá a opção de importar ou exportar dados de arquivos CSV. Em todas as telas, estará disponível o menu de navegação no lado esquerdo da tela, que apresenta as opções Dashboard, Turmas e Comunicados, também terá uma ferramenta de busca e filtros, para facilitar a busca.
-Ao clicar em ‘Turmas’, o coordenador será direcionado para outra tela, que apresentará várias opções, incluindo as turmas disponíveis e uma opção geral, que mostra todos os alunos. Ao selecionar uma turma específica, o usuário é direcionado para outra tela, em que será exibido os alunos da turma correspondente. Os alunos estão separados em vários blocos, consistindo em uma foto e dados breves dos estudantes. Após escolher o perfil de um aluno, o sistema exibirá os dados do aluno, dos quais alguns poderão ser modificados , como atualizar a jornada, registrar um emprego e registrar um risco de evasão.
-Ao clicar em ‘Comunicados', o usuário será direcionado para outra tela, em que será exibido o histórico de comunicados e uma caixa de texto, na qual a coordenadora poderá criar comunicados gerais.
-
+Caso o usuário seja a coordenadora pedagógica, após realizar o login, será direcionado ao dashboard, no qual estarão disponíveis dados gerais dos estudantes, apresentados em tabelas, gráficos, entre outros formatos. Além disso, haverá a opção de importar ou exportar dados por meio de arquivos CSV. Em todas as páginas, estará disponível um menu de navegação no lado esquerdo, com as opções Dashboard, Turmas e Comunicados. Também haverá uma ferramenta de busca e filtros para facilitar a pesquisa.
+Ao clicar em “Turmas”, o coordenador será direcionado para uma área que apresentará diversas opções, incluindo as turmas disponíveis e uma opção geral, responsável por exibir todos os alunos. Ao selecionar uma turma específica, serão exibidos os estudantes correspondentes, organizados em blocos contendo foto e informações breves. Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo possível modificar algumas informações, como atualizar a jornada, registrar um emprego e registrar um risco de evasão.
+Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de comunicados e uma caixa de texto, permitindo que a coordenadora crie comunicados gerais.
 
 <div align="center">
   <sub>Figura 17- Wireframe Dashboard da Coordenadora</sub><br>
