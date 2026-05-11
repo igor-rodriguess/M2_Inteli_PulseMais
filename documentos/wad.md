@@ -562,6 +562,25 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, ond
 
 <br><br>
 
+### Gestor
+
+<div align="center">
+  <sub>Figura 25 - Wireflow do Gestor </sub><br>
+  <img src="./assets/wireflow-gestor.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 25 - Wireframe do Dashboard do Gestor </sub><br>
+  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+Ao realizar o login, o gestor é direcionado para o dashboard principal, que exibe os principais indicadores de impacto da Pulse Mais. No topo, quatro cartões apresentam métricas como total de jovens, alunos empregados, alunos em formação e alertas de evasão. Ao centro, uma área de gráficos consolida esses dados visualmente. O menu lateral dá acesso às seções de Turmas e Comunicados.
+
+
+
 ## 3.4. Guia de estilos (sprint 3)
 
 *Descreva aqui orientações gerais para o leitor sobre como utilizar os componentes do guia de estilos de sua solução*
