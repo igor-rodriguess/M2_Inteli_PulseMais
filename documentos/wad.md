@@ -494,7 +494,7 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
 
 <br><br>
 
-#### Telas do Wireframe da Coordenadora Pedagógica
+### Coordenadora Pedagógica
 
 <div align="center">
   <sub>Figura 16 - Wireflow da Coordenadora </sub><br>
