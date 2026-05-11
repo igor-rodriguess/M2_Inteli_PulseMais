@@ -516,21 +516,20 @@ Ao clicar em ‘Comunicados', o usuário será direcionado para outra tela, em q
 <div align="center">
   <sub>Figura 17- Wireframe Dashboard da Coordenadora</sub><br>
   <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe Dashboard da Coordenadora" width="600"><br>
-
-
+  <sup>Fonte: Autores, 2026.</sup>
 <br><br>
 
 <div align="center">
   <sub>Figura 18- Wireframe Turmas da Coordenadora</sub><br>
   <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe Turmas Coordenadora" width="600"><br>
-
+  <sup>Fonte: Autores, 2026.</sup>
 
 <br><br>
 
 <div align="center">
   <sub>Figura 19- Wireframe Alunos da Coordenadora</sub><br>
   <img src="./assets/wireframeAlunosCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
-
+  <sup>Fonte: Autores, 2026.</sup>
 
 <br><br>
 
