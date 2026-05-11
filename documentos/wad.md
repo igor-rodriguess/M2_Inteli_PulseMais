@@ -557,7 +557,7 @@ Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alu
   <sub>Figura 24- Wireframe Prontuarios de alunos Psicóloga </sub><br>
   <img src="./assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuarios de alunos Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
-</div
+</div>
 Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, onde são exibidas informações pessoais. Essa tela centraliza os dados do acompanhamento psicológico, facilitando o acesso ao histórico de consultas do estudante. Dentro do prontuário, destaca-se a seção de Relatório da Consulta, que apresenta informações detalhadas do atendimento realizado, incluindo data e hora, profissional responsável, motivo da consulta e a análise ou diagnóstico elaborado. Também há a seção de Descrição da Consulta, que permite registrar, de forma estruturada e resumida, o que foi observado durante o atendimento. Essas informações também poderão ficar disponíveis para outros funcionários autorizados. Além disso, há a seção de Principais Tópicos, que resume os pontos mais relevantes discutidos na consulta. Essa visão simplificada auxilia na rápida compreensão do caso.
 
 <br><br>
