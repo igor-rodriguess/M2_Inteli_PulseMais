@@ -559,7 +559,7 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do aluno, ond
   <sub>Figura 24- Wireframe Prontuarios de alunos Psicóloga </sub><br>
   <img src="./assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuarios de alunos Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
-</div>
+</div
 
 <br><br>
 
