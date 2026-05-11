@@ -456,26 +456,17 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 *Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto.*
 
 ## 3.3. Wireframes (sprint 2)
-
-
-
+### Portal do Aluno 
 <div align="center">
   <sub>Figura 11 - Wireflow</sub><br>
   <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-
-<br><br>
-
 Caso o usuário seja o aluno, após realizar o login será direcionado à tela "Meus Dados", em que estarão disponíveis suas informações cadastrais, como contatos primários e secundários, além de dados pessoais. Em todas as telas do Portal do Aluno estará disponível o menu de navegação no lado esquerdo, que apresenta as opções Meus Dados, Jornada e Comunicados.
 Ao clicar no botão "Editar Perfil", o aluno será direcionado à tela de edição, na qual poderá atualizar seus e-mails e telefones primário e secundário. O sistema realiza a validação dos formatos inseridos, exibindo mensagem de erro quando o conteúdo é inválido, e disponibiliza os botões "Salvar" e "Cancelar" para finalizar a interação.
 Ao clicar em "Jornada" no menu lateral, o aluno será direcionado para outra tela, na qual será exibido seu histórico acadêmico em formato de linha do tempo vertical. Os programas e eventos são apresentados em cards organizados cronologicamente, com status identificado por etiquetas como "Em andamento" ou "Concluído", permitindo que o estudante acompanhe sua trajetória de forma clara.
 Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que será exibido o histórico de comunicados publicados pela equipe da Pulse Mais em formato de cards, com uma ferramenta de busca no topo para facilitar a localização.
-
-#### Telas do Wireframe Portal do Aluno 
-
-
 
 <div align="center">
   <sub>Figura 12- Wireframe Portal Do Aluno</sub><br>
@@ -483,15 +474,11 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-<br><br>
-
 <div align="center">
   <sub>Figura 13- Wireframe Portal Do Aluno</sub><br>
   <img src="./assets/PortalDoAluno-Editar.png" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
-
-<br><br>
 
 <div align="center">
   <sub>Figura 14- Wireframe Portal Do Aluno</sub><br>
@@ -499,11 +486,53 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-<br><br>
-
 <div align="center">
   <sub>Figura 15- Wireframe Portal Do Aluno</sub><br>
   <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<br><br>
+
+### Coordenadora Pedagógica
+
+<div align="center">
+  <sub>Figura 16 - Wireflow da Coordenadora </sub><br>
+  <img src="./assets/wireflowCoordenadora.jpeg" alt="Wireflow da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Caso o usuário seja a coordenadora pedagógica, após realizar o login, será direcionado ao dashboard, no qual estarão disponíveis dados gerais dos estudantes, apresentados em tabelas, gráficos, entre outros formatos. Além disso, haverá a opção de importar ou exportar dados por meio de arquivos CSV. Em todas as páginas, estará disponível um menu de navegação no lado esquerdo, com as opções Dashboard, Turmas e Comunicados. Também haverá uma ferramenta de busca e filtros para facilitar a pesquisa.
+Ao clicar em “Turmas”, o coordenador será direcionado para uma área que apresentará diversas opções, incluindo as turmas disponíveis e uma opção geral, responsável por exibir todos os alunos. Ao selecionar uma turma específica, serão exibidos os estudantes correspondentes, organizados em blocos contendo foto e informações breves. Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo possível modificar algumas informações, como atualizar a jornada, registrar um emprego e registrar um risco de evasão.
+Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de comunicados e uma caixa de texto, permitindo que a coordenadora crie comunicados gerais.
+
+<div align="center">
+  <sub>Figura 17- Wireframe Dashboard da Coordenadora</sub><br>
+  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe Dashboard da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 18- Wireframe Turmas da Coordenadora</sub><br>
+  <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe Turmas Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 19- Wireframe Alunos da Coordenadora</sub><br>
+  <img src="./assets/wireframeAlunosCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 20- Wireframe Perfil de aluno da Coordenadora</sub><br>
+  <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 21- Wireframe Perfil de aluno da Coordenadora</sub><br>
+  <img src="./assets/wireframeComunicadosCoordenadora.png" alt="Wireflow Comunicados da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
