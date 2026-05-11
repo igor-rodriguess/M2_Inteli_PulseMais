@@ -579,7 +579,37 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, ond
 
 Ao realizar o login, o gestor é direcionado para o dashboard principal, que exibe os principais indicadores de impacto da Pulse Mais. No topo, quatro cartões apresentam métricas como total de jovens, alunos empregados, alunos em formação e alertas de evasão. Ao centro, uma área de gráficos consolida esses dados visualmente. O menu lateral dá acesso às seções de Turmas e Comunicados.
 
+<div align="center">
+  <sub>Figura 25 - Wireframe Turmas do Gestor </sub><br>
+  <img src="./assets/gestorTurmas.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
+Ao acessar "Turmas" no menu lateral, o gestor visualiza a lista de turmas cadastradas, com a opção "Geral" no topo (que reúne todos os alunos) seguida pelas turmas individuais. A barra superior oferece busca e filtros para localizar rapidamente uma turma específica.
+
+<div align="center">
+  <sub>Figura 25 - Wireframe Turma Geral do Gestor </sub><br>
+  <img src="./assets/gestorTurmaGeral.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao selecionar "Geral", o gestor visualiza todos os alunos da instituição em uma única tela, independentemente da turma. Cada aluno aparece em um cartão com foto e informações resumidas. Ao clicar em qualquer cartão, o gestor é direcionado ao perfil completo do aluno.
+
+<div align="center">
+  <sub>Figura 25 - Wireframe Turma Específicas do Gestor </sub><br>
+  <img src="./assets/gestorTurmaX.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao selecionar uma turma específica, o gestor acessa os alunos pertencentes a ela. O breadcrumb no topo ("Turmas > Turma 1") indica a navegação e permite retornar à listagem. Os alunos são exibidos em cartões individuais, filtrados apenas para os integrantes daquela turma.
+
+<div align="center">
+  <sub>Figura 25 - Wireframe Perfil Individual </sub><br>
+  <img src="./assets/gestorIndividdual.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e status no topo. À esquerda, ficam os dados de contato, dados pessoais e anotações da equipe. À direita, a seção "Jornada" mostra o histórico do aluno na Pulse Mais, seguida pela área de "Empregabilidade / Ensino Superior", centralizando todas as informações relevantes em um único lugar.
 
 ## 3.4. Guia de estilos (sprint 3)
 
