@@ -456,7 +456,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 *Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto.*
 
 ## 3.3. Wireframes (sprint 2)
-
+### Portal do Aluno 
 <div align="center">
   <sub>Figura 11 - Wireflow</sub><br>
   <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do portal do aluno" width="600"><br>
@@ -467,8 +467,6 @@ Caso o usuário seja o aluno, após realizar o login será direcionado à tela "
 Ao clicar no botão "Editar Perfil", o aluno será direcionado à tela de edição, na qual poderá atualizar seus e-mails e telefones primário e secundário. O sistema realiza a validação dos formatos inseridos, exibindo mensagem de erro quando o conteúdo é inválido, e disponibiliza os botões "Salvar" e "Cancelar" para finalizar a interação.
 Ao clicar em "Jornada" no menu lateral, o aluno será direcionado para outra tela, na qual será exibido seu histórico acadêmico em formato de linha do tempo vertical. Os programas e eventos são apresentados em cards organizados cronologicamente, com status identificado por etiquetas como "Em andamento" ou "Concluído", permitindo que o estudante acompanhe sua trajetória de forma clara.
 Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que será exibido o histórico de comunicados publicados pela equipe da Pulse Mais em formato de cards, com uma ferramenta de busca no topo para facilitar a localização.
-
-#### Telas do Wireframe Portal do Aluno 
 
 <div align="center">
   <sub>Figura 12- Wireframe Portal Do Aluno</sub><br>
@@ -496,6 +494,7 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
 
 <br><br>
 
+#### Telas do Wireframe da Coordenadora Pedagógica
 
 <div align="center">
   <sub>Figura 16 - Wireflow da Coordenadora </sub><br>
@@ -506,9 +505,6 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
 Caso o usuário seja a coordenadora pedagógica, após realizar o login será direcionado à tela com o dashboard, em que estarão disponíveis dados gerais dos estudantes, que poderão estar em tabelas, gráficos e etc. Além disso, nesta tela haverá a opção de importar ou exportar dados de arquivos CSV. Em todas as telas, estará disponível o menu de navegação no lado esquerdo da tela, que apresenta as opções Dashboard, Turmas e Comunicados, também terá uma ferramenta de busca e filtros, para facilitar a busca.
 Ao clicar em ‘Turmas’, o coordenador será direcionado para outra tela, que apresentará várias opções, incluindo as turmas disponíveis e uma opção geral, que mostra todos os alunos. Ao selecionar uma turma específica, o usuário é direcionado para outra tela, em que será exibido os alunos da turma correspondente. Os alunos estão separados em vários blocos, consistindo em uma foto e dados breves dos estudantes. Após escolher o perfil de um aluno, o sistema exibirá os dados do aluno, dos quais alguns poderão ser modificados , como atualizar a jornada, registrar um emprego e registrar um risco de evasão.
 Ao clicar em ‘Comunicados', o usuário será direcionado para outra tela, em que será exibido o histórico de comunicados e uma caixa de texto, na qual a coordenadora poderá criar comunicados gerais.
-
-
-#### Telas do Wireframe da Coordenadora Pedagógica
 
 
 <div align="center">
