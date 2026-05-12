@@ -604,7 +604,7 @@ Modelo Entidade Relacionamento é um conceitual que apresenta as entidades e com
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
-Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o modelo conceitual e o físico, onde a estrutura dos dados é organizada de forma técnica e próxima da implementação. Ele detalha atributos, chaves primárias *(PK), chaves estrangeiras *(FK)**, cardinalidades e já considera princípios de normalização mas sem depender de um SGBD específico.
+Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o modelo conceitual e o físico, onde a estrutura dos dados é organizada de forma técnica e próxima da implementação. Ele detalha atributos, chaves primárias (PK), chaves estrangeiras (FK), cardinalidades e já considera princípios de normalização mas sem depender de um SGBD específico.
 
 <div align="center">
   <sub>Figura 10 — Diagrama de entidades-relacionais (DER) lógico</sub><br>
