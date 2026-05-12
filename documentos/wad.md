@@ -511,7 +511,42 @@ Ao clicar em "Comunicados", o aluno é direcionado para a tela em que é exibido
 
 <br><br>
 
+#### Portal do Aluno versão mobile
 
+<div align="center">
+  <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
+  <img src="./assets/meusDadosMobile.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Versão mobile da tela "Meus Dados", com o menu de navegação reorganizado horizontalmente no topo (Meus Dados, Jornada e Comunicados) e o cabeçalho contendo logo, ícones de notificação e identificação do aluno. As informações de contato e dados pessoais são exibidas em coluna única para melhor leitura em telas menores, mantendo o botão "Editar Perfil" acessível.
+
+
+<div align="center">
+  <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
+  <img src="./assets/EditarMobile.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Versão mobile da tela de edição, em que o aluno atualiza seus e-mails e telefones primário e secundário em campos empilhados verticalmente. Os botões "Cancelar" e "Salvar" ficam ao final do formulário, e o botão "Voltar" permite retornar sem aplicar alterações.
+
+
+<div align="center">
+  <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
+  <img src="./assets/jornadaMobile.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os cards de programas e eventos organizados cronologicamente. Cada card exibe o status ("Em andamento" ou "Concluído") e um link "Ver mais" para acessar detalhes, adaptado ao formato reduzido da tela.
+
+
+<div align="center">
+  <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
+  <img src="./assets/comunicadosMobile.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Versão mobile da tela "Comunicados", com os cards reorganizados em grade de duas colunas para aproveitar o espaço da tela. Cada card mantém imagem, descrição e botão de ação, preservando a estrutura visual da versão desktop.
 
 
 
