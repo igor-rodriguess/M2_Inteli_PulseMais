@@ -462,17 +462,18 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 *Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto.*
 
 ## 3.3. Wireframes (sprint 2)
+
 ### Portal do Aluno 
+
+Fluxo completo do Portal do Aluno destinado a alunos e ex-alunos. Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
+
 <div align="center">
   <sub>Figura 11 - Wireflow</sub><br>
   <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Caso o usuário seja o aluno, após realizar o login será direcionado à tela "Meus Dados", em que estarão disponíveis suas informações cadastrais, como contatos primários e secundários, além de dados pessoais. Em todas as telas do Portal do Aluno estará disponível o menu de navegação no lado esquerdo, que apresenta as opções Meus Dados, Jornada e Comunicados.
-Ao clicar no botão "Editar Perfil", o aluno será direcionado à tela de edição, na qual poderá atualizar seus e-mails e telefones primário e secundário. O sistema realiza a validação dos formatos inseridos, exibindo mensagem de erro quando o conteúdo é inválido, e disponibiliza os botões "Salvar" e "Cancelar" para finalizar a interação.
-Ao clicar em "Jornada" no menu lateral, o aluno será direcionado para outra tela, na qual será exibido seu histórico acadêmico em formato de linha do tempo vertical. Os programas e eventos são apresentados em cards organizados cronologicamente, com status identificado por etiquetas como "Em andamento" ou "Concluído", permitindo que o estudante acompanhe sua trajetória de forma clara.
-Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que será exibido o histórico de comunicados publicados pela equipe da Pulse Mais em formato de cards, com uma ferramenta de busca no topo para facilitar a localização.
+<br></br>
 
 <div align="center">
   <sub>Figura 12- Wireframe Portal Do Aluno</sub><br>
@@ -480,11 +481,17 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+Após realizar o login, o aluno é direcionado à tela "Meus Dados", em que ficam disponíveis suas informações cadastrais, como e-mails e telefones primário e secundário, além de dados pessoais. Em todas as telas do Portal do Aluno está presente o menu de navegação lateral esquerdo, com as opções Meus Dados, Jornada e Comunicados. No canto superior direito, o botão "Editar Perfil" permite ao aluno atualizar seus dados de contato.
+
+
+
 <div align="center">
   <sub>Figura 13- Wireframe Portal Do Aluno</sub><br>
   <img src="./assets/PortalDoAluno-Editar.png" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+Ao clicar em "Editar Perfil", o aluno é direcionado à tela de edição, na qual pode atualizar seus e-mails e telefones primário e secundário. O sistema realiza a validação dos formatos inseridos, exibindo mensagem de erro quando o conteúdo é inválido. Os botões "Salvar" e "Cancelar" finalizam a interação, e o botão "Voltar" permite retornar à tela anterior sem alterações.
 
 <div align="center">
   <sub>Figura 14- Wireframe Portal Do Aluno</sub><br>
@@ -492,13 +499,21 @@ Ao clicar em "Comunicados", o usuário será direcionado para outra tela, em que
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+Ao clicar em "Jornada" no menu lateral, o aluno é direcionado para a tela em que é exibido seu histórico acadêmico em formato de linha do tempo vertical. Os programas e eventos são apresentados em cards organizados cronologicamente, com status identificado por etiquetas como "Em andamento" ou "Concluído", permitindo que o estudante acompanhe sua trajetória de forma clara.
+
 <div align="center">
   <sub>Figura 15- Wireframe Portal Do Aluno</sub><br>
   <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+Ao clicar em "Comunicados", o aluno é direcionado para a tela em que é exibido o histórico de comunicados publicados pela equipe da Pulse Mais em formato de cards, contendo imagem, descrição e botão de ação. No topo, uma ferramenta de busca facilita a localização de comunicados específicos pelo título ou conteúdo.
+
 <br><br>
+
+
+
+
 
 ### Coordenadora Pedagógica
 
