@@ -213,28 +213,40 @@ Trata-se de uma oportunidade de natureza relacional. Sua probabilidade de ocorr�
 Trata-se de uma oportunidade de natureza acadêmica. Sua probabilidade de ocorrência foi estimada em 90%, pois o projeto envolve desafios reais de arquitetura de banco de dados, design de interface e integração entre front-end e back-end em um contexto de produto com usuários reais. O impacto foi classificado como moderado porque, caso essa oportunidade se concretize, os desenvolvedores(nosso grupo) sairão do projeto com experiência prática muito mais sólida do que em projetos puramente hipotéticos, o que impacta diretamente na empregabilidade e maturidade profissional. A combinação desses fatores resulta em uma classificação geral alta. Como plano de ação, a equipe deve registrar aprendizados ao final de cada sprint, documentar decisões técnicas com suas justificativas e encarar cada obstáculo do projeto como parte intencional da formação.
 
 ## 2.2. Personas (sprint 1)
+Durante essa seção, nossa equipe utilizou o conceito de proto-personas para identificar os perfis de usuários que a plataforma irá atender. Proto-personas são representações hipotéticas construídas com base no conhecimento prévio da equipe e nos dados disponíveis sobre o contexto do projeto, sem necessariamente passar por pesquisas formais com usuários reais (GOTHELF; SEIDEN, 2013). O objetivo desse mapeamento foi identificar os principais perfis, analisando suas dores, necessidades e metas, de forma a criar proximidade com os usuários, direcionar cada funcionalidade a ser desenvolvida e mapear a ideia central do projeto.
 
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
+Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pelo acompanhamento diário dos alunos, desde o cadastro até o monitoramento da jornada e empregabilidade. Durante o seu dia a dia, lida com múltiplas turmas simultaneamente e precisa conhecer e acompanhar cada aluno de forma próxima com base em informações que hoje estão dispersas em planilhas separadas por projeto e ano, o que gera uma perda de tempo excessivo consolidando dados manualmente entre arquivos
+diferentes.
   <img src="assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 7 — Persona Psicóloga</sub><br>
-  <img src="assets/personaPsicóloga.png" width="70%" alt="Persona Psicóloga"><br>
+
+  Mariana atua como psicóloga na Pulse Mais. É responsável pelo acompanhamento emocional e psicológico dos jovens atendidos pela instituição, realizando atendimentos individuais e monitorando casos que exigem atenção prioritária. No seu dia a dia, lida com informações sensíveis de saúde mental que precisam ser registradas com sigilo e organizadas de forma que permitam um acompanhamento contínuo e seguro de cada aluno, tarefa que hoje é feita de forma manual e desorganizada, sem um ambiente específico para esse tipo de registro.
+
+  <img src="assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 8 — Persona Aluno</sub><br>
-  <img src="assets/personaAluno.png" width="70%" alt="Persona Aluno"><br>
+
+  Carlos é aluno ativo da Pulse Mais. Vem de família de baixa renda e enxerga na instituição uma oportunidade real de entrada no mercado de tecnologia. No seu dia a dia, concilia os estudos do programa com outras responsabilidades pessoais e familiares, e depende das informações e oportunidades oferecidas pela Pulse Mais para construir sua trajetória profissional. Por não ter experiência formal no mercado, sente insegurança em processos seletivos e precisa de visibilidade sobre sua própria jornada para se preparar melhor para as oportunidades que surgem.
+
+  <img src="assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 9 — Persona Gestor</sub><br>
-  <img src="assets/personaGestor.png" width="70%" alt="Persona Aluno"><br>
+
+  Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica da instituição, acompanhando os resultados dos programas e prestando contas a parceiros e investidores. No seu dia a dia, precisa ter acesso rápido a indicadores consolidados que demonstrem o impacto social gerado pela ONG, mas hoje depende de informações fragmentadas em múltiplas planilhas que dificultam a geração de relatórios estratégicos e comprometem a capacidade de apresentar resultados de forma clara e ágil.
+
+  <img src="assets/personaGestor (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -244,7 +256,9 @@ Identificação | US01
 --- | ---
 Persona | Denise Soares
 User Story | “Eu, como coordenadora administrativa, quero centralizar as informações em uma única plataforma para um melhor gerenciamento da jornada dos alunos.”
-Critério de aceite 1 | CR1: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard então o sistema exibe os dados pessoais dos alunos.
+Critério de aceite 1 | CR1: Dado que a coordenadora acessa a plataforma, quando ela abre o 
+dashboard, então o sistema exibe os indicadores gerais da instituição, 
+como total de alunos ativos, total de formados e total de jovens empregados.
 Critério de aceite 2 | CR2: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard então o sistema exibe a quantidade de alunos em cada jornada.
 Critérios INVEST | <ul><li>I: O cadastro e a exibição centralizada podem ser desenvolvidos de forma autônoma, com dados mockados se necessário, de forma que não depende de nenhuma outra US para ser implementada.</li><li>N: Os dados exibidos no dashboard são abertos à discussão, além disso, os detalhes de UI também podem ser negociados.</li><li>V: Entrega valor imediato ao usuário ao eliminar planilhas fragmentadas, dessa forma, os gestores passam a ter visão completa sem retrabalho manual.</li><li>E: A feature possui complexidade baixa, portanto a equipe será capaz de dividir-la bem em tasks objetivas.</li><li>S: Foca apenas no dashboard de visualização central, sem incluir edição, filtros avançados ou perfis detalhados funcionalidades .</li><li>T: Testável pela verificação de se os dados dos alunos aparecem no dashboard e se os contadores por etapa da jornada são exibidos corretamente. 
 
@@ -253,7 +267,7 @@ Identificação | US02
 Persona | Denise Soares
 User Story | “Eu, como coordenadora administrativa, quero acessar o dashboard para atualizar os dados dos alunos.”
 Critério de aceite 1 | CR1: Dado que a coordenadora acesse a plataforma, quando ela abre o perfil do aluno então o sistema exibe informações sobre a carreira do aluno.
-Critério de aceite 2 | CR2: Dado que a coordenadora acesse o perfil do aluno, quando ela alterar os dados dos alunos então o sistema será completamente atualizado.
+Critério de aceite 2 | CR2: Dado que a coordenadora acesse o perfil do aluno, quando ela alterar os dados dos alunos então os novos dados devem ser persistidos no banco e refletidos na visualização do perfil imediatamente.
 Critérios INVEST | <ul><li>I: A funcionalidade de edição de perfil é isolada e não bloqueia outras histórias.</li><li>N: Quais campos são editáveis, a ordem de exibição, validações específicas são todos negociáveis.</li><li>V: Garante que a coordenadora possa corrigir e enriquecer dados sem recorrer a planilhas externas, eliminando o retrabalho.</li><li>E: Esforço técnico necessário para a implementação do formulário de edição com validações e página de perfil.</li><li>S: Cobre apenas visualização e edição de dados pessoais e de carreira, sem incluir histórico de alterações ou upload de documentos.</li><li>T: Pode ser validada conferindo se os dados editados são salvos corretamente, se mensagens de erro aparecem para campos obrigatórios e se a atualização é refletida na interface. 
 
 Identificação | US03
@@ -320,6 +334,7 @@ Persona | Denise Soares
 User Story | “Eu, como coordenadora administrativa, quero importar arquivos CSV seguindo um modelo definido pela plataforma para migrar dados históricos das planilhas para o sistema de forma organizada, sem risco de sobrescrever registros já existentes.”
 Critério de aceite 1 | CR1: Dado que a gestora acessa a funcionalidade de importação e faz o upload de um CSV no modelo correto, quando o sistema processa o arquivo, então os registros são importados e exibidos na listagem de alunos.
 Critério de aceite 2 | CR2: Dado que o arquivo CSV importado conflite com dados já existentes no sistema, quando o processamento identifica o conflito, então o sistema alerta a gestora indicando quais registros conflitam e os dados não são sobrescritos.
+Critério de aceite 3 | CR3: Dado que o arquivo CSV importado contenha dados de alunos já existentes no sistema, quando o sistema identificar conflitos, então nenhuma alteração deve ser aplicada automaticamente apenas as alterações revisadas e confirmadas explicitamente pela coordenadora serão salvas na plataforma.
 Critérios INVEST |<ul><li>I: Esta US pode ser construída e testada de forma isolada, utilizando a estrutura de cadastro de alunos já existente no sistema.</li><li>N: O modelo do CSV (campos obrigatórios, formato das colunas) é negociável e pode ser ajustado conforme a realidade das planilhas já utilizadas pela coordenadora. A forma de exibição dos conflitos também pode ser refinada sem alterar a essência da história.</li><li>V: Permite que a instituição migre seu histórico de dados com segurança e organização, eliminando o retrabalho manual de cadastro e reduzindo o risco de perda ou duplicidade de informações críticas dos alunos.</li><li>E: O escopo é claro e delimitado, com fluxo de importação e tratamento de conflitos bem definidos nos critérios de aceite.</li><li>S: Focada exclusivamente na importação de dados históricos via CSV seguindo modelo definido pela plataforma, com proteção contra sobrescrita de registros existentes. Não inclui exportação de dados, edição em lote pós-importação nem importação de outros formatos de arquivo.</li><li>T: É possível verificar se o sistema importa corretamente um CSV válido e exibe os registros na listagem, se bloqueia a sobrescrita ao identificar conflitos e se exibe para a gestora quais registros estão em conflito antes de qualquer alteração.</li></ul>
 
 Identificação | US11
@@ -402,32 +417,15 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost).           |
 | ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile utilizando o framework Scrum.           |
 
+
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
 *Matriz de cobertura mostrando quais RN e endpoints implementam cada RF.*
 
+| RF    | RN associadas | Endpoint    | Método |
+|-------|---------------|-------------|--------|
+| RF001 | RN01, RN02    | `/usuarios` | POST   |
 
-## Matriz 3.1.4 — RF → RN → Endpoint
-
-| RF | RN associadas | Endpoint | Método |
-|---|---|---|---|
-| RF001 | RN001, RN002, RN007 | `/aluno` | GET |
-| RF002 | RN001 | `/gestao/alunos` | GET, POST |
-| RF003 | RN001, RN003 | `/psicologo` | GET |
-| RF004 | RN007 | `/aluno` | PATCH |
-| RF005 | — | `/gestao/turmas` | GET, POST |
-| RF005 | — | `/gestao/turmas/:id` | GET, PUT |
-| RF006 | RN002 | `/aluno` | GET |
-| RF007 | RN004 | `/gestao/alunos/:id/frequencia` | POST |
-| RF008 | RN005, RN006, RN012 | `/gestao/alunos/:id/emprego` | POST, PATCH |
-| RF009 | RN006, RN011 | `/dashboard` | GET |
-| RF010 | RN008, RN010 | `/gestao/alertas` | GET |
-| RF011 | RN008 | `/aluno` | GET |
-| RF012 | RN003, RN009 | `/psicologo/alunos/:id/prontuario` | POST |
-| RF013 | RN003 | `/psicologo/alunos/:id/prontuario` | GET |
-| RF014 | — | `/gestao/alunos` | GET |
-| RF015 | — | `/gestao/comunicados` | POST |
-| RF016 | — | `/gestao/importacao` | POST |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -604,7 +602,264 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, ond
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
-*Posicione aqui os diagramas de modelos relacionais do banco de dados, apresentando todos os esquemas de tabelas e suas relações. Inclua as migrations DDL numeradas e reproduzíveis (`CREATE TABLE`, `CREATE INDEX`, constraints `NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`). Utilize texto para complementar suas explicações quando necessário.*
+Nessa seção desenvolvemos o Modelo Relacional e o Modelo Físico  que representam as etapas finais do processo de modelagem do banco de dados. Ambos os modelos consolidam as decisões conceituais e lógicas estabelecidas no Modelo ER Conceitual (seção 3.6.1) e no Diagrama Entidade-Relacionamento (seção 3.6.2), traduzindo-as em uma estrutura concreta, executável e reproduzível. A implementação foi realizada integralmente em PostgreSQL, por meio de um arquivo de migração DDL que define todas as tabelas, restrições e índices do sistema.
+
+```sql
+--  Criação das tabelas
+-- Migration 001 - Cria tabela Aluno
+CREATE TABLE Aluno (
+  id_certificado   INT,
+  id_relatorio     INT,
+  ra               SERIAL       PRIMARY KEY,
+  data_nasc        DATE         NOT NULL,
+  status           BOOLEAN      NOT NULL,
+  email_primario   VARCHAR(100) NOT NULL,
+  email_secundario VARCHAR(100),
+  cpf              VARCHAR(14)  NOT NULL,  
+  tel_primario     VARCHAR(20)  NOT NULL,
+  tel_secundario   VARCHAR(20),
+  genero           VARCHAR(20)  NOT NULL,
+  data_ingresso    DATE         NOT NULL,
+  nome             VARCHAR(100) NOT NULL,
+  categoria        VARCHAR(100) NOT NULL,
+  fotos            VARCHAR(50),
+  id_alerta        INT,
+  UNIQUE (cpf),                          
+  UNIQUE (email_primario)                  
+);
+
+-- Migration 002 - Cria tabela Certificado
+CREATE TABLE Certificado (
+  id_certificado SERIAL       PRIMARY KEY,
+  nome           VARCHAR(100) NOT NULL,
+  data           DATE         NOT NULL
+);
+
+
+-- Migration 003 - Cria tabela Turma
+CREATE TABLE Turma (
+  id_turma    SERIAL       PRIMARY KEY,
+  data_inicio DATE         NOT NULL,
+  data_fim    DATE         NOT NULL,
+  nome_turma  VARCHAR(100) NOT NULL,
+  CHECK (data_fim > data_inicio)         
+);
+
+
+-- Migration 004 - Cria tabela Aula
+CREATE TABLE Aula (
+  id_aula        SERIAL       PRIMARY KEY,
+  nome_professor VARCHAR(100) NOT NULL,
+  tema           VARCHAR(100) NOT NULL,
+  data           DATE         NOT NULL
+);
+
+
+-- Migration 005 - Cria tabela Alerta
+CREATE TABLE Alerta (
+  id_alerta   SERIAL      PRIMARY KEY,
+  tipo        INT         NOT NULL CHECK (tipo > 0),  
+  data_inicio DATE        NOT NULL,
+  motivo      VARCHAR(150),
+  status      BOOLEAN     NOT NULL
+);
+
+
+-- Migration 006 - Cria tabela Relatorio
+CREATE TABLE Relatorio (
+  id_relatorio      SERIAL       PRIMARY KEY,
+  info_simplificada VARCHAR(200) NOT NULL,
+  observacoes       VARCHAR(250) NOT NULL,
+  data              DATE         NOT NULL
+);
+
+
+-- Migration 007 - Cria tabela Evento
+CREATE TABLE Evento (
+  id_evento SERIAL       PRIMARY KEY,
+  sede      VARCHAR(50)  NOT NULL,
+  data      DATE         NOT NULL,
+  categoria VARCHAR(100) NOT NULL,
+  tema      VARCHAR(100) NOT NULL,
+  descricao VARCHAR(150)
+);
+
+
+-- Migration 008 - Cria tabela Coordenador (1:1 com Turma)
+CREATE TABLE Coordenador (
+  id_turma INT          PRIMARY KEY,      
+  rm       INT          NOT NULL,
+  nome     VARCHAR(100) NOT NULL,
+  email    VARCHAR(150) NOT NULL
+);
+
+
+-- Migration 009 - Cria tabela Psicologo (1:1 com Relatorio)
+CREATE TABLE Psicologo (
+  rm           SERIAL       PRIMARY KEY,
+  id_relatorio INT,
+  nome         VARCHAR(100) NOT NULL,
+  email        VARCHAR(150) NOT NULL,
+  cargo        VARCHAR(100) NOT NULL,
+  UNIQUE (email)
+);
+
+
+-- Migration 010 - Cria tabela Gestor
+CREATE TABLE Gestor (
+  rm        SERIAL       PRIMARY KEY,
+  nome      VARCHAR(100) NOT NULL,
+  email     VARCHAR(150) NOT NULL,
+  id_alerta INT
+);
+
+
+-- Migration 011 - Cria tabela Empregabilidade (1:N com Aluno)
+CREATE TABLE Empregabilidade (
+  id_emprego     SERIAL      PRIMARY KEY,
+  id_aluno       INT,
+  empresa        VARCHAR(70)  NOT NULL,
+  data_inicio    DATE         NOT NULL,
+  faixa_salarial VARCHAR(15)  NOT NULL,
+  cargo          VARCHAR(20)  NOT NULL
+);
+
+
+-- Migration 012 - Cria tabela associativa pertence (N:M entre Aluno e Turma)
+CREATE TABLE pertence (
+  id_aluno INT,
+  id_turma INT,
+  PRIMARY KEY (id_aluno, id_turma)
+);
+
+
+-- Migration 013 - Cria tabela associativa frequenta (N:M entre Aluno e Aula)
+CREATE TABLE frequenta (
+  id_aluno   INT     NOT NULL,
+  id_aula    INT     NOT NULL,
+  data       DATE    NOT NULL,
+  frequencia BOOLEAN NOT NULL,
+  PRIMARY KEY (id_aluno, id_aula)
+);
+
+
+-- Migration 014 - Cria tabela associativa contem (N:M entre Turma e Aula)
+CREATE TABLE contem (
+  id_turma INT,
+  id_aula  INT,
+  PRIMARY KEY (id_turma, id_aula)
+);
+
+
+-- Migration 015 - Cria tabela associativa participa (N:M entre Aluno e Evento)
+CREATE TABLE participa (
+  id_aluno   INT     NOT NULL,
+  id_evento  INT     NOT NULL,
+  data       DATE    NOT NULL,
+  frequencia BOOLEAN NOT NULL,         
+  PRIMARY KEY (id_aluno, id_evento)
+);
+
+-- Relações entre as tabelas
+
+
+
+-- Aluno → Certificado (1:1)
+ALTER TABLE Aluno
+ADD CONSTRAINT fk_aluno_certificado
+FOREIGN KEY (id_certificado) REFERENCES Certificado(id_certificado);
+
+-- Aluno → Relatorio (1:1)
+ALTER TABLE Aluno
+ADD CONSTRAINT fk_aluno_relatorio
+FOREIGN KEY (id_relatorio) REFERENCES Relatorio(id_relatorio);
+
+-- Aluno → Alerta (1:N)
+ALTER TABLE Aluno
+ADD CONSTRAINT fk_aluno_alerta
+FOREIGN KEY (id_alerta) REFERENCES Alerta(id_alerta);
+
+-- Empregabilidade → Aluno (1:N)
+ALTER TABLE Empregabilidade
+ADD CONSTRAINT fk_empregabilidade_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+-- Psicologo → Relatorio (1:1)
+ALTER TABLE Psicologo
+ADD CONSTRAINT fk_psicologo_relatorio
+FOREIGN KEY (id_relatorio) REFERENCES Relatorio(id_relatorio);
+
+-- Gestor → Alerta (1:N)
+ALTER TABLE Gestor
+ADD CONSTRAINT fk_gestor_alerta
+FOREIGN KEY (id_alerta) REFERENCES Alerta(id_alerta);
+
+-- Coordenador → Turma (1:1)
+ALTER TABLE Coordenador
+ADD CONSTRAINT fk_coordenador_turma
+FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
+
+-- pertence → Aluno e Turma (N:M)
+ALTER TABLE pertence
+ADD CONSTRAINT fk_pertence_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+ALTER TABLE pertence
+ADD CONSTRAINT fk_pertence_turma
+FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
+
+-- frequenta → Aluno e Aula (N:M)
+ALTER TABLE frequenta
+ADD CONSTRAINT fk_frequenta_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+ALTER TABLE frequenta
+ADD CONSTRAINT fk_frequenta_aula
+FOREIGN KEY (id_aula) REFERENCES Aula(id_aula);
+
+-- contem → Turma e Aula (N:M)
+ALTER TABLE contem
+ADD CONSTRAINT fk_contem_turma
+FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
+
+ALTER TABLE contem
+ADD CONSTRAINT fk_contem_aula
+FOREIGN KEY (id_aula) REFERENCES Aula(id_aula);
+
+-- participa → Aluno e Evento (N:M)
+ALTER TABLE participa
+ADD CONSTRAINT fk_participa_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+ALTER TABLE participa
+ADD CONSTRAINT fk_participa_evento
+FOREIGN KEY (id_evento) REFERENCES Evento(id_evento);
+
+-- — Índices
+
+-- Aluno: campos usados em buscas e filtros frequentes
+CREATE INDEX idx_aluno_cpf            ON Aluno(cpf);
+CREATE INDEX idx_aluno_email          ON Aluno(email_primario);
+CREATE INDEX idx_aluno_status         ON Aluno(status);
+CREATE INDEX idx_aluno_categoria      ON Aluno(categoria);
+
+-- Empregabilidade: busca por aluno
+CREATE INDEX idx_empregabilidade_aluno ON Empregabilidade(id_aluno);
+
+-- Frequência: busca por aluno e por aula
+CREATE INDEX idx_frequenta_aluno      ON frequenta(id_aluno);
+CREATE INDEX idx_frequenta_aula       ON frequenta(id_aula);
+
+-- Participação em eventos: busca por aluno
+CREATE INDEX idx_participa_aluno      ON participa(id_aluno);
+
+-- Alerta: busca por status ativo
+CREATE INDEX idx_alerta_status        ON Alerta(status);
+
+-- Turma: busca por período
+CREATE INDEX idx_turma_data_inicio    ON Turma(data_inicio);
+```
+
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
 
