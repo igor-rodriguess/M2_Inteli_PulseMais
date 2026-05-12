@@ -643,11 +643,14 @@ Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e statu
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-Modelo Entidade Relacionamento é um conceitual que apresenta as entidades e como elas se relacionam com os atributos de acordo com o domínio de negócios. Apresenta a estrutura de uma forma abstrata que o banco de dados possuirá na aplicação, de forma inicial. (DevMedia, 2026)
+Nessa seção desenvolvemos o Modelo ER Conceitual, responsável por representar de forma abstrata a estrutura do banco de dados e as regras de negócio do sistema. (DevMedia, 2026)
+
+O modelo foi elaborado a partir da identificação das entidades, atributos e relacionamentos necessários para atender aos requisitos levantados, servindo como base para as etapas posteriores da modelagem.
+Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dados se relacionam dentro do sistema, facilitando a compreensão da estrutura geral do banco de dados antes da implementação técnica. 
 
 <div align="center">
   <sub>Figura 11 — Modelo de Entidade-Relacionamento (ER)</sub><br>
-  <img src="assets/diagramaConceitual.jpg" width="70%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
+  <img src="assets/diagramaConceitual.png" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -657,7 +660,7 @@ Modelo Entidade Relacionamento é um conceitual que apresenta as entidades e com
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
-Nessa seção desenvolvemos o Modelo Relacional e o Modelo Físico  que representam as etapas finais do processo de modelagem do banco de dados. Ambos os modelos consolidam as decisões conceituais e lógicas estabelecidas no Modelo ER Conceitual (seção 3.6.1) e no Diagrama Entidade-Relacionamento (seção 3.6.2), traduzindo-as em uma estrutura concreta, executável e reproduzível. A implementação foi realizada integralmente em PostgreSQL, por meio de um arquivo de migração DDL que define todas as tabelas, restrições e índices do sistema.
+Nessa seção desenvolvemos o Modelo Relacional e o Modelo Físico que representam as etapas finais do processo de modelagem do banco de dados. Ambos os modelos consolidam as decisões conceituais e lógicas estabelecidas no Modelo ER Conceitual (seção 3.6.1) e no Diagrama Entidade-Relacionamento (seção 3.6.2), traduzindo-as em uma estrutura concreta, executável e reproduzível. A implementação foi realizada integralmente em PostgreSQL, por meio de um arquivo de migração DDL que define todas as tabelas, restrições e índices do sistema.
 
 ```sql
 --  Criação das tabelas
