@@ -477,7 +477,7 @@ Fluxo completo do Portal do Aluno destinado a alunos e ex-alunos. Após o login 
 
 <div align="center">
   <sub>Figura 12- Wireframe Portal Do Aluno</sub><br>
-  <img src="./assets/PortalDoAluno-Dados.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <img src="./assets/PortalDoAluno-Dados.png" alt="Wireframe do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -515,7 +515,7 @@ Ao clicar em "Comunicados", o aluno é direcionado para a tela em que é exibido
 
 <div align="center">
   <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
-  <img src="./assets/meusDadosMobile.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <img src="./assets/meusDadosMobile.png" alt="Wireflow do portal do aluno" width="70%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -524,7 +524,7 @@ Versão mobile da tela "Meus Dados", com o menu de navegação reorganizado hori
 
 <div align="center">
   <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
-  <img src="./assets/EditarMobile.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <img src="./assets/EditarMobile.png" alt="Wireflow do portal do aluno" width="70%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -533,7 +533,7 @@ Versão mobile da tela de edição, em que o aluno atualiza seus e-mails e telef
 
 <div align="center">
   <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
-  <img src="./assets/jornadaMobile.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <img src="./assets/jornadaMobile.png" alt="Wireflow do portal do aluno" width="70%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -542,7 +542,7 @@ Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os card
 
 <div align="center">
   <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
-  <img src="./assets/comunicadosMobile.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <img src="./assets/comunicadosMobile.png" alt="Wireflow do portal do aluno" width="70%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
