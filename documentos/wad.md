@@ -604,7 +604,15 @@ Modelo Entidade Relacionamento é um conceitual que apresenta as entidades e com
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
-*Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada relação e identificação de PK/FK. O DER deve ser coerente com o diagrama de classes (3.2.3).*
+Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o modelo conceitual e o físico, onde a estrutura dos dados é organizada de forma técnica e próxima da implementação. Ele detalha atributos, chaves primárias *(PK), chaves estrangeiras *(FK)**, cardinalidades e já considera princípios de normalização mas sem depender de um SGBD específico.
+
+<div align="center">
+  <sub>Figura 10 — Diagrama de entidades-relacionais (DER) lógico</sub><br>
+  <img src="assets/der.png" width="70%" alt="diagrama de entidades-relacionais"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+No diagrama desenvolvido, o modelo gira em torno da entidade Aluno, que se relaciona com as demais entidades do sistema. Um aluno pertence a uma Turma (gerenciada por um Coordenador), frequenta Aulas (agrupadas nas turmas via contem) e pode participar de Eventos. Seu progresso acadêmico é registrado em um Relatório, acompanhado por um Psicólogo, e sua inserção no mercado é rastreada em Empregabilidade. Alertas podem ser gerados para o aluno e são visíveis ao Gestor. Por fim, ao concluir o percurso, o aluno recebe um Certificado.
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
