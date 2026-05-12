@@ -551,15 +551,15 @@ Versão mobile da tela "Comunicados", com os cards reorganizados em grade de dua
 
 ### Coordenadora Pedagógica
 
+Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá acesso a um dashboard, lista de alunos, incluindo a sua edição e uma tela de comunicados.
+
 <div align="center">
   <sub>Figura 16 - Wireflow da Coordenadora </sub><br>
   <img src="./assets/wireflowCoordenadora.jpeg" alt="Wireflow da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Caso o usuário seja a coordenadora pedagógica, após realizar o login, será direcionado ao dashboard, no qual estarão disponíveis dados gerais dos estudantes, apresentados em tabelas, gráficos, entre outros formatos. Além disso, haverá a opção de importar ou exportar dados por meio de arquivos CSV. Em todas as páginas, estará disponível um menu de navegação no lado esquerdo, com as opções Dashboard, Turmas e Comunicados. Também haverá uma ferramenta de busca e filtros para facilitar a pesquisa.
-Ao clicar em “Turmas”, o coordenador será direcionado para uma área que apresentará diversas opções, incluindo as turmas disponíveis e uma opção geral, responsável por exibir todos os alunos. Ao selecionar uma turma específica, serão exibidos os estudantes correspondentes, organizados em blocos contendo foto e informações breves. Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo possível modificar algumas informações, como atualizar a jornada, registrar um emprego e registrar um risco de evasão.
-Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de comunicados e uma caixa de texto, permitindo que a coordenadora crie comunicados gerais.
+<br></br>
 
 <div align="center">
   <sub>Figura 17- Wireframe Dashboard da Coordenadora</sub><br>
@@ -567,11 +567,15 @@ Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de co
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+Caso o usuário seja a coordenadora pedagógica, após realizar o login, será direcionado ao dashboard, no qual estarão disponíveis dados gerais dos estudantes, apresentados em tabelas, gráficos, entre outros formatos. Além disso, haverá a opção de importar ou exportar dados por meio de arquivos CSV. Em todas as páginas, estará disponível um menu de navegação no lado esquerdo, com as opções Dashboard, Turmas e Comunicados. Também haverá uma ferramenta de busca e filtros para facilitar a pesquisa.
+
 <div align="center">
   <sub>Figura 18- Wireframe Turmas da Coordenadora</sub><br>
   <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe Turmas Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+Ao clicar em “Turmas”, o coordenador será direcionado para uma área que apresentará diversas opções, incluindo as turmas disponíveis e uma opção geral, responsável por exibir todos os alunos.
 
 <div align="center">
   <sub>Figura 19- Wireframe Alunos da Coordenadora</sub><br>
@@ -579,17 +583,24 @@ Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de co
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+Ao selecionar uma turma específica, serão exibidos os estudantes correspondentes, organizados em blocos contendo foto e informações breves.
+
 <div align="center">
   <sub>Figura 20- Wireframe Perfil de aluno da Coordenadora</sub><br>
   <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo possível modificar algumas informações, como atualizar a jornada, registrar um emprego e registrar um risco de evasão.
+
 <div align="center">
   <sub>Figura 21- Wireframe Perfil de aluno da Coordenadora</sub><br>
   <img src="./assets/wireframeComunicadosCoordenadora.png" alt="Wireflow Comunicados da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de comunicados e uma caixa de texto, permitindo que a coordenadora crie comunicados gerais.
+
 
 <br><br>
 
