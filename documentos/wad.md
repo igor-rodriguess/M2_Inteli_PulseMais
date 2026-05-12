@@ -60,11 +60,11 @@ As Cinco Forças de Porter são utilizadas para analisar a competitividade de um
 
 **1. Análise da rivalidade entre concorrentes existentes**
 
-A Pulse Mais concorre com instituições como Instituto PROA, Reprograma e Escola da Nuvem na capacitação tecnológica de jovens em vulnerabilidade. Seu diferencial está em oferecer uma jornada completa de formação técnica, mentoria com profissionais do mercado, apoio psicológico e doação de equipamentos(Material Pulse Mais). Segundo a Endeavor (2025) [[1]](#ref1), 80% das 154 iniciativas sociais de formação tecnológica no Brasil focam em cursos de curta duração, sem acompanhamento integral, resultando em uma concorrência moderada.
+A Pulse Mais concorre com instituições como Instituto PROA, Reprograma e Escola da Nuvem na capacitação tecnológica de jovens em vulnerabilidade. Seu diferencial está em oferecer uma jornada completa de formação técnica, mentoria com profissionais do mercado, apoio psicológico e  (Material Pulse Mais). Segundo a Endeavor (2025) [[1]](#ref1), 80% das 154 iniciativas sociais de formação tecnológica no Brasil focam em cursos de curta duração, sem acompanhamento integral, resultando em uma concorrência moderada.
 
 **2. Poder de barganha dos fornecedores**
 
-Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM [[2]](#ref2). Segundo o Relatório BISC 2024 [[3]](#ref3), 62% dos investidores sociais preveem reduzir seus aportes  evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto.
+Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM [[2]](#ref2). Segundo o Relatório BISC 2024 [[3]](#ref3), 62% dos investidores sociais preveem reduzir seus aportes, evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto.
 
 **3. Poder de barganha dos clientes**
 
@@ -72,11 +72,11 @@ Os clientes são jovens entre 17 e 26 anos, de baixa renda, residentes em regiõ
 
 **4. Ameaça de novos entrantes**
 
-A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários  barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos [[5]](#ref5), e vínculos territoriais com jovens periféricos não se replicam rapidamente.
+A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários, barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos [[5]](#ref5), e vínculos territoriais com jovens periféricos não se replicam rapidamente.
 
 **5. Ameaça de produtos substitutos**
 
-A ameaça é baixa a moderada. IBM e Google expandiram formações gratuitas em tecnologia  o IBM SkillsBuild oferece mais de 1.000 cursos [[6]](#ref6) e o Google firmou parceria com o CIEE para capacitar jovens de baixa renda [[7]](#ref7). No entanto, nenhuma dessas plataformas oferece apoio psicológico, mentoria e planejamento de carreira, limitando sua capacidade de substituir completamente a Pulse Mais.
+A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuitas em tecnologia  o IBM SkillsBuild oferece mais de 1.000 cursos [[6]](#ref6) e o Google firmou parceria com o CIEE para capacitar jovens de baixa renda [[7]](#ref7). No entanto, nenhuma dessas plataformas oferece apoio psicológico, mentoria e planejamento de carreira, limitando sua capacidade de substituir completamente a Pulse Mais.
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
@@ -104,7 +104,7 @@ A solução consiste no desenvolvimento de uma aplicação web integrada a um ba
 
 **4 - Forma de utilização da solução:**
 
-A plataforma será alimentada pela migração das planilhas atuais da instituição, popularizando o banco de dados centralizado. O acesso ocorre por perfis: gestores visualizam métricas de impacto; coordenadores registram desempenho, frequência e empregabilidade; psicólogos inserem registros exclusivos de saúde mental. Os alunos também acessam a plataforma para atualizar seus dados cadastrais e de perfil.
+A plataforma será alimentada pela migração das planilhas atuais da instituição, alimentando o banco de dados centralizado. O acesso ocorre por perfis: gestores visualizam métricas de impacto; coordenadores registram desempenho, frequência e empregabilidade; psicólogos inserem registros exclusivos de saúde mental. Os alunos também acessam a plataforma para atualizar seus dados cadastrais e de perfil.
 
 **5 - Benefícios esperados:**
 
@@ -260,7 +260,7 @@ Critério de aceite 1 | CR1: Dado que a coordenadora acessa a plataforma, quando
 dashboard, então o sistema exibe os indicadores gerais da instituição, 
 como total de alunos ativos, total de formados e total de jovens empregados.
 Critério de aceite 2 | CR2: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard então o sistema exibe a quantidade de alunos em cada jornada.
-Critérios INVEST | <ul><li>I: O cadastro e a exibição centralizada podem ser desenvolvidos de forma autônoma, com dados mockados se necessário, de forma que não depende de nenhuma outra US para ser implementada.</li><li>N: Os dados exibidos no dashboard são abertos à discussão, além disso, os detalhes de UI também podem ser negociados.</li><li>V: Entrega valor imediato ao usuário ao eliminar planilhas fragmentadas, dessa forma, os gestores passam a ter visão completa sem retrabalho manual.</li><li>E: A feature possui complexidade baixa, portanto a equipe será capaz de dividir-la bem em tasks objetivas.</li><li>S: Foca apenas no dashboard de visualização central, sem incluir edição, filtros avançados ou perfis detalhados funcionalidades .</li><li>T: Testável pela verificação de se os dados dos alunos aparecem no dashboard e se os contadores por etapa da jornada são exibidos corretamente. 
+Critérios INVEST | <ul><li>I: O cadastro e a exibição centralizada podem ser desenvolvidos de forma autônoma, com dados mockados se necessário, de forma que não depende de nenhuma outra US para ser implementada.</li><li>N: Os dados exibidos no dashboard são abertos à discussão, além disso, os detalhes de UI também podem ser negociados.</li><li>V: Entrega valor imediato ao usuário ao eliminar planilhas fragmentadas, dessa forma, os gestores passam a ter visão completa sem retrabalho manual.</li><li>E: A feature possui complexidade baixa, portanto a equipe será capaz de dividi-la bem em tasks objetivas.</li><li>S: Foca apenas no dashboard de visualização central, sem incluir edição, filtros avançados ou perfis detalhados funcionalidades .</li><li>T: Testável pela verificação de se os dados dos alunos aparecem no dashboard e se os contadores por etapa da jornada são exibidos corretamente. 
 
 Identificação | US02
 --- | ---
@@ -276,7 +276,7 @@ Persona |  Carlos Sales
 User Story | “Eu, como aluno, quero ter acesso ao meu histórico completo da minha jornada na Pulse Mais para acompanhar a minha trajetória.”
 Critério de aceite 1 | CR1: Dado que o aluno acessa a plataforma, quando abrir seu perfil então poderá ter acesso aos programas nos quais ele participou, com nome, período e status de conclusão.
 Critério de aceite 2 | CR2: Dado que a equipe registrou a situação de empregabilidade do aluno, quando o aluno acessa seu perfil, então o sistema exibe o status atual de empregabilidade.
-Critérios INVEST | <ul><li>I: O portal do aluno consome dados já existentes no sistema e pode ser implementado sem bloquear ou depender de histórias de gestão interna.</li><li>N: O layout da seção, a forma de apresentação do histórico (linha do tempo, lista, cards) e quais informações são destacadas podem ser discutidos com a equipe de design e UX para melhor se adaptar à esse público.</li><li>V: Devolve ao jovem a visibilidade da própria trajetória, aumentando o engajamento com a instituição e facilitando que ele use essas informações em processos seletivos.</li><li>E: A equipe deverá desenvolver a interface de visualização com os dados dos alunos, o que pode ser dividido bem entre a equipe.</li><li>S: É focada exclusivamente na visualização pelo aluno, sem incluir edição de dados de jornada.</li><li>T: Pode ser testada verificando se os programas cursados aparecem com nome, período e status corretos, e se o status de empregabilidade registrado pela equipe é exibido no perfil do aluno. 
+Critérios INVEST | <ul><li>I: O portal do aluno consome dados já existentes no sistema e pode ser implementado sem bloquear ou depender de histórias de gestão interna.</li><li>N: O layout da seção, a forma de apresentação do histórico (linha do tempo, lista, cards) e quais informações são destacadas podem ser discutidos com a equipe de design e UX para melhor se adaptar a esse público.</li><li>V: Devolve ao jovem a visibilidade da própria trajetória, aumentando o engajamento com a instituição e facilitando que ele use essas informações em processos seletivos.</li><li>E: A equipe deverá desenvolver a interface de visualização com os dados dos alunos, o que pode ser dividido bem entre a equipe.</li><li>S: É focada exclusivamente na visualização pelo aluno, sem incluir edição de dados de jornada.</li><li>T: Pode ser testada verificando se os programas cursados aparecem com nome, período e status corretos, e se o status de empregabilidade registrado pela equipe é exibido no perfil do aluno. 
 
 Identificação | US04
 --- | ---
@@ -293,7 +293,7 @@ User Story | “Eu, como psicóloga, quero registrar e acessar os dados que abor
 Critério de aceite 1 | CR1: Dado que a psicóloga acessa os dados de um aluno, quando ela abre a seção de saúde mental, então poderá visualizar o histórico completo de atendimentos e observações registradas, acessível somente aos psicólogos da Pulse Mais.
 Critério de aceite 2 | CR2: Dado que a psicóloga possa registrar as informações da saúde mental dos alunos, quando ela for editar os dados, então o sistema salvará as alterações e deixará disponível para os outros psicológicos visualizarem.
 Critério de aceite 3 | CR3: Dado que um usuário sem ser um psicólogo tenta acessar a seção de saúde mental, quando a requisição é feita, então o sistema nega o acesso.
-Critérios INVEST |<ul><li>I: Possui seu próprio modelo de dados e regras de permissão, podendo ser desenvolvida sem impactar ou depender dos demais módulos do sistema.</li><li>N: Os níveis do indicador geral, a estrutura do prontuário e os campos obrigatórios são negociáveis.</li><li>V: Protege a privacidade dos jovens, oferece à psicóloga um ambiente seguro para registros clínicos e dá à gestão visibilidade preventiva.</li><li>E: A tarefa é simples de ser coomprendida, envolvendo o desenvolvimento de controle de permissões por perfil.</li><li>S: Focada em registro, visualização e controle de acesso ao prontuário. Não inclui notificações automáticas de alerta à gestão, relatórios estatísticos de saúde mental ou integração com sistemas externos. </li><li>T: É possível verificar se a psicóloga acessa o conteúdo completo e se o acesso sem permissão é bloqueado corretamente pelo sistema.
+Critérios INVEST |<ul><li>I: Possui seu próprio modelo de dados e regras de permissão, podendo ser desenvolvida sem impactar ou depender dos demais módulos do sistema.</li><li>N: Os níveis do indicador geral, a estrutura do prontuário e os campos obrigatórios são negociáveis.</li><li>V: Protege a privacidade dos jovens, oferece à psicóloga um ambiente seguro para registros clínicos e dá à gestão visibilidade preventiva.</li><li>E: A tarefa é simples de ser compreendida, envolvendo o desenvolvimento de controle de permissões por perfil.</li><li>S: Focada em registro, visualização e controle de acesso ao prontuário. Não inclui notificações automáticas de alerta à gestão, relatórios estatísticos de saúde mental ou integração com sistemas externos. </li><li>T: É possível verificar se a psicóloga acessa o conteúdo completo e se o acesso sem permissão é bloqueado corretamente pelo sistema.
 
 
 Identificação | US06
@@ -382,7 +382,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
-| RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada (Gestor, coordenador, psicológo e aluno), e não por escolha de cargo | RF001, RF002, RF003 |
+| RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada (Gestor, coordenador, psicólogo e aluno), e não por escolha de cargo | RF001, RF002, RF003 |
 | RN002 | Gestores podem visualizar apenas o indicador geral de estabilidade emocional do aluno (ex.: estável / atenção / crítico), sem acesso ao conteúdo das observações clínicas registradas pelo psicólogo | RF013 |
 | RN003 | Caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação e exibir uma mensagem de "Acesso Negado". | RF001, RF002, RF003 |
 | RN004 | O gestor tem a permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | RF002 |
