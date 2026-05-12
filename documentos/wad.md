@@ -608,7 +608,7 @@ Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o mod
 
 <div align="center">
   <sub>Figura 10 — Diagrama de entidades-relacionais (DER) lógico</sub><br>
-  <img src="assets/diagramaLogico.png" width="70%" alt="diagrama de entidades-relacionais"><br>
+  <img src="assets/diagramaLogico.ng" width="70%" alt="diagrama de entidades-relacionais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
