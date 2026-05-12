@@ -598,7 +598,7 @@ Modelo Entidade Relacionamento é um conceitual que apresenta as entidades e com
 
 <div align="center">
   <sub>Figura 11 — Modelo de Entidade-Relacionamento (ER)</sub><br>
-  <img src="assets/diagramaConceitual.png" width="70%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
+  <img src="assets/diagramaConceitual.jpg" width="70%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
