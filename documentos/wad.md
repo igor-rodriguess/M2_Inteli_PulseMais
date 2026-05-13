@@ -444,7 +444,7 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 
 <div align="center">
   <sub>Figura 11 — Diagrama de Classes do Domínio</sub><br>
-  <img src="assets/diagramaClassesDominio.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
+  <img src="assets/diagramaClasse.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
