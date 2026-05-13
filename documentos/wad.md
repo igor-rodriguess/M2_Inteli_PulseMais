@@ -495,6 +495,10 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 
 ## 3.3. Wireframes (sprint 2)
 
+
+Wireframes são representações visuais simplificadas de uma interface, e foram utilizados para que o layout e a organização dos elementos da nossa plataforma web fossem planejados durante a fase inicial de desenvolvimento. As imagens a seguir são wireframes de baixa fidelidade, ou seja, versões que focam na estrutura básica e na funcionalidade, e são importantes para que os fluxos de navegação e as informações relevantes de cada seção sejam validados junto aos pontos focais da instituição.
+
+
 ### Portal do Aluno 
 
 Fluxo completo do Portal do Aluno destinado a alunos e ex-alunos. Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
