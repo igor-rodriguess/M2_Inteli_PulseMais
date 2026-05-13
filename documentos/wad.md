@@ -447,7 +447,39 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
-*Ao menos um fluxo prioritário, mostrando a interação entre as camadas Controller → Service → Repository → Banco. Linhas de vida verticais, ativação correta, mensagens síncronas e assíncronas diferenciadas, retornos tracejados.*
+A arquitetura do sistema foi modelada utilizando diagramas de sequência para detalhar a interação entre os componentes e as responsabilidades de cada ator. 
+
+No fluxo da Coordenadora, o foco principal é a visualização de dados da "Jornada do Aluno". Após a validação de permissões de acesso, o sistema realiza uma série de consultas coordenadas às tabelas de dados pessoais, turmas, frequência e empregabilidade, consolidando essas informações em um objeto único de resposta. Este processo exemplifica uma operação complexa de leitura que garante à coordenação uma visão holística do desempenho estudantil.
+
+<div align="center">
+  <sub>Figura 12 — Diagrama de Sequência - Coordenadora</sub><br>
+  <img src="assets/diagramaSequenciaCoordenadora.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Para a Psicóloga, o sistema prioriza a integridade e o registro de novas informações através do caso de uso de relatórios de atendimento. Ao contrário das consultas, este fluxo é fundamentado em uma operação de escrita (POST), onde a camada de controle valida a presença de campos obrigatórios antes que o serviço processe o registro. Uma vez validada a estrutura dos dados, o repositório executa a inserção no banco de dados, retornando uma confirmação de sucesso que assegura a persistência do atendimento realizado.
+
+<div align="center">
+  <sub>Figura 12 — Diagrama de Sequência - Psicóloga</sub><br>
+  <img src="assets/diagramaSequenciaPsicologa.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+O fluxo destinado ao Aluno foca na autonomia para a manutenção de seus próprios dados cadastrais. Através de um método de atualização (PUT), o sistema implementa uma lógica de verificação de existência: antes de realizar qualquer alteração, o serviço consulta o banco de dados para garantir que o registro do aluno é válido. Caso o aluno seja identificado, os novos dados são aplicados através de uma operação de atualização, permitindo que informações como e-mail e telefone sejam mantidas de forma fidedigna pelo próprio usuário.
+
+<div align="center">
+  <sub>Figura 12 — Diagrama de Sequência - Aluno</sub><br>
+  <img src="assets/diagramaSequenciaAluno.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gerar relatórios de empregabilidade. Este fluxo diferencia-se dos demais por lidar com conjuntos de dados em larga escala, utilizando operações de junção (JOIN) entre tabelas para extrair uma lista completa de alunos e seus respectivos status profissionais. O sistema foi projetado para ser resiliente a ausência de dados, utilizando o lançamento de exceções controladas para interromper o processo caso a busca não retorne registros, garantindo que o gestor receba apenas informações válidas e processadas.
+
+<div align="center">
+  <sub>Figura 12 — Diagrama de Sequência - Gestor</sub><br>
+  <img src="assets/diagramaSequenciaGestor.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
