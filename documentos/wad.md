@@ -495,6 +495,10 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 
 ## 3.3. Wireframes (sprint 2)
 
+
+Wireframes são representações visuais simplificadas de uma interface, e foram utilizados para que o layout e a organização dos elementos da nossa plataforma web fossem planejados durante a fase inicial de desenvolvimento. As imagens a seguir são wireframes de baixa fidelidade, ou seja, versões que focam na estrutura básica e na funcionalidade, e são importantes para que os fluxos de navegação e as informações relevantes de cada seção sejam validados junto aos pontos focais da instituição.
+
+
 ### Portal do Aluno 
 
 Fluxo completo do Portal do Aluno destinado a alunos e ex-alunos. Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
@@ -684,7 +688,7 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, ond
 
 <div align="center">
   <sub>Figura 25 - Wireflow do Gestor </sub><br>
-  <img src="./assets/wireflow-gestor.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <img src="./assets/wireflowGestor.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -719,7 +723,7 @@ Ao acessar "Turmas" no menu lateral, o gestor visualiza a lista de turmas cadast
 
 Ao selecionar "Geral", o gestor visualiza todos os alunos da instituição em uma única tela, independentemente da turma. Cada aluno aparece em um cartão com foto e informações resumidas. Ao clicar em qualquer cartão, o gestor é direcionado ao perfil completo do aluno.
 
-#### Turma espeçífica do Gestor
+#### Turma específica do Gestor
 
 <div align="center">
   <sub>Figura 25 - Wireframe Turma Específicas do Gestor </sub><br>
@@ -737,6 +741,17 @@ Ao selecionar uma turma específica, o gestor acessa os alunos pertencentes a el
 </div>
 
 Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e status no topo. À esquerda, ficam os dados de contato, dados pessoais e anotações da equipe. À direita, a seção "Jornada" mostra o histórico do aluno na Pulse Mais, seguida pela área de "Empregabilidade / Ensino Superior", centralizando todas as informações relevantes em um único lugar.
+
+#### Comunicados para o Gestor
+<div align="center">
+  <sub>Figura 25 - Wireframe Comunicados para o gestor </sub><br>
+  <img src="./assets/wireframeGestorComunicados.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Na tela de comunicados, o gestor visualiza o histórico de publicações anteriores em cards com imagem, título e botão de acesso, podendo localizá-las pelo campo de busca e filtro no topo. Na seção inferior, é possível redigir e publicar um novo comunicado diretamente pelo campo de texto, finalizando com o botão "Postar". Dessa forma, toda a comunicação com os alunos fica centralizada e registrada na plataforma.
+
+
 
 ## 3.4. Guia de estilos (sprint 3)
 
