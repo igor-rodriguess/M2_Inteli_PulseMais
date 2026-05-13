@@ -505,81 +505,89 @@ Fluxo completo do Portal do Aluno destinado a alunos e ex-alunos. Após o login 
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-<br></br>
+#### Tela inicial e Dados do aluno
 
 <div align="center">
-  <sub>Figura 12- Wireframe Portal Do Aluno</sub><br>
+  <sub>Figura 12- Wireframe Portal do aluno inicial</sub><br>
   <img src="./assets/PortalDoAluno-Dados.png" alt="Wireframe do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Após realizar o login, o aluno é direcionado à tela "Meus Dados", em que ficam disponíveis suas informações cadastrais, como e-mails e telefones primário e secundário, além de dados pessoais. Em todas as telas do Portal do Aluno está presente o menu de navegação lateral esquerdo, com as opções Meus Dados, Jornada e Comunicados. No canto superior direito, o botão "Editar Perfil" permite ao aluno atualizar seus dados de contato.
 
-
+#### Editar perfil
 
 <div align="center">
-  <sub>Figura 13- Wireframe Portal Do Aluno</sub><br>
+  <sub>Figura 13- Wireframe Portal do aluno edição de dados</sub><br>
   <img src="./assets/PortalDoAluno-Editar.png" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Ao clicar em "Editar Perfil", o aluno é direcionado à tela de edição, na qual pode atualizar seus e-mails e telefones primário e secundário. O sistema realiza a validação dos formatos inseridos, exibindo mensagem de erro quando o conteúdo é inválido. Os botões "Salvar" e "Cancelar" finalizam a interação, e o botão "Voltar" permite retornar à tela anterior sem alterações.
 
+#### Jornada do aluno
+
 <div align="center">
-  <sub>Figura 14- Wireframe Portal Do Aluno</sub><br>
+  <sub>Figura 14- Wireframe Portal do aluno jornada</sub><br>
   <img src="./assets/PortalDoAluno-Jornada.png" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Ao clicar em "Jornada" no menu lateral, o aluno é direcionado para a tela em que é exibido seu histórico acadêmico em formato de linha do tempo vertical. Os programas e eventos são apresentados em cards organizados cronologicamente, com status identificado por etiquetas como "Em andamento" ou "Concluído", permitindo que o estudante acompanhe sua trajetória de forma clara.
 
+#### Comunicados do aluno
+
 <div align="center">
-  <sub>Figura 15- Wireframe Portal Do Aluno</sub><br>
+  <sub>Figura 15- Wireframe Portal do aluno comunicados</sub><br>
   <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireflow do portal do aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Ao clicar em "Comunicados", o aluno é direcionado para a tela em que é exibido o histórico de comunicados publicados pela equipe da Pulse Mais em formato de cards, contendo imagem, descrição e botão de ação. No topo, uma ferramenta de busca facilita a localização de comunicados específicos pelo título ou conteúdo.
 
-<br><br>
 
-#### Portal do Aluno versão mobile
+
+### Portal do Aluno versão mobile
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
+  <sub>Figura 15- Wireframe Portal do Aluno Mobile</sub><br>
   <img src="./assets/meusDadosMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Versão mobile da tela "Meus Dados", com o menu de navegação reorganizado horizontalmente no topo (Meus Dados, Jornada e Comunicados) e o cabeçalho contendo logo, ícones de notificação e identificação do aluno. As informações de contato e dados pessoais são exibidas em coluna única para melhor leitura em telas menores, mantendo o botão "Editar Perfil" acessível.
 
+#### Editar perfil versão mobile
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
+  <sub>Figura 15- Wireframe Portal do aluno mobile edição de perfil</sub><br>
   <img src="./assets/EditarMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Versão mobile da tela de edição, em que o aluno atualiza seus e-mails e telefones primário e secundário em campos empilhados verticalmente. Os botões "Cancelar" e "Salvar" ficam ao final do formulário, e o botão "Voltar" permite retornar sem aplicar alterações.
 
+#### Jornada do aluno versão mobile
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
+  <sub>Figura 15- Wireframe Portal do aluno mobile jornada</sub><br>
   <img src="./assets/jornadaMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os cards de programas e eventos organizados cronologicamente. Cada card exibe o status ("Em andamento" ou "Concluído") e um link "Ver mais" para acessar detalhes, adaptado ao formato reduzido da tela.
 
+#### Comunicados do aluno versão mobile
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal Do Aluno Mobile</sub><br>
+  <sub>Figura 15- Wireframe Portal do aluno mobile comunicados</sub><br>
   <img src="./assets/comunicadosMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Versão mobile da tela "Comunicados", com os cards reorganizados em grade de duas colunas para aproveitar o espaço da tela. Cada card mantém imagem, descrição e botão de ação, preservando a estrutura visual da versão desktop.
 
+<br><br>
 
 ### Coordenadora Pedagógica
 
@@ -591,7 +599,7 @@ Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-<br></br>
+#### Tela inicial e dashboard da Coordenadora
 
 <div align="center">
   <sub>Figura 17- Wireframe do Dashboard da Coordenadora</sub><br>
@@ -601,6 +609,8 @@ Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá
 
 Caso o usuário seja a coordenadora pedagógica, após realizar o login, ele será direcionado ao dashboard, no qual estarão disponíveis dados gerais dos estudantes, apresentados em tabelas, gráficos, entre outros formatos. Além disso, haverá a opção de importar ou exportar dados por meio de arquivos CSV. Em todas as páginas, estará disponível um menu de navegação no lado esquerdo, com as opções Dashboard, Turmas e Comunicados. Também haverá uma ferramenta de busca e filtros para facilitar a pesquisa.
 
+#### Turmas da coordenadora
+
 <div align="center">
   <sub>Figura 18- Wireframe das Turmas da Coordenadora</sub><br>
   <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe Turmas Coordenadora" width="600"><br>
@@ -608,6 +618,8 @@ Caso o usuário seja a coordenadora pedagógica, após realizar o login, ele ser
 </div>
 
 Ao clicar em “Turmas”, o coordenador será direcionado para uma área que apresentará diversas opções, incluindo as turmas, as quais a coordenadora é responsável e uma opção geral, responsável por exibir todos os alunos. Para facilitar a busca por uma turma específica, o filtro e o mecanismo de busca será disponível.
+
+#### Alunos da Coordenadora
 
 <div align="center">
   <sub>Figura 19- Wireframe Alunos da Coordenadora</sub><br>
@@ -617,6 +629,8 @@ Ao clicar em “Turmas”, o coordenador será direcionado para uma área que ap
 
 Ao selecionar uma turma específica, o sistema exibirá os estudantes correspondentes, organizados em blocos contendo uma foto, nome e algumas informações breves, que facilitem a sua indentificação. O filtro pode ser utilizado para separar estudantes que atendam a uma característica em comum, e o mecanismo de busca ajudará a coordenadora a procurar o aluno pelo nome.
 
+#### Perfil do aluno para a Coordenadora
+
 <div align="center">
   <sub>Figura 20- Wireframe Perfil de aluno da Coordenadora</sub><br>
   <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
@@ -624,6 +638,8 @@ Ao selecionar uma turma específica, o sistema exibirá os estudantes correspond
 </div>
 
 Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo possível modificar algumas informações, como atualizar a jornada, registrar um emprego e registrar um risco de evasão.
+
+#### Comunicados da Coordenadora
 
 <div align="center">
   <sub>Figura 21- Wireframe Perfil de aluno da Coordenadora</sub><br>
@@ -644,12 +660,16 @@ Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga de
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+#### Lista de alunos da Psicóloga
+
 <div align="center">
   <sub>Figura 23- Wireframe lista de alunos da Psicóloga</sub><br>
   <img src="./assets/wireframeListaAlunosPsicologa.png" alt="Wireframe lista de alunos da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alunos é iniciado pela tela de Relatório de Alunos. Nessa interface, é apresentada uma listagem com os estudantes cadastrados, incluindo informações como nome e status. A tela também disponibiliza funcionalidades de organização e busca, como ordenação alfabética, filtro por registros recentes e uma barra de pesquisa, permitindo localizar os alunos de forma rápida e eficiente.
+
+#### Prontuário de alunos da Psicóloga
 
 <div align="center">
   <sub>Figura 24- Wireframe Prontuarios de alunos Psicóloga </sub><br>
@@ -668,6 +688,8 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, ond
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+#### Tela inicial e dashboard do Gestor
+
 <div align="center">
   <sub>Figura 25 - Wireframe do Dashboard do Gestor </sub><br>
   <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireflow da Psicóloga" width="600"><br>
@@ -677,6 +699,8 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, ond
 
 Ao realizar o login, o gestor é direcionado para o dashboard principal, que exibe os principais indicadores de impacto da Pulse Mais. No topo, quatro cartões apresentam métricas como total de jovens, alunos empregados, alunos em formação e alertas de evasão. Ao centro, uma área de gráficos consolida esses dados visualmente. O menu lateral dá acesso às seções de Turmas e Comunicados.
 
+#### Turmas do Gestor
+
 <div align="center">
   <sub>Figura 25 - Wireframe Turmas do Gestor </sub><br>
   <img src="./assets/gestorTurmas.png" alt="Wireflow da Psicóloga" width="600"><br>
@@ -684,6 +708,8 @@ Ao realizar o login, o gestor é direcionado para o dashboard principal, que exi
 </div>
 
 Ao acessar "Turmas" no menu lateral, o gestor visualiza a lista de turmas cadastradas, com a opção "Geral" no topo (que reúne todos os alunos) seguida pelas turmas individuais. A barra superior oferece busca e filtros para localizar rapidamente uma turma específica.
+
+#### Opção Geral do Gestor
 
 <div align="center">
   <sub>Figura 25 - Wireframe Turma Geral do Gestor </sub><br>
@@ -693,6 +719,8 @@ Ao acessar "Turmas" no menu lateral, o gestor visualiza a lista de turmas cadast
 
 Ao selecionar "Geral", o gestor visualiza todos os alunos da instituição em uma única tela, independentemente da turma. Cada aluno aparece em um cartão com foto e informações resumidas. Ao clicar em qualquer cartão, o gestor é direcionado ao perfil completo do aluno.
 
+#### Turma espeçífica do Gestor
+
 <div align="center">
   <sub>Figura 25 - Wireframe Turma Específicas do Gestor </sub><br>
   <img src="./assets/gestorTurmaX.png" alt="Wireflow da Psicóloga" width="600"><br>
@@ -701,6 +729,7 @@ Ao selecionar "Geral", o gestor visualiza todos os alunos da instituição em um
 
 Ao selecionar uma turma específica, o gestor acessa os alunos pertencentes a ela. O breadcrumb no topo ("Turmas > Turma 1") indica a navegação e permite retornar à listagem. Os alunos são exibidos em cartões individuais, filtrados apenas para os integrantes daquela turma.
 
+#### Perfil do aluno para o Gestor
 <div align="center">
   <sub>Figura 25 - Wireframe Perfil Individual </sub><br>
   <img src="./assets/gestorIndividdual.png" alt="Wireflow da Psicóloga" width="600"><br>
