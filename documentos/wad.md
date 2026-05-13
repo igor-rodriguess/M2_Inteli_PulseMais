@@ -562,20 +562,20 @@ Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá
 <br></br>
 
 <div align="center">
-  <sub>Figura 17- Wireframe Dashboard da Coordenadora</sub><br>
+  <sub>Figura 17- Wireframe do Dashboard da Coordenadora</sub><br>
   <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe Dashboard da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Caso o usuário seja a coordenadora pedagógica, após realizar o login, será direcionado ao dashboard, no qual estarão disponíveis dados gerais dos estudantes, apresentados em tabelas, gráficos, entre outros formatos. Além disso, haverá a opção de importar ou exportar dados por meio de arquivos CSV. Em todas as páginas, estará disponível um menu de navegação no lado esquerdo, com as opções Dashboard, Turmas e Comunicados. Também haverá uma ferramenta de busca e filtros para facilitar a pesquisa.
+Caso o usuário seja a coordenadora pedagógica, após realizar o login, ele será direcionado ao dashboard, no qual estarão disponíveis dados gerais dos estudantes, apresentados em tabelas, gráficos, entre outros formatos. Além disso, haverá a opção de importar ou exportar dados por meio de arquivos CSV. Em todas as páginas, estará disponível um menu de navegação no lado esquerdo, com as opções Dashboard, Turmas e Comunicados. Também haverá uma ferramenta de busca e filtros para facilitar a pesquisa.
 
 <div align="center">
-  <sub>Figura 18- Wireframe Turmas da Coordenadora</sub><br>
+  <sub>Figura 18- Wireframe das Turmas da Coordenadora</sub><br>
   <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe Turmas Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Ao clicar em “Turmas”, o coordenador será direcionado para uma área que apresentará diversas opções, incluindo as turmas disponíveis e uma opção geral, responsável por exibir todos os alunos.
+Ao clicar em “Turmas”, o coordenador será direcionado para uma área que apresentará diversas opções, incluindo as turmas, as quais a coordenadora é responsável e uma opção geral, responsável por exibir todos os alunos. Para facilitar a busca por uma turma específica, o filtro e o mecanismo de busca será disponível.
 
 <div align="center">
   <sub>Figura 19- Wireframe Alunos da Coordenadora</sub><br>
@@ -583,7 +583,7 @@ Ao clicar em “Turmas”, o coordenador será direcionado para uma área que ap
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Ao selecionar uma turma específica, serão exibidos os estudantes correspondentes, organizados em blocos contendo foto e informações breves.
+Ao selecionar uma turma específica, o sistema exibirá os estudantes correspondentes, organizados em blocos contendo uma foto, nome e algumas informações breves, que facilitem a sua indentificação. O filtro pode ser utilizado para separar estudantes que atendam a uma característica em comum, e o mecanismo de busca ajudará a coordenadora a procurar o aluno pelo nome.
 
 <div align="center">
   <sub>Figura 20- Wireframe Perfil de aluno da Coordenadora</sub><br>
@@ -599,7 +599,7 @@ Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo poss
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de comunicados e uma caixa de texto, permitindo que a coordenadora crie comunicados gerais.
+Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de comunicados, cada um com uma imagem e descrição. Além disso, haverá uma caixa de texto, em que a coordenadora poderá criar comunicados gerais, os quais os alunos poderão acessar.
 
 
 <br><br>
