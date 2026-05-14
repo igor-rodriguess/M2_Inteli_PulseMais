@@ -455,13 +455,6 @@ A notação utilizada segue o padrão (mínimo, máximo), onde:
 - ..  os dois pontos separando os valores são apenas a forma como a notação UML escreve o intervalo,
   sendo equivalente à vírgula usada na notação de Chen (ex: 0..* = 0,N e 1..* = 1,N)
 
-| Tipo de linha | Símbolo visual | Significado | Exemplo no projeto |
-|---|---|---|---|
-| **Associação simples** | Linha sólida sem pontas especiais | Duas entidades se relacionam, mas existem de forma independente | Aluno se relaciona com Evento, ambos existem sem depender um do outro |
-| **Associação direcional** | Linha sólida com seta aberta em uma ponta | O relacionamento tem sentido único: uma entidade "conhece" a outra, mas não o contrário | O Aluno acessa seu Relatório, mas o Relatório não precisa conhecer o Aluno para existir |
-| **Agregação** | Linha sólida com losango vazio na ponta | Uma entidade é "parte de" outra, mas pode existir de forma independente se a principal for removida | Uma Aula faz parte de uma Turma, mas se a Turma for encerrada, o registro da Aula pode ser mantido |
-| **Composição** | Linha sólida com losango preenchido na ponta | Uma entidade depende completamente da outra para existir, se o "todo" for removido, a "parte" também deixa de existir | O Prontuário (Relatório) de saúde mental depende completamente do Aluno. Se o aluno for removido, o prontuário perde sua razão de existir |
-
 O diagrama de classes do domínio representa a estrutura estática do sistema, modelando as entidades centrais da plataforma, seus atributos e os relacionamentos entre elas. Segundo Booch, Rumbaugh e Jacobson (2005)³, o diagrama de classes é o artefato mais utilizado na modelagem orientada a objetos, pois descreve o vocabulário do sistema e serve de base tanto para o projeto do banco de dados quanto para a implementação do código.
 No contexto da plataforma da Pulse Mais, as classes do domínio refletem as entidades identificadas nos requisitos funcionais: Aluno, Gestor, Psicólogo, Coordenador, Turma, Programa, Aula, Certificado, Alerta, Evento, Mentoria, Empregabilidade e Relatorio. Os relacionamentos entre essas classes seguem as regras de negócio definidas na seção 3.1.2. Cada associação e tipo de entidade está definida corretamente na legenda, assim como sua multiplicidade, e privacidade de atributos.
 
@@ -470,6 +463,13 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
   <img src="assets/diagramaClasse.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+| Tipo de linha | Símbolo visual | Significado | Exemplo no projeto |
+|---|---|---|---|
+| **Associação simples** | Linha sólida sem pontas especiais | Duas entidades se relacionam, mas existem de forma independente | Aluno se relaciona com Evento, ambos existem sem depender um do outro |
+| **Associação direcional** | Linha sólida com seta aberta em uma ponta | O relacionamento tem sentido único: uma entidade "conhece" a outra, mas não o contrário | O Aluno acessa seu Relatório, mas o Relatório não precisa conhecer o Aluno para existir |
+| **Agregação** | Linha sólida com losango vazio na ponta | Uma entidade é "parte de" outra, mas pode existir de forma independente se a principal for removida | Uma Aula faz parte de uma Turma, mas se a Turma for encerrada, o registro da Aula pode ser mantido |
+| **Composição** | Linha sólida com losango preenchido na ponta | Uma entidade depende completamente da outra para existir, se o "todo" for removido, a "parte" também deixa de existir | O Prontuário (Relatório) de saúde mental depende completamente do Aluno. Se o aluno for removido, o prontuário perde sua razão de existir |
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
@@ -802,7 +802,9 @@ Na tela de comunicados, o gestor visualiza o histórico de publicações anterio
 *posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)*
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
-Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. A partir do escopo da PulseMais, dos requisitos funcionais e das User Stories, foram identificadas 11 entidades principais e seus respectivos atributos, além dos relacionamentos entre elas. Nesse contexto, a cardinalidade foi definida para indicar quantas ocorrências de uma entidade podem se relacionar com outra, como em relações do tipo um-para-um (1:1), um-para-muitos (1:N) ou muitos-para-muitos (N:M). Ainda no DER, também foram definidas as chaves primárias (PK), responsáveis por identificar unicamente cada registro, e as chaves estrangeiras (FK), responsáveis por estabelecer a ligação entre as entidades e estruturar seus relacionamentos. Posteriormente, no modelo físico, essas definições foram implementadas juntamente com os tipos de dados e as restrições de cada atributo, como VARCHAR, NOT NULL e outras constraints, garantindo a integridade referencial, a consistência dos dados e a aderência às regras de negócio do sistema.
+Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. 
+A partir do escopo da PulseMais, dos requisitos funcionais e das User Stories, foram identificadas 11 entidades principais e seus respectivos atributos, além dos relacionamentos entre elas. Nesse contexto, a cardinalidade foi definida para indicar quantas ocorrências de uma entidade podem se relacionar com outra, como em relações do tipo um-para-um (1:1), um-para-muitos (1:N) ou muitos-para-muitos (N:M). 
+Ainda no DER, também foram definidas as chaves primárias (PK), responsáveis por identificar unicamente cada registro, e as chaves estrangeiras (FK), responsáveis por estabelecer a ligação entre as entidades e estruturar seus relacionamentos. Posteriormente, no modelo físico, essas definições foram implementadas juntamente com os tipos de dados e as restrições de cada atributo, como VARCHAR, NOT NULL e outras constraints, garantindo a integridade referencial, a consistência dos dados e a aderência às regras de negócio do sistema.
 
 Para além da representação visual dos diagramas, esta seção apresenta uma leitura interpretativa das relações entre as entidades do sistema. Compreender a cardinalidade de cada associação é essencial para garantir que o banco de dados reflita com fidelidade as regras de negócio da Pulse Mais, evitando inconsistências.
 
