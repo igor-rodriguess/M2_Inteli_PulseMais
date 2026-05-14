@@ -82,7 +82,7 @@ A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuit
 
 <div align="center">
   <sub>Figura 2 — Análise SWOT da Pulse Mais</sub><br>
-  <img src="./assets/AnaliseSwot.png" alt="Análise SWOT da Pulse Mais" width="600"><br>
+  <img src="./assets/AnaliseSwot.png" width="600" alt="Análise SWOT da Pulse Mais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -119,7 +119,7 @@ O sucesso será medido pela entrega de uma plataforma centralizada que execute t
 
 <div align="center">
   <sub>Figura 3 — Canvas de Proposta de Valor da Pulse Mais</sub><br>
-  <img src="./assets/proposta-de-valor.png" alt="Canvas de Proposta de Valor da Pulse Mais" width="600"><br>
+  <img src="./assets/proposta-de-valor.png" width="600" alt="Canvas de Proposta de Valor da Pulse Mais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -160,7 +160,7 @@ A Matriz de Riscos é uma ferramenta visual utilizada para priorizar os riscos d
 
 <div align="center">
   <sub>Figura 4 — Matriz de Riscos — Ameaças</sub><br>
-  <img src="./assets/matrizAmeacas.png" alt="Matriz de Riscos — Ameaças" width="600"><br>
+  <img src="./assets/matrizAmeacas.png" width="600" alt="Matriz de Riscos — Ameaças"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -188,7 +188,7 @@ Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrênci
 
 <div align="center">
   <sub>Figura 5 — Matriz de Riscos — Oportunidades</sub><br>
-  <img src="./assets/matrizOportunidades.png" alt="Matriz de Riscos — Oportunidades" width="600"><br>
+  <img src="./assets/matrizOportunidades.png" width="600" alt="Matriz de Riscos — Oportunidades"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -217,9 +217,10 @@ Durante essa seção, nossa equipe utilizou o conceito de proto-personas para id
 
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
-Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pelo acompanhamento diário dos alunos, desde o cadastro até o monitoramento da jornada e empregabilidade. Durante o seu dia a dia, lida com múltiplas turmas simultaneamente e precisa conhecer e acompanhar cada aluno de forma próxima com base em informações que hoje estão dispersas em planilhas separadas por projeto e ano, o que gera uma perda de tempo excessivo consolidando dados manualmente entre arquivos
-diferentes.
-  <img src="assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
+
+  Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pelo acompanhamento diário dos alunos, desde o cadastro até o monitoramento da jornada e empregabilidade. Durante o seu dia a dia, lida com múltiplas turmas simultaneamente e precisa conhecer e acompanhar cada aluno de forma próxima com base em informações que hoje estão dispersas em planilhas separadas por projeto e ano, o que gera uma perda de tempo excessivo consolidando dados manualmente entre arquivos diferentes.
+
+  <img src="./assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -228,7 +229,7 @@ diferentes.
 
   Mariana atua como psicóloga na Pulse Mais. É responsável pelo acompanhamento emocional e psicológico dos jovens atendidos pela instituição, realizando atendimentos individuais e monitorando casos que exigem atenção prioritária. No seu dia a dia, lida com informações sensíveis de saúde mental que precisam ser registradas com sigilo e organizadas de forma que permitam um acompanhamento contínuo e seguro de cada aluno, tarefa que hoje é feita de forma manual e desorganizada, sem um ambiente específico para esse tipo de registro.
 
-  <img src="assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
+  <img src="./assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -237,7 +238,7 @@ diferentes.
 
   Carlos é aluno ativo da Pulse Mais. Vem de família de baixa renda e enxerga na instituição uma oportunidade real de entrada no mercado de tecnologia. No seu dia a dia, concilia os estudos do programa com outras responsabilidades pessoais e familiares, e depende das informações e oportunidades oferecidas pela Pulse Mais para construir sua trajetória profissional. Por não ter experiência formal no mercado, sente insegurança em processos seletivos e precisa de visibilidade sobre sua própria jornada para se preparar melhor para as oportunidades que surgem.
 
-  <img src="assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
+  <img src="./assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -246,7 +247,7 @@ diferentes.
 
   Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica da instituição, acompanhando os resultados dos programas e prestando contas a parceiros e investidores. No seu dia a dia, precisa ter acesso rápido a indicadores consolidados que demonstrem o impacto social gerado pela ONG, mas hoje depende de informações fragmentadas em múltiplas planilhas que dificultam a geração de relatórios estratégicos e comprometem a capacidade de apresentar resultados de forma clara e ágil.
 
-  <img src="assets/personaGestor (2).png" width="70%" alt="Persona Aluno"><br>
+  <img src="./assets/personaGestor (2).png" width="70%" alt="Persona Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -437,20 +438,37 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 <div align="center">
   <sub>Figura 10 — Diagrama de Caso de Uso</sub><br>
-  <img src="assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <img src="./assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
-*Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação.*
+A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa o diagrama de classe do domínio, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
+
+Para acessar essa tabela presente no WAD só clicar aqui na [tabela de multiplicidades](#multiplicidades)
+
+A notação utilizada segue o padrão (mínimo, máximo), onde:
+- 1 indica que a entidade participa obrigatoriamente e de forma única na relação
+- 0..1 indica que a participação é opcional, mas limitada a um único registro
+- 0..* indica que a participação é opcional e pode envolver múltiplos registros (o mesmo que 0,N)
+- 1..* indica que a participação é obrigatória e pode envolver múltiplos registros (o mesmo que 1,N)
+- ..  os dois pontos separando os valores são apenas a forma como a notação UML escreve o intervalo,
+  sendo equivalente à vírgula usada na notação de Chen (ex: 0..* = 0,N e 1..* = 1,N)
+
+| Tipo de linha | Símbolo visual | Significado | Exemplo no projeto |
+|---|---|---|---|
+| **Associação simples** | Linha sólida sem pontas especiais | Duas entidades se relacionam, mas existem de forma independente | Aluno se relaciona com Evento, ambos existem sem depender um do outro |
+| **Associação direcional** | Linha sólida com seta aberta em uma ponta | O relacionamento tem sentido único: uma entidade "conhece" a outra, mas não o contrário | O Aluno acessa seu Relatório, mas o Relatório não precisa conhecer o Aluno para existir |
+| **Agregação** | Linha sólida com losango vazio na ponta | Uma entidade é "parte de" outra, mas pode existir de forma independente se a principal for removida | Uma Aula faz parte de uma Turma, mas se a Turma for encerrada, o registro da Aula pode ser mantido |
+| **Composição** | Linha sólida com losango preenchido na ponta | Uma entidade depende completamente da outra para existir, se o "todo" for removido, a "parte" também deixa de existir | O Prontuário (Relatório) de saúde mental depende completamente do Aluno. Se o aluno for removido, o prontuário perde sua razão de existir |
 
 O diagrama de classes do domínio representa a estrutura estática do sistema, modelando as entidades centrais da plataforma, seus atributos e os relacionamentos entre elas. Segundo Booch, Rumbaugh e Jacobson (2005)³, o diagrama de classes é o artefato mais utilizado na modelagem orientada a objetos, pois descreve o vocabulário do sistema e serve de base tanto para o projeto do banco de dados quanto para a implementação do código.
 No contexto da plataforma da Pulse Mais, as classes do domínio refletem as entidades identificadas nos requisitos funcionais: Aluno, Gestor, Psicólogo, Coordenador, Turma, Programa, Aula, Certificado, Alerta, Evento, Mentoria, Empregabilidade e Relatorio. Os relacionamentos entre essas classes seguem as regras de negócio definidas na seção 3.1.2. Cada associação e tipo de entidade está definida corretamente na legenda, assim como sua multiplicidade, e privacidade de atributos.
 
 <div align="center">
   <sub>Figura 11 — Diagrama de Classes do Domínio</sub><br>
-  <img src="assets/diagramaClasse.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
+  <img src="./assets/diagramaClasse.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -461,32 +479,32 @@ A arquitetura do sistema foi modelada utilizando diagramas de sequência para de
 No fluxo da Coordenadora, o foco principal é a visualização de dados da "Jornada do Aluno". Após a validação de permissões de acesso, o sistema realiza uma série de consultas coordenadas às tabelas de dados pessoais, turmas, frequência e empregabilidade, consolidando essas informações em um objeto único de resposta. Este processo exemplifica uma operação complexa de leitura que garante à coordenação uma visão holística do desempenho estudantil.
 
 <div align="center">
-  <sub>Figura 12 — Diagrama de Sequência - Coordenadora</sub><br>
-  <img src="assets/diagramaSequenciaCoordenadora.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sub>Figura 12 — Diagrama de Sequência — Coordenadora</sub><br>
+  <img src="./assets/diagramaSequenciaCoordenadora.png" width="70%" alt="Diagrama de Sequência — Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Para a Psicóloga, o sistema prioriza a integridade e o registro de novas informações através do caso de uso de relatórios de atendimento. Ao contrário das consultas, este fluxo é fundamentado em uma operação de escrita (POST), onde a camada de controle valida a presença de campos obrigatórios antes que o serviço processe o registro. Uma vez validada a estrutura dos dados, o repositório executa a inserção no banco de dados, retornando uma confirmação de sucesso que assegura a persistência do atendimento realizado.
 
 <div align="center">
-  <sub>Figura 12 — Diagrama de Sequência - Psicóloga</sub><br>
-  <img src="assets/diagramaSequenciaPsicologa.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sub>Figura 13 — Diagrama de Sequência — Psicóloga</sub><br>
+  <img src="./assets/diagramaSequenciaPsicologa.png" width="70%" alt="Diagrama de Sequência — Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 O fluxo destinado ao Aluno foca na autonomia para a manutenção de seus próprios dados cadastrais. Através de um método de atualização (PUT), o sistema implementa uma lógica de verificação de existência: antes de realizar qualquer alteração, o serviço consulta o banco de dados para garantir que o registro do aluno é válido. Caso o aluno seja identificado, os novos dados são aplicados através de uma operação de atualização, permitindo que informações como e-mail e telefone sejam mantidas de forma fidedigna pelo próprio usuário.
 
 <div align="center">
-  <sub>Figura 12 — Diagrama de Sequência - Aluno</sub><br>
-  <img src="assets/diagramaSequenciaAluno.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sub>Figura 14 — Diagrama de Sequência — Aluno</sub><br>
+  <img src="./assets/diagramaSequenciaAluno.png" width="70%" alt="Diagrama de Sequência — Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gerar relatórios de empregabilidade. Este fluxo diferencia-se dos demais por lidar com conjuntos de dados em larga escala, utilizando operações de junção (JOIN) entre tabelas para extrair uma lista completa de alunos e seus respectivos status profissionais. O sistema foi projetado para ser resiliente a ausência de dados, utilizando o lançamento de exceções controladas para interromper o processo caso a busca não retorne registros, garantindo que o gestor receba apenas informações válidas e processadas.
 
 <div align="center">
-  <sub>Figura 12 — Diagrama de Sequência - Gestor</sub><br>
-  <img src="assets/diagramaSequenciaGestor.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sub>Figura 15 — Diagrama de Sequência — Gestor</sub><br>
+  <img src="./assets/diagramaSequenciaGestor.png" width="70%" alt="Diagrama de Sequência — Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -503,36 +521,26 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 *Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto.*
 
 ## 3.3. Wireframes (sprint 2)
+Nessa seção, desenvolvemos os wireframes de baixa fidelidade e wireflows da nossa aplicação web. Wireframes são representações visuais simplificadas de uma interface, que, no desenvolvimento do nosso projeto, foram utilizados para mapear e planejar o layout e a organização dos elementos presentes na nossa plataforma web ainda na fase inicial de desenvolvimento (Aela, 2023). Já os wireflows são diagramas que representam o fluxo de navegação entre as telas, mostrando por onde o usuário passa ao realizar determinadas ações, como cadastro, login, acesso a informações e submissão de dados.
 
-
-Wireframes são representações visuais simplificadas de uma interface, e foram utilizados para que o layout e a organização dos elementos da nossa plataforma web fossem planejados durante a fase inicial de desenvolvimento. As imagens a seguir são wireframes de baixa fidelidade, ou seja, versões que focam na estrutura básica e na funcionalidade, e são importantes para que os fluxos de navegação e as informações relevantes de cada seção sejam validados junto aos pontos focais da instituição.
-
-### Login
-
-<div align="center">
-  <sub>Figura 11 - Wireframe tela de login</sub><br>
-  <img src="./assets/wireframeLogin.png" alt="Wireflow do portal do aluno" width="600"><br>
-  <sup>Fonte: Autores, 2026.</sup>
-</div>
-
-Tela de login comum a todos os perfis de usuário, com um card central contendo a logo da instituição e os campos "RA" e "Senha" para autenticação. Após inserir as credenciais e confirmar no botão "Login", o usuário é direcionado para sua tela cadastrada. 
-
+As imagens a seguir representam os wireframes e wireflows desenvolvidos no nosso projeto, exibindo as estruturas básicas e as funcionalidades previstas na aplicação. Assim, é possível mapear todas as interações, fluxos, funcionalidades e as informações relevantes de cada seção, validando‑as junto aos parceiros de desenvolvimento antes da implementação em produção.
 
 ### Portal do Aluno 
 
-Fluxo completo do Portal do Aluno destinado a alunos e ex-alunos. Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
+O Portal do Aluno é a área em que alunos e ex‑alunos podem acessar e atualizar suas informações cadastrais. A seguir, é apresentado o wireflow que o usuário percorre ao acessar essa área, desde o login até a navegação entre as telas de dados, jornada e comunicados.
+Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
 
 <div align="center">
-  <sub>Figura 11 - Wireflow</sub><br>
-  <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 16 — Wireflow do Portal do Aluno</sub><br>
+  <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do Portal do Aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 #### Tela inicial e Dados do aluno
 
 <div align="center">
-  <sub>Figura 12- Wireframe Portal do aluno inicial</sub><br>
-  <img src="./assets/PortalDoAluno-Dados.png" alt="Wireframe do portal do aluno" width="600"><br>
+  <sub>Figura 17 — Wireframe Portal do aluno — Dados</sub><br>
+  <img src="./assets/PortalDoAluno-Dados.png" alt="Wireframe Portal do aluno — Dados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -541,8 +549,8 @@ Após realizar o login, o aluno é direcionado à tela "Meus Dados", em que fica
 #### Editar perfil
 
 <div align="center">
-  <sub>Figura 13- Wireframe Portal do aluno edição de dados</sub><br>
-  <img src="./assets/PortalDoAluno-Editar.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 18 — Wireframe Portal do aluno — Edição de dados</sub><br>
+  <img src="./assets/PortalDoAluno-Editar.png" alt="Wireframe Portal do aluno — Edição de dados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -551,8 +559,8 @@ Ao clicar em "Editar Perfil", o aluno é direcionado à tela de edição, na qua
 #### Jornada do aluno
 
 <div align="center">
-  <sub>Figura 14- Wireframe Portal do aluno jornada</sub><br>
-  <img src="./assets/PortalDoAluno-Jornada.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 19 — Wireframe Portal do aluno — Jornada</sub><br>
+  <img src="./assets/PortalDoAluno-Jornada.png" alt="Wireframe Portal do aluno — Jornada" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -561,8 +569,8 @@ Ao clicar em "Jornada" no menu lateral, o aluno é direcionado para a tela em qu
 #### Comunicados do aluno
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal do aluno comunicados</sub><br>
-  <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 20 — Wireframe Portal do aluno — Comunicados</sub><br>
+  <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireframe Portal do aluno — Comunicados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -571,10 +579,11 @@ Ao clicar em "Comunicados", o aluno é direcionado para a tela em que é exibido
 
 
 ### Portal do Aluno versão mobile
+Após uma longa analise do nosso grupo, criação de personas e mapeamento dos principais usuários da nossa plataforma, notamos que por se tratarem de jovens de baixa renda, os alunos da pulse mais poderiam não ter acesso a um computador para modificar as suas informações, por isso se fez necessário o desenvolvimento de um wireframe que represente a visão dos alunos que farão acesso a plataforma de maneira mobile. Que estão sendo apresentados a seguir. 
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal do Aluno Mobile</sub><br>
-  <img src="./assets/meusDadosMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
+  <img src="./assets/meusDadosMobile.png" alt="Wireframe Portal do Aluno Mobile — Meus Dados" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -583,8 +592,8 @@ Versão mobile da tela "Meus Dados", com o menu de navegação reorganizado hori
 #### Editar perfil versão mobile
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal do aluno mobile edição de perfil</sub><br>
-  <img src="./assets/EditarMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
+  <sub>Figura 22 — Wireframe Portal do aluno mobile — Edição de perfil</sub><br>
+  <img src="./assets/EditarMobile.png" alt="Wireframe Portal do aluno mobile — Edição de perfil" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -593,8 +602,8 @@ Versão mobile da tela de edição, em que o aluno atualiza seus e-mails e telef
 #### Jornada do aluno versão mobile
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal do aluno mobile jornada</sub><br>
-  <img src="./assets/jornadaMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
+  <sub>Figura 23 — Wireframe Portal do aluno mobile — Jornada</sub><br>
+  <img src="./assets/jornadaMobile.png" alt="Wireframe Portal do aluno mobile — Jornada" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -603,8 +612,8 @@ Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os card
 #### Comunicados do aluno versão mobile
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal do aluno mobile comunicados</sub><br>
-  <img src="./assets/comunicadosMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
+  <sub>Figura 24 — Wireframe Portal do aluno mobile — Comunicados</sub><br>
+  <img src="./assets/comunicadosMobile.png" alt="Wireframe Portal do aluno mobile — Comunicados" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -617,7 +626,7 @@ Versão mobile da tela "Comunicados", com os cards reorganizados em grade de dua
 Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá acesso a um dashboard, lista de alunos, incluindo a sua edição e uma tela de comunicados.
 
 <div align="center">
-  <sub>Figura 16 - Wireflow da Coordenadora </sub><br>
+  <sub>Figura 25 — Wireflow da Coordenadora</sub><br>
   <img src="./assets/wireflowCoordenadora.jpeg" alt="Wireflow da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -625,8 +634,8 @@ Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá
 #### Tela inicial e dashboard da Coordenadora
 
 <div align="center">
-  <sub>Figura 17- Wireframe do Dashboard da Coordenadora</sub><br>
-  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe Dashboard da Coordenadora" width="600"><br>
+  <sub>Figura 26 — Wireframe do Dashboard da Coordenadora</sub><br>
+  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -635,8 +644,8 @@ Caso o usuário seja a coordenadora pedagógica, após realizar o login, ele ser
 #### Turmas da coordenadora
 
 <div align="center">
-  <sub>Figura 18- Wireframe das Turmas da Coordenadora</sub><br>
-  <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe Turmas Coordenadora" width="600"><br>
+  <sub>Figura 27 — Wireframe das Turmas da Coordenadora</sub><br>
+  <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe das Turmas da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -645,8 +654,8 @@ Ao clicar em “Turmas”, o coordenador será direcionado para uma área que ap
 #### Alunos da Coordenadora
 
 <div align="center">
-  <sub>Figura 19- Wireframe Alunos da Coordenadora</sub><br>
-  <img src="./assets/wireframeAlunosCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 28 — Wireframe Alunos da Coordenadora</sub><br>
+  <img src="./assets/wireframeAlunosCoordenadora.png" alt="Wireframe Alunos da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -655,8 +664,8 @@ Ao selecionar uma turma específica, o sistema exibirá os estudantes correspond
 #### Perfil do aluno para a Coordenadora
 
 <div align="center">
-  <sub>Figura 20- Wireframe Perfil de aluno da Coordenadora</sub><br>
-  <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 29 — Wireframe Perfil de aluno da Coordenadora</sub><br>
+  <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireframe Perfil de aluno da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -665,8 +674,8 @@ Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo poss
 #### Comunicados da Coordenadora
 
 <div align="center">
-  <sub>Figura 21- Wireframe Perfil de aluno da Coordenadora</sub><br>
-  <img src="./assets/wireframeComunicadosCoordenadora.png" alt="Wireflow Comunicados da Coordenadora" width="600"><br>
+  <sub>Figura 30 — Wireframe Comunicados da Coordenadora</sub><br>
+  <img src="./assets/wireframeComunicadosCoordenadora.png" alt="Wireframe Comunicados da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -677,8 +686,9 @@ Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de co
 
 ### Psicóloga
 Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades de acompanhamento dos alunos, partindo da listagem de estudantes até o detalhamento das consultas. Cada tela será explicada individualmente a seguir.
+
 <div align="center">
-  <sub>Figura 22 - Wireflow da Psicóloga </sub><br>
+  <sub>Figura 31 — Wireflow da Psicóloga</sub><br>
   <img src="./assets/wireflowPsicologa.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -686,7 +696,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga de
 #### Lista de alunos da Psicóloga
 
 <div align="center">
-  <sub>Figura 23- Wireframe lista de alunos da Psicóloga</sub><br>
+  <sub>Figura 32 — Wireframe lista de alunos da Psicóloga</sub><br>
   <img src="./assets/wireframeListaAlunosPsicologa.png" alt="Wireframe lista de alunos da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -695,8 +705,8 @@ Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alu
 #### Prontuário de alunos da Psicóloga
 
 <div align="center">
-  <sub>Figura 24- Wireframe Prontuarios de alunos Psicóloga </sub><br>
-  <img src="./assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuarios de alunos Psicóloga" width="600"><br>
+  <sub>Figura 33 — Wireframe Prontuários de alunos Psicóloga</sub><br>
+  <img src="./assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuários de alunos Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, onde são exibidas informações pessoais. Essa tela centraliza os dados do acompanhamento psicológico, facilitando o acesso ao histórico de consultas do estudante. Dentro do prontuário, destaca-se a seção de Relatório da Consulta, que apresenta informações detalhadas do atendimento realizado, incluindo data e hora, profissional responsável, motivo da consulta e a análise ou diagnóstico elaborado. Também há a seção de Descrição da Consulta, que permite registrar, de forma estruturada e resumida, o que foi observado durante o atendimento. Essas informações também poderão ficar disponíveis para outros funcionários autorizados. Além disso, há a seção de Principais Tópicos, que resume os pontos mais relevantes discutidos na consulta. Essa visão simplificada auxilia na rápida compreensão do caso.
@@ -704,29 +714,29 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, ond
 <br><br>
 
 ### Gestor
+Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades como deshboard, turmas, visão de cada aluno entre outras funcionalidades.
 
 <div align="center">
-  <sub>Figura 25 - Wireflow do Gestor </sub><br>
-  <img src="./assets/wireflowGestor.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 34 — Wireflow do Gestor</sub><br>
+  <img src="./assets/wireflowGestor.jpeg" alt="Wireflow do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 #### Tela inicial e dashboard do Gestor
 
 <div align="center">
-  <sub>Figura 25 - Wireframe do Dashboard do Gestor </sub><br>
-  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 35 — Wireframe do Dashboard do Gestor</sub><br>
+  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
-
 
 Ao realizar o login, o gestor é direcionado para o dashboard principal, que exibe os principais indicadores de impacto da Pulse Mais. No topo, quatro cartões apresentam métricas como total de jovens, alunos empregados, alunos em formação e alertas de evasão. Ao centro, uma área de gráficos consolida esses dados visualmente. O menu lateral dá acesso às seções de Turmas e Comunicados.
 
 #### Turmas do Gestor
 
 <div align="center">
-  <sub>Figura 25 - Wireframe Turmas do Gestor </sub><br>
-  <img src="./assets/gestorTurmas.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 36 — Wireframe Turmas do Gestor</sub><br>
+  <img src="./assets/gestorTurmas.png" alt="Wireframe Turmas do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -735,8 +745,8 @@ Ao acessar "Turmas" no menu lateral, o gestor visualiza a lista de turmas cadast
 #### Opção Geral do Gestor
 
 <div align="center">
-  <sub>Figura 25 - Wireframe Turma Geral do Gestor </sub><br>
-  <img src="./assets/gestorTurmaGeral.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 37 — Wireframe Turma Geral do Gestor</sub><br>
+  <img src="./assets/gestorTurmaGeral.png" alt="Wireframe Turma Geral do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -745,8 +755,8 @@ Ao selecionar "Geral", o gestor visualiza todos os alunos da instituição em um
 #### Turma específica do Gestor
 
 <div align="center">
-  <sub>Figura 25 - Wireframe Turma Específicas do Gestor </sub><br>
-  <img src="./assets/gestorTurmaX.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 38 — Wireframe Turma Específica do Gestor</sub><br>
+  <img src="./assets/gestorTurmaX.png" alt="Wireframe Turma Específica do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -754,8 +764,8 @@ Ao selecionar uma turma específica, o gestor acessa os alunos pertencentes a el
 
 #### Perfil do aluno para o Gestor
 <div align="center">
-  <sub>Figura 25 - Wireframe Perfil Individual </sub><br>
-  <img src="./assets/gestorIndividdual.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 39 — Wireframe Perfil Individual do Gestor</sub><br>
+  <img src="./assets/gestorIndividdual.png" alt="Wireframe Perfil Individual do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -763,8 +773,8 @@ Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e statu
 
 #### Comunicados para o Gestor
 <div align="center">
-  <sub>Figura 25 - Wireframe Comunicados para o gestor </sub><br>
-  <img src="./assets/wireframeGestorComunicados.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 40 — Wireframe Comunicados do Gestor</sub><br>
+  <img src="./assets/wireframeGestorComunicados.jpeg" alt="Wireframe Comunicados do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -795,6 +805,75 @@ Na tela de comunicados, o gestor visualiza o histórico de publicações anterio
 *posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)*
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
+Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. A partir do escopo da PulseMais, dos requisitos funcionais e das User Stories, foram identificadas 11 entidades principais e seus respectivos atributos, além dos relacionamentos entre elas. Nesse contexto, a cardinalidade foi definida para indicar quantas ocorrências de uma entidade podem se relacionar com outra, como em relações do tipo um-para-um (1:1), um-para-muitos (1:N) ou muitos-para-muitos (N:M). Ainda no DER, também foram definidas as chaves primárias (PK), responsáveis por identificar unicamente cada registro, e as chaves estrangeiras (FK), responsáveis por estabelecer a ligação entre as entidades e estruturar seus relacionamentos. Posteriormente, no modelo físico, essas definições foram implementadas juntamente com os tipos de dados e as restrições de cada atributo, como VARCHAR, NOT NULL e outras constraints, garantindo a integridade referencial, a consistência dos dados e a aderência às regras de negócio do sistema.
+
+Para além da representação visual dos diagramas, esta seção apresenta uma leitura interpretativa das relações entre as entidades do sistema. Compreender a cardinalidade de cada associação é essencial para garantir que o banco de dados reflita com fidelidade as regras de negócio da Pulse Mais, evitando inconsistências.
+
+A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa os diagramas ER e DER, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
+
+<a name="multiplicidades"></a>
+
+<table>
+  <thead>
+    <tr style="background-color: #4a7c9e; color: white;">
+      <th>Entidade A</th>
+      <th>Cardinalidade A</th>
+      <th>Cardinalidade B</th>
+      <th>Entidade B</th>
+      <th>Explicação simples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Certificado</td>
+      <td>Um aluno pode ter nenhum ou vários certificados, mas cada certificado pertence a exatamente um aluno</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Mentoria</td>
+      <td>Um aluno pode ter nenhuma ou várias mentorias registradas, mas cada mentoria está vinculada a um único aluno</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Relatório</td>
+      <td>Um aluno pode ter nenhum ou vários relatórios psicológicos, mas cada relatório pertence a um único aluno</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Psicólogo</td><td>1,1</td><td>0,1</td><td>Relatório</td>
+      <td>Cada relatório é feito por um psicólogo, mas um psicólogo pode não ter nenhum ou ter apenas um relatório associado</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,1</td><td>Empregabilidade</td>
+      <td>Um aluno pode não ter nenhum ou ter um único emprego ativo registrado por vez</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Alerta</td>
+      <td>Um aluno pode não ter nenhum ou ter vários alertas gerados, mas cada alerta pertence a um único aluno</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Gestor</td><td>1,1</td><td>0,N</td><td>Alerta</td>
+      <td>Um alerta pode ser acompanhado por um ou mais gestores, e um gestor pode ter nenhum ou vários alertas</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Coordenador</td><td>1,1</td><td>1,N</td><td>Turma</td>
+      <td>Um coordenador pode gerenciar uma ou mais turmas, mas cada turma tem exatamente um coordenador responsável</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>1,1</td><td>Turma</td>
+      <td>Um aluno pode pertencer a uma ou mais turmas, e uma turma pode ter um ou mais alunos matriculados</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Turma</td><td>1,N</td><td>1,N</td><td>Aula</td>
+      <td>Uma turma possui uma ou mais aulas, e uma aula pode pertencer a uma ou mais turmas</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>0,N</td><td>Aula (frequenta)</td>
+      <td>Um aluno pode não ter frequência registrada ou ter várias, e uma aula pode ter nenhum ou vários registros de frequência</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>0,N</td><td>Evento (participa)</td>
+      <td>Um aluno pode não ter participado de nenhum ou ter participado de vários eventos, e um evento pode ter nenhum ou vários alunos participantes</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
@@ -804,8 +883,8 @@ O modelo foi elaborado a partir da identificação das entidades, atributos e re
 Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dados se relacionam dentro do sistema, facilitando a compreensão da estrutura geral do banco de dados antes da implementação técnica. 
 
 <div align="center">
-  <sub>Figura 11 — Modelo de Entidade-Relacionamento (ER)</sub><br>
-  <img src="assets/diagramaConceitual.jpg" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
+  <sub>Figura 41 — Modelo de Entidade-Relacionamento (ER)</sub><br>
+  <img src="./assets/diagramaConceitual.jpg" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -814,8 +893,8 @@ Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dado
 Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o modelo conceitual e o físico, onde a estrutura dos dados é organizada de forma técnica e próxima da implementação. Ele detalha atributos, chaves primárias (PK), chaves estrangeiras (FK), cardinalidades e já considera princípios de normalização mas sem depender de um SGBD específico.
 
 <div align="center">
-  <sub>Figura 10 — Diagrama de entidades-relacionais (DER) lógico</sub><br>
-  <img src="assets/diagramaLogico.jpg" width="80%" alt="diagrama de entidades-relacionais"><br>
+  <sub>Figura 42 — Diagrama de Entidades-Relacionais (DER) lógico</sub><br>
+  <img src="./assets/diagramaLogico.jpg" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -826,259 +905,240 @@ No diagrama desenvolvido, o modelo gira em torno da entidade Aluno, que se relac
 Nessa seção desenvolvemos o Modelo Relacional e o Modelo Físico que representam as etapas finais do processo de modelagem do banco de dados. Ambos os modelos consolidam as decisões conceituais e lógicas estabelecidas no Modelo ER Conceitual (seção 3.6.1) e no Diagrama Entidade-Relacionamento (seção 3.6.2), traduzindo-as em uma estrutura concreta, executável e reproduzível. A implementação foi realizada integralmente em PostgreSQL, por meio de um arquivo de migração DDL que define todas as tabelas, restrições e índices do sistema.
 
 ```sql
---  Criação das tabelas
--- Migration 001 - Cria tabela Aluno
-CREATE TABLE Aluno (
-  id_certificado   INT,
-  id_relatorio     INT,
-  ra               SERIAL       PRIMARY KEY,
-  data_nasc        DATE         NOT NULL,
-  status           BOOLEAN      NOT NULL,
-  email_primario   VARCHAR(100) NOT NULL,
-  email_secundario VARCHAR(100),
-  cpf              VARCHAR(14)  NOT NULL,  
-  tel_primario     VARCHAR(20)  NOT NULL,
-  tel_secundario   VARCHAR(20),
-  genero           VARCHAR(20)  NOT NULL,
-  data_ingresso    DATE         NOT NULL,
-  nome             VARCHAR(100) NOT NULL,
-  categoria        VARCHAR(100) NOT NULL,
-  fotos            VARCHAR(50),
-  id_alerta        INT,
-  UNIQUE (cpf),                          
-  UNIQUE (email_primario)                  
-);
-
--- Migration 002 - Cria tabela Certificado
-CREATE TABLE Certificado (
-  id_certificado SERIAL       PRIMARY KEY,
-  nome           VARCHAR(100) NOT NULL,
-  data           DATE         NOT NULL
+-- Tabelas independentes (sem dependências externas)
+-- Migration 001 - Cria tabela Coordenador
+CREATE TABLE Coordenador (
+  rm    SERIAL       PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE
 );
 
 
--- Migration 003 - Cria tabela Turma
+-- Migration 002 - Cria tabela Turma
+-- Depende de: Coordenador
 CREATE TABLE Turma (
-  id_turma    SERIAL       PRIMARY KEY,
-  data_inicio DATE         NOT NULL,
-  data_fim    DATE         NOT NULL,
-  nome_turma  VARCHAR(100) NOT NULL,
-  CHECK (data_fim > data_inicio)         
+  id_turma       SERIAL       PRIMARY KEY,
+  id_coordenador INT,
+  data_inicio    DATE         NOT NULL,
+  data_fim       DATE         NOT NULL,
+  nome_turma     VARCHAR(100) NOT NULL,
+  CHECK (data_fim > data_inicio),
+  CONSTRAINT fk_turma_coordenador FOREIGN KEY (id_coordenador) REFERENCES Coordenador(rm)
 );
 
 
--- Migration 004 - Cria tabela Aula
+-- Migration 003 - Cria tabela Aula
 CREATE TABLE Aula (
-  id_aula        SERIAL       PRIMARY KEY,
-  nome_professor VARCHAR(100) NOT NULL,
-  tema           VARCHAR(100) NOT NULL,
-  data           DATE         NOT NULL
+  id_aula    SERIAL       PRIMARY KEY,
+  professor  VARCHAR(100) NOT NULL,
+  tema       VARCHAR(100) NOT NULL,
+  data       DATE         NOT NULL
 );
 
 
--- Migration 005 - Cria tabela Alerta
-CREATE TABLE Alerta (
-  id_alerta   SERIAL      PRIMARY KEY,
-  tipo        INT         NOT NULL CHECK (tipo > 0),  
-  data_inicio DATE        NOT NULL,
-  motivo      VARCHAR(150),
-  status      BOOLEAN     NOT NULL
-);
-
-
--- Migration 006 - Cria tabela Relatorio
-CREATE TABLE Relatorio (
-  id_relatorio      SERIAL       PRIMARY KEY,
-  info_simplificada VARCHAR(200) NOT NULL,
-  observacoes       VARCHAR(250) NOT NULL,
-  data              DATE         NOT NULL
-);
-
-
--- Migration 007 - Cria tabela Evento
+-- Migration 004 - Cria tabela Evento
 CREATE TABLE Evento (
   id_evento SERIAL       PRIMARY KEY,
   sede      VARCHAR(50)  NOT NULL,
   data      DATE         NOT NULL,
   categoria VARCHAR(100) NOT NULL,
-  tema      VARCHAR(100) NOT NULL,
-  descricao VARCHAR(150)
+  tema      VARCHAR(100) NOT NULL
 );
 
 
--- Migration 008 - Cria tabela Coordenador (1:1 com Turma)
-CREATE TABLE Coordenador (
-  id_turma INT          PRIMARY KEY,      
-  rm       INT          NOT NULL,
-  nome     VARCHAR(100) NOT NULL,
-  email    VARCHAR(150) NOT NULL
-);
-
-
--- Migration 009 - Cria tabela Psicologo (1:1 com Relatorio)
-CREATE TABLE Psicologo (
-  rm           SERIAL       PRIMARY KEY,
-  id_relatorio INT,
-  nome         VARCHAR(100) NOT NULL,
-  email        VARCHAR(150) NOT NULL,
-  cargo        VARCHAR(100) NOT NULL,
-  UNIQUE (email)
-);
-
-
--- Migration 010 - Cria tabela Gestor
+-- Migration 005 - Cria tabela Gestor
 CREATE TABLE Gestor (
-  rm        SERIAL       PRIMARY KEY,
-  nome      VARCHAR(100) NOT NULL,
-  email     VARCHAR(150) NOT NULL,
-  id_alerta INT
+  rm    SERIAL       PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE
 );
 
 
--- Migration 011 - Cria tabela Empregabilidade (1:N com Aluno)
+-- Migration 006 - Cria tabela Psicologo
+CREATE TABLE Psicologo (
+  rm    SERIAL       PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  cargo VARCHAR(100) NOT NULL
+);
+
+
+-- Migration 007 - Cria tabela Certificado
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
+CREATE TABLE Certificado (
+  id_certificado SERIAL       PRIMARY KEY,
+  id_aluno       INT,
+  nome           VARCHAR(100) NOT NULL,
+  data           DATE         NOT NULL
+);
+
+
+-- Migration 008 - Cria tabela Relatorio
+-- Depende de: Psicologo
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
+CREATE TABLE Relatorio (
+  id_relatorio      SERIAL       PRIMARY KEY,
+  id_aluno          INT,
+  id_psicologo      INT,
+  info_simplificada VARCHAR(200) NOT NULL,
+  observacoes       VARCHAR(250) NOT NULL,
+  data              DATE         NOT NULL,
+  CONSTRAINT fk_relatorio_psicologo FOREIGN KEY (id_psicologo) REFERENCES Psicologo(rm)
+);
+
+
+-- Migration 009 - Cria tabela Alerta
+-- Depende de: Gestor
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
+CREATE TABLE Alerta (
+  id_alerta   SERIAL       PRIMARY KEY,
+  id_aluno    INT,
+  id_gestor   INT,
+  tipo        INT          NOT NULL CHECK (tipo > 0),
+  data_inicio DATE         NOT NULL,
+  motivo      VARCHAR(150),
+  status      BOOLEAN      NOT NULL,
+  CONSTRAINT fk_alerta_gestor FOREIGN KEY (id_gestor) REFERENCES Gestor(rm)
+);
+
+
+-- Tabelas que dependem das anteriores
+
+
+
+-- Migration 010 - Cria tabela Aluno
+-- Depende de: Turma
+CREATE TABLE Aluno (
+  ra               SERIAL       PRIMARY KEY,
+  id_turma         INT,
+  nome             VARCHAR(100) NOT NULL,
+  data_nasc        DATE         NOT NULL,
+  cpf              VARCHAR(14)  NOT NULL,
+  email_primario   VARCHAR(100) NOT NULL,
+  email_secundario VARCHAR(100),
+  tel_primario     VARCHAR(20)  NOT NULL,
+  tel_secundario   VARCHAR(20),
+  genero           VARCHAR(20)  NOT NULL,
+  data_ingresso    DATE         NOT NULL,
+  status           BOOLEAN      NOT NULL,
+  categoria        VARCHAR(100) NOT NULL,
+  foto             VARCHAR(50),
+  ex_aluno         BOOLEAN      NOT NULL DEFAULT FALSE,
+  data_conclusao   DATE,
+  nivel_formacao   VARCHAR(100),
+  UNIQUE (cpf),
+  UNIQUE (email_primario),
+  CONSTRAINT fk_aluno_turma FOREIGN KEY (id_turma) REFERENCES Turma(id_turma)
+);
+
+
+-- Migration 011 - Cria tabela Empregabilidade
+-- Depende de: Aluno
 CREATE TABLE Empregabilidade (
   id_emprego     SERIAL      PRIMARY KEY,
   id_aluno       INT,
   empresa        VARCHAR(70)  NOT NULL,
   data_inicio    DATE         NOT NULL,
   faixa_salarial VARCHAR(15)  NOT NULL,
-  cargo          VARCHAR(20)  NOT NULL
+  cargo          VARCHAR(20)  NOT NULL,
+  CONSTRAINT fk_empregabilidade_aluno FOREIGN KEY (id_aluno) REFERENCES Aluno(ra)
 );
 
 
--- Migration 012 - Cria tabela associativa pertence (N:M entre Aluno e Turma)
-CREATE TABLE pertence (
-  id_aluno INT,
-  id_turma INT,
-  PRIMARY KEY (id_aluno, id_turma)
-);
+
+-- Foreign Keys pendentes (dependiam de Aluno)
 
 
--- Migration 013 - Cria tabela associativa frequenta (N:M entre Aluno e Aula)
+
+-- Certificado → Aluno
+ALTER TABLE Certificado
+ADD CONSTRAINT fk_certificado_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+-- Relatorio → Aluno
+ALTER TABLE Relatorio
+ADD CONSTRAINT fk_relatorio_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+-- Alerta → Aluno
+ALTER TABLE Alerta
+ADD CONSTRAINT fk_alerta_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+
+-- Tabelas associativas N:M
+
+
+
+-- Migration 012 - Tabela associativa: Aluno ↔ Aula
 CREATE TABLE frequenta (
   id_aluno   INT     NOT NULL,
   id_aula    INT     NOT NULL,
   data       DATE    NOT NULL,
   frequencia BOOLEAN NOT NULL,
-  PRIMARY KEY (id_aluno, id_aula)
+  PRIMARY KEY (id_aluno, id_aula),
+  CONSTRAINT fk_frequenta_aluno FOREIGN KEY (id_aluno) REFERENCES Aluno(ra),
+  CONSTRAINT fk_frequenta_aula  FOREIGN KEY (id_aula)  REFERENCES Aula(id_aula)
 );
 
 
--- Migration 014 - Cria tabela associativa contem (N:M entre Turma e Aula)
+-- Migration 013 - Tabela associativa: Turma ↔ Aula
 CREATE TABLE contem (
-  id_turma INT,
-  id_aula  INT,
-  PRIMARY KEY (id_turma, id_aula)
+  id_turma INT NOT NULL,
+  id_aula  INT NOT NULL,
+  PRIMARY KEY (id_turma, id_aula),
+  CONSTRAINT fk_contem_turma FOREIGN KEY (id_turma) REFERENCES Turma(id_turma),
+  CONSTRAINT fk_contem_aula  FOREIGN KEY (id_aula)  REFERENCES Aula(id_aula)
 );
 
 
--- Migration 015 - Cria tabela associativa participa (N:M entre Aluno e Evento)
+-- Migration 014 - Tabela associativa: Aluno ↔ Evento
 CREATE TABLE participa (
   id_aluno   INT     NOT NULL,
   id_evento  INT     NOT NULL,
   data       DATE    NOT NULL,
-  frequencia BOOLEAN NOT NULL,         
-  PRIMARY KEY (id_aluno, id_evento)
+  frequencia BOOLEAN NOT NULL,
+  PRIMARY KEY (id_aluno, id_evento),
+  CONSTRAINT fk_participa_aluno  FOREIGN KEY (id_aluno)  REFERENCES Aluno(ra),
+  CONSTRAINT fk_participa_evento FOREIGN KEY (id_evento) REFERENCES Evento(id_evento)
 );
 
--- Relações entre as tabelas
 
+-- Índices
 
-
--- Aluno → Certificado (1:1)
-ALTER TABLE Aluno
-ADD CONSTRAINT fk_aluno_certificado
-FOREIGN KEY (id_certificado) REFERENCES Certificado(id_certificado);
-
--- Aluno → Relatorio (1:1)
-ALTER TABLE Aluno
-ADD CONSTRAINT fk_aluno_relatorio
-FOREIGN KEY (id_relatorio) REFERENCES Relatorio(id_relatorio);
-
--- Aluno → Alerta (1:N)
-ALTER TABLE Aluno
-ADD CONSTRAINT fk_aluno_alerta
-FOREIGN KEY (id_alerta) REFERENCES Alerta(id_alerta);
-
--- Empregabilidade → Aluno (1:N)
-ALTER TABLE Empregabilidade
-ADD CONSTRAINT fk_empregabilidade_aluno
-FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
-
--- Psicologo → Relatorio (1:1)
-ALTER TABLE Psicologo
-ADD CONSTRAINT fk_psicologo_relatorio
-FOREIGN KEY (id_relatorio) REFERENCES Relatorio(id_relatorio);
-
--- Gestor → Alerta (1:N)
-ALTER TABLE Gestor
-ADD CONSTRAINT fk_gestor_alerta
-FOREIGN KEY (id_alerta) REFERENCES Alerta(id_alerta);
-
--- Coordenador → Turma (1:1)
-ALTER TABLE Coordenador
-ADD CONSTRAINT fk_coordenador_turma
-FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
-
--- pertence → Aluno e Turma (N:M)
-ALTER TABLE pertence
-ADD CONSTRAINT fk_pertence_aluno
-FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
-
-ALTER TABLE pertence
-ADD CONSTRAINT fk_pertence_turma
-FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
-
--- frequenta → Aluno e Aula (N:M)
-ALTER TABLE frequenta
-ADD CONSTRAINT fk_frequenta_aluno
-FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
-
-ALTER TABLE frequenta
-ADD CONSTRAINT fk_frequenta_aula
-FOREIGN KEY (id_aula) REFERENCES Aula(id_aula);
-
--- contem → Turma e Aula (N:M)
-ALTER TABLE contem
-ADD CONSTRAINT fk_contem_turma
-FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
-
-ALTER TABLE contem
-ADD CONSTRAINT fk_contem_aula
-FOREIGN KEY (id_aula) REFERENCES Aula(id_aula);
-
--- participa → Aluno e Evento (N:M)
-ALTER TABLE participa
-ADD CONSTRAINT fk_participa_aluno
-FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
-
-ALTER TABLE participa
-ADD CONSTRAINT fk_participa_evento
-FOREIGN KEY (id_evento) REFERENCES Evento(id_evento);
-
--- — Índices
 
 -- Aluno: campos usados em buscas e filtros frequentes
-CREATE INDEX idx_aluno_cpf            ON Aluno(cpf);
-CREATE INDEX idx_aluno_email          ON Aluno(email_primario);
-CREATE INDEX idx_aluno_status         ON Aluno(status);
-CREATE INDEX idx_aluno_categoria      ON Aluno(categoria);
+CREATE INDEX idx_aluno_cpf             ON Aluno(cpf);
+CREATE INDEX idx_aluno_email           ON Aluno(email_primario);
+CREATE INDEX idx_aluno_status          ON Aluno(status);
+CREATE INDEX idx_aluno_categoria       ON Aluno(categoria);
+CREATE INDEX idx_aluno_ex_aluno        ON Aluno(ex_aluno);
+CREATE INDEX idx_aluno_turma           ON Aluno(id_turma);
 
 -- Empregabilidade: busca por aluno
 CREATE INDEX idx_empregabilidade_aluno ON Empregabilidade(id_aluno);
 
 -- Frequência: busca por aluno e por aula
-CREATE INDEX idx_frequenta_aluno      ON frequenta(id_aluno);
-CREATE INDEX idx_frequenta_aula       ON frequenta(id_aula);
+CREATE INDEX idx_frequenta_aluno       ON frequenta(id_aluno);
+CREATE INDEX idx_frequenta_aula        ON frequenta(id_aula);
 
 -- Participação em eventos: busca por aluno
-CREATE INDEX idx_participa_aluno      ON participa(id_aluno);
+CREATE INDEX idx_participa_aluno       ON participa(id_aluno);
 
--- Alerta: busca por status ativo
-CREATE INDEX idx_alerta_status        ON Alerta(status);
+-- Alerta: busca por status e por aluno
+CREATE INDEX idx_alerta_status         ON Alerta(status);
+CREATE INDEX idx_alerta_aluno          ON Alerta(id_aluno);
 
 -- Turma: busca por período
-CREATE INDEX idx_turma_data_inicio    ON Turma(data_inicio);
+CREATE INDEX idx_turma_data_inicio     ON Turma(data_inicio);
+
+-- Certificado: busca por aluno
+CREATE INDEX idx_certificado_aluno     ON Certificado(id_aluno);
+
+-- Relatorio: busca por aluno e por psicologo
+CREATE INDEX idx_relatorio_aluno       ON Relatorio(id_aluno);
+CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
+
 ```
 
 
