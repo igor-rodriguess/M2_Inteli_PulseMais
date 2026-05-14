@@ -507,6 +507,16 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 
 Wireframes são representações visuais simplificadas de uma interface, e foram utilizados para que o layout e a organização dos elementos da nossa plataforma web fossem planejados durante a fase inicial de desenvolvimento. As imagens a seguir são wireframes de baixa fidelidade, ou seja, versões que focam na estrutura básica e na funcionalidade, e são importantes para que os fluxos de navegação e as informações relevantes de cada seção sejam validados junto aos pontos focais da instituição.
 
+### Login
+
+<div align="center">
+  <sub>Figura 11 - Wireframe tela de login</sub><br>
+  <img src="./assets/wireframeLogin.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Tela de login comum a todos os perfis de usuário, com um card central contendo a logo da instituição e os campos "RA" e "Senha" para autenticação. Após inserir as credenciais e confirmar no botão "Login", o usuário é direcionado para sua tela cadastrada. 
+
 
 ### Portal do Aluno 
 
