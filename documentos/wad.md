@@ -443,7 +443,24 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
-*Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação.*
+A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa o diagrama de classe do domínio, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
+
+Para acessar essa tabela presente no WAD só clicar aqui na [tabela de multiplicidades](#multiplicidades)
+
+A notação utilizada segue o padrão (mínimo, máximo), onde:
+- 1 indica que a entidade participa obrigatoriamente e de forma única na relação
+- 0..1 indica que a participação é opcional, mas limitada a um único registro
+- 0..* indica que a participação é opcional e pode envolver múltiplos registros (o mesmo que 0,N)
+- 1..* indica que a participação é obrigatória e pode envolver múltiplos registros (o mesmo que 1,N)
+- ..  os dois pontos separando os valores são apenas a forma como a notação UML escreve o intervalo,
+  sendo equivalente à vírgula usada na notação de Chen (ex: 0..* = 0,N e 1..* = 1,N)
+
+| Tipo de linha | Símbolo visual | Significado | Exemplo no projeto |
+|---|---|---|---|
+| **Associação simples** | Linha sólida sem pontas especiais | Duas entidades se relacionam, mas existem de forma independente | Aluno se relaciona com Evento, ambos existem sem depender um do outro |
+| **Associação direcional** | Linha sólida com seta aberta em uma ponta | O relacionamento tem sentido único: uma entidade "conhece" a outra, mas não o contrário | O Aluno acessa seu Relatório, mas o Relatório não precisa conhecer o Aluno para existir |
+| **Agregação** | Linha sólida com losango vazio na ponta | Uma entidade é "parte de" outra, mas pode existir de forma independente se a principal for removida | Uma Aula faz parte de uma Turma, mas se a Turma for encerrada, o registro da Aula pode ser mantido |
+| **Composição** | Linha sólida com losango preenchido na ponta | Uma entidade depende completamente da outra para existir, se o "todo" for removido, a "parte" também deixa de existir | O Prontuário (Relatório) de saúde mental depende completamente do Aluno. Se o aluno for removido, o prontuário perde sua razão de existir |
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
@@ -780,6 +797,8 @@ Na tela de comunicados, o gestor visualiza o histórico de publicações anterio
 Para além da representação visual dos diagramas, esta seção apresenta uma leitura interpretativa das relações entre as entidades do sistema. Compreender a cardinalidade de cada associação é essencial para garantir que o banco de dados reflita com fidelidade as regras de negócio da Pulse Mais, evitando inconsistências.
 
 A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa os diagramas ER e DER, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
+
+<a name="multiplicidades"></a>
 
 <table>
   <thead>
