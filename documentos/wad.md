@@ -786,7 +786,7 @@ Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dado
 
 <div align="center">
   <sub>Figura 11 — Modelo de Entidade-Relacionamento (ER)</sub><br>
-  <img src="assets/diagramaConceitual.png" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
+  <img src="assets/diagramaConceitual.jpg" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -796,7 +796,7 @@ Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o mod
 
 <div align="center">
   <sub>Figura 10 — Diagrama de entidades-relacionais (DER) lógico</sub><br>
-  <img src="assets/diagramaLogico.png" width="70%" alt="diagrama de entidades-relacionais"><br>
+  <img src="assets/diagramaLogico.jpg" width="80%" alt="diagrama de entidades-relacionais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
