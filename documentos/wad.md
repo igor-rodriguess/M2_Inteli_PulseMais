@@ -445,6 +445,15 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 *Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação.*
 
+O diagrama de classes do domínio representa a estrutura estática do sistema, modelando as entidades centrais da plataforma, seus atributos e os relacionamentos entre elas. Segundo Booch, Rumbaugh e Jacobson (2005)³, o diagrama de classes é o artefato mais utilizado na modelagem orientada a objetos, pois descreve o vocabulário do sistema e serve de base tanto para o projeto do banco de dados quanto para a implementação do código.
+No contexto da plataforma da Pulse Mais, as classes do domínio refletem as entidades identificadas nos requisitos funcionais: Aluno, Gestor, Psicólogo, Coordenador, Turma, Programa, Aula, Certificado, Alerta, Evento, Mentoria, Empregabilidade e Relatorio. Os relacionamentos entre essas classes seguem as regras de negócio definidas na seção 3.1.2. Cada associação e tipo de entidade está definida corretamente na legenda, assim como sua multiplicidade, e privacidade de atributos.
+
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes do Domínio</sub><br>
+  <img src="assets/diagramaClasse.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
 A arquitetura do sistema foi modelada utilizando diagramas de sequência para detalhar a interação entre os componentes e as responsabilidades de cada ator. 
@@ -1216,6 +1225,8 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 Lawton, Shawn. Web Content – WCAG 2. W3C, 20 Outubro 2025. Disponível em: https://www.w3.org/. Acesso em 23 abr. 2026
 
 Barros, Pedro. O que é ACID?. Medium, 4 maio 2016. Disponível em: https://medium.com/opensanca/o-que-%C3%A9-acid-59b11a81e2c6. Acesso em 28 abr 2026
+
+Booch, Grady; Rumbaugh, James; Jacobson, Ivar. UML: Guia do Usuário ed. 3, 2007. Disponível em: https://www.kufunda.net/publicdocs/UML%20Essencial%20(Martin%20Fowler).pdf. Acesso em 08 mai. 2026.
 
 DevMedia. MER e DER: Modelagem de Banco de Dados. Disponível em: https://www.devmedia.com.br/mer-e-der-modelagem-de-bancos-de-dados/14332#:~:text=O%20Modelo%20Entidade%20Relacionamento%20(tamb%C3%A9m,elas%20se%20relacionam%20entre%20si%20(. Acesso em 07 mai 2026.
 
