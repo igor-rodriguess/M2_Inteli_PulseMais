@@ -785,6 +785,7 @@ Na tela de comunicados, o gestor visualiza o histórico de publicações anterio
 *posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)*
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
+Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. A partir do escopo da PulseMais, dos requisitos funcionais e das User Stories, foram identificadas 11 entidades principais e seus respectivos atributos, além dos relacionamentos entre elas. Nesse contexto, a cardinalidade foi definida para indicar quantas ocorrências de uma entidade podem se relacionar com outra, como em relações do tipo um-para-um (1:1), um-para-muitos (1:N) ou muitos-para-muitos (N:M). Ainda no DER, também foram definidas as chaves primárias (PK), responsáveis por identificar unicamente cada registro, e as chaves estrangeiras (FK), responsáveis por estabelecer a ligação entre as entidades e estruturar seus relacionamentos. Posteriormente, no modelo físico, essas definições foram implementadas juntamente com os tipos de dados e as restrições de cada atributo, como VARCHAR, NOT NULL e outras constraints, garantindo a integridade referencial, a consistência dos dados e a aderência às regras de negócio do sistema.
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
@@ -816,259 +817,240 @@ No diagrama desenvolvido, o modelo gira em torno da entidade Aluno, que se relac
 Nessa seção desenvolvemos o Modelo Relacional e o Modelo Físico que representam as etapas finais do processo de modelagem do banco de dados. Ambos os modelos consolidam as decisões conceituais e lógicas estabelecidas no Modelo ER Conceitual (seção 3.6.1) e no Diagrama Entidade-Relacionamento (seção 3.6.2), traduzindo-as em uma estrutura concreta, executável e reproduzível. A implementação foi realizada integralmente em PostgreSQL, por meio de um arquivo de migração DDL que define todas as tabelas, restrições e índices do sistema.
 
 ```sql
---  Criação das tabelas
--- Migration 001 - Cria tabela Aluno
-CREATE TABLE Aluno (
-  id_certificado   INT,
-  id_relatorio     INT,
-  ra               SERIAL       PRIMARY KEY,
-  data_nasc        DATE         NOT NULL,
-  status           BOOLEAN      NOT NULL,
-  email_primario   VARCHAR(100) NOT NULL,
-  email_secundario VARCHAR(100),
-  cpf              VARCHAR(14)  NOT NULL,  
-  tel_primario     VARCHAR(20)  NOT NULL,
-  tel_secundario   VARCHAR(20),
-  genero           VARCHAR(20)  NOT NULL,
-  data_ingresso    DATE         NOT NULL,
-  nome             VARCHAR(100) NOT NULL,
-  categoria        VARCHAR(100) NOT NULL,
-  fotos            VARCHAR(50),
-  id_alerta        INT,
-  UNIQUE (cpf),                          
-  UNIQUE (email_primario)                  
-);
-
--- Migration 002 - Cria tabela Certificado
-CREATE TABLE Certificado (
-  id_certificado SERIAL       PRIMARY KEY,
-  nome           VARCHAR(100) NOT NULL,
-  data           DATE         NOT NULL
+-- Tabelas independentes (sem dependências externas)
+-- Migration 001 - Cria tabela Coordenador
+CREATE TABLE Coordenador (
+  rm    SERIAL       PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE
 );
 
 
--- Migration 003 - Cria tabela Turma
+-- Migration 002 - Cria tabela Turma
+-- Depende de: Coordenador
 CREATE TABLE Turma (
-  id_turma    SERIAL       PRIMARY KEY,
-  data_inicio DATE         NOT NULL,
-  data_fim    DATE         NOT NULL,
-  nome_turma  VARCHAR(100) NOT NULL,
-  CHECK (data_fim > data_inicio)         
+  id_turma       SERIAL       PRIMARY KEY,
+  id_coordenador INT,
+  data_inicio    DATE         NOT NULL,
+  data_fim       DATE         NOT NULL,
+  nome_turma     VARCHAR(100) NOT NULL,
+  CHECK (data_fim > data_inicio),
+  CONSTRAINT fk_turma_coordenador FOREIGN KEY (id_coordenador) REFERENCES Coordenador(rm)
 );
 
 
--- Migration 004 - Cria tabela Aula
+-- Migration 003 - Cria tabela Aula
 CREATE TABLE Aula (
-  id_aula        SERIAL       PRIMARY KEY,
-  nome_professor VARCHAR(100) NOT NULL,
-  tema           VARCHAR(100) NOT NULL,
-  data           DATE         NOT NULL
+  id_aula    SERIAL       PRIMARY KEY,
+  professor  VARCHAR(100) NOT NULL,
+  tema       VARCHAR(100) NOT NULL,
+  data       DATE         NOT NULL
 );
 
 
--- Migration 005 - Cria tabela Alerta
-CREATE TABLE Alerta (
-  id_alerta   SERIAL      PRIMARY KEY,
-  tipo        INT         NOT NULL CHECK (tipo > 0),  
-  data_inicio DATE        NOT NULL,
-  motivo      VARCHAR(150),
-  status      BOOLEAN     NOT NULL
-);
-
-
--- Migration 006 - Cria tabela Relatorio
-CREATE TABLE Relatorio (
-  id_relatorio      SERIAL       PRIMARY KEY,
-  info_simplificada VARCHAR(200) NOT NULL,
-  observacoes       VARCHAR(250) NOT NULL,
-  data              DATE         NOT NULL
-);
-
-
--- Migration 007 - Cria tabela Evento
+-- Migration 004 - Cria tabela Evento
 CREATE TABLE Evento (
   id_evento SERIAL       PRIMARY KEY,
   sede      VARCHAR(50)  NOT NULL,
   data      DATE         NOT NULL,
   categoria VARCHAR(100) NOT NULL,
-  tema      VARCHAR(100) NOT NULL,
-  descricao VARCHAR(150)
+  tema      VARCHAR(100) NOT NULL
 );
 
 
--- Migration 008 - Cria tabela Coordenador (1:1 com Turma)
-CREATE TABLE Coordenador (
-  id_turma INT          PRIMARY KEY,      
-  rm       INT          NOT NULL,
-  nome     VARCHAR(100) NOT NULL,
-  email    VARCHAR(150) NOT NULL
-);
-
-
--- Migration 009 - Cria tabela Psicologo (1:1 com Relatorio)
-CREATE TABLE Psicologo (
-  rm           SERIAL       PRIMARY KEY,
-  id_relatorio INT,
-  nome         VARCHAR(100) NOT NULL,
-  email        VARCHAR(150) NOT NULL,
-  cargo        VARCHAR(100) NOT NULL,
-  UNIQUE (email)
-);
-
-
--- Migration 010 - Cria tabela Gestor
+-- Migration 005 - Cria tabela Gestor
 CREATE TABLE Gestor (
-  rm        SERIAL       PRIMARY KEY,
-  nome      VARCHAR(100) NOT NULL,
-  email     VARCHAR(150) NOT NULL,
-  id_alerta INT
+  rm    SERIAL       PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE
 );
 
 
--- Migration 011 - Cria tabela Empregabilidade (1:N com Aluno)
+-- Migration 006 - Cria tabela Psicologo
+CREATE TABLE Psicologo (
+  rm    SERIAL       PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  cargo VARCHAR(100) NOT NULL
+);
+
+
+-- Migration 007 - Cria tabela Certificado
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
+CREATE TABLE Certificado (
+  id_certificado SERIAL       PRIMARY KEY,
+  id_aluno       INT,
+  nome           VARCHAR(100) NOT NULL,
+  data           DATE         NOT NULL
+);
+
+
+-- Migration 008 - Cria tabela Relatorio
+-- Depende de: Psicologo
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
+CREATE TABLE Relatorio (
+  id_relatorio      SERIAL       PRIMARY KEY,
+  id_aluno          INT,
+  id_psicologo      INT,
+  info_simplificada VARCHAR(200) NOT NULL,
+  observacoes       VARCHAR(250) NOT NULL,
+  data              DATE         NOT NULL,
+  CONSTRAINT fk_relatorio_psicologo FOREIGN KEY (id_psicologo) REFERENCES Psicologo(rm)
+);
+
+
+-- Migration 009 - Cria tabela Alerta
+-- Depende de: Gestor
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
+CREATE TABLE Alerta (
+  id_alerta   SERIAL       PRIMARY KEY,
+  id_aluno    INT,
+  id_gestor   INT,
+  tipo        INT          NOT NULL CHECK (tipo > 0),
+  data_inicio DATE         NOT NULL,
+  motivo      VARCHAR(150),
+  status      BOOLEAN      NOT NULL,
+  CONSTRAINT fk_alerta_gestor FOREIGN KEY (id_gestor) REFERENCES Gestor(rm)
+);
+
+
+-- Tabelas que dependem das anteriores
+
+
+
+-- Migration 010 - Cria tabela Aluno
+-- Depende de: Turma
+CREATE TABLE Aluno (
+  ra               SERIAL       PRIMARY KEY,
+  id_turma         INT,
+  nome             VARCHAR(100) NOT NULL,
+  data_nasc        DATE         NOT NULL,
+  cpf              VARCHAR(14)  NOT NULL,
+  email_primario   VARCHAR(100) NOT NULL,
+  email_secundario VARCHAR(100),
+  tel_primario     VARCHAR(20)  NOT NULL,
+  tel_secundario   VARCHAR(20),
+  genero           VARCHAR(20)  NOT NULL,
+  data_ingresso    DATE         NOT NULL,
+  status           BOOLEAN      NOT NULL,
+  categoria        VARCHAR(100) NOT NULL,
+  foto             VARCHAR(50),
+  ex_aluno         BOOLEAN      NOT NULL DEFAULT FALSE,
+  data_conclusao   DATE,
+  nivel_formacao   VARCHAR(100),
+  UNIQUE (cpf),
+  UNIQUE (email_primario),
+  CONSTRAINT fk_aluno_turma FOREIGN KEY (id_turma) REFERENCES Turma(id_turma)
+);
+
+
+-- Migration 011 - Cria tabela Empregabilidade
+-- Depende de: Aluno
 CREATE TABLE Empregabilidade (
   id_emprego     SERIAL      PRIMARY KEY,
   id_aluno       INT,
   empresa        VARCHAR(70)  NOT NULL,
   data_inicio    DATE         NOT NULL,
   faixa_salarial VARCHAR(15)  NOT NULL,
-  cargo          VARCHAR(20)  NOT NULL
+  cargo          VARCHAR(20)  NOT NULL,
+  CONSTRAINT fk_empregabilidade_aluno FOREIGN KEY (id_aluno) REFERENCES Aluno(ra)
 );
 
 
--- Migration 012 - Cria tabela associativa pertence (N:M entre Aluno e Turma)
-CREATE TABLE pertence (
-  id_aluno INT,
-  id_turma INT,
-  PRIMARY KEY (id_aluno, id_turma)
-);
+
+-- Foreign Keys pendentes (dependiam de Aluno)
 
 
--- Migration 013 - Cria tabela associativa frequenta (N:M entre Aluno e Aula)
+
+-- Certificado → Aluno
+ALTER TABLE Certificado
+ADD CONSTRAINT fk_certificado_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+-- Relatorio → Aluno
+ALTER TABLE Relatorio
+ADD CONSTRAINT fk_relatorio_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+-- Alerta → Aluno
+ALTER TABLE Alerta
+ADD CONSTRAINT fk_alerta_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+
+-- Tabelas associativas N:M
+
+
+
+-- Migration 012 - Tabela associativa: Aluno ↔ Aula
 CREATE TABLE frequenta (
   id_aluno   INT     NOT NULL,
   id_aula    INT     NOT NULL,
   data       DATE    NOT NULL,
   frequencia BOOLEAN NOT NULL,
-  PRIMARY KEY (id_aluno, id_aula)
+  PRIMARY KEY (id_aluno, id_aula),
+  CONSTRAINT fk_frequenta_aluno FOREIGN KEY (id_aluno) REFERENCES Aluno(ra),
+  CONSTRAINT fk_frequenta_aula  FOREIGN KEY (id_aula)  REFERENCES Aula(id_aula)
 );
 
 
--- Migration 014 - Cria tabela associativa contem (N:M entre Turma e Aula)
+-- Migration 013 - Tabela associativa: Turma ↔ Aula
 CREATE TABLE contem (
-  id_turma INT,
-  id_aula  INT,
-  PRIMARY KEY (id_turma, id_aula)
+  id_turma INT NOT NULL,
+  id_aula  INT NOT NULL,
+  PRIMARY KEY (id_turma, id_aula),
+  CONSTRAINT fk_contem_turma FOREIGN KEY (id_turma) REFERENCES Turma(id_turma),
+  CONSTRAINT fk_contem_aula  FOREIGN KEY (id_aula)  REFERENCES Aula(id_aula)
 );
 
 
--- Migration 015 - Cria tabela associativa participa (N:M entre Aluno e Evento)
+-- Migration 014 - Tabela associativa: Aluno ↔ Evento
 CREATE TABLE participa (
   id_aluno   INT     NOT NULL,
   id_evento  INT     NOT NULL,
   data       DATE    NOT NULL,
-  frequencia BOOLEAN NOT NULL,         
-  PRIMARY KEY (id_aluno, id_evento)
+  frequencia BOOLEAN NOT NULL,
+  PRIMARY KEY (id_aluno, id_evento),
+  CONSTRAINT fk_participa_aluno  FOREIGN KEY (id_aluno)  REFERENCES Aluno(ra),
+  CONSTRAINT fk_participa_evento FOREIGN KEY (id_evento) REFERENCES Evento(id_evento)
 );
 
--- Relações entre as tabelas
 
+-- Índices
 
-
--- Aluno → Certificado (1:1)
-ALTER TABLE Aluno
-ADD CONSTRAINT fk_aluno_certificado
-FOREIGN KEY (id_certificado) REFERENCES Certificado(id_certificado);
-
--- Aluno → Relatorio (1:1)
-ALTER TABLE Aluno
-ADD CONSTRAINT fk_aluno_relatorio
-FOREIGN KEY (id_relatorio) REFERENCES Relatorio(id_relatorio);
-
--- Aluno → Alerta (1:N)
-ALTER TABLE Aluno
-ADD CONSTRAINT fk_aluno_alerta
-FOREIGN KEY (id_alerta) REFERENCES Alerta(id_alerta);
-
--- Empregabilidade → Aluno (1:N)
-ALTER TABLE Empregabilidade
-ADD CONSTRAINT fk_empregabilidade_aluno
-FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
-
--- Psicologo → Relatorio (1:1)
-ALTER TABLE Psicologo
-ADD CONSTRAINT fk_psicologo_relatorio
-FOREIGN KEY (id_relatorio) REFERENCES Relatorio(id_relatorio);
-
--- Gestor → Alerta (1:N)
-ALTER TABLE Gestor
-ADD CONSTRAINT fk_gestor_alerta
-FOREIGN KEY (id_alerta) REFERENCES Alerta(id_alerta);
-
--- Coordenador → Turma (1:1)
-ALTER TABLE Coordenador
-ADD CONSTRAINT fk_coordenador_turma
-FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
-
--- pertence → Aluno e Turma (N:M)
-ALTER TABLE pertence
-ADD CONSTRAINT fk_pertence_aluno
-FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
-
-ALTER TABLE pertence
-ADD CONSTRAINT fk_pertence_turma
-FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
-
--- frequenta → Aluno e Aula (N:M)
-ALTER TABLE frequenta
-ADD CONSTRAINT fk_frequenta_aluno
-FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
-
-ALTER TABLE frequenta
-ADD CONSTRAINT fk_frequenta_aula
-FOREIGN KEY (id_aula) REFERENCES Aula(id_aula);
-
--- contem → Turma e Aula (N:M)
-ALTER TABLE contem
-ADD CONSTRAINT fk_contem_turma
-FOREIGN KEY (id_turma) REFERENCES Turma(id_turma);
-
-ALTER TABLE contem
-ADD CONSTRAINT fk_contem_aula
-FOREIGN KEY (id_aula) REFERENCES Aula(id_aula);
-
--- participa → Aluno e Evento (N:M)
-ALTER TABLE participa
-ADD CONSTRAINT fk_participa_aluno
-FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
-
-ALTER TABLE participa
-ADD CONSTRAINT fk_participa_evento
-FOREIGN KEY (id_evento) REFERENCES Evento(id_evento);
-
--- — Índices
 
 -- Aluno: campos usados em buscas e filtros frequentes
-CREATE INDEX idx_aluno_cpf            ON Aluno(cpf);
-CREATE INDEX idx_aluno_email          ON Aluno(email_primario);
-CREATE INDEX idx_aluno_status         ON Aluno(status);
-CREATE INDEX idx_aluno_categoria      ON Aluno(categoria);
+CREATE INDEX idx_aluno_cpf             ON Aluno(cpf);
+CREATE INDEX idx_aluno_email           ON Aluno(email_primario);
+CREATE INDEX idx_aluno_status          ON Aluno(status);
+CREATE INDEX idx_aluno_categoria       ON Aluno(categoria);
+CREATE INDEX idx_aluno_ex_aluno        ON Aluno(ex_aluno);
+CREATE INDEX idx_aluno_turma           ON Aluno(id_turma);
 
 -- Empregabilidade: busca por aluno
 CREATE INDEX idx_empregabilidade_aluno ON Empregabilidade(id_aluno);
 
 -- Frequência: busca por aluno e por aula
-CREATE INDEX idx_frequenta_aluno      ON frequenta(id_aluno);
-CREATE INDEX idx_frequenta_aula       ON frequenta(id_aula);
+CREATE INDEX idx_frequenta_aluno       ON frequenta(id_aluno);
+CREATE INDEX idx_frequenta_aula        ON frequenta(id_aula);
 
 -- Participação em eventos: busca por aluno
-CREATE INDEX idx_participa_aluno      ON participa(id_aluno);
+CREATE INDEX idx_participa_aluno       ON participa(id_aluno);
 
--- Alerta: busca por status ativo
-CREATE INDEX idx_alerta_status        ON Alerta(status);
+-- Alerta: busca por status e por aluno
+CREATE INDEX idx_alerta_status         ON Alerta(status);
+CREATE INDEX idx_alerta_aluno          ON Alerta(id_aluno);
 
 -- Turma: busca por período
-CREATE INDEX idx_turma_data_inicio    ON Turma(data_inicio);
+CREATE INDEX idx_turma_data_inicio     ON Turma(data_inicio);
+
+-- Certificado: busca por aluno
+CREATE INDEX idx_certificado_aluno     ON Certificado(id_aluno);
+
+-- Relatorio: busca por aluno e por psicologo
+CREATE INDEX idx_relatorio_aluno       ON Relatorio(id_aluno);
+CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
+
 ```
 
 
