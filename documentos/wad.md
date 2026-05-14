@@ -526,7 +526,8 @@ As imagens a seguir representam os wireframes e wireflows desenvolvidos no nosso
 
 ### Portal do Aluno 
 
-Fluxo completo do Portal do Aluno destinado a alunos e ex-alunos. Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
+O Portal do Aluno é a área em que alunos e ex‑alunos podem acessar e atualizar suas informações cadastrais. A seguir, é apresentado o wireflow que o usuário percorre ao acessar essa área, desde o login até a navegação entre as telas de dados, jornada e comunicados.
+Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
 
 <div align="center">
   <sub>Figura 11 - Wireflow</sub><br>
@@ -577,6 +578,7 @@ Ao clicar em "Comunicados", o aluno é direcionado para a tela em que é exibido
 
 
 ### Portal do Aluno versão mobile
+Após uma longa analise do nosso grupo, criação de personas e mapeamento dos principais usuários da nossa plataforma, notamos que por se tratarem de jovens de baixa renda, os alunos da pulse mais poderiam não ter acesso a um computador para modificar as suas informações, por isso se fez necessário o desenvolvimento de um wireframe que represente a visão dos alunos que farão acesso a plataforma de maneira mobile. Que estão sendo apresentados a seguir. 
 
 <div align="center">
   <sub>Figura 15- Wireframe Portal do Aluno Mobile</sub><br>
@@ -683,6 +685,7 @@ Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de co
 
 ### Psicóloga
 Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades de acompanhamento dos alunos, partindo da listagem de estudantes até o detalhamento das consultas. Cada tela será explicada individualmente a seguir.
+
 <div align="center">
   <sub>Figura 22 - Wireflow da Psicóloga </sub><br>
   <img src="./assets/wireflowPsicologa.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
@@ -710,6 +713,7 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, ond
 <br><br>
 
 ### Gestor
+Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades como deshboard, turmas, visão de cada aluno entre outras funcionalidades.
 
 <div align="center">
   <sub>Figura 25 - Wireflow do Gestor </sub><br>
@@ -724,7 +728,6 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, ond
   <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireflow da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
-
 
 Ao realizar o login, o gestor é direcionado para o dashboard principal, que exibe os principais indicadores de impacto da Pulse Mais. No topo, quatro cartões apresentam métricas como total de jovens, alunos empregados, alunos em formação e alertas de evasão. Ao centro, uma área de gráficos consolida esses dados visualmente. O menu lateral dá acesso às seções de Turmas e Comunicados.
 
