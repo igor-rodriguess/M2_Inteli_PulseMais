@@ -520,10 +520,9 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 *Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto.*
 
 ## 3.3. Wireframes (sprint 2)
+Nessa seção, desenvolvemos os wireframes de baixa fidelidade e wireflows da nossa aplicação web. Wireframes são representações visuais simplificadas de uma interface, que, no desenvolvimento do nosso projeto, foram utilizados para mapear e planejar o layout e a organização dos elementos presentes na nossa plataforma web ainda na fase inicial de desenvolvimento (Aela, 2023). Já os wireflows são diagramas que representam o fluxo de navegação entre as telas, mostrando por onde o usuário passa ao realizar determinadas ações, como cadastro, login, acesso a informações e submissão de dados.
 
-
-Wireframes são representações visuais simplificadas de uma interface, e foram utilizados para que o layout e a organização dos elementos da nossa plataforma web fossem planejados durante a fase inicial de desenvolvimento. As imagens a seguir são wireframes de baixa fidelidade, ou seja, versões que focam na estrutura básica e na funcionalidade, e são importantes para que os fluxos de navegação e as informações relevantes de cada seção sejam validados junto aos pontos focais da instituição.
-
+As imagens a seguir representam os wireframes e wireflows desenvolvidos no nosso projeto, exibindo as estruturas básicas e as funcionalidades previstas na aplicação. Assim, é possível mapear todas as interações, fluxos, funcionalidades e as informações relevantes de cada seção, validando‑as junto aos parceiros de desenvolvimento antes da implementação em produção.
 
 ### Portal do Aluno 
 
