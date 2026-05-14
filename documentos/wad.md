@@ -777,6 +777,72 @@ Na tela de comunicados, o gestor visualiza o histórico de publicações anterio
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 
+Para além da representação visual dos diagramas, esta seção apresenta uma leitura interpretativa das relações entre as entidades do sistema. Compreender a cardinalidade de cada associação é essencial para garantir que o banco de dados reflita com fidelidade as regras de negócio da Pulse Mais, evitando inconsistências.
+
+A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa os diagramas ER e DER, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
+
+<table>
+  <thead>
+    <tr style="background-color: #4a7c9e; color: white;">
+      <th>Entidade A</th>
+      <th>Cardinalidade A</th>
+      <th>Cardinalidade B</th>
+      <th>Entidade B</th>
+      <th>Explicação simples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Certificado</td>
+      <td>Um aluno pode ter nenhum ou vários certificados, mas cada certificado pertence a exatamente um aluno</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Mentoria</td>
+      <td>Um aluno pode ter nenhuma ou várias mentorias registradas, mas cada mentoria está vinculada a um único aluno</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Relatório</td>
+      <td>Um aluno pode ter nenhum ou vários relatórios psicológicos, mas cada relatório pertence a um único aluno</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Psicólogo</td><td>1,1</td><td>0,1</td><td>Relatório</td>
+      <td>Cada relatório é feito por um psicólogo, mas um psicólogo pode não ter nenhum ou ter apenas um relatório associado</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,1</td><td>Empregabilidade</td>
+      <td>Um aluno pode não ter nenhum ou ter um único emprego ativo registrado por vez</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Alerta</td>
+      <td>Um aluno pode não ter nenhum ou ter vários alertas gerados, mas cada alerta pertence a um único aluno</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Gestor</td><td>1,1</td><td>0,N</td><td>Alerta</td>
+      <td>Um alerta pode ser acompanhado por um ou mais gestores, e um gestor pode ter nenhum ou vários alertas</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Coordenador</td><td>1,1</td><td>1,N</td><td>Turma</td>
+      <td>Um coordenador pode gerenciar uma ou mais turmas, mas cada turma tem exatamente um coordenador responsável</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>1,1</td><td>Turma</td>
+      <td>Um aluno pode pertencer a uma ou mais turmas, e uma turma pode ter um ou mais alunos matriculados</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Turma</td><td>1,N</td><td>1,N</td><td>Aula</td>
+      <td>Uma turma possui uma ou mais aulas, e uma aula pode pertencer a uma ou mais turmas</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>0,N</td><td>Aula (frequenta)</td>
+      <td>Um aluno pode não ter frequência registrada ou ter várias, e uma aula pode ter nenhum ou vários registros de frequência</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>0,N</td><td>Evento (participa)</td>
+      <td>Um aluno pode não ter participado de nenhum ou ter participado de vários eventos, e um evento pode ter nenhum ou vários alunos participantes</td>
+    </tr>
+  </tbody>
+</table>
+
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
 Nessa seção desenvolvemos o Modelo ER Conceitual, responsável por representar de forma abstrata a estrutura do banco de dados e as regras de negócio do sistema. (DevMedia, 2026)
