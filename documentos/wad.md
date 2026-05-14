@@ -660,9 +660,7 @@ Modelo Entidade Relacionamento é um conceitual que apresenta as entidades e com
 Nessa seção desenvolvemos o Modelo Relacional e o Modelo Físico  que representam as etapas finais do processo de modelagem do banco de dados. Ambos os modelos consolidam as decisões conceituais e lógicas estabelecidas no Modelo ER Conceitual (seção 3.6.1) e no Diagrama Entidade-Relacionamento (seção 3.6.2), traduzindo-as em uma estrutura concreta, executável e reproduzível. A implementação foi realizada integralmente em PostgreSQL, por meio de um arquivo de migração DDL que define todas as tabelas, restrições e índices do sistema.
 
 ```sql
---  Criação das tabelas
-
--- Tabelas independentes 
+-- Tabelas independentes (sem dependências externas)
 -- Migration 001 - Cria tabela Coordenador
 CREATE TABLE Coordenador (
   rm    SERIAL       PRIMARY KEY,
@@ -686,10 +684,10 @@ CREATE TABLE Turma (
 
 -- Migration 003 - Cria tabela Aula
 CREATE TABLE Aula (
-  id_aula        SERIAL       PRIMARY KEY,
-  nome_professor VARCHAR(100) NOT NULL,
-  tema           VARCHAR(100) NOT NULL, 
-  data           DATE         NOT NULL
+  id_aula    SERIAL       PRIMARY KEY,
+  professor  VARCHAR(100) NOT NULL,
+  tema       VARCHAR(100) NOT NULL,
+  data       DATE         NOT NULL
 );
 
 
@@ -711,7 +709,17 @@ CREATE TABLE Gestor (
 );
 
 
--- Migration 006 - Cria tabela Certificado 
+-- Migration 006 - Cria tabela Psicologo
+CREATE TABLE Psicologo (
+  rm    SERIAL       PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  cargo VARCHAR(100) NOT NULL
+);
+
+
+-- Migration 007 - Cria tabela Certificado
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
 CREATE TABLE Certificado (
   id_certificado SERIAL       PRIMARY KEY,
   id_aluno       INT,
@@ -720,17 +728,23 @@ CREATE TABLE Certificado (
 );
 
 
--- Migration 007 - Cria tabela Relatorio
+-- Migration 008 - Cria tabela Relatorio
+-- Depende de: Psicologo
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
 CREATE TABLE Relatorio (
   id_relatorio      SERIAL       PRIMARY KEY,
   id_aluno          INT,
+  id_psicologo      INT,
   info_simplificada VARCHAR(200) NOT NULL,
   observacoes       VARCHAR(250) NOT NULL,
-  data              DATE         NOT NULL
+  data              DATE         NOT NULL,
+  CONSTRAINT fk_relatorio_psicologo FOREIGN KEY (id_psicologo) REFERENCES Psicologo(rm)
 );
 
 
--- Migration 008 - Cria tabela Alerta
+-- Migration 009 - Cria tabela Alerta
+-- Depende de: Gestor
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
 CREATE TABLE Alerta (
   id_alerta   SERIAL       PRIMARY KEY,
   id_aluno    INT,
@@ -743,10 +757,11 @@ CREATE TABLE Alerta (
 );
 
 
+-- Tabelas que dependem das anteriores
 
 
 
--- Migration 009 - Cria tabela Aluno
+-- Migration 010 - Cria tabela Aluno
 -- Depende de: Turma
 CREATE TABLE Aluno (
   ra               SERIAL       PRIMARY KEY,
@@ -772,19 +787,6 @@ CREATE TABLE Aluno (
 );
 
 
--- Migration 010 - Cria tabela Psicologo
--- Depende de: Relatorio
-CREATE TABLE Psicologo (
-  rm           SERIAL       PRIMARY KEY,
-  id_relatorio INT,
-  nome         VARCHAR(100) NOT NULL,
-  email        VARCHAR(150) NOT NULL,
-  cargo        VARCHAR(100) NOT NULL,
-  UNIQUE (email),
-  CONSTRAINT fk_psicologo_relatorio FOREIGN KEY (id_relatorio) REFERENCES Relatorio(id_relatorio)
-);
-
-
 -- Migration 011 - Cria tabela Empregabilidade
 -- Depende de: Aluno
 CREATE TABLE Empregabilidade (
@@ -797,7 +799,11 @@ CREATE TABLE Empregabilidade (
   CONSTRAINT fk_empregabilidade_aluno FOREIGN KEY (id_aluno) REFERENCES Aluno(ra)
 );
 
--- Relações 
+
+
+-- Foreign Keys pendentes (dependiam de Aluno)
+
+
 
 -- Certificado → Aluno
 ALTER TABLE Certificado
@@ -816,6 +822,8 @@ FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
 
 
 -- Tabelas associativas N:M
+
+
 
 -- Migration 012 - Tabela associativa: Aluno ↔ Aula
 CREATE TABLE frequenta (
@@ -844,46 +852,47 @@ CREATE TABLE participa (
   id_aluno   INT     NOT NULL,
   id_evento  INT     NOT NULL,
   data       DATE    NOT NULL,
-  frequencia BOOLEAN NOT NULL,  -- mantido BOOLEAN (INT no DER é erro de modelagem)
+  frequencia BOOLEAN NOT NULL,
   PRIMARY KEY (id_aluno, id_evento),
   CONSTRAINT fk_participa_aluno  FOREIGN KEY (id_aluno)  REFERENCES Aluno(ra),
   CONSTRAINT fk_participa_evento FOREIGN KEY (id_evento) REFERENCES Evento(id_evento)
 );
 
 
---  Índices
+-- Índices
+
 
 -- Aluno: campos usados em buscas e filtros frequentes
-CREATE INDEX idx_aluno_cpf            ON Aluno(cpf);
-CREATE INDEX idx_aluno_email          ON Aluno(email_primario);
-CREATE INDEX idx_aluno_status         ON Aluno(status);
-CREATE INDEX idx_aluno_categoria      ON Aluno(categoria);
-CREATE INDEX idx_aluno_ex_aluno       ON Aluno(ex_aluno);
-CREATE INDEX idx_aluno_turma          ON Aluno(id_turma);
+CREATE INDEX idx_aluno_cpf             ON Aluno(cpf);
+CREATE INDEX idx_aluno_email           ON Aluno(email_primario);
+CREATE INDEX idx_aluno_status          ON Aluno(status);
+CREATE INDEX idx_aluno_categoria       ON Aluno(categoria);
+CREATE INDEX idx_aluno_ex_aluno        ON Aluno(ex_aluno);
+CREATE INDEX idx_aluno_turma           ON Aluno(id_turma);
 
 -- Empregabilidade: busca por aluno
 CREATE INDEX idx_empregabilidade_aluno ON Empregabilidade(id_aluno);
 
 -- Frequência: busca por aluno e por aula
-CREATE INDEX idx_frequenta_aluno      ON frequenta(id_aluno);
-CREATE INDEX idx_frequenta_aula       ON frequenta(id_aula);
+CREATE INDEX idx_frequenta_aluno       ON frequenta(id_aluno);
+CREATE INDEX idx_frequenta_aula        ON frequenta(id_aula);
 
 -- Participação em eventos: busca por aluno
-CREATE INDEX idx_participa_aluno      ON participa(id_aluno);
+CREATE INDEX idx_participa_aluno       ON participa(id_aluno);
 
 -- Alerta: busca por status e por aluno
-CREATE INDEX idx_alerta_status        ON Alerta(status);
-CREATE INDEX idx_alerta_aluno         ON Alerta(id_aluno);
+CREATE INDEX idx_alerta_status         ON Alerta(status);
+CREATE INDEX idx_alerta_aluno          ON Alerta(id_aluno);
 
 -- Turma: busca por período
-CREATE INDEX idx_turma_data_inicio    ON Turma(data_inicio);
+CREATE INDEX idx_turma_data_inicio     ON Turma(data_inicio);
 
 -- Certificado: busca por aluno
-CREATE INDEX idx_certificado_aluno    ON Certificado(id_aluno);
+CREATE INDEX idx_certificado_aluno     ON Certificado(id_aluno);
 
--- Relatorio: busca por aluno
-CREATE INDEX idx_relatorio_aluno      ON Relatorio(id_aluno);
-
+-- Relatorio: busca por aluno e por psicologo
+CREATE INDEX idx_relatorio_aluno       ON Relatorio(id_aluno);
+CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
 
 ```
 
