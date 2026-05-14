@@ -443,7 +443,24 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
-*Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação.*
+A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa o diagrama de classe do domínio, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
+
+Para acessar essa tabela presente no WAD só clicar aqui na [tabela de multiplicidades](#multiplicidades)
+
+A notação utilizada segue o padrão (mínimo, máximo), onde:
+- 1 indica que a entidade participa obrigatoriamente e de forma única na relação
+- 0..1 indica que a participação é opcional, mas limitada a um único registro
+- 0..* indica que a participação é opcional e pode envolver múltiplos registros (o mesmo que 0,N)
+- 1..* indica que a participação é obrigatória e pode envolver múltiplos registros (o mesmo que 1,N)
+- ..  os dois pontos separando os valores são apenas a forma como a notação UML escreve o intervalo,
+  sendo equivalente à vírgula usada na notação de Chen (ex: 0..* = 0,N e 1..* = 1,N)
+
+| Tipo de linha | Símbolo visual | Significado | Exemplo no projeto |
+|---|---|---|---|
+| **Associação simples** | Linha sólida sem pontas especiais | Duas entidades se relacionam, mas existem de forma independente | Aluno se relaciona com Evento, ambos existem sem depender um do outro |
+| **Associação direcional** | Linha sólida com seta aberta em uma ponta | O relacionamento tem sentido único: uma entidade "conhece" a outra, mas não o contrário | O Aluno acessa seu Relatório, mas o Relatório não precisa conhecer o Aluno para existir |
+| **Agregação** | Linha sólida com losango vazio na ponta | Uma entidade é "parte de" outra, mas pode existir de forma independente se a principal for removida | Uma Aula faz parte de uma Turma, mas se a Turma for encerrada, o registro da Aula pode ser mantido |
+| **Composição** | Linha sólida com losango preenchido na ponta | Uma entidade depende completamente da outra para existir, se o "todo" for removido, a "parte" também deixa de existir | O Prontuário (Relatório) de saúde mental depende completamente do Aluno. Se o aluno for removido, o prontuário perde sua razão de existir |
 
 O diagrama de classes do domínio representa a estrutura estática do sistema, modelando as entidades centrais da plataforma, seus atributos e os relacionamentos entre elas. Segundo Booch, Rumbaugh e Jacobson (2005)³, o diagrama de classes é o artefato mais utilizado na modelagem orientada a objetos, pois descreve o vocabulário do sistema e serve de base tanto para o projeto do banco de dados quanto para a implementação do código.
 No contexto da plataforma da Pulse Mais, as classes do domínio refletem as entidades identificadas nos requisitos funcionais: Aluno, Gestor, Psicólogo, Coordenador, Turma, Programa, Aula, Certificado, Alerta, Evento, Mentoria, Empregabilidade e Relatorio. Os relacionamentos entre essas classes seguem as regras de negócio definidas na seção 3.1.2. Cada associação e tipo de entidade está definida corretamente na legenda, assim como sua multiplicidade, e privacidade de atributos.
@@ -786,6 +803,74 @@ Na tela de comunicados, o gestor visualiza o histórico de publicações anterio
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. A partir do escopo da PulseMais, dos requisitos funcionais e das User Stories, foram identificadas 11 entidades principais e seus respectivos atributos, além dos relacionamentos entre elas. Nesse contexto, a cardinalidade foi definida para indicar quantas ocorrências de uma entidade podem se relacionar com outra, como em relações do tipo um-para-um (1:1), um-para-muitos (1:N) ou muitos-para-muitos (N:M). Ainda no DER, também foram definidas as chaves primárias (PK), responsáveis por identificar unicamente cada registro, e as chaves estrangeiras (FK), responsáveis por estabelecer a ligação entre as entidades e estruturar seus relacionamentos. Posteriormente, no modelo físico, essas definições foram implementadas juntamente com os tipos de dados e as restrições de cada atributo, como VARCHAR, NOT NULL e outras constraints, garantindo a integridade referencial, a consistência dos dados e a aderência às regras de negócio do sistema.
+
+Para além da representação visual dos diagramas, esta seção apresenta uma leitura interpretativa das relações entre as entidades do sistema. Compreender a cardinalidade de cada associação é essencial para garantir que o banco de dados reflita com fidelidade as regras de negócio da Pulse Mais, evitando inconsistências.
+
+A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa os diagramas ER e DER, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
+
+<a name="multiplicidades"></a>
+
+<table>
+  <thead>
+    <tr style="background-color: #4a7c9e; color: white;">
+      <th>Entidade A</th>
+      <th>Cardinalidade A</th>
+      <th>Cardinalidade B</th>
+      <th>Entidade B</th>
+      <th>Explicação simples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Certificado</td>
+      <td>Um aluno pode ter nenhum ou vários certificados, mas cada certificado pertence a exatamente um aluno</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Mentoria</td>
+      <td>Um aluno pode ter nenhuma ou várias mentorias registradas, mas cada mentoria está vinculada a um único aluno</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Relatório</td>
+      <td>Um aluno pode ter nenhum ou vários relatórios psicológicos, mas cada relatório pertence a um único aluno</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Psicólogo</td><td>1,1</td><td>0,1</td><td>Relatório</td>
+      <td>Cada relatório é feito por um psicólogo, mas um psicólogo pode não ter nenhum ou ter apenas um relatório associado</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,1</td><td>Empregabilidade</td>
+      <td>Um aluno pode não ter nenhum ou ter um único emprego ativo registrado por vez</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Alerta</td>
+      <td>Um aluno pode não ter nenhum ou ter vários alertas gerados, mas cada alerta pertence a um único aluno</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Gestor</td><td>1,1</td><td>0,N</td><td>Alerta</td>
+      <td>Um alerta pode ser acompanhado por um ou mais gestores, e um gestor pode ter nenhum ou vários alertas</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Coordenador</td><td>1,1</td><td>1,N</td><td>Turma</td>
+      <td>Um coordenador pode gerenciar uma ou mais turmas, mas cada turma tem exatamente um coordenador responsável</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>1,1</td><td>Turma</td>
+      <td>Um aluno pode pertencer a uma ou mais turmas, e uma turma pode ter um ou mais alunos matriculados</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Turma</td><td>1,N</td><td>1,N</td><td>Aula</td>
+      <td>Uma turma possui uma ou mais aulas, e uma aula pode pertencer a uma ou mais turmas</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>0,N</td><td>Aula (frequenta)</td>
+      <td>Um aluno pode não ter frequência registrada ou ter várias, e uma aula pode ter nenhum ou vários registros de frequência</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>0,N</td><td>Evento (participa)</td>
+      <td>Um aluno pode não ter participado de nenhum ou ter participado de vários eventos, e um evento pode ter nenhum ou vários alunos participantes</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
