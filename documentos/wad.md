@@ -219,7 +219,7 @@ Durante essa seção, nossa equipe utilizou o conceito de proto-personas para id
   <sub>Figura 6 — Persona Coordenadora</sub><br>
 Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pelo acompanhamento diário dos alunos, desde o cadastro até o monitoramento da jornada e empregabilidade. Durante o seu dia a dia, lida com múltiplas turmas simultaneamente e precisa conhecer e acompanhar cada aluno de forma próxima com base em informações que hoje estão dispersas em planilhas separadas por projeto e ano, o que gera uma perda de tempo excessivo consolidando dados manualmente entre arquivos
 diferentes.
-  <img src="assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
+  <img src="./assets/personaAdiministradora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
