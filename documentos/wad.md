@@ -64,15 +64,14 @@ A Pulse Mais concorre com instituições como Instituto PROA, Reprograma e Escol
 
 **2. Poder de barganha dos fornecedores**
 
-Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM [[2]](#ref2). Segundo o Relatório BISC 2024 [[3]](#ref3), 62% dos investidores sociais preveem reduzir seus aportes, evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto.
+Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM [2](#refs2). Segundo o Relatório BISC 2024 [3](#refs3), 62% dos investidores sociais preveem reduzir seus aportes, evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto. Nesse contexto, o Dashboard de Impacto Social desenvolvido pelo grupo atua diretamente como resposta a essa pressão: ao centralizar métricas como taxa de empregabilidade, progresso dos alunos e engajamento nas mentorias, a plataforma oferece aos financiadores a transparência e a rastreabilidade que exigem para justificar seus aportes, reduzindo o risco de desligamento e fortalecendo a posição da Pulse Mais nas negociações.
 
 **3. Poder de barganha dos clientes**
 
 Os clientes são jovens entre 17 e 26 anos, de baixa renda, residentes em regiões periféricas de São Paulo. Pesquisa da Fundação Roberto Marinho e do Itaú Educação e Trabalho (2024) [[4]](#ref4) aponta que 9,8 milhões de jovens estão fora da escola, sendo 78% de famílias com renda de até um salário mínimo evidenciando a fragilidade desse público e sua dependência de iniciativas gratuitas, resultando em um baixo poder de negociação.
 
 **4. Ameaça de novos entrantes**
-
-A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários, barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos [[5]](#ref5), e vínculos territoriais com jovens periféricos não se replicam rapidamente.
+A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários, barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos [5](#refs5), e vínculos territoriais com jovens periféricos não se replicam rapidamente. Ademais, a adoção do Dashboard produzido por nossa equipe tende a ampliar essas barreiras no longo prazo: ao sistematizar métricas de empregabilidade e engajamento e automatizar relatórios para financiadores, a Pulse Mais ganha eficiência operacional e credibilidade institucional difíceis de replicar por entrantes sem histórico, tornando-se progressivamente mais resiliente à concorrência.
 
 **5. Ameaça de produtos substitutos**
 
@@ -100,11 +99,11 @@ Os dados foram fornecidos pela Pulse Mais e incluem: relatório de atividades  o
 
 **3 - Solução proposta:**
 
-A solução consiste no desenvolvimento de uma aplicação web integrada a um banco de dados, que substitui as planilhas atuais e centraliza os dados da instituição. A plataforma contará com dashboard de métricas de impacto, módulo de registro de jornada pela equipe, portal do aluno com histórico e evolução na instituição, prontuário digital exclusivo para o psicólogo e filtros avançados de segmentação.
+A solução consiste no desenvolvimento de uma aplicação web integrada a um banco de dados, que substitui as planilhas atuais e centraliza os dados da instituição. A plataforma será desenvolvida com HTML, CSS e JavaScript no front-end, Node.js no back-end e SQL como banco de dados relacional, garantindo escalabilidade e integridade das informações. Contará com dashboard de métricas de impacto, módulo de registro de jornada pela equipe, portal do aluno com histórico e evolução na instituição, prontuário digital exclusivo para o psicólogo e filtros avançados de segmentação.
 
 **4 - Forma de utilização da solução:**
 
-A plataforma será alimentada pela migração das planilhas atuais da instituição, alimentando o banco de dados centralizado. O acesso ocorre por perfis: gestores visualizam métricas de impacto; coordenadores registram desempenho, frequência e empregabilidade; psicólogos inserem registros exclusivos de saúde mental. Os alunos também acessam a plataforma para atualizar seus dados cadastrais e de perfil.
+A plataforma será alimentada pela migração das planilhas atuais da instituição para o banco de dados SQL centralizado, por meio de scripts de importação desenvolvidos em Node.js. O acesso ocorre por perfis: gestores visualizam métricas de impacto; coordenadores registram desempenho, frequência e empregabilidade; psicólogos inserem registros exclusivos de saúde mental. Os alunos também acessam a plataforma para atualizar seus dados cadastrais e de perfil.
 
 **5 - Benefícios esperados:**
 
@@ -112,8 +111,7 @@ Com o desenvolvimento dessa solução, a equipe pretende facilitar a análise de
 
 **6 - Critério de sucesso e como será avaliado:**
 
-O sucesso será medido pela entrega de uma plataforma centralizada que execute todas as funcionalidades do MVP sem erros ou perda de informações, otimizando o serviço da instituição. Os critérios incluem eficiência operacional, redução da jornada de trabalho e melhoria na análise de métricas. A avaliação ocorrerá ao longo do desenvolvimento, por meio de testes e feedbacks com os pontos focais da Pulse Mais a cada sprint.
-
+O sucesso será medido pela entrega de uma plataforma centralizada que execute todas as funcionalidades do MVP sem erros ou perda de informações. Os critérios incluem: migração de 100% dos dados críticos do Planilhão sem perda de integridade; redução de pelo menos 45% no tempo gasto pela equipe para geração do relatório mensal de impacto; e zero registros duplicados ou inconsistentes após a consolidação das planilhas no banco de dados. A avaliação ocorrerá ao longo do desenvolvimento, por meio de testes e feedbacks com os pontos focais da Pulse Mais a cada sprint.
 
 ### 2.1.4. Value Proposition Canvas (sprint 1): 
 
@@ -220,7 +218,7 @@ Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pel
 
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
-  <img src="./assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
+  <img src="./assets/personacoordenadora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
