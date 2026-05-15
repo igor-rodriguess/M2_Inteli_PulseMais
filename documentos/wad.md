@@ -60,11 +60,11 @@ As Cinco Forças de Porter são utilizadas para analisar a competitividade de um
 
 **1. Análise da rivalidade entre concorrentes existentes**
 
-A Pulse Mais concorre com instituições como Instituto PROA, Reprograma e Escola da Nuvem na capacitação tecnológica de jovens em vulnerabilidade. Seu diferencial está em oferecer uma jornada completa de formação técnica, mentoria com profissionais do mercado, apoio psicológico e doação de equipamentos(Material Pulse Mais). Segundo a Endeavor (2025) [[1]](#ref1), 80% das 154 iniciativas sociais de formação tecnológica no Brasil focam em cursos de curta duração, sem acompanhamento integral, resultando em uma concorrência moderada.
+A Pulse Mais concorre com instituições como Instituto PROA, Reprograma e Escola da Nuvem na capacitação tecnológica de jovens em vulnerabilidade. Seu diferencial está em oferecer uma jornada completa de formação técnica, mentoria com profissionais do mercado, apoio psicológico e  (Material Pulse Mais). Segundo a Endeavor (2025) [[1]](#ref1), 80% das 154 iniciativas sociais de formação tecnológica no Brasil focam em cursos de curta duração, sem acompanhamento integral, resultando em uma concorrência moderada.
 
 **2. Poder de barganha dos fornecedores**
 
-Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM [[2]](#ref2). Segundo o Relatório BISC 2024 [[3]](#ref3), 62% dos investidores sociais preveem reduzir seus aportes  evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto.
+Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM [[2]](#ref2). Segundo o Relatório BISC 2024 [[3]](#ref3), 62% dos investidores sociais preveem reduzir seus aportes, evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto.
 
 **3. Poder de barganha dos clientes**
 
@@ -72,17 +72,17 @@ Os clientes são jovens entre 17 e 26 anos, de baixa renda, residentes em regiõ
 
 **4. Ameaça de novos entrantes**
 
-A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários  barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos [[5]](#ref5), e vínculos territoriais com jovens periféricos não se replicam rapidamente.
+A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários, barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos [[5]](#ref5), e vínculos territoriais com jovens periféricos não se replicam rapidamente.
 
 **5. Ameaça de produtos substitutos**
 
-A ameaça é baixa a moderada. IBM e Google expandiram formações gratuitas em tecnologia  o IBM SkillsBuild oferece mais de 1.000 cursos [[6]](#ref6) e o Google firmou parceria com o CIEE para capacitar jovens de baixa renda [[7]](#ref7). No entanto, nenhuma dessas plataformas oferece apoio psicológico, mentoria e planejamento de carreira, limitando sua capacidade de substituir completamente a Pulse Mais.
+A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuitas em tecnologia  o IBM SkillsBuild oferece mais de 1.000 cursos [[6]](#ref6) e o Google firmou parceria com o CIEE para capacitar jovens de baixa renda [[7]](#ref7). No entanto, nenhuma dessas plataformas oferece apoio psicológico, mentoria e planejamento de carreira, limitando sua capacidade de substituir completamente a Pulse Mais.
 
 ### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
 
 <div align="center">
   <sub>Figura 2 — Análise SWOT da Pulse Mais</sub><br>
-  <img src="./assets/AnaliseSwot.png" alt="Análise SWOT da Pulse Mais" width="600"><br>
+  <img src="./assets/AnaliseSwot.png" width="600" alt="Análise SWOT da Pulse Mais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -104,7 +104,7 @@ A solução consiste no desenvolvimento de uma aplicação web integrada a um ba
 
 **4 - Forma de utilização da solução:**
 
-A plataforma será alimentada pela migração das planilhas atuais da instituição, popularizando o banco de dados centralizado. O acesso ocorre por perfis: gestores visualizam métricas de impacto; coordenadores registram desempenho, frequência e empregabilidade; psicólogos inserem registros exclusivos de saúde mental. Os alunos também acessam a plataforma para atualizar seus dados cadastrais e de perfil.
+A plataforma será alimentada pela migração das planilhas atuais da instituição, alimentando o banco de dados centralizado. O acesso ocorre por perfis: gestores visualizam métricas de impacto; coordenadores registram desempenho, frequência e empregabilidade; psicólogos inserem registros exclusivos de saúde mental. Os alunos também acessam a plataforma para atualizar seus dados cadastrais e de perfil.
 
 **5 - Benefícios esperados:**
 
@@ -119,7 +119,7 @@ O sucesso será medido pela entrega de uma plataforma centralizada que execute t
 
 <div align="center">
   <sub>Figura 3 — Canvas de Proposta de Valor da Pulse Mais</sub><br>
-  <img src="./assets/proposta-de-valor.png" alt="Canvas de Proposta de Valor da Pulse Mais" width="600"><br>
+  <img src="./assets/proposta-de-valor.png" width="600" alt="Canvas de Proposta de Valor da Pulse Mais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -160,7 +160,7 @@ A Matriz de Riscos é uma ferramenta visual utilizada para priorizar os riscos d
 
 <div align="center">
   <sub>Figura 4 — Matriz de Riscos — Ameaças</sub><br>
-  <img src="./assets/Captura_de_tela_2026-04-29_112540.png" alt="Matriz de Riscos — Ameaças" width="600"><br>
+  <img src="./assets/matrizAmeacas.png" width="600" alt="Matriz de Riscos — Ameaças"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -188,7 +188,7 @@ Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrênci
 
 <div align="center">
   <sub>Figura 5 — Matriz de Riscos — Oportunidades</sub><br>
-  <img src="./assets/Captura_de_tela_2026-04-29_112602.png" alt="Matriz de Riscos — Oportunidades" width="600"><br>
+  <img src="./assets/matrizOportunidades.png" width="600" alt="Matriz de Riscos — Oportunidades"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -213,28 +213,41 @@ Trata-se de uma oportunidade de natureza relacional. Sua probabilidade de ocorr�
 Trata-se de uma oportunidade de natureza acadêmica. Sua probabilidade de ocorrência foi estimada em 90%, pois o projeto envolve desafios reais de arquitetura de banco de dados, design de interface e integração entre front-end e back-end em um contexto de produto com usuários reais. O impacto foi classificado como moderado porque, caso essa oportunidade se concretize, os desenvolvedores(nosso grupo) sairão do projeto com experiência prática muito mais sólida do que em projetos puramente hipotéticos, o que impacta diretamente na empregabilidade e maturidade profissional. A combinação desses fatores resulta em uma classificação geral alta. Como plano de ação, a equipe deve registrar aprendizados ao final de cada sprint, documentar decisões técnicas com suas justificativas e encarar cada obstáculo do projeto como parte intencional da formação.
 
 ## 2.2. Personas (sprint 1)
+Durante essa seção, nossa equipe utilizou o conceito de proto-personas para identificar os perfis de usuários que a plataforma irá atender. Proto-personas são representações hipotéticas construídas com base no conhecimento prévio da equipe e nos dados disponíveis sobre o contexto do projeto, sem necessariamente passar por pesquisas formais com usuários reais (GOTHELF; SEIDEN, 2013). O objetivo desse mapeamento foi identificar os principais perfis, analisando suas dores, necessidades e metas, de forma a criar proximidade com os usuários, direcionar cada funcionalidade a ser desenvolvida e mapear a ideia central do projeto.
+
+### 2.2.1 Persona - Coordenadora
+Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pelo acompanhamento diário dos alunos, desde o cadastro até o monitoramento da jornada e empregabilidade. Durante o seu dia a dia, lida com múltiplas turmas simultaneamente e precisa conhecer e acompanhar cada aluno de forma próxima com base em informações que hoje estão dispersas em planilhas separadas por projeto e ano, o que gera uma perda de tempo excessivo consolidando dados manualmente entre arquivos diferentes.
 
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
-  <img src="assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
+  <img src="./assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+### 2.2.2 Persona - Psicóloga
+Mariana atua como psicóloga na Pulse Mais. É responsável pelo acompanhamento emocional e psicológico dos jovens atendidos pela instituição, realizando atendimentos individuais e monitorando casos que exigem atenção prioritária. No seu dia a dia, lida com informações sensíveis de saúde mental que precisam ser registradas com sigilo e organizadas de forma que permitam um acompanhamento contínuo e seguro de cada aluno, tarefa que hoje é feita de forma manual e desorganizada, sem um ambiente específico para esse tipo de registro.
 
 <div align="center">
   <sub>Figura 7 — Persona Psicóloga</sub><br>
-  <img src="assets/personaPsicóloga.png" width="70%" alt="Persona Psicóloga"><br>
+  <img src="./assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+### 2.2.3 Persona - Aluno
+Carlos é aluno ativo da Pulse Mais. Vem de família de baixa renda e enxerga na instituição uma oportunidade real de entrada no mercado de tecnologia. No seu dia a dia, concilia os estudos do programa com outras responsabilidades pessoais e familiares, e depende das informações e oportunidades oferecidas pela Pulse Mais para construir sua trajetória profissional. Por não ter experiência formal no mercado, sente insegurança em processos seletivos e precisa de visibilidade sobre sua própria jornada para se preparar melhor para as oportunidades que surgem.
 
 <div align="center">
   <sub>Figura 8 — Persona Aluno</sub><br>
-  <img src="assets/personaAluno.png" width="70%" alt="Persona Aluno"><br>
+  <img src="./assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+### 2.2.4 Persona - Gestor
+Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica da instituição, acompanhando os resultados dos programas e prestando contas a parceiros e investidores. No seu dia a dia, precisa ter acesso rápido a indicadores consolidados que demonstrem o impacto social gerado pela ONG, mas hoje depende de informações fragmentadas em múltiplas planilhas que dificultam a geração de relatórios estratégicos e comprometem a capacidade de apresentar resultados de forma clara e ágil.
+
 <div align="center">
   <sub>Figura 9 — Persona Gestor</sub><br>
-  <img src="assets/personaGestor.png" width="70%" alt="Persona Aluno"><br>
+  <img src="./assets/personaGestor (2).png" width="70%" alt="Persona Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -243,17 +256,17 @@ Trata-se de uma oportunidade de natureza acadêmica. Sua probabilidade de ocorr�
 Identificação | US01
 --- | ---
 Persona | Denise Soares
-User Story | “Eu, como coordenadora administrativa, quero centralizar as informações em uma única plataforma para um melhor gerenciamento da jornada dos alunos.”
-Critério de aceite 1 | CR1: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard então o sistema exibe os dados pessoais dos alunos.
+User Story | “Eu, como coordenadora pedagógica, quero centralizar as informações em uma única plataforma para um melhor gerenciamento da jornada dos alunos.”
+Critério de aceite 1 | CR1: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard, então o sistema exibe os indicadores gerais da instituição, como total de alunos ativos, total de formados e total de jovens empregados.
 Critério de aceite 2 | CR2: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard então o sistema exibe a quantidade de alunos em cada jornada.
-Critérios INVEST | <ul><li>I: O cadastro e a exibição centralizada podem ser desenvolvidos de forma autônoma, com dados mockados se necessário, de forma que não depende de nenhuma outra US para ser implementada.</li><li>N: Os dados exibidos no dashboard são abertos à discussão, além disso, os detalhes de UI também podem ser negociados.</li><li>V: Entrega valor imediato ao usuário ao eliminar planilhas fragmentadas, dessa forma, os gestores passam a ter visão completa sem retrabalho manual.</li><li>E: A feature possui complexidade baixa, portanto a equipe será capaz de dividir-la bem em tasks objetivas.</li><li>S: Foca apenas no dashboard de visualização central, sem incluir edição, filtros avançados ou perfis detalhados funcionalidades .</li><li>T: Testável pela verificação de se os dados dos alunos aparecem no dashboard e se os contadores por etapa da jornada são exibidos corretamente. 
+Critérios INVEST | <ul><li>I: O cadastro e a exibição centralizada podem ser desenvolvidos de forma autônoma, com dados mockados se necessário, de forma que não depende de nenhuma outra US para ser implementada.</li><li>N: Os dados exibidos no dashboard são abertos à discussão, além disso, os detalhes de UI também podem ser negociados.</li><li>V: Entrega valor imediato ao usuário ao eliminar planilhas fragmentadas, dessa forma, os gestores passam a ter visão completa sem retrabalho manual.</li><li>E: A feature possui complexidade baixa, portanto a equipe será capaz de dividi-la bem em tasks objetivas.</li><li>S: Foca apenas no dashboard de visualização central, sem incluir edição, filtros avançados ou perfis detalhados funcionalidades .</li><li>T: Testável pela verificação de se os dados dos alunos aparecem no dashboard e se os contadores por etapa da jornada são exibidos corretamente. 
 
 Identificação | US02
 --- | ---
 Persona | Denise Soares
-User Story | “Eu, como coordenadora administrativa, quero acessar o dashboard para atualizar os dados dos alunos.”
+User Story | “Eu, como coordenadora pedagógica, quero acessar o dashboard para atualizar os dados dos alunos.”
 Critério de aceite 1 | CR1: Dado que a coordenadora acesse a plataforma, quando ela abre o perfil do aluno então o sistema exibe informações sobre a carreira do aluno.
-Critério de aceite 2 | CR2: Dado que a coordenadora acesse o perfil do aluno, quando ela alterar os dados dos alunos então o sistema será completamente atualizado.
+Critério de aceite 2 | CR2: Dado que a coordenadora acesse o perfil do aluno, quando ela alterar os dados dos alunos então os novos dados devem ser persistidos no banco e refletidos na visualização do perfil imediatamente.
 Critérios INVEST | <ul><li>I: A funcionalidade de edição de perfil é isolada e não bloqueia outras histórias.</li><li>N: Quais campos são editáveis, a ordem de exibição, validações específicas são todos negociáveis.</li><li>V: Garante que a coordenadora possa corrigir e enriquecer dados sem recorrer a planilhas externas, eliminando o retrabalho.</li><li>E: Esforço técnico necessário para a implementação do formulário de edição com validações e página de perfil.</li><li>S: Cobre apenas visualização e edição de dados pessoais e de carreira, sem incluir histórico de alterações ou upload de documentos.</li><li>T: Pode ser validada conferindo se os dados editados são salvos corretamente, se mensagens de erro aparecem para campos obrigatórios e se a atualização é refletida na interface. 
 
 Identificação | US03
@@ -262,7 +275,7 @@ Persona |  Carlos Sales
 User Story | “Eu, como aluno, quero ter acesso ao meu histórico completo da minha jornada na Pulse Mais para acompanhar a minha trajetória.”
 Critério de aceite 1 | CR1: Dado que o aluno acessa a plataforma, quando abrir seu perfil então poderá ter acesso aos programas nos quais ele participou, com nome, período e status de conclusão.
 Critério de aceite 2 | CR2: Dado que a equipe registrou a situação de empregabilidade do aluno, quando o aluno acessa seu perfil, então o sistema exibe o status atual de empregabilidade.
-Critérios INVEST | <ul><li>I: O portal do aluno consome dados já existentes no sistema e pode ser implementado sem bloquear ou depender de histórias de gestão interna.</li><li>N: O layout da seção, a forma de apresentação do histórico (linha do tempo, lista, cards) e quais informações são destacadas podem ser discutidos com a equipe de design e UX para melhor se adaptar à esse público.</li><li>V: Devolve ao jovem a visibilidade da própria trajetória, aumentando o engajamento com a instituição e facilitando que ele use essas informações em processos seletivos.</li><li>E: A equipe deverá desenvolver a interface de visualização com os dados dos alunos, o que pode ser dividido bem entre a equipe.</li><li>S: É focada exclusivamente na visualização pelo aluno, sem incluir edição de dados de jornada.</li><li>T: Pode ser testada verificando se os programas cursados aparecem com nome, período e status corretos, e se o status de empregabilidade registrado pela equipe é exibido no perfil do aluno. 
+Critérios INVEST | <ul><li>I: O portal do aluno consome dados já existentes no sistema e pode ser implementado sem bloquear ou depender de histórias de gestão interna.</li><li>N: O layout da seção, a forma de apresentação do histórico (linha do tempo, lista, cards) e quais informações são destacadas podem ser discutidos com a equipe de design e UX para melhor se adaptar a esse público.</li><li>V: Devolve ao jovem a visibilidade da própria trajetória, aumentando o engajamento com a instituição e facilitando que ele use essas informações em processos seletivos.</li><li>E: A equipe deverá desenvolver a interface de visualização com os dados dos alunos, o que pode ser dividido bem entre a equipe.</li><li>S: É focada exclusivamente na visualização pelo aluno, sem incluir edição de dados de jornada.</li><li>T: Pode ser testada verificando se os programas cursados aparecem com nome, período e status corretos, e se o status de empregabilidade registrado pela equipe é exibido no perfil do aluno. 
 
 Identificação | US04
 --- | ---
@@ -279,13 +292,13 @@ User Story | “Eu, como psicóloga, quero registrar e acessar os dados que abor
 Critério de aceite 1 | CR1: Dado que a psicóloga acessa os dados de um aluno, quando ela abre a seção de saúde mental, então poderá visualizar o histórico completo de atendimentos e observações registradas, acessível somente aos psicólogos da Pulse Mais.
 Critério de aceite 2 | CR2: Dado que a psicóloga possa registrar as informações da saúde mental dos alunos, quando ela for editar os dados, então o sistema salvará as alterações e deixará disponível para os outros psicológicos visualizarem.
 Critério de aceite 3 | CR3: Dado que um usuário sem ser um psicólogo tenta acessar a seção de saúde mental, quando a requisição é feita, então o sistema nega o acesso.
-Critérios INVEST |<ul><li>I: Possui seu próprio modelo de dados e regras de permissão, podendo ser desenvolvida sem impactar ou depender dos demais módulos do sistema.</li><li>N: Os níveis do indicador geral, a estrutura do prontuário e os campos obrigatórios são negociáveis.</li><li>V: Protege a privacidade dos jovens, oferece à psicóloga um ambiente seguro para registros clínicos e dá à gestão visibilidade preventiva.</li><li>E: A tarefa é simples de ser coomprendida, envolvendo o desenvolvimento de controle de permissões por perfil.</li><li>S: Focada em registro, visualização e controle de acesso ao prontuário. Não inclui notificações automáticas de alerta à gestão, relatórios estatísticos de saúde mental ou integração com sistemas externos. </li><li>T: É possível verificar se a psicóloga acessa o conteúdo completo e se o acesso sem permissão é bloqueado corretamente pelo sistema.
+Critérios INVEST |<ul><li>I: Possui seu próprio modelo de dados e regras de permissão, podendo ser desenvolvida sem impactar ou depender dos demais módulos do sistema.</li><li>N: Os níveis do indicador geral, a estrutura do prontuário e os campos obrigatórios são negociáveis.</li><li>V: Protege a privacidade dos jovens, oferece à psicóloga um ambiente seguro para registros clínicos e dá à gestão visibilidade preventiva.</li><li>E: A tarefa é simples de ser compreendida, envolvendo o desenvolvimento de controle de permissões por perfil.</li><li>S: Focada em registro, visualização e controle de acesso ao prontuário. Não inclui notificações automáticas de alerta à gestão, relatórios estatísticos de saúde mental ou integração com sistemas externos. </li><li>T: É possível verificar se a psicóloga acessa o conteúdo completo e se o acesso sem permissão é bloqueado corretamente pelo sistema.
 
 
 Identificação | US06
 --- | ---
 Persona | Denise Soares
-User Story | “Eu, como coordenadora administrativa, quero um filtro que mostre apenas os alunos que correspondam ao mesmo grupo, como idade, situação de empregabilidade, gênero e entre outros, para identificar rapidamente perfis específicos para oportunidades de emprego ou no intuito de  reconhecer jovens multiplicadores na rede.”
+User Story | “Eu, como coordenadora pedagógica, quero um filtro que mostre apenas os alunos que correspondam ao mesmo grupo, como idade, situação de empregabilidade, gênero e entre outros, para identificar rapidamente perfis específicos para oportunidades de emprego ou no intuito de  reconhecer jovens multiplicadores na rede.”
 Critério de aceite 1 | CR1: Dado que a coordenadora busca por um grupo específico de alunos, quando ela aplica um ou mais filtros disponíveis, então o sistema retorna apenas os alunos que atendem aos critérios selecionados.
 Critério de aceite 2 | CR2: Dado que nenhum aluno corresponde aos filtros aplicados, quando a busca é executada, então o sistema informa que não há alunos correspondentes.
 Critérios INVEST |<ul><li>I: Opera sobre dados de alunos já existentes no sistema, sem criar ou modificar estruturas de outros módulos. Pode ser desenvolvida e testada de forma isolada, pois depende apenas do cadastro centralizado já definido.</li><li>N: Os filtros entregues na primeira versão, a ordem em que aparecem na interface e a possibilidade de exportação são negociáveis com o parceiro.</li><li>V: Elimina a necessidade de vasculhar planilhas manualmente para encontrar perfis específicos.</li><li>E: O escopo é claro e delimitado, envolvendo a aplicação de filtros combinados sobre campos já cadastrados.</li><li>S: Focada na filtragem e segmentação de perfis de alunos por critérios cadastrais e de jornada. Não inclui criação de novos campos de cadastro, envio de comunicações aos alunos filtrados ou geração de relatórios de impacto consolidados.</li><li>T: É possível verificar se a combinação de dois ou mais filtros retorna apenas alunos que atendem a todos os critérios simultaneamente e se a mensagem de ausência de resultados aparece corretamente.
@@ -293,7 +306,7 @@ Critérios INVEST |<ul><li>I: Opera sobre dados de alunos já existentes no sist
 Identificação | US07
 --- | ---
 Persona | Denise Soares
-User Story | "Eu, como coordenadora administrativa, quero registrar a conquista de emprego de um aluno informando empresa, cargo, data de início e faixa salarial, para que os índices de empregabilidade da instituição sejam atualizados automaticamente e sirvam de base para decisões estratégicas e prestação de contas aos doadores."
+User Story | "Eu, como coordenadora pedagógica, quero registrar a conquista de emprego de um aluno informando empresa, cargo, data de início e faixa salarial, para que os índices de empregabilidade da instituição sejam atualizados automaticamente e sirvam de base para decisões estratégicas e prestação de contas aos doadores."
 Critério de aceite 1 | CR1: Dado que a coordenadora acessa o perfil de um aluno, quando ela registra um novo emprego, então o sistema salva o registro e atualiza o status do aluno para Empregado.
 Critério de aceite 2 | CR2: Dado que o aluno já possui um emprego ativo registrado, quando a gestora tenta registrar um novo emprego, então o sistema solicita que o emprego anterior seja encerrado antes de adicionar um novo. 
 Critérios INVEST |<ul><li>I: Opera sobre o perfil do aluno já existente no sistema e atualiza o dashboard por meio de dados já estruturados, sem depender de outros módulos em desenvolvimento. Pode ser construída e testada de forma isolada.</li><li>N: A faixa salarial pode ser tratada como campo opcional em uma primeira entrega, e os marcos de retenção de 3, 6 e 12 meses podem compor uma User Story separada, negociada com o parceiro conforme prioridade.</li><li>V: Permite que a instituição monitore em tempo real quantos jovens estão empregados, fortalecendo a capacidade de prestação de contas para doadores e embasando decisões estratégicas de empregabilidade com dados reais.</li><li>E: O escopo é claro e delimitado.</li><li>S: Focada no registro do vínculo empregatício ativo do aluno. Não inclui o acompanhamento de retenção nos marcos de 3, 6 e 12 meses, o registro de ingresso no ensino superior nem o histórico de empregos anteriores encerrados.</li><li>T: É possível verificar se o sistema bloqueia o envio sem data de início, se impede o registro de um segundo emprego ativo sem encerrar o anterior e se o contador de jovens empregados no dashboard é atualizado imediatamente após o registro.
@@ -309,7 +322,7 @@ Critérios INVEST |<ul><li>I: Esta US pode ser construída e testada de forma is
 Identificação | US09
 --- | ---
 Persona | Denise Soares
-User Story | “Eu, como coordenadora administrativa, quero registrar e visualizar alertas de risco de evasão de um aluno com base em critérios como faltas consecutivas ou baixo engajamento, para agir preventivamente antes que o jovem abandone o programa.”
+User Story | “Eu, como coordenadora pedagógica, quero registrar e visualizar alertas de risco de evasão de um aluno com base em critérios como faltas consecutivas ou baixo engajamento, para agir preventivamente antes que o jovem abandone o programa.”
 Critério de aceite 1 | CR1: Dado que um aluno atinge mais de 5% de faltas ou deixa de entregar duas ou mais atividades consecutivas, quando o sistema processa os registros de frequência, então um alerta de risco de evasão é gerado automaticamente e exibido para a coordenadora administrativa.
 Critério de aceite 2 | CR2: Dado que uma gestora acesse a plataforma, quando for verificar a presença dos alunos para uma atividade, então o sistema destacará os alunos que não a realizaram.
 Critérios INVEST |<ul><li>I: Esta US pode ser construída e testada de forma isolada, consumindo dados de frequência e atividades já estruturados no sistema, sem depender de outros módulos em desenvolvimento.</li><li>N: Os limiares de disparo (5% de faltas e 2 atividades consecutivas não entregues) são parâmetros negociáveis. A forma de exibição dos alertas também pode ser ajustada conforme a realidade do programa sem invalidar a essência da história.</li><li>V: Permite que a coordenadora aja preventivamente antes que o jovem abandone o programa, reduzindo a evasão, indicador crítico para prestação de contas a doadores e para a sustentabilidade do programa.</li><li>E: O escopo é claro e delimitado, com critérios de disparo objetivos e uma tela de visualização bem definida.</li><li>S: Focada na geração automática de alertas por faltas ou baixo engajamento e na visualização consolidada desses alertas. Não inclui ações pós-alerta, histórico de intervenções realizadas nem integração com canais de comunicação com o aluno.</li><li>T: É possível verificar se o sistema gera o alerta ao atingir 5% de faltas, se gera o alerta após 2 atividades consecutivas não entregues e se a coordenadora visualiza a lista de alunos em risco com o motivo e a data do alerta.</li></ul>
@@ -317,9 +330,10 @@ Critérios INVEST |<ul><li>I: Esta US pode ser construída e testada de forma is
 Identificação | US10
 --- | ---
 Persona | Denise Soares
-User Story | “Eu, como coordenadora administrativa, quero importar arquivos CSV seguindo um modelo definido pela plataforma para migrar dados históricos das planilhas para o sistema de forma organizada, sem risco de sobrescrever registros já existentes.”
+User Story | “Eu, como coordenadora pedagógica, quero importar arquivos CSV seguindo um modelo definido pela plataforma para migrar dados históricos das planilhas para o sistema de forma organizada, sem risco de sobrescrever registros já existentes.”
 Critério de aceite 1 | CR1: Dado que a gestora acessa a funcionalidade de importação e faz o upload de um CSV no modelo correto, quando o sistema processa o arquivo, então os registros são importados e exibidos na listagem de alunos.
 Critério de aceite 2 | CR2: Dado que o arquivo CSV importado conflite com dados já existentes no sistema, quando o processamento identifica o conflito, então o sistema alerta a gestora indicando quais registros conflitam e os dados não são sobrescritos.
+Critério de aceite 3 | CR3: Dado que o arquivo CSV importado contenha dados de alunos já existentes no sistema, quando o sistema identificar conflitos, então nenhuma alteração deve ser aplicada automaticamente apenas as alterações revisadas e confirmadas explicitamente pela coordenadora serão salvas na plataforma.
 Critérios INVEST |<ul><li>I: Esta US pode ser construída e testada de forma isolada, utilizando a estrutura de cadastro de alunos já existente no sistema.</li><li>N: O modelo do CSV (campos obrigatórios, formato das colunas) é negociável e pode ser ajustado conforme a realidade das planilhas já utilizadas pela coordenadora. A forma de exibição dos conflitos também pode ser refinada sem alterar a essência da história.</li><li>V: Permite que a instituição migre seu histórico de dados com segurança e organização, eliminando o retrabalho manual de cadastro e reduzindo o risco de perda ou duplicidade de informações críticas dos alunos.</li><li>E: O escopo é claro e delimitado, com fluxo de importação e tratamento de conflitos bem definidos nos critérios de aceite.</li><li>S: Focada exclusivamente na importação de dados históricos via CSV seguindo modelo definido pela plataforma, com proteção contra sobrescrita de registros existentes. Não inclui exportação de dados, edição em lote pós-importação nem importação de outros formatos de arquivo.</li><li>T: É possível verificar se o sistema importa corretamente um CSV válido e exibe os registros na listagem, se bloqueia a sobrescrita ao identificar conflitos e se exibe para a gestora quais registros estão em conflito antes de qualquer alteração.</li></ul>
 
 Identificação | US11
@@ -337,51 +351,52 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-*Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste.*
 
 | ID    | Descrição | Prioridade | Status |
 |-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------------|
-| RF001 | O sistema deve identificar o perfil de estudante com base na rota de acesso definida previamente pelo gestor, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | Alto | Planejado |
-| RF002 | O sistema deve identificar o perfil de gestor com base na rota de acesso, concedendo permissão para registrar frequências, anotações qualitativas e dados de jornada dos alunos | Alto | Planejado |
-| RF003 | O sistema deve identificar o perfil de psicólogo com base na rota de acesso, concedendo permissão para registro de prontuários de saúde mental dos alunos | Alto | Planejado |
-| RF004 | O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil | Alto | Planejado |
-| RF005 |O sistema deve permitir que gestores cadastrem e gerenciem turmas, associando alunos e professores a cada turma e definindo o período de início e encerramento | Alto | Planejado |
-| RF006 | O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade registrada pela equipe | Alto | Planejado |
-| RF007 | O sistema deve permitir que gestores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade | Alto | Planejado |
-| RF008 | O sistema deve permitir que gestores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez | Alto | Planejado |
-| RF009 | O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período | Alto | Planejado |
-| RF010 | O sistema deve gerar um alerta para a equipe gestora quando um aluno atingir mais de 5% de faltas em uma turma ou deixar de entregar duas ou mais atividades consecutivas, sinalizando risco de evasão | Média | Planejado |
-| RF011 | O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal | Média | Planejado |
-| RF012 | O sistema deve permitir que o psicólogo registre observações individuais sobre o aluno no prontuário de saúde mental, com data e identificação do profissional. | Média | Planejado |
-| RF013 | O sistema deve tornar o prontuário de saúde mental acessível apenas ao psicólogo, exibindo para os gestores somente a informação de dados gerais de condição de estabilidade emocional, sem acesso ao conteúdo das observações | Média | Planejado |
-| RF014 | O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero | Média | Planejado |
-| RF015 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
-| RF016 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
-
-
+| RF001 | O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | Alto | Planejado |
+| RF002 | O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | Alto | Planejado |
+| RF003 | O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos | Alto | Planejado |
+| RF004 | O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos | Alto | Planejado |
+| RF005 | O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil | Alto | Planejado |
+| RF006 | O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e professores a cada turma e definindo o período de início e encerramento | Alto | Planejado |
+| RF007 | O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade registrada pela equipe | Alto | Planejado |
+| RF008 | O sistema deve permitir que coordenadores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade | Alto | Planejado |
+| RF009 | O sistema deve permitir que coordenadores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez | Alto | Planejado |
+| RF010 | O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período | Alto | Planejado |
+| RF011 | O sistema deve gerar um alerta para a equipe gestora quando um aluno atingir 1 falta no módulo em uma turma ou deixar de entregar duas ou mais atividades consecutivas, sinalizando risco de evasão | Média | Planejado |
+| RF012 | O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal | Média | Planejado |
+| RF013 | O sistema deve permitir que o psicólogo registre observações individuais sobre o aluno no prontuário de saúde mental, com data e identificação do profissional. | Média | Planejado |
+| RF014 | O sistema deve tornar o prontuário de saúde mental acessível apenas ao psicólogo, exibindo para os gestores somente a informação de dados gerais de condição de estabilidade emocional, sem acesso ao conteúdo das observações | Média | Planejado |
+| RF015 | O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero | Média | Planejado |
+| RF016 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
+| RF017 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
-*Numere e redija as RN de forma implementável e testável. Toda RN deve ter pelo menos um teste automatizado associado a partir da sprint 3.*
-
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
-| RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada, e não por escolha de cargo. Caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação e exibir uma mensagem de "Acesso Negado". | RF001, RF002, RF003 |
-| RN002 | O sistema deve identificar o perfil de gestor com base na rota de acesso, concedendo permissão para registrar frequências, anotações qualitativas e dados de jornada dos alunos, além de cadastrar novos alunos na plataforma | Alto | Planejado em seu portal. | RF006 |
-| RN003 | Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos. | RF012, RF013 |
-| RN004 | Não é possível registrar uma presença em data futura. | RF007 |
-| RN005 | Um aluno só pode ter um emprego registrado com status ativo por vez no sistema. | RF008 |
-| RN006 | O indicador de total de jovens empregados contabiliza apenas os vínculos com status ativo e que possuam data de início registrada, excluindo o histórico de empregos anteriores (inativos). | RF009 |
-| RN007 | O aluno só pode atualizar seus dados cadastrais básicos (endereço, telefone e e-mail). Dados de jornada, frequência ou empregabilidade são bloqueados para edição pelo aluno, sendo geridos exclusivamente pela equipe. | RF001 |
-| RN008 | O aluno deve manter a frequência igual ou superior ao limite de 90% das aulas e entregar as atividades propostas. | RF010 |
-| RN009 | O prontuário de evolução do aluno é imutável após o registro. Novas informações ou atualizações clínicas devem ser feitas por meio de novas entradas, nunca editando ou apagando registros anteriores. | RF012 |
-| RN010 | Quando o aluno atingir o critério de alerta de evasão, o sistema enviará uma notificação à equipe gestora para que ela entre em contato. | RF010 |
-| RN011 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico, mas deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão. | RF009 |
-| RN012 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida. | RF008 |
+| RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada (Gestor, coordenador, psicólogo e aluno), e não por escolha de cargo | RF001, RF002, RF003 |
+| RN002 | Gestores podem visualizar apenas o indicador geral de estabilidade emocional do aluno (ex.: estável / atenção / crítico), sem acesso ao conteúdo das observações clínicas registradas pelo psicólogo | RF013 |
+| RN003 | Caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação e exibir uma mensagem de "Acesso Negado". | RF001, RF002, RF003 |
+| RN004 | O gestor tem a permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | RF002 |
+| RN005 | Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos. | RF012, RF013 |
+| RN006 | Não é possível registrar uma presença em data futura. | RF007 |
+| RN007 | Um aluno só pode ter um emprego registrado com status ativo por vez no sistema. | RF008 |
+| RN008 | Considera-se um vínculo ativo apenas aquele que possui data de início preenchida e status de "Empregado", caso contrário esta empregabilidade é rejeitada | RF009 |
+| RN009 | O dashboard deve realizar a contagem de jovens empregados ignorando registros marcados como históricos (inativos) | RF009 |
+| RN010 | O aluno só pode atualizar seus dados cadastrais básicos (endereço, telefone e e-mail). | RF001 |
+| RN011 | Dados de jornada, frequência ou empregabilidade são bloqueados para edição pelo aluno, sendo geridos exclusivamente pela equipe. | RF001 |
+| RN012 | O aluno pode faltar em apenas uma aula do módulo, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor | RF010 |
+| RN013 | O aluno deve entregar as atividades propostas, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor | RF010 |
+| RN014 | O prontuário de evolução do aluno é imutável após o registro. | RF012 |
+| RN015 | Novas informações ou atualizações clínicas devem ser feitas por meio de novas entradas, nunca editando ou apagando registros anteriores. | RF012 |
+| RN016 | Quando o aluno atingir o critério de alerta de evasão, o sistema enviará uma notificação à equipe gestora para que ela entre em contato. | RF010 |
+| RN017 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico | RF009 | 
+| RN018 | Alunos que evadem deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão. | RF009 |
+| RN019 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida. | RF008 |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
-
-*Preencha os 8 eixos. Cada eixo deve ter ao menos um RNF verificável (com métrica, limite ou critério concreto) ou justificativa explícita de ausência. Evolua do conceitual (sprint 1) ao técnico mensurável (sprint 5).*
 
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
 |--------------------------|-----------|--------------------|---------------|
@@ -397,12 +412,25 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-*Matriz de cobertura mostrando quais RN e endpoints implementam cada RF.*
-
-| RF    | RN associadas | Endpoint    | Método |
-|-------|---------------|-------------|--------|
-| RF001 | RN01, RN02    | `/usuarios` | POST   |
-
+| RF | RN associadas | Endpoint | Método |
+|---|---|---|---|
+| RF001 | RN001, RN002, RN007 | `/aluno` | GET |
+| RF002 | RN001 | `/gestao/alunos` | GET, POST |
+| RF003 | RN001, RN003 | `/psicologo` | GET |
+| RF004 | RN007 | `/aluno` | PATCH |
+| RF005 | — | `/gestao/turmas` | GET, POST |
+| RF005 | — | `/gestao/turmas/:id` | GET, PUT |
+| RF006 | RN002 | `/aluno` | GET |
+| RF007 | RN004 | `/gestao/alunos/:id/frequencia` | POST |
+| RF008 | RN005, RN006, RN012 | `/gestao/alunos/:id/emprego` | POST, PATCH |
+| RF009 | RN006, RN011 | `/dashboard` | GET |
+| RF010 | RN008, RN010 | `/gestao/alertas` | GET |
+| RF011 | RN008 | `/aluno` | GET |
+| RF012 | RN003, RN009 | `/psicologo/alunos/:id/prontuario` | POST |
+| RF013 | RN003 | `/psicologo/alunos/:id/prontuario` | GET |
+| RF014 | — | `/gestao/alunos` | GET |
+| RF015 | — | `/gestao/comunicados` | POST |
+| RF016 | — | `/gestao/importacao` | POST |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -414,17 +442,79 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 <div align="center">
   <sub>Figura 10 — Diagrama de Caso de Uso</sub><br>
-  <img src="assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <img src="./assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
-*Diagrama UML de classes com entidades, atributos, relacionamentos e responsabilidades. Diferencie **associação**, **agregação** (losango vazio), **composição** (losango cheio) e **herança** (triângulo vazio). Multiplicidade explícita em toda associação.*
+A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa o diagrama de classe do domínio, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
+
+Para acessar essa tabela presente no WAD só clicar aqui na [tabela de multiplicidades](#multiplicidades)
+
+A notação utilizada segue o padrão (mínimo, máximo), onde:
+- 1 indica que a entidade participa obrigatoriamente e de forma única na relação
+- 0..1 indica que a participação é opcional, mas limitada a um único registro
+- 0..* indica que a participação é opcional e pode envolver múltiplos registros (o mesmo que 0,N)
+- 1..* indica que a participação é obrigatória e pode envolver múltiplos registros (o mesmo que 1,N)
+- ..  os dois pontos separando os valores são apenas a forma como a notação UML escreve o intervalo,
+  sendo equivalente à vírgula usada na notação de Chen (ex: 0..* = 0,N e 1..* = 1,N)
+
+O diagrama de classes do domínio representa a estrutura estática do sistema, modelando as entidades centrais da plataforma, seus atributos e os relacionamentos entre elas. Segundo Booch, Rumbaugh e Jacobson (2005)³, o diagrama de classes é o artefato mais utilizado na modelagem orientada a objetos, pois descreve o vocabulário do sistema e serve de base tanto para o projeto do banco de dados quanto para a implementação do código.
+No contexto da plataforma da Pulse Mais, as classes do domínio refletem as entidades identificadas nos requisitos funcionais: Aluno, Gestor, Psicólogo, Coordenador, Turma, Programa, Aula, Certificado, Alerta, Evento, Mentoria, Empregabilidade e Relatorio. Os relacionamentos entre essas classes seguem as regras de negócio definidas na seção 3.1.2. Cada associação e tipo de entidade está definida corretamente na legenda, assim como sua multiplicidade, e privacidade de atributos.
+
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes do Domínio</sub><br>
+  <img src="./assets/diagramaClasse.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+| Tipo de linha | Símbolo visual | Significado | Exemplo no projeto |
+|---|---|---|---|
+| **Associação simples** | Linha sólida sem pontas especiais | Duas entidades se relacionam, mas existem de forma independente | Aluno se relaciona com Evento, ambos existem sem depender um do outro |
+| **Associação direcional** | Linha sólida com seta aberta em uma ponta | O relacionamento tem sentido único: uma entidade "conhece" a outra, mas não o contrário | O Aluno acessa seu Relatório, mas o Relatório não precisa conhecer o Aluno para existir |
+| **Agregação** | Linha sólida com losango vazio na ponta | Uma entidade é "parte de" outra, mas pode existir de forma independente se a principal for removida | Uma Aula faz parte de uma Turma, mas se a Turma for encerrada, o registro da Aula pode ser mantido |
+| **Composição** | Linha sólida com losango preenchido na ponta | Uma entidade depende completamente da outra para existir, se o "todo" for removido, a "parte" também deixa de existir | O Prontuário (Relatório) de saúde mental depende completamente do Aluno. Se o aluno for removido, o prontuário perde sua razão de existir |
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
-*Ao menos um fluxo prioritário, mostrando a interação entre as camadas Controller → Service → Repository → Banco. Linhas de vida verticais, ativação correta, mensagens síncronas e assíncronas diferenciadas, retornos tracejados.*
+A arquitetura do sistema foi modelada utilizando diagramas de sequência para detalhar a interação entre os componentes e as responsabilidades de cada ator. 
+
+### 3.2.4.1 - Diagrama de Sequência - Coordenadora
+No fluxo da Coordenadora, o foco principal é a visualização de dados da "Jornada do Aluno". Após a validação de permissões de acesso, o sistema realiza uma série de consultas coordenadas às tabelas de dados pessoais, turmas, frequência e empregabilidade, consolidando essas informações em um objeto único de resposta. Este processo exemplifica uma operação complexa de leitura que garante à coordenação uma visão holística do desempenho estudantil.
+
+<div align="center">
+  <sub>Figura 12 — Diagrama de Sequência — Coordenadora</sub><br>
+  <img src="./assets/diagramaSequenciaCoordenadora.png" width="70%" alt="Diagrama de Sequência — Coordenadora"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+### 3.2.4.2 - Diagrama de Sequência - Psicóloga
+Para a Psicóloga, o sistema prioriza a integridade e o registro de novas informações através do caso de uso de relatórios de atendimento. Ao contrário das consultas, este fluxo é fundamentado em uma operação de escrita (POST), onde a camada de controle valida a presença de campos obrigatórios antes que o serviço processe o registro. Uma vez validada a estrutura dos dados, o repositório executa a inserção no banco de dados, retornando uma confirmação de sucesso que assegura a persistência do atendimento realizado.
+
+<div align="center">
+  <sub>Figura 13 — Diagrama de Sequência — Psicóloga</sub><br>
+  <img src="./assets/diagramaSequenciaPsicologa.png" width="70%" alt="Diagrama de Sequência — Psicóloga"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+### 3.2.4.3 - Diagrama de Sequência - Aluno
+O fluxo destinado ao Aluno foca na autonomia para a manutenção de seus próprios dados cadastrais. Através de um método de atualização (PUT), o sistema implementa uma lógica de verificação de existência: antes de realizar qualquer alteração, o serviço consulta o banco de dados para garantir que o registro do aluno é válido. Caso o aluno seja identificado, os novos dados são aplicados através de uma operação de atualização, permitindo que informações como e-mail e telefone sejam mantidas de forma fidedigna pelo próprio usuário.
+
+<div align="center">
+  <sub>Figura 14 — Diagrama de Sequência — Aluno</sub><br>
+  <img src="./assets/diagramaSequenciaAluno.png" width="70%" alt="Diagrama de Sequência — Aluno"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+### 3.2.4.3 - Diagrama de Sequência - Gestor
+Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gerar relatórios de empregabilidade. Este fluxo diferencia-se dos demais por lidar com conjuntos de dados em larga escala, utilizando operações de junção (JOIN) entre tabelas para extrair uma lista completa de alunos e seus respectivos status profissionais. O sistema foi projetado para ser resiliente a ausência de dados, utilizando o lançamento de exceções controladas para interromper o processo caso a busca não retorne registros, garantindo que o gestor receba apenas informações válidas e processadas.
+
+<div align="center">
+  <sub>Figura 15 — Diagrama de Sequência — Gestor</sub><br>
+  <img src="./assets/diagramaSequenciaGestor.png" width="70%" alt="Diagrama de Sequência — Gestor"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
@@ -439,8 +529,259 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 *Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto.*
 
 ## 3.3. Wireframes (sprint 2)
+Nessa seção, desenvolvemos os wireframes de baixa fidelidade e wireflows da nossa aplicação web. Wireframes são representações visuais simplificadas de uma interface, que, no desenvolvimento do nosso projeto, foram utilizados para mapear e planejar o layout e a organização dos elementos presentes na nossa plataforma web ainda na fase inicial de desenvolvimento (Aela, 2023). Já os wireflows são diagramas que representam o fluxo de navegação entre as telas, mostrando por onde o usuário passa ao realizar determinadas ações, como cadastro, login, acesso a informações e submissão de dados.
 
-*Posicione aqui as imagens do wireframe construído para sua solução e, opcionalmente, o link para acesso (mantenha o link sempre público para visualização)*
+As imagens a seguir representam os wireframes e wireflows desenvolvidos no nosso projeto, exibindo as estruturas básicas e as funcionalidades previstas na aplicação. Assim, é possível mapear todas as interações, fluxos, funcionalidades e as informações relevantes de cada seção, validando‑as junto aos parceiros de desenvolvimento antes da implementação em produção.
+
+### 3.3.1 - Aluno - Desktop
+
+#### Portal do Aluno 
+
+O Portal do Aluno é a área em que alunos e ex‑alunos podem acessar e atualizar suas informações cadastrais. A seguir, é apresentado o wireflow que o usuário percorre ao acessar essa área, desde o login até a navegação entre as telas de dados, jornada e comunicados.
+Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
+
+<div align="center">
+  <sub>Figura 16 — Wireflow do Portal do Aluno</sub><br>
+  <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do Portal do Aluno" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+#### Tela inicial e Dados do aluno
+
+<div align="center">
+  <sub>Figura 17 — Wireframe Portal do aluno — Dados</sub><br>
+  <img src="./assets/PortalDoAluno-Dados.png" alt="Wireframe Portal do aluno — Dados" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Após realizar o login, o aluno é direcionado à tela "Meus Dados", em que ficam disponíveis suas informações cadastrais, como e-mails e telefones primário e secundário, além de dados pessoais. Em todas as telas do Portal do Aluno está presente o menu de navegação lateral esquerdo, com as opções Meus Dados, Jornada e Comunicados. No canto superior direito, o botão "Editar Perfil" permite ao aluno atualizar seus dados de contato.
+
+#### Editar perfil
+
+<div align="center">
+  <sub>Figura 18 — Wireframe Portal do aluno — Edição de dados</sub><br>
+  <img src="./assets/PortalDoAluno-Editar.png" alt="Wireframe Portal do aluno — Edição de dados" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao clicar em "Editar Perfil", o aluno é direcionado à tela de edição, na qual pode atualizar seus e-mails e telefones primário e secundário. O sistema realiza a validação dos formatos inseridos, exibindo mensagem de erro quando o conteúdo é inválido. Os botões "Salvar" e "Cancelar" finalizam a interação, e o botão "Voltar" permite retornar à tela anterior sem alterações.
+
+#### Jornada do aluno
+
+<div align="center">
+  <sub>Figura 19 — Wireframe Portal do aluno — Jornada</sub><br>
+  <img src="./assets/PortalDoAluno-Jornada.png" alt="Wireframe Portal do aluno — Jornada" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao clicar em "Jornada" no menu lateral, o aluno é direcionado para a tela em que é exibido seu histórico acadêmico em formato de linha do tempo vertical. Os programas e eventos são apresentados em cards organizados cronologicamente, com status identificado por etiquetas como "Em andamento" ou "Concluído", permitindo que o estudante acompanhe sua trajetória de forma clara.
+
+#### Comunicados do aluno
+
+<div align="center">
+  <sub>Figura 20 — Wireframe Portal do aluno — Comunicados</sub><br>
+  <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireframe Portal do aluno — Comunicados" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao clicar em "Comunicados", o aluno é direcionado para a tela em que é exibido o histórico de comunicados publicados pela equipe da Pulse Mais em formato de cards, contendo imagem, descrição e botão de ação. No topo, uma ferramenta de busca facilita a localização de comunicados específicos pelo título ou conteúdo.
+
+### 3.3.2 - Aluno - Mobile
+
+#### Portal do Aluno
+Após uma longa analise do nosso grupo, criação de personas e mapeamento dos principais usuários da nossa plataforma, notamos que por se tratarem de jovens de baixa renda, os alunos da pulse mais poderiam não ter acesso a um computador para modificar as suas informações, por isso se fez necessário o desenvolvimento de um wireframe que represente a visão dos alunos que farão acesso a plataforma de maneira mobile. Que estão sendo apresentados a seguir. 
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
+  <img src="./assets/meusDadosMobile.png" alt="Wireframe Portal do Aluno Mobile — Meus Dados" width="30%" height="30%"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Versão mobile da tela "Meus Dados", com o menu de navegação reorganizado horizontalmente no topo (Meus Dados, Jornada e Comunicados) e o cabeçalho contendo logo, ícones de notificação e identificação do aluno. As informações de contato e dados pessoais são exibidas em coluna única para melhor leitura em telas menores, mantendo o botão "Editar Perfil" acessível.
+
+#### Editar perfil
+
+<div align="center">
+  <sub>Figura 22 — Wireframe Portal do aluno mobile — Edição de perfil</sub><br>
+  <img src="./assets/EditarMobile.png" alt="Wireframe Portal do aluno mobile — Edição de perfil" width="30%" height="30%"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Versão mobile da tela de edição, em que o aluno atualiza seus e-mails e telefones primário e secundário em campos empilhados verticalmente. Os botões "Cancelar" e "Salvar" ficam ao final do formulário, e o botão "Voltar" permite retornar sem aplicar alterações.
+
+#### Jornada do aluno
+
+<div align="center">
+  <sub>Figura 23 — Wireframe Portal do aluno mobile — Jornada</sub><br>
+  <img src="./assets/jornadaMobile.png" alt="Wireframe Portal do aluno mobile — Jornada" width="30%" height="30%"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os cards de programas e eventos organizados cronologicamente. Cada card exibe o status ("Em andamento" ou "Concluído") e um link "Ver mais" para acessar detalhes, adaptado ao formato reduzido da tela.
+
+#### Comunicados do aluno
+
+<div align="center">
+  <sub>Figura 24 — Wireframe Portal do aluno mobile — Comunicados</sub><br>
+  <img src="./assets/comunicadosMobile.png" alt="Wireframe Portal do aluno mobile — Comunicados" width="30%" height="30%"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Versão mobile da tela "Comunicados", com os cards reorganizados em grade de duas colunas para aproveitar o espaço da tela. Cada card mantém imagem, descrição e botão de ação, preservando a estrutura visual da versão desktop.
+
+### 3.3.2 - Coordenadora Pedagógica
+
+Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá acesso a um dashboard, lista de alunos, incluindo a sua edição e uma tela de comunicados.
+
+<div align="center">
+  <sub>Figura 25 — Wireflow da Coordenadora</sub><br>
+  <img src="./assets/wireflowCoordenadora.jpeg" alt="Wireflow da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+#### Tela inicial e dashboard da Coordenadora
+
+<div align="center">
+  <sub>Figura 26 — Wireframe do Dashboard da Coordenadora</sub><br>
+  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Caso o usuário seja a coordenadora pedagógica, após realizar o login, ele será direcionado ao dashboard, no qual estarão disponíveis dados gerais dos estudantes, apresentados em tabelas, gráficos, entre outros formatos. Além disso, haverá a opção de importar ou exportar dados por meio de arquivos CSV. Em todas as páginas, estará disponível um menu de navegação no lado esquerdo, com as opções Dashboard, Turmas e Comunicados. Também haverá uma ferramenta de busca e filtros para facilitar a pesquisa.
+
+#### Turmas da coordenadora
+
+<div align="center">
+  <sub>Figura 27 — Wireframe das Turmas da Coordenadora</sub><br>
+  <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe das Turmas da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao clicar em “Turmas”, o coordenador será direcionado para uma área que apresentará diversas opções, incluindo as turmas, as quais a coordenadora é responsável e uma opção geral, responsável por exibir todos os alunos. Para facilitar a busca por uma turma específica, o filtro e o mecanismo de busca será disponível.
+
+#### Alunos da Coordenadora
+
+<div align="center">
+  <sub>Figura 28 — Wireframe Alunos da Coordenadora</sub><br>
+  <img src="./assets/wireframeAlunosCoordenadora.png" alt="Wireframe Alunos da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao selecionar uma turma específica, o sistema exibirá os estudantes correspondentes, organizados em blocos contendo uma foto, nome e algumas informações breves, que facilitem a sua indentificação. O filtro pode ser utilizado para separar estudantes que atendam a uma característica em comum, e o mecanismo de busca ajudará a coordenadora a procurar o aluno pelo nome.
+
+#### Perfil do aluno para a Coordenadora
+
+<div align="center">
+  <sub>Figura 29 — Wireframe Perfil de aluno da Coordenadora</sub><br>
+  <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireframe Perfil de aluno da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo possível modificar algumas informações, como atualizar a jornada, registrar um emprego e registrar um risco de evasão.
+
+#### Comunicados da Coordenadora
+
+<div align="center">
+  <sub>Figura 30 — Wireframe Comunicados da Coordenadora</sub><br>
+  <img src="./assets/wireframeComunicadosCoordenadora.png" alt="Wireframe Comunicados da Coordenadora" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de comunicados, cada um com uma imagem e descrição. Além disso, haverá uma caixa de texto, em que a coordenadora poderá criar comunicados gerais, os quais os alunos poderão acessar.
+
+### 3.3.3 - Psicóloga
+Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades de acompanhamento dos alunos, partindo da listagem de estudantes até o detalhamento das consultas. Cada tela será explicada individualmente a seguir.
+
+<div align="center">
+  <sub>Figura 31 — Wireflow da Psicóloga</sub><br>
+  <img src="./assets/wireflowPsicologa.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+#### Lista de alunos da Psicóloga
+
+<div align="center">
+  <sub>Figura 32 — Wireframe lista de alunos da Psicóloga</sub><br>
+  <img src="./assets/wireframeListaAlunosPsicologa.png" alt="Wireframe lista de alunos da Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alunos é iniciado pela tela de Relatório de Alunos. Nessa interface, é apresentada uma listagem com os estudantes cadastrados, incluindo informações como nome e status. A tela também disponibiliza funcionalidades de organização e busca, como ordenação alfabética, filtro por registros recentes e uma barra de pesquisa, permitindo localizar os alunos de forma rápida e eficiente.
+
+#### Prontuário de alunos da Psicóloga
+
+<div align="center">
+  <sub>Figura 33 — Wireframe Prontuários de alunos Psicóloga</sub><br>
+  <img src="./assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuários de alunos Psicóloga" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, onde são exibidas informações pessoais. Essa tela centraliza os dados do acompanhamento psicológico, facilitando o acesso ao histórico de consultas do estudante. Dentro do prontuário, destaca-se a seção de Relatório da Consulta, que apresenta informações detalhadas do atendimento realizado, incluindo data e hora, profissional responsável, motivo da consulta e a análise ou diagnóstico elaborado. Também há a seção de Descrição da Consulta, que permite registrar, de forma estruturada e resumida, o que foi observado durante o atendimento. Essas informações também poderão ficar disponíveis para outros funcionários autorizados. Além disso, há a seção de Principais Tópicos, que resume os pontos mais relevantes discutidos na consulta. Essa visão simplificada auxilia na rápida compreensão do caso.
+
+### 3.3.4 - Gestor
+Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades como deshboard, turmas, visão de cada aluno entre outras funcionalidades.
+
+<div align="center">
+  <sub>Figura 34 — Wireflow do Gestor</sub><br>
+  <img src="./assets/wireflowGestor.jpeg" alt="Wireflow do Gestor" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+#### Tela inicial e dashboard do Gestor
+
+<div align="center">
+  <sub>Figura 35 — Wireframe do Dashboard do Gestor</sub><br>
+  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard do Gestor" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao realizar o login, o gestor é direcionado para o dashboard principal, que exibe os principais indicadores de impacto da Pulse Mais. No topo, quatro cartões apresentam métricas como total de jovens, alunos empregados, alunos em formação e alertas de evasão. Ao centro, uma área de gráficos consolida esses dados visualmente. O menu lateral dá acesso às seções de Turmas e Comunicados.
+
+#### Turmas do Gestor
+
+<div align="center">
+  <sub>Figura 36 — Wireframe Turmas do Gestor</sub><br>
+  <img src="./assets/gestorTurmas.png" alt="Wireframe Turmas do Gestor" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao acessar "Turmas" no menu lateral, o gestor visualiza a lista de turmas cadastradas, com a opção "Geral" no topo (que reúne todos os alunos) seguida pelas turmas individuais. A barra superior oferece busca e filtros para localizar rapidamente uma turma específica.
+
+#### Opção Geral do Gestor
+
+<div align="center">
+  <sub>Figura 37 — Wireframe Turma Geral do Gestor</sub><br>
+  <img src="./assets/gestorTurmaGeral.png" alt="Wireframe Turma Geral do Gestor" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao selecionar "Geral", o gestor visualiza todos os alunos da instituição em uma única tela, independentemente da turma. Cada aluno aparece em um cartão com foto e informações resumidas. Ao clicar em qualquer cartão, o gestor é direcionado ao perfil completo do aluno.
+
+#### Turma específica do Gestor
+
+<div align="center">
+  <sub>Figura 38 — Wireframe Turma Específica do Gestor</sub><br>
+  <img src="./assets/gestorTurmaX.png" alt="Wireframe Turma Específica do Gestor" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao selecionar uma turma específica, o gestor acessa os alunos pertencentes a ela. O breadcrumb no topo ("Turmas > Turma 1") indica a navegação e permite retornar à listagem. Os alunos são exibidos em cartões individuais, filtrados apenas para os integrantes daquela turma.
+
+#### Perfil do aluno para o Gestor
+<div align="center">
+  <sub>Figura 39 — Wireframe Perfil Individual do Gestor</sub><br>
+  <img src="./assets/gestorIndividdual.png" alt="Wireframe Perfil Individual do Gestor" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e status no topo. À esquerda, ficam os dados de contato, dados pessoais e anotações da equipe. À direita, a seção "Jornada" mostra o histórico do aluno na Pulse Mais, seguida pela área de "Empregabilidade / Ensino Superior", centralizando todas as informações relevantes em um único lugar.
+
+#### Comunicados para o Gestor
+<div align="center">
+  <sub>Figura 40 — Wireframe Comunicados do Gestor</sub><br>
+  <img src="./assets/wireframeGestorComunicados.jpeg" alt="Wireframe Comunicados do Gestor" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Na tela de comunicados, o gestor visualiza o histórico de publicações anteriores em cards com imagem, título e botão de acesso, podendo localizá-las pelo campo de busca e filtro no topo. Na seção inferior, é possível redigir e publicar um novo comunicado diretamente pelo campo de texto, finalizando com o botão "Postar". Dessa forma, toda a comunicação com os alunos fica centralizada e registrada na plataforma.
 
 ## 3.4. Guia de estilos (sprint 3)
 
@@ -465,18 +806,344 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 *posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)*
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
+Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. 
+A partir do escopo da PulseMais, dos requisitos funcionais e das User Stories, foram identificadas 11 entidades principais e seus respectivos atributos, além dos relacionamentos entre elas. Nesse contexto, a cardinalidade foi definida para indicar quantas ocorrências de uma entidade podem se relacionar com outra, como em relações do tipo um-para-um (1:1), um-para-muitos (1:N) ou muitos-para-muitos (N:M). 
+Ainda no DER, também foram definidas as chaves primárias (PK), responsáveis por identificar unicamente cada registro, e as chaves estrangeiras (FK), responsáveis por estabelecer a ligação entre as entidades e estruturar seus relacionamentos. Posteriormente, no modelo físico, essas definições foram implementadas juntamente com os tipos de dados e as restrições de cada atributo, como VARCHAR, NOT NULL e outras constraints, garantindo a integridade referencial, a consistência dos dados e a aderência às regras de negócio do sistema.
+
+Para além da representação visual dos diagramas, esta seção apresenta uma leitura interpretativa das relações entre as entidades do sistema. Compreender a cardinalidade de cada associação é essencial para garantir que o banco de dados reflita com fidelidade as regras de negócio da Pulse Mais, evitando inconsistências.
+
+A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa os diagramas ER e DER, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
+
+<a name="multiplicidades"></a>
+
+<table>
+  <thead>
+    <tr style="background-color: #4a7c9e; color: white;">
+      <th>Entidade A</th>
+      <th>Cardinalidade A</th>
+      <th>Cardinalidade B</th>
+      <th>Entidade B</th>
+      <th>Explicação simples</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Certificado</td>
+      <td>Um aluno pode ter nenhum ou vários certificados, mas cada certificado pertence a exatamente um aluno</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Mentoria</td>
+      <td>Um aluno pode ter nenhuma ou várias mentorias registradas, mas cada mentoria está vinculada a um único aluno</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Relatório</td>
+      <td>Um aluno pode ter nenhum ou vários relatórios psicológicos, mas cada relatório pertence a um único aluno</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Psicólogo</td><td>1,1</td><td>0,1</td><td>Relatório</td>
+      <td>Cada relatório é feito por um psicólogo, mas um psicólogo pode não ter nenhum ou ter apenas um relatório associado</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,1</td><td>Empregabilidade</td>
+      <td>Um aluno pode não ter nenhum ou ter um único emprego ativo registrado por vez</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Alerta</td>
+      <td>Um aluno pode não ter nenhum ou ter vários alertas gerados, mas cada alerta pertence a um único aluno</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Gestor</td><td>1,1</td><td>0,N</td><td>Alerta</td>
+      <td>Um alerta pode ser acompanhado por um ou mais gestores, e um gestor pode ter nenhum ou vários alertas</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Coordenador</td><td>1,1</td><td>1,N</td><td>Turma</td>
+      <td>Um coordenador pode gerenciar uma ou mais turmas, mas cada turma tem exatamente um coordenador responsável</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>1,1</td><td>Turma</td>
+      <td>Um aluno pode pertencer a uma ou mais turmas, e uma turma pode ter um ou mais alunos matriculados</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Turma</td><td>1,N</td><td>1,N</td><td>Aula</td>
+      <td>Uma turma possui uma ou mais aulas, e uma aula pode pertencer a uma ou mais turmas</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>0,N</td><td>Aula (frequenta)</td>
+      <td>Um aluno pode não ter frequência registrada ou ter várias, e uma aula pode ter nenhum ou vários registros de frequência</td>
+    </tr>
+    <tr style="background-color: #d0e8f5; color: #2c2c2c;">
+      <td>Aluno</td><td>1,N</td><td>0,N</td><td>Evento (participa)</td>
+      <td>Um aluno pode não ter participado de nenhum ou ter participado de vários eventos, e um evento pode ter nenhum ou vários alunos participantes</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
 
-*Apresente o modelo ER conceitual com entidades, atributos e relacionamentos. Use notação consistente (Chen ou Crow's Foot — não misture).*
+Nessa seção desenvolvemos o Modelo ER Conceitual, responsável por representar de forma abstrata a estrutura do banco de dados e as regras de negócio do sistema. (DevMedia, 2026)
+
+O modelo foi elaborado a partir da identificação das entidades, atributos e relacionamentos necessários para atender aos requisitos levantados, servindo como base para as etapas posteriores da modelagem.
+Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dados se relacionam dentro do sistema, facilitando a compreensão da estrutura geral do banco de dados antes da implementação técnica. 
+
+<div align="center">
+  <sub>Figura 41 — Modelo de Entidade-Relacionamento (ER)</sub><br>
+  <img src="./assets/diagramaConceitual.jpg" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 ### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
 
-*Posicione aqui o DER com cardinalidades explícitas em ambos os lados de cada relação e identificação de PK/FK. O DER deve ser coerente com o diagrama de classes (3.2.3).*
+Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o modelo conceitual e o físico, onde a estrutura dos dados é organizada de forma técnica e próxima da implementação. Ele detalha atributos, chaves primárias (PK), chaves estrangeiras (FK), cardinalidades e já considera princípios de normalização mas sem depender de um SGBD específico.
+
+<div align="center">
+  <sub>Figura 42 — Diagrama de Entidades-Relacionais (DER) lógico</sub><br>
+  <img src="./assets/diagramaLogico.jpg" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+No diagrama desenvolvido, o modelo gira em torno da entidade Aluno, que se relaciona com as demais entidades do sistema. Um aluno pertence a uma Turma (gerenciada por um Coordenador), frequenta Aulas (agrupadas nas turmas via contem) e pode participar de Eventos. Seu progresso acadêmico é registrado em um Relatório, acompanhado por um Psicólogo, e sua inserção no mercado é rastreada em Empregabilidade. Alertas podem ser gerados para o aluno e são visíveis ao Gestor. Por fim, ao concluir o percurso, o aluno recebe um Certificado.
 
 ### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
 
-*Posicione aqui os diagramas de modelos relacionais do banco de dados, apresentando todos os esquemas de tabelas e suas relações. Inclua as migrations DDL numeradas e reproduzíveis (`CREATE TABLE`, `CREATE INDEX`, constraints `NOT NULL`, `UNIQUE`, `FOREIGN KEY`, `CHECK`). Utilize texto para complementar suas explicações quando necessário.*
+Nessa seção desenvolvemos o Modelo Relacional e o Modelo Físico que representam as etapas finais do processo de modelagem do banco de dados. Ambos os modelos consolidam as decisões conceituais e lógicas estabelecidas no Modelo ER Conceitual (seção 3.6.1) e no Diagrama Entidade-Relacionamento (seção 3.6.2), traduzindo-as em uma estrutura concreta, executável e reproduzível. A implementação foi realizada integralmente em PostgreSQL, por meio de um arquivo de migração DDL que define todas as tabelas, restrições e índices do sistema.
+
+```sql
+-- Tabelas independentes (sem dependências externas)
+-- Migration 001 - Cria tabela Coordenador
+CREATE TABLE Coordenador (
+  rm    SERIAL       PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE
+);
+
+
+-- Migration 002 - Cria tabela Turma
+-- Depende de: Coordenador
+CREATE TABLE Turma (
+  id_turma       SERIAL       PRIMARY KEY,
+  id_coordenador INT,
+  data_inicio    DATE         NOT NULL,
+  data_fim       DATE         NOT NULL,
+  nome_turma     VARCHAR(100) NOT NULL,
+  CHECK (data_fim > data_inicio),
+  CONSTRAINT fk_turma_coordenador FOREIGN KEY (id_coordenador) REFERENCES Coordenador(rm)
+);
+
+
+-- Migration 003 - Cria tabela Aula
+CREATE TABLE Aula (
+  id_aula    SERIAL       PRIMARY KEY,
+  professor  VARCHAR(100) NOT NULL,
+  tema       VARCHAR(100) NOT NULL,
+  data       DATE         NOT NULL
+);
+
+
+-- Migration 004 - Cria tabela Evento
+CREATE TABLE Evento (
+  id_evento SERIAL       PRIMARY KEY,
+  sede      VARCHAR(50)  NOT NULL,
+  data      DATE         NOT NULL,
+  categoria VARCHAR(100) NOT NULL,
+  tema      VARCHAR(100) NOT NULL
+);
+
+
+-- Migration 005 - Cria tabela Gestor
+CREATE TABLE Gestor (
+  rm    SERIAL       PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE
+);
+
+
+-- Migration 006 - Cria tabela Psicologo
+CREATE TABLE Psicologo (
+  rm    SERIAL       PRIMARY KEY,
+  nome  VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  cargo VARCHAR(100) NOT NULL
+);
+
+
+-- Migration 007 - Cria tabela Certificado
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
+CREATE TABLE Certificado (
+  id_certificado SERIAL       PRIMARY KEY,
+  id_aluno       INT,
+  nome           VARCHAR(100) NOT NULL,
+  data           DATE         NOT NULL
+);
+
+
+-- Migration 008 - Cria tabela Relatorio
+-- Depende de: Psicologo
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
+CREATE TABLE Relatorio (
+  id_relatorio      SERIAL       PRIMARY KEY,
+  id_aluno          INT,
+  id_psicologo      INT,
+  info_simplificada VARCHAR(200) NOT NULL,
+  observacoes       VARCHAR(250) NOT NULL,
+  data              DATE         NOT NULL,
+  CONSTRAINT fk_relatorio_psicologo FOREIGN KEY (id_psicologo) REFERENCES Psicologo(rm)
+);
+
+
+-- Migration 009 - Cria tabela Alerta
+-- Depende de: Gestor
+-- FK para Aluno adicionada no Bloco 3 (Aluno ainda não existe)
+CREATE TABLE Alerta (
+  id_alerta   SERIAL       PRIMARY KEY,
+  id_aluno    INT,
+  id_gestor   INT,
+  tipo        INT          NOT NULL CHECK (tipo > 0),
+  data_inicio DATE         NOT NULL,
+  motivo      VARCHAR(150),
+  status      BOOLEAN      NOT NULL,
+  CONSTRAINT fk_alerta_gestor FOREIGN KEY (id_gestor) REFERENCES Gestor(rm)
+);
+
+
+-- Tabelas que dependem das anteriores
+
+
+
+-- Migration 010 - Cria tabela Aluno
+-- Depende de: Turma
+CREATE TABLE Aluno (
+  ra               SERIAL       PRIMARY KEY,
+  id_turma         INT,
+  nome             VARCHAR(100) NOT NULL,
+  data_nasc        DATE         NOT NULL,
+  cpf              VARCHAR(14)  NOT NULL,
+  email_primario   VARCHAR(100) NOT NULL,
+  email_secundario VARCHAR(100),
+  tel_primario     VARCHAR(20)  NOT NULL,
+  tel_secundario   VARCHAR(20),
+  genero           VARCHAR(20)  NOT NULL,
+  data_ingresso    DATE         NOT NULL,
+  status           BOOLEAN      NOT NULL,
+  categoria        VARCHAR(100) NOT NULL,
+  foto             VARCHAR(50),
+  ex_aluno         BOOLEAN      NOT NULL DEFAULT FALSE,
+  data_conclusao   DATE,
+  nivel_formacao   VARCHAR(100),
+  UNIQUE (cpf),
+  UNIQUE (email_primario),
+  CONSTRAINT fk_aluno_turma FOREIGN KEY (id_turma) REFERENCES Turma(id_turma)
+);
+
+
+-- Migration 011 - Cria tabela Empregabilidade
+-- Depende de: Aluno
+CREATE TABLE Empregabilidade (
+  id_emprego     SERIAL      PRIMARY KEY,
+  id_aluno       INT,
+  empresa        VARCHAR(70)  NOT NULL,
+  data_inicio    DATE         NOT NULL,
+  faixa_salarial VARCHAR(15)  NOT NULL,
+  cargo          VARCHAR(20)  NOT NULL,
+  CONSTRAINT fk_empregabilidade_aluno FOREIGN KEY (id_aluno) REFERENCES Aluno(ra)
+);
+
+
+
+-- Foreign Keys pendentes (dependiam de Aluno)
+
+
+
+-- Certificado → Aluno
+ALTER TABLE Certificado
+ADD CONSTRAINT fk_certificado_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+-- Relatorio → Aluno
+ALTER TABLE Relatorio
+ADD CONSTRAINT fk_relatorio_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+-- Alerta → Aluno
+ALTER TABLE Alerta
+ADD CONSTRAINT fk_alerta_aluno
+FOREIGN KEY (id_aluno) REFERENCES Aluno(ra);
+
+
+-- Tabelas associativas N:M
+
+
+
+-- Migration 012 - Tabela associativa: Aluno ↔ Aula
+CREATE TABLE frequenta (
+  id_aluno   INT     NOT NULL,
+  id_aula    INT     NOT NULL,
+  data       DATE    NOT NULL,
+  frequencia BOOLEAN NOT NULL,
+  PRIMARY KEY (id_aluno, id_aula),
+  CONSTRAINT fk_frequenta_aluno FOREIGN KEY (id_aluno) REFERENCES Aluno(ra),
+  CONSTRAINT fk_frequenta_aula  FOREIGN KEY (id_aula)  REFERENCES Aula(id_aula)
+);
+
+
+-- Migration 013 - Tabela associativa: Turma ↔ Aula
+CREATE TABLE contem (
+  id_turma INT NOT NULL,
+  id_aula  INT NOT NULL,
+  PRIMARY KEY (id_turma, id_aula),
+  CONSTRAINT fk_contem_turma FOREIGN KEY (id_turma) REFERENCES Turma(id_turma),
+  CONSTRAINT fk_contem_aula  FOREIGN KEY (id_aula)  REFERENCES Aula(id_aula)
+);
+
+
+-- Migration 014 - Tabela associativa: Aluno ↔ Evento
+CREATE TABLE participa (
+  id_aluno   INT     NOT NULL,
+  id_evento  INT     NOT NULL,
+  data       DATE    NOT NULL,
+  frequencia BOOLEAN NOT NULL,
+  PRIMARY KEY (id_aluno, id_evento),
+  CONSTRAINT fk_participa_aluno  FOREIGN KEY (id_aluno)  REFERENCES Aluno(ra),
+  CONSTRAINT fk_participa_evento FOREIGN KEY (id_evento) REFERENCES Evento(id_evento)
+);
+
+
+-- Índices
+
+
+-- Aluno: campos usados em buscas e filtros frequentes
+CREATE INDEX idx_aluno_cpf             ON Aluno(cpf);
+CREATE INDEX idx_aluno_email           ON Aluno(email_primario);
+CREATE INDEX idx_aluno_status          ON Aluno(status);
+CREATE INDEX idx_aluno_categoria       ON Aluno(categoria);
+CREATE INDEX idx_aluno_ex_aluno        ON Aluno(ex_aluno);
+CREATE INDEX idx_aluno_turma           ON Aluno(id_turma);
+
+-- Empregabilidade: busca por aluno
+CREATE INDEX idx_empregabilidade_aluno ON Empregabilidade(id_aluno);
+
+-- Frequência: busca por aluno e por aula
+CREATE INDEX idx_frequenta_aluno       ON frequenta(id_aluno);
+CREATE INDEX idx_frequenta_aula        ON frequenta(id_aula);
+
+-- Participação em eventos: busca por aluno
+CREATE INDEX idx_participa_aluno       ON participa(id_aluno);
+
+-- Alerta: busca por status e por aluno
+CREATE INDEX idx_alerta_status         ON Alerta(status);
+CREATE INDEX idx_alerta_aluno          ON Alerta(id_aluno);
+
+-- Turma: busca por período
+CREATE INDEX idx_turma_data_inicio     ON Turma(data_inicio);
+
+-- Certificado: busca por aluno
+CREATE INDEX idx_certificado_aluno     ON Certificado(id_aluno);
+
+-- Relatorio: busca por aluno e por psicologo
+CREATE INDEX idx_relatorio_aluno       ON Relatorio(id_aluno);
+CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
+
+```
+
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
 
@@ -628,11 +1295,13 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 
 # <a name="c8"></a>8. Referências (sprints 1 a 5)
 
-_Incluir as principais referências de seu projeto, para que seu parceiro possa consultar caso ele se interessar em aprofundar. Um exemplo de referência de livro e de site:_<br>
-
 Lawton, Shawn. Web Content – WCAG 2. W3C, 20 Outubro 2025. Disponível em: https://www.w3.org/. Acesso em 23 abr. 2026
 
 Barros, Pedro. O que é ACID?. Medium, 4 maio 2016. Disponível em: https://medium.com/opensanca/o-que-%C3%A9-acid-59b11a81e2c6. Acesso em 28 abr 2026
+
+Booch, Grady; Rumbaugh, James; Jacobson, Ivar. UML: Guia do Usuário ed. 3, 2007. Disponível em: https://www.kufunda.net/publicdocs/UML%20Essencial%20(Martin%20Fowler).pdf. Acesso em 08 mai. 2026.
+
+DevMedia. MER e DER: Modelagem de Banco de Dados. Disponível em: https://www.devmedia.com.br/mer-e-der-modelagem-de-bancos-de-dados/14332#:~:text=O%20Modelo%20Entidade%20Relacionamento%20(tamb%C3%A9m,elas%20se%20relacionam%20entre%20si%20(. Acesso em 07 mai 2026.
 
 # <a name="c9"></a>Anexos
 
