@@ -215,38 +215,38 @@ Trata-se de uma oportunidade de natureza acadêmica. Sua probabilidade de ocorr�
 ## 2.2. Personas (sprint 1)
 Durante essa seção, nossa equipe utilizou o conceito de proto-personas para identificar os perfis de usuários que a plataforma irá atender. Proto-personas são representações hipotéticas construídas com base no conhecimento prévio da equipe e nos dados disponíveis sobre o contexto do projeto, sem necessariamente passar por pesquisas formais com usuários reais (GOTHELF; SEIDEN, 2013). O objetivo desse mapeamento foi identificar os principais perfis, analisando suas dores, necessidades e metas, de forma a criar proximidade com os usuários, direcionar cada funcionalidade a ser desenvolvida e mapear a ideia central do projeto.
 
+### 2.2.1 Persona - Coordenadora
+Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pelo acompanhamento diário dos alunos, desde o cadastro até o monitoramento da jornada e empregabilidade. Durante o seu dia a dia, lida com múltiplas turmas simultaneamente e precisa conhecer e acompanhar cada aluno de forma próxima com base em informações que hoje estão dispersas em planilhas separadas por projeto e ano, o que gera uma perda de tempo excessivo consolidando dados manualmente entre arquivos diferentes.
+
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
-
-  Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pelo acompanhamento diário dos alunos, desde o cadastro até o monitoramento da jornada e empregabilidade. Durante o seu dia a dia, lida com múltiplas turmas simultaneamente e precisa conhecer e acompanhar cada aluno de forma próxima com base em informações que hoje estão dispersas em planilhas separadas por projeto e ano, o que gera uma perda de tempo excessivo consolidando dados manualmente entre arquivos diferentes.
-
   <img src="./assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+### 2.2.2 Persona - Psicóloga
+Mariana atua como psicóloga na Pulse Mais. É responsável pelo acompanhamento emocional e psicológico dos jovens atendidos pela instituição, realizando atendimentos individuais e monitorando casos que exigem atenção prioritária. No seu dia a dia, lida com informações sensíveis de saúde mental que precisam ser registradas com sigilo e organizadas de forma que permitam um acompanhamento contínuo e seguro de cada aluno, tarefa que hoje é feita de forma manual e desorganizada, sem um ambiente específico para esse tipo de registro.
+
 <div align="center">
   <sub>Figura 7 — Persona Psicóloga</sub><br>
-
-  Mariana atua como psicóloga na Pulse Mais. É responsável pelo acompanhamento emocional e psicológico dos jovens atendidos pela instituição, realizando atendimentos individuais e monitorando casos que exigem atenção prioritária. No seu dia a dia, lida com informações sensíveis de saúde mental que precisam ser registradas com sigilo e organizadas de forma que permitam um acompanhamento contínuo e seguro de cada aluno, tarefa que hoje é feita de forma manual e desorganizada, sem um ambiente específico para esse tipo de registro.
-
   <img src="./assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+### 2.2.3 Persona - Aluno
+Carlos é aluno ativo da Pulse Mais. Vem de família de baixa renda e enxerga na instituição uma oportunidade real de entrada no mercado de tecnologia. No seu dia a dia, concilia os estudos do programa com outras responsabilidades pessoais e familiares, e depende das informações e oportunidades oferecidas pela Pulse Mais para construir sua trajetória profissional. Por não ter experiência formal no mercado, sente insegurança em processos seletivos e precisa de visibilidade sobre sua própria jornada para se preparar melhor para as oportunidades que surgem.
+
 <div align="center">
   <sub>Figura 8 — Persona Aluno</sub><br>
-
-  Carlos é aluno ativo da Pulse Mais. Vem de família de baixa renda e enxerga na instituição uma oportunidade real de entrada no mercado de tecnologia. No seu dia a dia, concilia os estudos do programa com outras responsabilidades pessoais e familiares, e depende das informações e oportunidades oferecidas pela Pulse Mais para construir sua trajetória profissional. Por não ter experiência formal no mercado, sente insegurança em processos seletivos e precisa de visibilidade sobre sua própria jornada para se preparar melhor para as oportunidades que surgem.
-
   <img src="./assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+### 2.2.4 Persona - Gestor
+Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica da instituição, acompanhando os resultados dos programas e prestando contas a parceiros e investidores. No seu dia a dia, precisa ter acesso rápido a indicadores consolidados que demonstrem o impacto social gerado pela ONG, mas hoje depende de informações fragmentadas em múltiplas planilhas que dificultam a geração de relatórios estratégicos e comprometem a capacidade de apresentar resultados de forma clara e ágil.
+
 <div align="center">
   <sub>Figura 9 — Persona Gestor</sub><br>
-
-  Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica da instituição, acompanhando os resultados dos programas e prestando contas a parceiros e investidores. No seu dia a dia, precisa ter acesso rápido a indicadores consolidados que demonstrem o impacto social gerado pela ONG, mas hoje depende de informações fragmentadas em múltiplas planilhas que dificultam a geração de relatórios estratégicos e comprometem a capacidade de apresentar resultados de forma clara e ágil.
-
   <img src="./assets/personaGestor (2).png" width="70%" alt="Persona Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -257,9 +257,7 @@ Identificação | US01
 --- | ---
 Persona | Denise Soares
 User Story | “Eu, como coordenadora administrativa, quero centralizar as informações em uma única plataforma para um melhor gerenciamento da jornada dos alunos.”
-Critério de aceite 1 | CR1: Dado que a coordenadora acessa a plataforma, quando ela abre o 
-dashboard, então o sistema exibe os indicadores gerais da instituição, 
-como total de alunos ativos, total de formados e total de jovens empregados.
+Critério de aceite 1 | CR1: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard, então o sistema exibe os indicadores gerais da instituição, como total de alunos ativos, total de formados e total de jovens empregados.
 Critério de aceite 2 | CR2: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard então o sistema exibe a quantidade de alunos em cada jornada.
 Critérios INVEST | <ul><li>I: O cadastro e a exibição centralizada podem ser desenvolvidos de forma autônoma, com dados mockados se necessário, de forma que não depende de nenhuma outra US para ser implementada.</li><li>N: Os dados exibidos no dashboard são abertos à discussão, além disso, os detalhes de UI também podem ser negociados.</li><li>V: Entrega valor imediato ao usuário ao eliminar planilhas fragmentadas, dessa forma, os gestores passam a ter visão completa sem retrabalho manual.</li><li>E: A feature possui complexidade baixa, portanto a equipe será capaz de dividi-la bem em tasks objetivas.</li><li>S: Foca apenas no dashboard de visualização central, sem incluir edição, filtros avançados ou perfis detalhados funcionalidades .</li><li>T: Testável pela verificação de se os dados dos alunos aparecem no dashboard e se os contadores por etapa da jornada são exibidos corretamente. 
 
@@ -353,7 +351,6 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
 
-*Liste os RF numerados de forma objetiva e verificável. Cada RF deve poder ser convertido em caso de teste.*
 
 | ID    | Descrição | Prioridade | Status |
 |-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------------|
@@ -375,11 +372,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF016 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
 | RF017 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
 
-
-
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
-
-*Numere e redija as RN de forma implementável e testável. Toda RN deve ter pelo menos um teste automatizado associado a partir da sprint 3.*
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
@@ -404,8 +397,6 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RN019 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida. | RF008 |
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
-
-*Preencha os 8 eixos. Cada eixo deve ter ao menos um RNF verificável (com métrica, limite ou critério concreto) ou justificativa explícita de ausência. Evolua do conceitual (sprint 1) ao técnico mensurável (sprint 5).*
 
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
 |--------------------------|-----------|--------------------|---------------|
@@ -489,6 +480,7 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 
 A arquitetura do sistema foi modelada utilizando diagramas de sequência para detalhar a interação entre os componentes e as responsabilidades de cada ator. 
 
+### 3.2.4.1 - Diagrama de Sequência - Coordenadora
 No fluxo da Coordenadora, o foco principal é a visualização de dados da "Jornada do Aluno". Após a validação de permissões de acesso, o sistema realiza uma série de consultas coordenadas às tabelas de dados pessoais, turmas, frequência e empregabilidade, consolidando essas informações em um objeto único de resposta. Este processo exemplifica uma operação complexa de leitura que garante à coordenação uma visão holística do desempenho estudantil.
 
 <div align="center">
@@ -497,6 +489,7 @@ No fluxo da Coordenadora, o foco principal é a visualização de dados da "Jorn
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+### 3.2.4.2 - Diagrama de Sequência - Psicóloga
 Para a Psicóloga, o sistema prioriza a integridade e o registro de novas informações através do caso de uso de relatórios de atendimento. Ao contrário das consultas, este fluxo é fundamentado em uma operação de escrita (POST), onde a camada de controle valida a presença de campos obrigatórios antes que o serviço processe o registro. Uma vez validada a estrutura dos dados, o repositório executa a inserção no banco de dados, retornando uma confirmação de sucesso que assegura a persistência do atendimento realizado.
 
 <div align="center">
@@ -505,6 +498,7 @@ Para a Psicóloga, o sistema prioriza a integridade e o registro de novas inform
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+### 3.2.4.3 - Diagrama de Sequência - Aluno
 O fluxo destinado ao Aluno foca na autonomia para a manutenção de seus próprios dados cadastrais. Através de um método de atualização (PUT), o sistema implementa uma lógica de verificação de existência: antes de realizar qualquer alteração, o serviço consulta o banco de dados para garantir que o registro do aluno é válido. Caso o aluno seja identificado, os novos dados são aplicados através de uma operação de atualização, permitindo que informações como e-mail e telefone sejam mantidas de forma fidedigna pelo próprio usuário.
 
 <div align="center">
@@ -513,6 +507,7 @@ O fluxo destinado ao Aluno foca na autonomia para a manutenção de seus própri
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+### 3.2.4.3 - Diagrama de Sequência - Gestor
 Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gerar relatórios de empregabilidade. Este fluxo diferencia-se dos demais por lidar com conjuntos de dados em larga escala, utilizando operações de junção (JOIN) entre tabelas para extrair uma lista completa de alunos e seus respectivos status profissionais. O sistema foi projetado para ser resiliente a ausência de dados, utilizando o lançamento de exceções controladas para interromper o processo caso a busca não retorne registros, garantindo que o gestor receba apenas informações válidas e processadas.
 
 <div align="center">
@@ -538,7 +533,9 @@ Nessa seção, desenvolvemos os wireframes de baixa fidelidade e wireflows da no
 
 As imagens a seguir representam os wireframes e wireflows desenvolvidos no nosso projeto, exibindo as estruturas básicas e as funcionalidades previstas na aplicação. Assim, é possível mapear todas as interações, fluxos, funcionalidades e as informações relevantes de cada seção, validando‑as junto aos parceiros de desenvolvimento antes da implementação em produção.
 
-### Portal do Aluno 
+### 3.3.1 - Aluno - Desktop
+
+#### Portal do Aluno 
 
 O Portal do Aluno é a área em que alunos e ex‑alunos podem acessar e atualizar suas informações cadastrais. A seguir, é apresentado o wireflow que o usuário percorre ao acessar essa área, desde o login até a navegação entre as telas de dados, jornada e comunicados.
 Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
@@ -589,9 +586,9 @@ Ao clicar em "Jornada" no menu lateral, o aluno é direcionado para a tela em qu
 
 Ao clicar em "Comunicados", o aluno é direcionado para a tela em que é exibido o histórico de comunicados publicados pela equipe da Pulse Mais em formato de cards, contendo imagem, descrição e botão de ação. No topo, uma ferramenta de busca facilita a localização de comunicados específicos pelo título ou conteúdo.
 
+### 3.3.2 - Aluno - Mobile
 
-
-### Portal do Aluno versão mobile
+#### Portal do Aluno
 Após uma longa analise do nosso grupo, criação de personas e mapeamento dos principais usuários da nossa plataforma, notamos que por se tratarem de jovens de baixa renda, os alunos da pulse mais poderiam não ter acesso a um computador para modificar as suas informações, por isso se fez necessário o desenvolvimento de um wireframe que represente a visão dos alunos que farão acesso a plataforma de maneira mobile. Que estão sendo apresentados a seguir. 
 
 <div align="center">
@@ -602,7 +599,7 @@ Após uma longa analise do nosso grupo, criação de personas e mapeamento dos p
 
 Versão mobile da tela "Meus Dados", com o menu de navegação reorganizado horizontalmente no topo (Meus Dados, Jornada e Comunicados) e o cabeçalho contendo logo, ícones de notificação e identificação do aluno. As informações de contato e dados pessoais são exibidas em coluna única para melhor leitura em telas menores, mantendo o botão "Editar Perfil" acessível.
 
-#### Editar perfil versão mobile
+#### Editar perfil
 
 <div align="center">
   <sub>Figura 22 — Wireframe Portal do aluno mobile — Edição de perfil</sub><br>
@@ -612,7 +609,7 @@ Versão mobile da tela "Meus Dados", com o menu de navegação reorganizado hori
 
 Versão mobile da tela de edição, em que o aluno atualiza seus e-mails e telefones primário e secundário em campos empilhados verticalmente. Os botões "Cancelar" e "Salvar" ficam ao final do formulário, e o botão "Voltar" permite retornar sem aplicar alterações.
 
-#### Jornada do aluno versão mobile
+#### Jornada do aluno
 
 <div align="center">
   <sub>Figura 23 — Wireframe Portal do aluno mobile — Jornada</sub><br>
@@ -622,7 +619,7 @@ Versão mobile da tela de edição, em que o aluno atualiza seus e-mails e telef
 
 Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os cards de programas e eventos organizados cronologicamente. Cada card exibe o status ("Em andamento" ou "Concluído") e um link "Ver mais" para acessar detalhes, adaptado ao formato reduzido da tela.
 
-#### Comunicados do aluno versão mobile
+#### Comunicados do aluno
 
 <div align="center">
   <sub>Figura 24 — Wireframe Portal do aluno mobile — Comunicados</sub><br>
@@ -632,9 +629,7 @@ Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os card
 
 Versão mobile da tela "Comunicados", com os cards reorganizados em grade de duas colunas para aproveitar o espaço da tela. Cada card mantém imagem, descrição e botão de ação, preservando a estrutura visual da versão desktop.
 
-<br><br>
-
-### Coordenadora Pedagógica
+### 3.3.2 - Coordenadora Pedagógica
 
 Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá acesso a um dashboard, lista de alunos, incluindo a sua edição e uma tela de comunicados.
 
@@ -694,10 +689,7 @@ Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo poss
 
 Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de comunicados, cada um com uma imagem e descrição. Além disso, haverá uma caixa de texto, em que a coordenadora poderá criar comunicados gerais, os quais os alunos poderão acessar.
 
-
-<br><br>
-
-### Psicóloga
+### 3.3.3 - Psicóloga
 Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades de acompanhamento dos alunos, partindo da listagem de estudantes até o detalhamento das consultas. Cada tela será explicada individualmente a seguir.
 
 <div align="center">
@@ -724,9 +716,7 @@ Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alu
 </div>
 Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, onde são exibidas informações pessoais. Essa tela centraliza os dados do acompanhamento psicológico, facilitando o acesso ao histórico de consultas do estudante. Dentro do prontuário, destaca-se a seção de Relatório da Consulta, que apresenta informações detalhadas do atendimento realizado, incluindo data e hora, profissional responsável, motivo da consulta e a análise ou diagnóstico elaborado. Também há a seção de Descrição da Consulta, que permite registrar, de forma estruturada e resumida, o que foi observado durante o atendimento. Essas informações também poderão ficar disponíveis para outros funcionários autorizados. Além disso, há a seção de Principais Tópicos, que resume os pontos mais relevantes discutidos na consulta. Essa visão simplificada auxilia na rápida compreensão do caso.
 
-<br><br>
-
-### Gestor
+### 3.3.4 - Gestor
 Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades como deshboard, turmas, visão de cada aluno entre outras funcionalidades.
 
 <div align="center">
@@ -792,8 +782,6 @@ Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e statu
 </div>
 
 Na tela de comunicados, o gestor visualiza o histórico de publicações anteriores em cards com imagem, título e botão de acesso, podendo localizá-las pelo campo de busca e filtro no topo. Na seção inferior, é possível redigir e publicar um novo comunicado diretamente pelo campo de texto, finalizando com o botão "Postar". Dessa forma, toda a comunicação com os alunos fica centralizada e registrada na plataforma.
-
-
 
 ## 3.4. Guia de estilos (sprint 3)
 
