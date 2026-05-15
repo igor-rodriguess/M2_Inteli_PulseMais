@@ -220,7 +220,7 @@ Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pel
 
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
-  <img src="./assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
+  <img src="./assets/personacoordenadora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
