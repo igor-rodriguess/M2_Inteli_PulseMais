@@ -82,7 +82,7 @@ A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuit
 
 <div align="center">
   <sub>Figura 2 — Análise SWOT da Pulse Mais</sub><br>
-  <img src="./assets/AnaliseSwot.png" alt="Análise SWOT da Pulse Mais" width="600"><br>
+  <img src="./assets/AnaliseSwot.png" width="600" alt="Análise SWOT da Pulse Mais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -119,7 +119,7 @@ O sucesso será medido pela entrega de uma plataforma centralizada que execute t
 
 <div align="center">
   <sub>Figura 3 — Canvas de Proposta de Valor da Pulse Mais</sub><br>
-  <img src="./assets/proposta-de-valor.png" alt="Canvas de Proposta de Valor da Pulse Mais" width="600"><br>
+  <img src="./assets/proposta-de-valor.png" width="600" alt="Canvas de Proposta de Valor da Pulse Mais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -160,7 +160,7 @@ A Matriz de Riscos é uma ferramenta visual utilizada para priorizar os riscos d
 
 <div align="center">
   <sub>Figura 4 — Matriz de Riscos — Ameaças</sub><br>
-  <img src="./assets/matrizAmeacas.png" alt="Matriz de Riscos — Ameaças" width="600"><br>
+  <img src="./assets/matrizAmeacas.png" width="600" alt="Matriz de Riscos — Ameaças"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -188,7 +188,7 @@ Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrênci
 
 <div align="center">
   <sub>Figura 5 — Matriz de Riscos — Oportunidades</sub><br>
-  <img src="./assets/matrizOportunidades.png" alt="Matriz de Riscos — Oportunidades" width="600"><br>
+  <img src="./assets/matrizOportunidades.png" width="600" alt="Matriz de Riscos — Oportunidades"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -217,9 +217,10 @@ Durante essa seção, nossa equipe utilizou o conceito de proto-personas para id
 
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
-Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pelo acompanhamento diário dos alunos, desde o cadastro até o monitoramento da jornada e empregabilidade. Durante o seu dia a dia, lida com múltiplas turmas simultaneamente e precisa conhecer e acompanhar cada aluno de forma próxima com base em informações que hoje estão dispersas em planilhas separadas por projeto e ano, o que gera uma perda de tempo excessivo consolidando dados manualmente entre arquivos
-diferentes.
-  <img src="./assets/personaAdiministradora.png" width="70%" alt="Persona Coordenadora"><br>
+
+  Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pelo acompanhamento diário dos alunos, desde o cadastro até o monitoramento da jornada e empregabilidade. Durante o seu dia a dia, lida com múltiplas turmas simultaneamente e precisa conhecer e acompanhar cada aluno de forma próxima com base em informações que hoje estão dispersas em planilhas separadas por projeto e ano, o que gera uma perda de tempo excessivo consolidando dados manualmente entre arquivos diferentes.
+
+  <img src="./assets/personaAdministradora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -228,7 +229,7 @@ diferentes.
 
   Mariana atua como psicóloga na Pulse Mais. É responsável pelo acompanhamento emocional e psicológico dos jovens atendidos pela instituição, realizando atendimentos individuais e monitorando casos que exigem atenção prioritária. No seu dia a dia, lida com informações sensíveis de saúde mental que precisam ser registradas com sigilo e organizadas de forma que permitam um acompanhamento contínuo e seguro de cada aluno, tarefa que hoje é feita de forma manual e desorganizada, sem um ambiente específico para esse tipo de registro.
 
-  <img src="assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
+  <img src="./assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -237,7 +238,7 @@ diferentes.
 
   Carlos é aluno ativo da Pulse Mais. Vem de família de baixa renda e enxerga na instituição uma oportunidade real de entrada no mercado de tecnologia. No seu dia a dia, concilia os estudos do programa com outras responsabilidades pessoais e familiares, e depende das informações e oportunidades oferecidas pela Pulse Mais para construir sua trajetória profissional. Por não ter experiência formal no mercado, sente insegurança em processos seletivos e precisa de visibilidade sobre sua própria jornada para se preparar melhor para as oportunidades que surgem.
 
-  <img src="assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
+  <img src="./assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -246,7 +247,7 @@ diferentes.
 
   Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica da instituição, acompanhando os resultados dos programas e prestando contas a parceiros e investidores. No seu dia a dia, precisa ter acesso rápido a indicadores consolidados que demonstrem o impacto social gerado pela ONG, mas hoje depende de informações fragmentadas em múltiplas planilhas que dificultam a geração de relatórios estratégicos e comprometem a capacidade de apresentar resultados de forma clara e ágil.
 
-  <img src="assets/personaGestor (2).png" width="70%" alt="Persona Aluno"><br>
+  <img src="./assets/personaGestor (2).png" width="70%" alt="Persona Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -437,7 +438,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 <div align="center">
   <sub>Figura 10 — Diagrama de Caso de Uso</sub><br>
-  <img src="assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <img src="./assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -460,7 +461,7 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 
 <div align="center">
   <sub>Figura 11 — Diagrama de Classes do Domínio</sub><br>
-  <img src="assets/diagramaClasse.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
+  <img src="./assets/diagramaClasse.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -478,32 +479,32 @@ A arquitetura do sistema foi modelada utilizando diagramas de sequência para de
 No fluxo da Coordenadora, o foco principal é a visualização de dados da "Jornada do Aluno". Após a validação de permissões de acesso, o sistema realiza uma série de consultas coordenadas às tabelas de dados pessoais, turmas, frequência e empregabilidade, consolidando essas informações em um objeto único de resposta. Este processo exemplifica uma operação complexa de leitura que garante à coordenação uma visão holística do desempenho estudantil.
 
 <div align="center">
-  <sub>Figura 12 — Diagrama de Sequência - Coordenadora</sub><br>
-  <img src="assets/diagramaSequenciaCoordenadora.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sub>Figura 12 — Diagrama de Sequência — Coordenadora</sub><br>
+  <img src="./assets/diagramaSequenciaCoordenadora.png" width="70%" alt="Diagrama de Sequência — Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Para a Psicóloga, o sistema prioriza a integridade e o registro de novas informações através do caso de uso de relatórios de atendimento. Ao contrário das consultas, este fluxo é fundamentado em uma operação de escrita (POST), onde a camada de controle valida a presença de campos obrigatórios antes que o serviço processe o registro. Uma vez validada a estrutura dos dados, o repositório executa a inserção no banco de dados, retornando uma confirmação de sucesso que assegura a persistência do atendimento realizado.
 
 <div align="center">
-  <sub>Figura 12 — Diagrama de Sequência - Psicóloga</sub><br>
-  <img src="assets/diagramaSequenciaPsicologa.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sub>Figura 13 — Diagrama de Sequência — Psicóloga</sub><br>
+  <img src="./assets/diagramaSequenciaPsicologa.png" width="70%" alt="Diagrama de Sequência — Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 O fluxo destinado ao Aluno foca na autonomia para a manutenção de seus próprios dados cadastrais. Através de um método de atualização (PUT), o sistema implementa uma lógica de verificação de existência: antes de realizar qualquer alteração, o serviço consulta o banco de dados para garantir que o registro do aluno é válido. Caso o aluno seja identificado, os novos dados são aplicados através de uma operação de atualização, permitindo que informações como e-mail e telefone sejam mantidas de forma fidedigna pelo próprio usuário.
 
 <div align="center">
-  <sub>Figura 12 — Diagrama de Sequência - Aluno</sub><br>
-  <img src="assets/diagramaSequenciaAluno.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sub>Figura 14 — Diagrama de Sequência — Aluno</sub><br>
+  <img src="./assets/diagramaSequenciaAluno.png" width="70%" alt="Diagrama de Sequência — Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gerar relatórios de empregabilidade. Este fluxo diferencia-se dos demais por lidar com conjuntos de dados em larga escala, utilizando operações de junção (JOIN) entre tabelas para extrair uma lista completa de alunos e seus respectivos status profissionais. O sistema foi projetado para ser resiliente a ausência de dados, utilizando o lançamento de exceções controladas para interromper o processo caso a busca não retorne registros, garantindo que o gestor receba apenas informações válidas e processadas.
 
 <div align="center">
-  <sub>Figura 12 — Diagrama de Sequência - Gestor</sub><br>
-  <img src="assets/diagramaSequenciaGestor.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <sub>Figura 15 — Diagrama de Sequência — Gestor</sub><br>
+  <img src="./assets/diagramaSequenciaGestor.png" width="70%" alt="Diagrama de Sequência — Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -520,26 +521,26 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 *Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto.*
 
 ## 3.3. Wireframes (sprint 2)
+Nessa seção, desenvolvemos os wireframes de baixa fidelidade e wireflows da nossa aplicação web. Wireframes são representações visuais simplificadas de uma interface, que, no desenvolvimento do nosso projeto, foram utilizados para mapear e planejar o layout e a organização dos elementos presentes na nossa plataforma web ainda na fase inicial de desenvolvimento (Aela, 2023). Já os wireflows são diagramas que representam o fluxo de navegação entre as telas, mostrando por onde o usuário passa ao realizar determinadas ações, como cadastro, login, acesso a informações e submissão de dados.
 
-
-Wireframes são representações visuais simplificadas de uma interface, e foram utilizados para que o layout e a organização dos elementos da nossa plataforma web fossem planejados durante a fase inicial de desenvolvimento. As imagens a seguir são wireframes de baixa fidelidade, ou seja, versões que focam na estrutura básica e na funcionalidade, e são importantes para que os fluxos de navegação e as informações relevantes de cada seção sejam validados junto aos pontos focais da instituição.
-
+As imagens a seguir representam os wireframes e wireflows desenvolvidos no nosso projeto, exibindo as estruturas básicas e as funcionalidades previstas na aplicação. Assim, é possível mapear todas as interações, fluxos, funcionalidades e as informações relevantes de cada seção, validando‑as junto aos parceiros de desenvolvimento antes da implementação em produção.
 
 ### Portal do Aluno 
 
-Fluxo completo do Portal do Aluno destinado a alunos e ex-alunos. Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
+O Portal do Aluno é a área em que alunos e ex‑alunos podem acessar e atualizar suas informações cadastrais. A seguir, é apresentado o wireflow que o usuário percorre ao acessar essa área, desde o login até a navegação entre as telas de dados, jornada e comunicados.
+Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
 
 <div align="center">
-  <sub>Figura 11 - Wireflow</sub><br>
-  <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 16 — Wireflow do Portal do Aluno</sub><br>
+  <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do Portal do Aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 #### Tela inicial e Dados do aluno
 
 <div align="center">
-  <sub>Figura 12- Wireframe Portal do aluno inicial</sub><br>
-  <img src="./assets/PortalDoAluno-Dados.png" alt="Wireframe do portal do aluno" width="600"><br>
+  <sub>Figura 17 — Wireframe Portal do aluno — Dados</sub><br>
+  <img src="./assets/PortalDoAluno-Dados.png" alt="Wireframe Portal do aluno — Dados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -548,8 +549,8 @@ Após realizar o login, o aluno é direcionado à tela "Meus Dados", em que fica
 #### Editar perfil
 
 <div align="center">
-  <sub>Figura 13- Wireframe Portal do aluno edição de dados</sub><br>
-  <img src="./assets/PortalDoAluno-Editar.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 18 — Wireframe Portal do aluno — Edição de dados</sub><br>
+  <img src="./assets/PortalDoAluno-Editar.png" alt="Wireframe Portal do aluno — Edição de dados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -558,8 +559,8 @@ Ao clicar em "Editar Perfil", o aluno é direcionado à tela de edição, na qua
 #### Jornada do aluno
 
 <div align="center">
-  <sub>Figura 14- Wireframe Portal do aluno jornada</sub><br>
-  <img src="./assets/PortalDoAluno-Jornada.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 19 — Wireframe Portal do aluno — Jornada</sub><br>
+  <img src="./assets/PortalDoAluno-Jornada.png" alt="Wireframe Portal do aluno — Jornada" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -568,8 +569,8 @@ Ao clicar em "Jornada" no menu lateral, o aluno é direcionado para a tela em qu
 #### Comunicados do aluno
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal do aluno comunicados</sub><br>
-  <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 20 — Wireframe Portal do aluno — Comunicados</sub><br>
+  <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireframe Portal do aluno — Comunicados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -578,10 +579,11 @@ Ao clicar em "Comunicados", o aluno é direcionado para a tela em que é exibido
 
 
 ### Portal do Aluno versão mobile
+Após uma longa analise do nosso grupo, criação de personas e mapeamento dos principais usuários da nossa plataforma, notamos que por se tratarem de jovens de baixa renda, os alunos da pulse mais poderiam não ter acesso a um computador para modificar as suas informações, por isso se fez necessário o desenvolvimento de um wireframe que represente a visão dos alunos que farão acesso a plataforma de maneira mobile. Que estão sendo apresentados a seguir. 
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal do Aluno Mobile</sub><br>
-  <img src="./assets/meusDadosMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
+  <img src="./assets/meusDadosMobile.png" alt="Wireframe Portal do Aluno Mobile — Meus Dados" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -590,8 +592,8 @@ Versão mobile da tela "Meus Dados", com o menu de navegação reorganizado hori
 #### Editar perfil versão mobile
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal do aluno mobile edição de perfil</sub><br>
-  <img src="./assets/EditarMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
+  <sub>Figura 22 — Wireframe Portal do aluno mobile — Edição de perfil</sub><br>
+  <img src="./assets/EditarMobile.png" alt="Wireframe Portal do aluno mobile — Edição de perfil" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -600,8 +602,8 @@ Versão mobile da tela de edição, em que o aluno atualiza seus e-mails e telef
 #### Jornada do aluno versão mobile
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal do aluno mobile jornada</sub><br>
-  <img src="./assets/jornadaMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
+  <sub>Figura 23 — Wireframe Portal do aluno mobile — Jornada</sub><br>
+  <img src="./assets/jornadaMobile.png" alt="Wireframe Portal do aluno mobile — Jornada" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -610,8 +612,8 @@ Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os card
 #### Comunicados do aluno versão mobile
 
 <div align="center">
-  <sub>Figura 15- Wireframe Portal do aluno mobile comunicados</sub><br>
-  <img src="./assets/comunicadosMobile.png" alt="Wireflow do portal do aluno" width="30%" height="30%"><br>
+  <sub>Figura 24 — Wireframe Portal do aluno mobile — Comunicados</sub><br>
+  <img src="./assets/comunicadosMobile.png" alt="Wireframe Portal do aluno mobile — Comunicados" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -624,7 +626,7 @@ Versão mobile da tela "Comunicados", com os cards reorganizados em grade de dua
 Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá acesso a um dashboard, lista de alunos, incluindo a sua edição e uma tela de comunicados.
 
 <div align="center">
-  <sub>Figura 16 - Wireflow da Coordenadora </sub><br>
+  <sub>Figura 25 — Wireflow da Coordenadora</sub><br>
   <img src="./assets/wireflowCoordenadora.jpeg" alt="Wireflow da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -632,8 +634,8 @@ Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá
 #### Tela inicial e dashboard da Coordenadora
 
 <div align="center">
-  <sub>Figura 17- Wireframe do Dashboard da Coordenadora</sub><br>
-  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe Dashboard da Coordenadora" width="600"><br>
+  <sub>Figura 26 — Wireframe do Dashboard da Coordenadora</sub><br>
+  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -642,8 +644,8 @@ Caso o usuário seja a coordenadora pedagógica, após realizar o login, ele ser
 #### Turmas da coordenadora
 
 <div align="center">
-  <sub>Figura 18- Wireframe das Turmas da Coordenadora</sub><br>
-  <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe Turmas Coordenadora" width="600"><br>
+  <sub>Figura 27 — Wireframe das Turmas da Coordenadora</sub><br>
+  <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe das Turmas da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -652,8 +654,8 @@ Ao clicar em “Turmas”, o coordenador será direcionado para uma área que ap
 #### Alunos da Coordenadora
 
 <div align="center">
-  <sub>Figura 19- Wireframe Alunos da Coordenadora</sub><br>
-  <img src="./assets/wireframeAlunosCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 28 — Wireframe Alunos da Coordenadora</sub><br>
+  <img src="./assets/wireframeAlunosCoordenadora.png" alt="Wireframe Alunos da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -662,8 +664,8 @@ Ao selecionar uma turma específica, o sistema exibirá os estudantes correspond
 #### Perfil do aluno para a Coordenadora
 
 <div align="center">
-  <sub>Figura 20- Wireframe Perfil de aluno da Coordenadora</sub><br>
-  <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireflow do portal do aluno" width="600"><br>
+  <sub>Figura 29 — Wireframe Perfil de aluno da Coordenadora</sub><br>
+  <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireframe Perfil de aluno da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -672,8 +674,8 @@ Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo poss
 #### Comunicados da Coordenadora
 
 <div align="center">
-  <sub>Figura 21- Wireframe Perfil de aluno da Coordenadora</sub><br>
-  <img src="./assets/wireframeComunicadosCoordenadora.png" alt="Wireflow Comunicados da Coordenadora" width="600"><br>
+  <sub>Figura 30 — Wireframe Comunicados da Coordenadora</sub><br>
+  <img src="./assets/wireframeComunicadosCoordenadora.png" alt="Wireframe Comunicados da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -684,8 +686,9 @@ Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de co
 
 ### Psicóloga
 Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades de acompanhamento dos alunos, partindo da listagem de estudantes até o detalhamento das consultas. Cada tela será explicada individualmente a seguir.
+
 <div align="center">
-  <sub>Figura 22 - Wireflow da Psicóloga </sub><br>
+  <sub>Figura 31 — Wireflow da Psicóloga</sub><br>
   <img src="./assets/wireflowPsicologa.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -693,7 +696,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga de
 #### Lista de alunos da Psicóloga
 
 <div align="center">
-  <sub>Figura 23- Wireframe lista de alunos da Psicóloga</sub><br>
+  <sub>Figura 32 — Wireframe lista de alunos da Psicóloga</sub><br>
   <img src="./assets/wireframeListaAlunosPsicologa.png" alt="Wireframe lista de alunos da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -702,8 +705,8 @@ Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alu
 #### Prontuário de alunos da Psicóloga
 
 <div align="center">
-  <sub>Figura 24- Wireframe Prontuarios de alunos Psicóloga </sub><br>
-  <img src="./assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuarios de alunos Psicóloga" width="600"><br>
+  <sub>Figura 33 — Wireframe Prontuários de alunos Psicóloga</sub><br>
+  <img src="./assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuários de alunos Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, onde são exibidas informações pessoais. Essa tela centraliza os dados do acompanhamento psicológico, facilitando o acesso ao histórico de consultas do estudante. Dentro do prontuário, destaca-se a seção de Relatório da Consulta, que apresenta informações detalhadas do atendimento realizado, incluindo data e hora, profissional responsável, motivo da consulta e a análise ou diagnóstico elaborado. Também há a seção de Descrição da Consulta, que permite registrar, de forma estruturada e resumida, o que foi observado durante o atendimento. Essas informações também poderão ficar disponíveis para outros funcionários autorizados. Além disso, há a seção de Principais Tópicos, que resume os pontos mais relevantes discutidos na consulta. Essa visão simplificada auxilia na rápida compreensão do caso.
@@ -711,29 +714,29 @@ Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, ond
 <br><br>
 
 ### Gestor
+Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades como deshboard, turmas, visão de cada aluno entre outras funcionalidades.
 
 <div align="center">
-  <sub>Figura 25 - Wireflow do Gestor </sub><br>
-  <img src="./assets/wireflowGestor.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 34 — Wireflow do Gestor</sub><br>
+  <img src="./assets/wireflowGestor.jpeg" alt="Wireflow do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 #### Tela inicial e dashboard do Gestor
 
 <div align="center">
-  <sub>Figura 25 - Wireframe do Dashboard do Gestor </sub><br>
-  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 35 — Wireframe do Dashboard do Gestor</sub><br>
+  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
-
 
 Ao realizar o login, o gestor é direcionado para o dashboard principal, que exibe os principais indicadores de impacto da Pulse Mais. No topo, quatro cartões apresentam métricas como total de jovens, alunos empregados, alunos em formação e alertas de evasão. Ao centro, uma área de gráficos consolida esses dados visualmente. O menu lateral dá acesso às seções de Turmas e Comunicados.
 
 #### Turmas do Gestor
 
 <div align="center">
-  <sub>Figura 25 - Wireframe Turmas do Gestor </sub><br>
-  <img src="./assets/gestorTurmas.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 36 — Wireframe Turmas do Gestor</sub><br>
+  <img src="./assets/gestorTurmas.png" alt="Wireframe Turmas do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -742,8 +745,8 @@ Ao acessar "Turmas" no menu lateral, o gestor visualiza a lista de turmas cadast
 #### Opção Geral do Gestor
 
 <div align="center">
-  <sub>Figura 25 - Wireframe Turma Geral do Gestor </sub><br>
-  <img src="./assets/gestorTurmaGeral.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 37 — Wireframe Turma Geral do Gestor</sub><br>
+  <img src="./assets/gestorTurmaGeral.png" alt="Wireframe Turma Geral do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -752,8 +755,8 @@ Ao selecionar "Geral", o gestor visualiza todos os alunos da instituição em um
 #### Turma específica do Gestor
 
 <div align="center">
-  <sub>Figura 25 - Wireframe Turma Específicas do Gestor </sub><br>
-  <img src="./assets/gestorTurmaX.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 38 — Wireframe Turma Específica do Gestor</sub><br>
+  <img src="./assets/gestorTurmaX.png" alt="Wireframe Turma Específica do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -761,8 +764,8 @@ Ao selecionar uma turma específica, o gestor acessa os alunos pertencentes a el
 
 #### Perfil do aluno para o Gestor
 <div align="center">
-  <sub>Figura 25 - Wireframe Perfil Individual </sub><br>
-  <img src="./assets/gestorIndividdual.png" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 39 — Wireframe Perfil Individual do Gestor</sub><br>
+  <img src="./assets/gestorIndividdual.png" alt="Wireframe Perfil Individual do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -770,8 +773,8 @@ Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e statu
 
 #### Comunicados para o Gestor
 <div align="center">
-  <sub>Figura 25 - Wireframe Comunicados para o gestor </sub><br>
-  <img src="./assets/wireframeGestorComunicados.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <sub>Figura 40 — Wireframe Comunicados do Gestor</sub><br>
+  <img src="./assets/wireframeGestorComunicados.jpeg" alt="Wireframe Comunicados do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -882,8 +885,8 @@ O modelo foi elaborado a partir da identificação das entidades, atributos e re
 Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dados se relacionam dentro do sistema, facilitando a compreensão da estrutura geral do banco de dados antes da implementação técnica. 
 
 <div align="center">
-  <sub>Figura 11 — Modelo de Entidade-Relacionamento (ER)</sub><br>
-  <img src="assets/diagramaConceitual.jpg" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
+  <sub>Figura 41 — Modelo de Entidade-Relacionamento (ER)</sub><br>
+  <img src="./assets/diagramaConceitual.jpg" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -892,8 +895,8 @@ Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dado
 Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o modelo conceitual e o físico, onde a estrutura dos dados é organizada de forma técnica e próxima da implementação. Ele detalha atributos, chaves primárias (PK), chaves estrangeiras (FK), cardinalidades e já considera princípios de normalização mas sem depender de um SGBD específico.
 
 <div align="center">
-  <sub>Figura 10 — Diagrama de entidades-relacionais (DER) lógico</sub><br>
-  <img src="assets/diagramaLogico.jpg" width="80%" alt="diagrama de entidades-relacionais"><br>
+  <sub>Figura 42 — Diagrama de Entidades-Relacionais (DER) lógico</sub><br>
+  <img src="./assets/diagramaLogico.jpg" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
