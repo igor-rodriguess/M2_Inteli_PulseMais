@@ -1176,6 +1176,12 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 
 #samuel
+| #122 | SELECT com WHERE e OR |
+| --- | --- |
+| **Expressão SQL** | SELECT * FROM Evento e WHERE e.sede = ‘FIAP’ OR e.sede = ‘Alest’ OR e.categoria = ‘Palestra’|
+| **Proposições lógicas** | $A$:  <br> $B$:  |
+| **Expressão lógica proposicional** | $A \rightarrow B$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \rightarrow B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 ## 3.7. WebAPI e endpoints (sprints 3 e 4)
 
 *Utilize um link para outra página de documentação contendo a descrição completa de cada endpoint. Ou descreva aqui cada endpoint criado para seu sistema.* 
