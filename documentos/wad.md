@@ -1145,6 +1145,8 @@ CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
 
+#enzo
+
 Essa consulta SQL é utilizada para buscar informações dos alunos, relacionando dados das tabelas Aluno, Turma, participa e Evento através de múltiplos JOINs. A consulta retorna o nome do aluno, a turma em que ele está matriculado e o tema do evento em que participou. Além disso, aplica condições lógicas utilizando os operadores OR e NOT, selecionando alunos que pertencem à categoria “Risco” ou que participaram de eventos da categoria “Tecnologia”, excluindo aqueles que são ex-alunos. Dessa forma, a consulta permite identificar alunos ativos que possuem relevância para acompanhamento acadêmico e participação em atividades tecnológicas.
 | #107 | Consulta SELECT com múltiplos JOINs e OR + NOT |
 | --- | --- |
@@ -1162,6 +1164,18 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 | **Expressão lógica proposicional** | $A \rightarrow B$ |
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \rightarrow B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
+#rapha
+
+
+
+
+#miguel
+
+
+
+
+
+#samuel
 ## 3.7. WebAPI e endpoints (sprints 3 e 4)
 
 *Utilize um link para outra página de documentação contendo a descrição completa de cada endpoint. Ou descreva aqui cada endpoint criado para seu sistema.* 
