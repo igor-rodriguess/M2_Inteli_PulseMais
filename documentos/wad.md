@@ -1154,6 +1154,13 @@ Essa consulta SQL é utilizada para buscar informações dos alunos, relacionand
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$(A \lor B)$</th> <th>$(A \lor B) \land \neg C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> </tbody> </table> |
 
 
+Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O comando altera o valor do campo status para 1, indicando que o alerta foi ativado. A atualização ocorre apenas para os alunos cujos IDs estejam presentes na lista definida pela cláusula IN. Esse tipo de consulta é útil para realizar atualizações em grupo de forma rápida e eficiente, permitindo ativar alertas de múltiplos alunos ao mesmo tempo sem a necessidade de executar vários comandos separados.
+| #118 | UPDATE com condição IN |
+| --- | --- |
+| **Expressão SQL** | UPDATE Alerta SET status = 1 WHERE id_aluno IN (1, 2, 3); |
+| **Proposições lógicas** | $A$: O ID do aluno está na lista (id_aluno IN (1, 2, 3)) <br> $B$: O status do alerta será ativado (status = 1) |
+| **Expressão lógica proposicional** | $A \rightarrow B$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \rightarrow B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 ## 3.7. WebAPI e endpoints (sprints 3 e 4)
 
