@@ -1452,6 +1452,129 @@ Content-Type: application/json
 ```
 
 ---
+## RF007 — Jornada do Aluno (Portal)
+
+> **RF007:** O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade.
+
+---
+
+### `GET /aluno/:ra/jornada`
+
+**Descrição:** Retorna o histórico completo da jornada de um aluno: turmas, aulas, eventos, certificados e empregabilidade. Utilizado pelo portal do aluno para exibir a linha do tempo.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "nome": "Carlos Sales",
+  "turmas": [
+    {
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "data_inicio": "2026-02-01",
+      "data_fim": "2026-07-31",
+      "status": "Em andamento"
+    }
+  ],
+  "aulas": [
+    {
+      "id_aula": 10,
+      "tema": "Introdução a JavaScript",
+      "data": "2026-02-15",
+      "frequencia": true
+    }
+  ],
+  "eventos": [
+    {
+      "id_evento": 3,
+      "tema": "Hackathon Pulse Mais",
+      "data": "2026-03-10",
+      "categoria": "Tecnologia",
+      "frequencia": true
+    }
+  ],
+  "certificados": [
+    {
+      "id_certificado": 2,
+      "nome": "Certificado de Conclusão - Módulo Web",
+      "data": "2026-06-30"
+    }
+  ],
+  "empregabilidade": {
+    "status": "Empregado",
+    "empresa": "Tech Corp",
+    "cargo": "Desenvolvedor Jr.",
+    "data_inicio": "2026-08-01",
+    "faixa_salarial": "3001-5000"
+  }
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar jornada do aluno." }
+```
+
+---
+
+### `GET /aluno/:ra/certificados`
+
+**Descrição:** Lista todos os certificados conquistados pelo aluno.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "certificados": [
+    { "id_certificado": 2, "nome": "Certificado de Conclusão - Módulo Web", "data": "2026-06-30" }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar certificados." }
+```
+
+---
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
