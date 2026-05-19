@@ -1168,16 +1168,16 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 | #3 | SELECT com JOIN e condição AND |
 | --- | --- |
 | **Expressão SQL** | SELECT a.nome, r.data, r.observacoes, p.nome FROM Aluno a JOIN Relatório r ON r.id_aluno = a.ra JOIN Psicologo p ON r.id_psicologo = p.rm WHERE p.cargo = 'clinica' AND a.status = 'ativo'; |
-| **Proposições lógicas** | $A$: O ID do aluno está na lista (id_aluno IN (1, 2, 3)) <br> $B$: O status do alerta será ativado (status = 1) |
-| **Expressão lógica proposicional** | $A \rightarrow B$ |
-| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \rightarrow B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+| **Proposições lógicas** | $A$: O cargo da psicóloga é clínica (p.cargo = 'clinica') <br> $B$: O status do aluno é ativo, não evadido. (a.status = 'ativo') |
+| **Expressão lógica proposicional** | $A \land B$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 | #4 | UPDATE com condição AND + NOT |
 | --- | --- |
 | **Expressão SQL** | UPDATE Empregabilidade SET status = 'inativo', data_encerramento = CURRENT_DATE WHERE id_aluno = :id_aluno AND NOT data_inicio IS NULL; |
-| **Proposições lógicas** | $A$: O ID do aluno está na lista (id_aluno IN (1, 2, 3)) <br> $B$: O status do alerta será ativado (status = 1) |
-| **Expressão lógica proposicional** | $A \rightarrow B$ |
-| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \rightarrow B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+| **Proposições lógicas** | $A$: O ID do aluno é igual ao ID recebido (id_aluno = :id_aluno) <br> $B$: A data de início é nula (data_inicio IS NULL) |
+| **Expressão lógica proposicional** | $A \land \neg B$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$\neg B$</th>  <th>$A \land \neg B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> </tbody> </table> |
 
 #miguel
 
