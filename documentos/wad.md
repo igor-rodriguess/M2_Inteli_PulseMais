@@ -1175,7 +1175,7 @@ Em seguida, essa consulta realiza a junção entre as tabelas Aluno, Relatório 
 | **Expressão lógica proposicional** | $A \land B$ |
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-A segunda consulta realiza uma atualização na tabela Empregabilidade, alterando o status do vínculo empregatício de um aluno para “inativo” e registrando a data de encerramento com a data atual do sistema (CURRENT_DATE). A atualização ocorre apenas para o aluno identificado pelo parâmetro :id_aluno e somente quando existe uma data de início cadastrada, garantindo que apenas registros válidos de empregabilidade sejam encerrados. Essa operação é útil para controlar o histórico profissional dos alunos e manter os dados de empregabilidade atualizados no banco de dados.
+Para realizar uma atualização na tabela Empregabilidade, alterando o status do vínculo de emprego de um aluno para “inativo” e registrando a data de encerramento com a data atual do sistema (CURRENT_DATE). A atualização ocorre apenas para o aluno identificado pelo parâmetro :id_aluno, aluno recebido pelo sistema, e somente quando existe uma data de início cadastrada, garantindo que apenas registros válidos de empregabilidade sejam encerrados. Essa operação é útil para controlar o histórico profissional dos alunos e manter os dados de empregabilidade atualizados no banco de dados.
 
 | #4 | UPDATE com condição AND + NOT |
 | --- | --- |
