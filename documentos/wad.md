@@ -1176,6 +1176,7 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 
 #samuel
+
 Essa consulta SQL é utilizada para buscar os eventos cadastrados no sistema, filtrando os registros na tabela Evento. O filtro retorna todos os campos associados ao evento que atendam aos critérios especificados. Nesse caso, foi aplicado condições lógicas utilizando o operador OR, selecionando os eventos cuja sede seja a FIAP ou a Alest ou aqueles que estão na categoria Palestra. Dessa forma, a consulta permite identificar e concentrar em uma única listagem todas as atividades institucionais de interesse realizadas nessas localidades específicas ou que possuam esse formato de apresentação.
 | #122 | SELECT com WHERE e OR |
 | --- | --- |
@@ -1184,13 +1185,13 @@ Essa consulta SQL é utilizada para buscar os eventos cadastrados no sistema, fi
 | **Expressão lógica proposicional** | $A \lor B \lor C$ |
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B \lor C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-
+Essa consulta SQL é utilizada para excluir os registros de notificações do sistema na tabela Alerta. Nesse caso, a operação remove as linhas que atendam simultaneamente aos critérios estipulados de tipagem e ciclo de vida do aviso. Além disso, aplica condições lógicas utilizando os operadores IN e AND, selecionando para exclusão apenas os alertas cujo tipo seja informativo ou lembrete, e que estejam com o status resolvido. Dessa forma, a consulta permite eliminar históricos de comunicações secundárias que já foram totalmente processadas e concluídas pelos usuários.
 | #129 | DELETE com condição IN + AND |
 | --- | --- |
 | **Expressão SQL** | DELETE FROM Alerta WHERE tipo IN (‘informativo’, ‘lembrete’) AND status = ‘resolvido’|
-| **Proposições lógicas** | $A$:  <br> $B$:  |
-| **Expressão lógica proposicional** | $A \lor B$ |
-| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \rightarrow B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+| **Proposições lógicas** | $A$: O tipo do alerta é informativo ou lembrete)  <br> $B$: O status do alerta é resolvido <br> $C$: O alerta será excluído |
+| **Expressão lógica proposicional** | $(A \land B) \rightarrow C$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$(A \land B)$</th> <th>$(A \land B) \rightarrow C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 ## 3.7. WebAPI e endpoints (sprints 3 e 4)
 
