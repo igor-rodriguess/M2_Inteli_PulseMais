@@ -1575,6 +1575,226 @@ Content-Type: application/json
 ```
 
 ---
+## RF008 — Registro de Frequência em Aulas e Eventos
+
+> **RF008:** O sistema deve permitir que coordenadores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade.
+
+---
+
+### `POST /gestao/alunos/:ra/frequencia/aulas`
+
+**Descrição:** Registra a presença ou ausência de um aluno em uma aula específica. Não é permitido registrar presença em data futura (RN006).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "id_aula": 10,
+  "data": "2026-03-05",
+  "frequencia": true,
+  "id_coordenador": 3
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `id_aula` | integer | ✅ | ID da aula |
+| `data` | string (date) | ✅ | Data do registro (`YYYY-MM-DD`). Não pode ser futura |
+| `frequencia` | boolean | ✅ | `true` = presente, `false` = ausente |
+| `id_coordenador` | integer | ✅ | RM do coordenador responsável pelo registro |
+
+**Responses:**
+
+`201 Created`
+```json
+{ "message": "Frequência registrada com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes: id_aula, data, frequencia, id_coordenador." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno ou aula não encontrado." }
+```
+
+`409 Conflict` — frequência já registrada para esse par aluno/aula
+```json
+{ "error": "Frequência já registrada para este aluno nesta aula." }
+```
+
+`422 Unprocessable Entity` — data futura
+```json
+{ "error": "Não é possível registrar frequência em data futura." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar frequência." }
+```
+
+---
+
+### `GET /gestao/alunos/:ra/frequencia/aulas`
+
+**Descrição:** Retorna o histórico de frequência de um aluno em aulas.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "frequencias": [
+    { "id_aula": 10, "tema": "Introdução a JavaScript", "data": "2026-02-15", "frequencia": true },
+    { "id_aula": 11, "tema": "CSS Avançado", "data": "2026-02-22", "frequencia": false }
+  ],
+  "total_aulas": 2,
+  "percentual_presenca": 50.0
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar frequência." }
+```
+
+---
+
+### `POST /gestao/alunos/:ra/frequencia/eventos`
+
+**Descrição:** Registra a participação de um aluno em um evento. Segue as mesmas regras de negócio do registro em aulas (RN006).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "id_evento": 3,
+  "data": "2026-03-10",
+  "frequencia": true,
+  "id_coordenador": 3
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `id_evento` | integer | ✅ | ID do evento |
+| `data` | string (date) | ✅ | Data do evento (`YYYY-MM-DD`). Não pode ser futura |
+| `frequencia` | boolean | ✅ | `true` = participou, `false` = não participou |
+| `id_coordenador` | integer | ✅ | RM do coordenador responsável pelo registro |
+
+**Responses:**
+
+`201 Created`
+```json
+{ "message": "Participação em evento registrada com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes: id_evento, data, frequencia, id_coordenador." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno ou evento não encontrado." }
+```
+
+`409 Conflict`
+```json
+{ "error": "Participação já registrada para este aluno neste evento." }
+```
+
+`422 Unprocessable Entity`
+```json
+{ "error": "Não é possível registrar participação em data futura." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar participação em evento." }
+```
+
+---
+
+### `GET /gestao/turmas/:id/frequencia`
+
+**Descrição:** Retorna o consolidado de frequência de todos os alunos de uma turma, útil para a coordenadora visualizar quais alunos estão com presença abaixo do mínimo exigido.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "id_turma": 1,
+  "nome_turma": "Turma 1 - 2026",
+  "frequencias": [
+    { "ra": 101, "nome": "Carlos Sales", "percentual_presenca": 95.0, "alerta_evasao": false },
+    { "ra": 102, "nome": "Ana Lima", "percentual_presenca": 80.0, "alerta_evasao": true }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar frequência da turma." }
+```
+
+---
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
