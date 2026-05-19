@@ -1795,6 +1795,193 @@ Content-Type: application/json
 ```
 
 ---
+## RF009 — Registro de Empregabilidade
+
+> **RF009:** O sistema deve permitir que coordenadores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez (RN007, RN008).
+
+---
+
+### `POST /gestao/alunos/:ra/emprego`
+
+**Descrição:** Registra um novo vínculo empregatício para o aluno. O sistema bloqueia o registro se já existir um emprego com status ativo para o aluno (RN007). Atualiza automaticamente o status do aluno para "Empregado".
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "empresa": "Tech Corp",
+  "cargo": "Desenvolvedor Jr.",
+  "data_inicio": "2026-08-01",
+  "faixa_salarial": "3001-5000"
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `empresa` | string | ✅ | Nome da empresa contratante (máx. 70 chars) |
+| `cargo` | string | ✅ | Cargo do aluno (máx. 20 chars) |
+| `data_inicio` | string (date) | ✅ | Data de início do emprego (`YYYY-MM-DD`). Obrigatória conforme RN008 e RN019 |
+| `faixa_salarial` | string | ✅ | Faixa salarial, ex: `"1000-2000"`, `"3001-5000"` (máx. 15 chars) |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "message": "Emprego registrado com sucesso. Status do aluno atualizado para Empregado.",
+  "id_emprego": 7
+}
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes: empresa, cargo, data_inicio, faixa_salarial." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`409 Conflict` — aluno já possui emprego ativo
+```json
+{
+  "error": "Aluno já possui um emprego ativo registrado. Encerre o emprego atual antes de registrar um novo.",
+  "emprego_ativo": {
+    "id_emprego": 5,
+    "empresa": "Old Company",
+    "cargo": "Estagiário",
+    "data_inicio": "2025-06-01"
+  }
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar emprego." }
+```
+
+---
+
+### `PATCH /gestao/alunos/:ra/emprego/:id_emprego`
+
+**Descrição:** Encerra um vínculo empregatício ativo, marcando-o como inativo (histórico). Necessário antes de registrar um novo emprego (RN007). Registros encerrados permanecem no banco como histórico (RN017).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+| `id_emprego` | integer | ID do emprego a ser encerrado |
+
+**Body:**
+```json
+{ "data_encerramento": "2026-12-31" }
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `data_encerramento` | string (date) | ✅ | Data de encerramento do vínculo |
+
+**Responses:**
+
+`200 OK`
+```json
+{ "message": "Emprego encerrado com sucesso. Registro mantido no histórico." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campo 'data_encerramento' é obrigatório." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno ou registro de emprego não encontrado." }
+```
+
+`422 Unprocessable Entity` — data anterior ao início
+```json
+{ "error": "data_encerramento não pode ser anterior a data_inicio do emprego." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao encerrar emprego." }
+```
+
+---
+
+### `GET /gestao/alunos/:ra/emprego`
+
+**Descrição:** Retorna o histórico completo de empregos de um aluno (ativo e anteriores). O emprego ativo é identificado pela ausência de `data_encerramento`.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "historico_empregos": [
+    {
+      "id_emprego": 7,
+      "empresa": "Tech Corp",
+      "cargo": "Desenvolvedor Jr.",
+      "data_inicio": "2026-08-01",
+      "data_encerramento": null,
+      "faixa_salarial": "3001-5000",
+      "ativo": true
+    },
+    {
+      "id_emprego": 5,
+      "empresa": "Old Company",
+      "cargo": "Estagiário",
+      "data_inicio": "2025-06-01",
+      "data_encerramento": "2026-07-31",
+      "faixa_salarial": "1000-2000",
+      "ativo": false
+    }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar histórico de empregos." }
+```
+
+---
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
