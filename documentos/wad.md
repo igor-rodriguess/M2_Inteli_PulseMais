@@ -2146,6 +2146,28 @@ Content-Type: application/json
 
 ---
 
+## Resumo dos endpoints RF006–RF010
+
+| RF | Endpoint | Método | Descrição resumida |
+|---|---|---|---|
+| RF006 | `/gestao/turmas` | GET | Lista turmas |
+| RF006 | `/gestao/turmas` | POST | Cria turma |
+| RF006 | `/gestao/turmas/:id` | GET | Detalha turma |
+| RF006 | `/gestao/turmas/:id` | PUT | Atualiza turma |
+| RF006 | `/gestao/turmas/:id/alunos` | POST | Associa aluno à turma |
+| RF007 | `/aluno/:ra/jornada` | GET | Histórico completo da jornada |
+| RF007 | `/aluno/:ra/certificados` | GET | Certificados do aluno |
+| RF008 | `/gestao/alunos/:ra/frequencia/aulas` | POST | Registra frequência em aula |
+| RF008 | `/gestao/alunos/:ra/frequencia/aulas` | GET | Histórico de frequência |
+| RF008 | `/gestao/alunos/:ra/frequencia/eventos` | POST | Registra participação em evento |
+| RF008 | `/gestao/turmas/:id/frequencia` | GET | Frequência consolidada da turma |
+| RF009 | `/gestao/alunos/:ra/emprego` | POST | Registra emprego |
+| RF009 | `/gestao/alunos/:ra/emprego` | GET | Histórico de empregos |
+| RF009 | `/gestao/alunos/:ra/emprego/:id_emprego` | PATCH | Encerra emprego ativo |
+| RF010 | `/dashboard` | GET | Indicadores gerais do dashboard |
+| RF010 | `/dashboard/frequencia` | GET | Detalhamento de frequência |
+| RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
+
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
 ### 3.8.1. Autenticação
