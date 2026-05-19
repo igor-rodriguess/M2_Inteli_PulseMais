@@ -1982,6 +1982,169 @@ Content-Type: application/json
 ```
 
 ---
+## RF010 — Dashboard de Indicadores
+
+> **RF010:** O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período.
+
+---
+
+### `GET /dashboard`
+
+**Descrição:** Retorna os indicadores consolidados exibidos no dashboard principal da equipe gestora. Registros marcados como histórico (inativos) são ignorados na contagem de empregados (RN009). Alunos com status "evadido" não compõem os indicadores de conclusão (RN018).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Query Params (opcionais):**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `periodo_inicio` | string (date) | Filtrar concluintes a partir desta data |
+| `periodo_fim` | string (date) | Filtrar concluintes até esta data |
+| `id_turma` | integer | Filtrar indicadores por turma específica |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "indicadores_gerais": {
+    "total_alunos_ativos": 87,
+    "total_alunos_formados": 180,
+    "total_jovens_empregados": 75,
+    "total_alertas_evasao_ativos": 3
+  },
+  "frequencia_por_turma": [
+    {
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "media_presenca_percentual": 91.5,
+      "alunos_em_risco": 2
+    }
+  ],
+  "empregabilidade": {
+    "total_empregados_ativos": 75,
+    "taxa_retencao_3_meses": 68.0,
+    "taxa_retencao_6_meses": 61.0,
+    "taxa_retencao_12_meses": 55.0
+  },
+  "concluintes_no_periodo": {
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-12-31",
+    "total_concluintes": 42
+  }
+}
+```
+
+`400 Bad Request` — datas em formato inválido
+```json
+{ "error": "Formato de data inválido. Use YYYY-MM-DD." }
+```
+
+`404 Not Found` — quando filtro de turma não existe
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao gerar dados do dashboard." }
+```
+
+---
+
+### `GET /dashboard/frequencia`
+
+**Descrição:** Retorna detalhamento de frequência por aluno, para exibição no componente de frequência do dashboard. Indica quais alunos atingiram o critério de alerta de evasão por faltas (RN012).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Query Params (opcionais):**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id_turma` | integer | Filtrar por turma específica |
+| `apenas_alertas` | boolean | Se `true`, retorna apenas alunos com alerta ativo |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "alunos": [
+    {
+      "ra": 101,
+      "nome": "Carlos Sales",
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "total_aulas": 20,
+      "presencas": 19,
+      "percentual_presenca": 95.0,
+      "alerta_evasao": false
+    },
+    {
+      "ra": 102,
+      "nome": "Ana Lima",
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "total_aulas": 20,
+      "presencas": 15,
+      "percentual_presenca": 75.0,
+      "alerta_evasao": true
+    }
+  ]
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar frequências para o dashboard." }
+```
+
+---
+
+### `GET /dashboard/empregabilidade`
+
+**Descrição:** Retorna indicadores detalhados de empregabilidade, incluindo taxa de retenção nos marcos de 3, 6 e 12 meses (RN019). Registros históricos são ignorados (RN009).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "total_empregados_ativos": 75,
+  "distribuicao_faixa_salarial": [
+    { "faixa": "1000-2000", "quantidade": 20 },
+    { "faixa": "2001-3000", "quantidade": 30 },
+    { "faixa": "3001-5000", "quantidade": 25 }
+  ],
+  "retencao": {
+    "marcos_calculados_apenas_com_data_inicio": true,
+    "taxa_retencao_3_meses": 68.0,
+    "taxa_retencao_6_meses": 61.0,
+    "taxa_retencao_12_meses": 55.0
+  }
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar dados de empregabilidade." }
+```
+
+---
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
