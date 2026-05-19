@@ -1188,6 +1188,271 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 #enzo
 
+## RF006 — Gestão de Turmas
+
+> **RF006:** O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e definindo o período de início e encerramento.
+
+---
+
+### `GET /gestao/turmas`
+
+**Descrição:** Lista todas as turmas cadastradas, com informações resumidas.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Query Params (opcionais):**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `page` | integer | Página (padrão: 1) |
+| `limit` | integer | Itens por página (padrão: 20) |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "data": [
+    {
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "data_inicio": "2026-02-01",
+      "data_fim": "2026-07-31",
+      "id_coordenador": 3,
+      "total_alunos": 25
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 4
+  }
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar turmas." }
+```
+
+---
+
+### `GET /gestao/turmas/:id`
+
+**Descrição:** Retorna os detalhes completos de uma turma específica, incluindo lista de alunos vinculados.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "id_turma": 1,
+  "nome_turma": "Turma 1 - 2026",
+  "data_inicio": "2026-02-01",
+  "data_fim": "2026-07-31",
+  "id_coordenador": 3,
+  "alunos": [
+    { "ra": 101, "nome": "Carlos Sales", "status": true },
+    { "ra": 102, "nome": "Ana Lima", "status": true }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar turma." }
+```
+
+---
+
+### `POST /gestao/turmas`
+
+**Descrição:** Cadastra uma nova turma, associada a um coordenador.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "nome_turma": "Turma 2 - 2026",
+  "data_inicio": "2026-08-01",
+  "data_fim": "2027-01-31",
+  "id_coordenador": 3
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `nome_turma` | string | ✅ | Nome identificador da turma |
+| `data_inicio` | string (date) | ✅ | Data de início no formato `YYYY-MM-DD` |
+| `data_fim` | string (date) | ✅ | Data de encerramento. Deve ser posterior a `data_inicio` |
+| `id_coordenador` | integer | ✅ | RM do coordenador responsável |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "message": "Turma cadastrada com sucesso.",
+  "id_turma": 5
+}
+```
+
+`400 Bad Request` — campos obrigatórios ausentes
+```json
+{ "error": "Campos obrigatórios ausentes: nome_turma, data_inicio, data_fim, id_coordenador." }
+```
+
+`404 Not Found` — coordenador não encontrado
+```json
+{ "error": "Coordenador não encontrado." }
+```
+
+`422 Unprocessable Entity` — data_fim anterior a data_inicio
+```json
+{ "error": "data_fim deve ser posterior a data_inicio." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao cadastrar turma." }
+```
+
+---
+
+### `PUT /gestao/turmas/:id`
+
+**Descrição:** Atualiza os dados de uma turma existente (substituição completa do registro).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma a ser atualizada |
+
+**Body:**
+```json
+{
+  "nome_turma": "Turma 2 - 2026 (atualizada)",
+  "data_inicio": "2026-08-01",
+  "data_fim": "2027-02-28",
+  "id_coordenador": 4
+}
+```
+
+**Responses:**
+
+`200 OK`
+```json
+{ "message": "Turma atualizada com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`422 Unprocessable Entity`
+```json
+{ "error": "data_fim deve ser posterior a data_inicio." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar turma." }
+```
+
+---
+
+### `POST /gestao/turmas/:id/alunos`
+
+**Descrição:** Associa um aluno já cadastrado a uma turma.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma |
+
+**Body:**
+```json
+{ "ra": 101 }
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `ra` | integer | ✅ | RA do aluno a ser associado |
+
+**Responses:**
+
+`201 Created`
+```json
+{ "message": "Aluno associado à turma com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campo 'ra' é obrigatório." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma ou aluno não encontrado." }
+```
+
+`409 Conflict` — aluno já vinculado à turma
+```json
+{ "error": "Aluno já está associado a esta turma." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao associar aluno." }
+```
+
+---
+
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
 ### 3.8.1. Autenticação
