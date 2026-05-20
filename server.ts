@@ -1,9 +1,12 @@
-const express = require('express');
+import express, { Request, Response } from 'express';
+import exemploRoutes from './src/routes/exemploRoutes';
+
 const app = express();
 
 app.use(express.json());
+app.use('/', exemploRoutes);
 
-app.get('/health', (req, res) => {
+app.get('/health', (req: Request, res: Response) => {
     res.status(200).json({
         status: 'ok',
         message: 'Servidor Pulse Mais rodando',
