@@ -1168,7 +1168,7 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 Em seguida, essa consulta realiza a junção entre as tabelas Aluno, Relatório e Psicólogo com o objetivo de listar informações relacionadas aos atendimentos psicológicos realizados para alunos ativos. A instrução seleciona o nome do aluno, a data do relatório, as observações registradas e o nome do psicólogo responsável. O relacionamento ocorre por meio das chaves estrangeiras id_aluno e id_psicologo, conectando os dados dos alunos aos relatórios e aos profissionais responsáveis. Além disso, a cláusula WHERE filtra apenas os psicólogos cujo cargo seja “clinica” e alunos com status “ativo”, retornando somente os registros que atendem a esses critérios.
 
-| #3 | SELECT com JOIN e condição AND |
+| 3 | SELECT com JOIN e condição AND |
 | --- | --- |
 | **Expressão SQL** | SELECT a.nome, r.data, r.observacoes, p.nome FROM Aluno a JOIN Relatório r ON r.id_aluno = a.ra JOIN Psicologo p ON r.id_psicologo = p.rm WHERE p.cargo = 'clinica' AND a.status = 'ativo'; |
 | **Proposições lógicas** | $A$: O cargo da psicóloga é clínica (p.cargo = 'clinica') <br> $B$: O status do aluno é ativo, não evadido. (a.status = 'ativo') |
@@ -1177,7 +1177,7 @@ Em seguida, essa consulta realiza a junção entre as tabelas Aluno, Relatório 
 
 Para realizar uma atualização na tabela Empregabilidade, alterando o status do vínculo de emprego de um aluno para “inativo” e registrando a data de encerramento com a data atual do sistema (CURRENT_DATE). A atualização ocorre apenas para o aluno identificado pelo parâmetro :id_aluno, aluno recebido pelo sistema, e somente quando existe uma data de início cadastrada, garantindo que apenas registros válidos de empregabilidade sejam encerrados. Essa operação é útil para controlar o histórico profissional dos alunos e manter os dados de empregabilidade atualizados no banco de dados.
 
-| #4 | UPDATE com condição AND + NOT |
+| 4 | UPDATE com condição AND + NOT |
 | --- | --- |
 | **Expressão SQL** | UPDATE Empregabilidade SET status = 'inativo', data_encerramento = CURRENT_DATE WHERE id_aluno = :id_aluno AND NOT data_inicio IS NULL; |
 | **Proposições lógicas** | $A$: O ID do aluno é igual ao ID recebido (id_aluno = :id_aluno) <br> $B$: A data de início é nula (data_inicio IS NULL) |
