@@ -1144,11 +1144,24 @@ CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
 
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
+## Introdução
+
+As consultas SQL são comandos usados para se comunicar com um banco de dados, permitindo buscar, atualizar ou remover informações armazenadas em tabelas. Toda vez que você faz login em um sistema, pesquisa um produto ou consulta um extrato, há consultas sendo executadas nos bastidores para encontrar exatamente o que você precisa.
+
+Para construir essas consultas, utilizamos **operadores lógicos** que funcionam como o raciocínio do dia a dia:
+
+- **AND (E)**: exige que todas as condições sejam verdadeiras.
+- **OR (OU)**: basta que uma das condições seja verdadeira.
+- **NOT (NÃO)**: inverte a condição, excluindo determinados registros.
+
+Esses operadores podem ser combinados com recursos como `JOIN` (que conecta tabelas diferentes), `LIKE` (que busca padrões de texto) e `IN` (que verifica se um valor pertence a uma lista), tornando as consultas mais precisas e poderosas.
+
+A importância dessas consultas está em apoiar a **tomada de decisão**: elas permitem identificar problemas, segmentar informações e manter os dados atualizados. Cada consulta apresentada a seguir vem acompanhada de sua **expressão lógica proposicional** e **tabela verdade**, mostrando a estrutura lógica formal por trás de cada comando SQL.
 
 #enzo
 
 Essa consulta SQL é utilizada para buscar informações dos alunos, relacionando dados das tabelas Aluno, Turma, participa e Evento através de múltiplos JOINs. A consulta retorna o nome do aluno, a turma em que ele está matriculado e o tema do evento em que participou. Além disso, aplica condições lógicas utilizando os operadores OR e NOT, selecionando alunos que pertencem à categoria “Risco” ou que participaram de eventos da categoria “Tecnologia”, excluindo aqueles que são ex-alunos. Dessa forma, a consulta permite identificar alunos ativos que possuem relevância para acompanhamento acadêmico e participação em atividades tecnológicas.
-| #107 | Consulta SELECT com múltiplos JOINs e OR + NOT |
+| #1 | Consulta SELECT com múltiplos JOINs e OR + NOT |
 | --- | --- |
 | **Expressão SQL** | SELECT a.nome, t.nome_turma, e.tema FROM Aluno a JOIN Turma t ON a.id_turma = t.id_turma JOIN participa p ON a.ra = p.id_aluno JOIN Evento e ON p.id_evento = e.id_evento WHERE (a.categoria = 'Risco' OR e.categoria = 'Tecnologia') AND NOT (a.ex_aluno = 1); |
 | **Proposições lógicas** | $A$: O aluno é da categoria 'Risco' (a.categoria = 'Risco') <br> $B$: O evento é da categoria 'Tecnologia' (e.categoria = 'Tecnologia') <br> $C$: O aluno é ex-aluno (a.ex_aluno = 1) |
@@ -1157,7 +1170,7 @@ Essa consulta SQL é utilizada para buscar informações dos alunos, relacionand
 
 
 Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O comando altera o valor do campo status para 1, indicando que o alerta foi ativado. A atualização ocorre apenas para os alunos cujos IDs estejam presentes na lista definida pela cláusula IN. Esse tipo de consulta é útil para realizar atualizações em grupo de forma rápida e eficiente, permitindo ativar alertas de múltiplos alunos ao mesmo tempo sem a necessidade de executar vários comandos separados.
-| #118 | UPDATE com condição IN |
+| #2 | UPDATE com condição IN |
 | --- | --- |
 | **Expressão SQL** | UPDATE Alerta SET status = 1 WHERE id_aluno IN (1, 2, 3); |
 | **Proposições lógicas** | $A$: O ID do aluno está na lista (id_aluno IN (1, 2, 3)) <br> $B$: O status do alerta será ativado (status = 1) |
@@ -1170,6 +1183,17 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 
 #miguel
+
+Esta consulta tem como objetivo identificar alunos em risco de evasão que estão atualmente ativos no programa. A consulta busca alunos cujo status seja "ativo" E que possuam alertas ativos vinculados ao seu registro. É uma consulta crítica para a equipe pedagógica, pois permite o monitoramento proativo de alunos que precisam de intervenção imediata para evitar a desistência do curso.
+
+#5 |  SELECT com WHERE e AND
+--- | ---
+**Expressão SQL** | SELECT * FROM Aluno a, Alerta al WHERE (a.status = 'ativo' AND al.status = TRUE);
+**Proposições lógicas** | $A$: O status do aluno é 'ativo' (a.status = 'ativo') <br> $B$: O status do alerta é verdadeiro (al.status = TRUE)
+**Expressão lógica proposicional** | $A \land B$
+**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
+
+
 
 
 
