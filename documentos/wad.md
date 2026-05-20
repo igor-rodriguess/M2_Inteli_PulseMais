@@ -1182,6 +1182,8 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 *Cada endpoint deve conter endereço, método (GET, POST, PUT, PATCH, DELETE), header, body, formatos de response e os status codes possíveis (200, 201, 204, 400, 401, 403, 404, 409, 422, 500).*
 
+[Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
+
 #igor
 
 
