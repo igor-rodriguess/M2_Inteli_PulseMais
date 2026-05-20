@@ -1194,6 +1194,14 @@ Esta consulta tem como objetivo identificar alunos em risco de evasão que estã
 **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
 
 
+Esta consulta tem como objetivo buscar alunos cujo nome inicie com a letra "A" OU que possuam e-mail primário do domínio Gmail. É útil para campanhas de comunicação segmentada, permitindo localizar alunos por diferentes critérios de identificação de forma flexível, sem exigir que todas as condições sejam atendidas simultaneamente.
+
+#6 |  SELECT com LIKE e OR
+--- | ---
+**Expressão SQL** | SELECT * FROM Aluno WHERE (nome LIKE 'A%' OR email_primario LIKE '%@gmail.com');
+**Proposições lógicas** | $A$: O nome do aluno começa com 'A' (nome LIKE 'A%') <br> $B$: O e-mail primário pertence ao domínio Gmail (email_primario LIKE '%@gmail.com')
+**Expressão lógica proposicional** | $A \lor B$
+**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
 
 
 
