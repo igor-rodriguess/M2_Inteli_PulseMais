@@ -1188,6 +1188,986 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 #enzo
 
+## RF006 — Gestão de Turmas
+
+> **RF006:** O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e definindo o período de início e encerramento.
+
+---
+
+### `GET /gestao/turmas`
+
+**Descrição:** Lista todas as turmas cadastradas, com informações resumidas.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Query Params (opcionais):**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `page` | integer | Página (padrão: 1) |
+| `limit` | integer | Itens por página (padrão: 20) |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "data": [
+    {
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "data_inicio": "2026-02-01",
+      "data_fim": "2026-07-31",
+      "id_coordenador": 3,
+      "total_alunos": 25
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 4
+  }
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar turmas." }
+```
+
+---
+
+### `GET /gestao/turmas/:id`
+
+**Descrição:** Retorna os detalhes completos de uma turma específica, incluindo lista de alunos vinculados.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "id_turma": 1,
+  "nome_turma": "Turma 1 - 2026",
+  "data_inicio": "2026-02-01",
+  "data_fim": "2026-07-31",
+  "id_coordenador": 3,
+  "alunos": [
+    { "ra": 101, "nome": "Carlos Sales", "status": true },
+    { "ra": 102, "nome": "Ana Lima", "status": true }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar turma." }
+```
+
+---
+
+### `POST /gestao/turmas`
+
+**Descrição:** Cadastra uma nova turma, associada a um coordenador.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "nome_turma": "Turma 2 - 2026",
+  "data_inicio": "2026-08-01",
+  "data_fim": "2027-01-31",
+  "id_coordenador": 3
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `nome_turma` | string | ✅ | Nome identificador da turma |
+| `data_inicio` | string (date) | ✅ | Data de início no formato `YYYY-MM-DD` |
+| `data_fim` | string (date) | ✅ | Data de encerramento. Deve ser posterior a `data_inicio` |
+| `id_coordenador` | integer | ✅ | RM do coordenador responsável |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "message": "Turma cadastrada com sucesso.",
+  "id_turma": 5
+}
+```
+
+`400 Bad Request` — campos obrigatórios ausentes
+```json
+{ "error": "Campos obrigatórios ausentes: nome_turma, data_inicio, data_fim, id_coordenador." }
+```
+
+`404 Not Found` — coordenador não encontrado
+```json
+{ "error": "Coordenador não encontrado." }
+```
+
+`422 Unprocessable Entity` — data_fim anterior a data_inicio
+```json
+{ "error": "data_fim deve ser posterior a data_inicio." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao cadastrar turma." }
+```
+
+---
+
+### `PUT /gestao/turmas/:id`
+
+**Descrição:** Atualiza os dados de uma turma existente (substituição completa do registro).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma a ser atualizada |
+
+**Body:**
+```json
+{
+  "nome_turma": "Turma 2 - 2026 (atualizada)",
+  "data_inicio": "2026-08-01",
+  "data_fim": "2027-02-28",
+  "id_coordenador": 4
+}
+```
+
+**Responses:**
+
+`200 OK`
+```json
+{ "message": "Turma atualizada com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`422 Unprocessable Entity`
+```json
+{ "error": "data_fim deve ser posterior a data_inicio." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar turma." }
+```
+
+---
+
+### `POST /gestao/turmas/:id/alunos`
+
+**Descrição:** Associa um aluno já cadastrado a uma turma.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma |
+
+**Body:**
+```json
+{ "ra": 101 }
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `ra` | integer | ✅ | RA do aluno a ser associado |
+
+**Responses:**
+
+`201 Created`
+```json
+{ "message": "Aluno associado à turma com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campo 'ra' é obrigatório." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma ou aluno não encontrado." }
+```
+
+`409 Conflict` — aluno já vinculado à turma
+```json
+{ "error": "Aluno já está associado a esta turma." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao associar aluno." }
+```
+
+---
+## RF007 — Jornada do Aluno (Portal)
+
+> **RF007:** O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade.
+
+---
+
+### `GET /aluno/:ra/jornada`
+
+**Descrição:** Retorna o histórico completo da jornada de um aluno: turmas, aulas, eventos, certificados e empregabilidade. Utilizado pelo portal do aluno para exibir a linha do tempo.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "nome": "Carlos Sales",
+  "turmas": [
+    {
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "data_inicio": "2026-02-01",
+      "data_fim": "2026-07-31",
+      "status": "Em andamento"
+    }
+  ],
+  "aulas": [
+    {
+      "id_aula": 10,
+      "tema": "Introdução a JavaScript",
+      "data": "2026-02-15",
+      "frequencia": true
+    }
+  ],
+  "eventos": [
+    {
+      "id_evento": 3,
+      "tema": "Hackathon Pulse Mais",
+      "data": "2026-03-10",
+      "categoria": "Tecnologia",
+      "frequencia": true
+    }
+  ],
+  "certificados": [
+    {
+      "id_certificado": 2,
+      "nome": "Certificado de Conclusão - Módulo Web",
+      "data": "2026-06-30"
+    }
+  ],
+  "empregabilidade": {
+    "status": "Empregado",
+    "empresa": "Tech Corp",
+    "cargo": "Desenvolvedor Jr.",
+    "data_inicio": "2026-08-01",
+    "faixa_salarial": "3001-5000"
+  }
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar jornada do aluno." }
+```
+
+---
+
+### `GET /aluno/:ra/certificados`
+
+**Descrição:** Lista todos os certificados conquistados pelo aluno.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "certificados": [
+    { "id_certificado": 2, "nome": "Certificado de Conclusão - Módulo Web", "data": "2026-06-30" }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar certificados." }
+```
+
+---
+## RF008 — Registro de Frequência em Aulas e Eventos
+
+> **RF008:** O sistema deve permitir que coordenadores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade.
+
+---
+
+### `POST /gestao/alunos/:ra/frequencia/aulas`
+
+**Descrição:** Registra a presença ou ausência de um aluno em uma aula específica. Não é permitido registrar presença em data futura (RN006).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "id_aula": 10,
+  "data": "2026-03-05",
+  "frequencia": true,
+  "id_coordenador": 3
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `id_aula` | integer | ✅ | ID da aula |
+| `data` | string (date) | ✅ | Data do registro (`YYYY-MM-DD`). Não pode ser futura |
+| `frequencia` | boolean | ✅ | `true` = presente, `false` = ausente |
+| `id_coordenador` | integer | ✅ | RM do coordenador responsável pelo registro |
+
+**Responses:**
+
+`201 Created`
+```json
+{ "message": "Frequência registrada com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes: id_aula, data, frequencia, id_coordenador." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno ou aula não encontrado." }
+```
+
+`409 Conflict` — frequência já registrada para esse par aluno/aula
+```json
+{ "error": "Frequência já registrada para este aluno nesta aula." }
+```
+
+`422 Unprocessable Entity` — data futura
+```json
+{ "error": "Não é possível registrar frequência em data futura." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar frequência." }
+```
+
+---
+
+### `GET /gestao/alunos/:ra/frequencia/aulas`
+
+**Descrição:** Retorna o histórico de frequência de um aluno em aulas.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "frequencias": [
+    { "id_aula": 10, "tema": "Introdução a JavaScript", "data": "2026-02-15", "frequencia": true },
+    { "id_aula": 11, "tema": "CSS Avançado", "data": "2026-02-22", "frequencia": false }
+  ],
+  "total_aulas": 2,
+  "percentual_presenca": 50.0
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar frequência." }
+```
+
+---
+
+### `POST /gestao/alunos/:ra/frequencia/eventos`
+
+**Descrição:** Registra a participação de um aluno em um evento. Segue as mesmas regras de negócio do registro em aulas (RN006).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "id_evento": 3,
+  "data": "2026-03-10",
+  "frequencia": true,
+  "id_coordenador": 3
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `id_evento` | integer | ✅ | ID do evento |
+| `data` | string (date) | ✅ | Data do evento (`YYYY-MM-DD`). Não pode ser futura |
+| `frequencia` | boolean | ✅ | `true` = participou, `false` = não participou |
+| `id_coordenador` | integer | ✅ | RM do coordenador responsável pelo registro |
+
+**Responses:**
+
+`201 Created`
+```json
+{ "message": "Participação em evento registrada com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes: id_evento, data, frequencia, id_coordenador." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno ou evento não encontrado." }
+```
+
+`409 Conflict`
+```json
+{ "error": "Participação já registrada para este aluno neste evento." }
+```
+
+`422 Unprocessable Entity`
+```json
+{ "error": "Não é possível registrar participação em data futura." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar participação em evento." }
+```
+
+---
+
+### `GET /gestao/turmas/:id/frequencia`
+
+**Descrição:** Retorna o consolidado de frequência de todos os alunos de uma turma, útil para a coordenadora visualizar quais alunos estão com presença abaixo do mínimo exigido.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "id_turma": 1,
+  "nome_turma": "Turma 1 - 2026",
+  "frequencias": [
+    { "ra": 101, "nome": "Carlos Sales", "percentual_presenca": 95.0, "alerta_evasao": false },
+    { "ra": 102, "nome": "Ana Lima", "percentual_presenca": 80.0, "alerta_evasao": true }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar frequência da turma." }
+```
+
+---
+## RF009 — Registro de Empregabilidade
+
+> **RF009:** O sistema deve permitir que coordenadores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez (RN007, RN008).
+
+---
+
+### `POST /gestao/alunos/:ra/emprego`
+
+**Descrição:** Registra um novo vínculo empregatício para o aluno. O sistema bloqueia o registro se já existir um emprego com status ativo para o aluno (RN007). Atualiza automaticamente o status do aluno para "Empregado".
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "empresa": "Tech Corp",
+  "cargo": "Desenvolvedor Jr.",
+  "data_inicio": "2026-08-01",
+  "faixa_salarial": "3001-5000"
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `empresa` | string | ✅ | Nome da empresa contratante (máx. 70 chars) |
+| `cargo` | string | ✅ | Cargo do aluno (máx. 20 chars) |
+| `data_inicio` | string (date) | ✅ | Data de início do emprego (`YYYY-MM-DD`). Obrigatória conforme RN008 e RN019 |
+| `faixa_salarial` | string | ✅ | Faixa salarial, ex: `"1000-2000"`, `"3001-5000"` (máx. 15 chars) |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "message": "Emprego registrado com sucesso. Status do aluno atualizado para Empregado.",
+  "id_emprego": 7
+}
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes: empresa, cargo, data_inicio, faixa_salarial." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`409 Conflict` — aluno já possui emprego ativo
+```json
+{
+  "error": "Aluno já possui um emprego ativo registrado. Encerre o emprego atual antes de registrar um novo.",
+  "emprego_ativo": {
+    "id_emprego": 5,
+    "empresa": "Old Company",
+    "cargo": "Estagiário",
+    "data_inicio": "2025-06-01"
+  }
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar emprego." }
+```
+
+---
+
+### `PATCH /gestao/alunos/:ra/emprego/:id_emprego`
+
+**Descrição:** Encerra um vínculo empregatício ativo, marcando-o como inativo (histórico). Necessário antes de registrar um novo emprego (RN007). Registros encerrados permanecem no banco como histórico (RN017).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+| `id_emprego` | integer | ID do emprego a ser encerrado |
+
+**Body:**
+```json
+{ "data_encerramento": "2026-12-31" }
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `data_encerramento` | string (date) | ✅ | Data de encerramento do vínculo |
+
+**Responses:**
+
+`200 OK`
+```json
+{ "message": "Emprego encerrado com sucesso. Registro mantido no histórico." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campo 'data_encerramento' é obrigatório." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno ou registro de emprego não encontrado." }
+```
+
+`422 Unprocessable Entity` — data anterior ao início
+```json
+{ "error": "data_encerramento não pode ser anterior a data_inicio do emprego." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao encerrar emprego." }
+```
+
+---
+
+### `GET /gestao/alunos/:ra/emprego`
+
+**Descrição:** Retorna o histórico completo de empregos de um aluno (ativo e anteriores). O emprego ativo é identificado pela ausência de `data_encerramento`.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "historico_empregos": [
+    {
+      "id_emprego": 7,
+      "empresa": "Tech Corp",
+      "cargo": "Desenvolvedor Jr.",
+      "data_inicio": "2026-08-01",
+      "data_encerramento": null,
+      "faixa_salarial": "3001-5000",
+      "ativo": true
+    },
+    {
+      "id_emprego": 5,
+      "empresa": "Old Company",
+      "cargo": "Estagiário",
+      "data_inicio": "2025-06-01",
+      "data_encerramento": "2026-07-31",
+      "faixa_salarial": "1000-2000",
+      "ativo": false
+    }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar histórico de empregos." }
+```
+
+---
+## RF010 — Dashboard de Indicadores
+
+> **RF010:** O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período.
+
+---
+
+### `GET /dashboard`
+
+**Descrição:** Retorna os indicadores consolidados exibidos no dashboard principal da equipe gestora. Registros marcados como histórico (inativos) são ignorados na contagem de empregados (RN009). Alunos com status "evadido" não compõem os indicadores de conclusão (RN018).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Query Params (opcionais):**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `periodo_inicio` | string (date) | Filtrar concluintes a partir desta data |
+| `periodo_fim` | string (date) | Filtrar concluintes até esta data |
+| `id_turma` | integer | Filtrar indicadores por turma específica |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "indicadores_gerais": {
+    "total_alunos_ativos": 87,
+    "total_alunos_formados": 180,
+    "total_jovens_empregados": 75,
+    "total_alertas_evasao_ativos": 3
+  },
+  "frequencia_por_turma": [
+    {
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "media_presenca_percentual": 91.5,
+      "alunos_em_risco": 2
+    }
+  ],
+  "empregabilidade": {
+    "total_empregados_ativos": 75,
+    "taxa_retencao_3_meses": 68.0,
+    "taxa_retencao_6_meses": 61.0,
+    "taxa_retencao_12_meses": 55.0
+  },
+  "concluintes_no_periodo": {
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-12-31",
+    "total_concluintes": 42
+  }
+}
+```
+
+`400 Bad Request` — datas em formato inválido
+```json
+{ "error": "Formato de data inválido. Use YYYY-MM-DD." }
+```
+
+`404 Not Found` — quando filtro de turma não existe
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao gerar dados do dashboard." }
+```
+
+---
+
+### `GET /dashboard/frequencia`
+
+**Descrição:** Retorna detalhamento de frequência por aluno, para exibição no componente de frequência do dashboard. Indica quais alunos atingiram o critério de alerta de evasão por faltas (RN012).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Query Params (opcionais):**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id_turma` | integer | Filtrar por turma específica |
+| `apenas_alertas` | boolean | Se `true`, retorna apenas alunos com alerta ativo |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "alunos": [
+    {
+      "ra": 101,
+      "nome": "Carlos Sales",
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "total_aulas": 20,
+      "presencas": 19,
+      "percentual_presenca": 95.0,
+      "alerta_evasao": false
+    },
+    {
+      "ra": 102,
+      "nome": "Ana Lima",
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "total_aulas": 20,
+      "presencas": 15,
+      "percentual_presenca": 75.0,
+      "alerta_evasao": true
+    }
+  ]
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar frequências para o dashboard." }
+```
+
+---
+
+### `GET /dashboard/empregabilidade`
+
+**Descrição:** Retorna indicadores detalhados de empregabilidade, incluindo taxa de retenção nos marcos de 3, 6 e 12 meses (RN019). Registros históricos são ignorados (RN009).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "total_empregados_ativos": 75,
+  "distribuicao_faixa_salarial": [
+    { "faixa": "1000-2000", "quantidade": 20 },
+    { "faixa": "2001-3000", "quantidade": 30 },
+    { "faixa": "3001-5000", "quantidade": 25 }
+  ],
+  "retencao": {
+    "marcos_calculados_apenas_com_data_inicio": true,
+    "taxa_retencao_3_meses": 68.0,
+    "taxa_retencao_6_meses": 61.0,
+    "taxa_retencao_12_meses": 55.0
+  }
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar dados de empregabilidade." }
+```
+
+---
+
+## Resumo dos endpoints RF006–RF010
+
+| RF | Endpoint | Método | Descrição resumida |
+|---|---|---|---|
+| RF006 | `/gestao/turmas` | GET | Lista turmas |
+| RF006 | `/gestao/turmas` | POST | Cria turma |
+| RF006 | `/gestao/turmas/:id` | GET | Detalha turma |
+| RF006 | `/gestao/turmas/:id` | PUT | Atualiza turma |
+| RF006 | `/gestao/turmas/:id/alunos` | POST | Associa aluno à turma |
+| RF007 | `/aluno/:ra/jornada` | GET | Histórico completo da jornada |
+| RF007 | `/aluno/:ra/certificados` | GET | Certificados do aluno |
+| RF008 | `/gestao/alunos/:ra/frequencia/aulas` | POST | Registra frequência em aula |
+| RF008 | `/gestao/alunos/:ra/frequencia/aulas` | GET | Histórico de frequência |
+| RF008 | `/gestao/alunos/:ra/frequencia/eventos` | POST | Registra participação em evento |
+| RF008 | `/gestao/turmas/:id/frequencia` | GET | Frequência consolidada da turma |
+| RF009 | `/gestao/alunos/:ra/emprego` | POST | Registra emprego |
+| RF009 | `/gestao/alunos/:ra/emprego` | GET | Histórico de empregos |
+| RF009 | `/gestao/alunos/:ra/emprego/:id_emprego` | PATCH | Encerra emprego ativo |
+| RF010 | `/dashboard` | GET | Indicadores gerais do dashboard |
+| RF010 | `/dashboard/frequencia` | GET | Detalhamento de frequência |
+| RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
+
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
 ### 3.8.1. Autenticação
