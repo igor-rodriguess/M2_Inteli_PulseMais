@@ -123,25 +123,25 @@ O sucesso será medido pela entrega de uma plataforma centralizada que execute t
 
 #### A. Perfil do Cliente
 
-Público-alvo: Equipe interna da Pulse Mais (gestores de projetos, coordenação e diretoria), responsável pela gestão da jornada dos jovens atendidos pela ONG. Como público secundário, alunos e ex-alunos da rede.
+Público-alvo principal: Equipe interna da Pulse Mais (gestores, coordenação e diretoria), responsável pela gestão da jornada dos jovens atendidos pela ONG. Como público secundário, alunos e ex-alunos da rede, que interagem com a solução pelo Portal do Aluno.
 
 a) Tarefas do cliente
 
-A equipe da Pulse Mais precisa cadastrar e acompanhar dados de mais de 180 jovens, registrar frequência em aulas, participação em eventos e entregas de atividades. Também busca monitorar a empregabilidade dos formados, registrar mentorias e atendimentos, gerar relatórios de impacto para financiadores e identificar precocemente jovens em risco de evasão.
+A equipe da Pulse Mais precisa cadastrar e acompanhar dados de mais de 180 jovens, registrar frequência em aulas, participação em eventos e entregas de atividades. Também busca monitorar a empregabilidade dos formados, registrar mentorias e atendimentos, gerar relatórios de impacto para financiadores e identificar precocemente jovens em risco de evasão. Já o aluno precisa atualizar seu próprio cadastro, acompanhar sua trajetória formativa e, no caso dos ex-alunos, retornar à rede como mentor ou indicador de vagas.
 
 b) Dores
 
-Os dados dos jovens estão fragmentados em múltiplas planilhas separadas por projeto e ano, e informações importantes ficam dispersas em conversas de WhatsApp. Isso gera tempo excessivo na busca por histórico, retrabalho de cadastro e dependência da memória individual da equipe. Como consequência, decisões são tomadas sem base em dados, o atendimento ao aluno perde personalização e há dificuldade em mensurar o impacto social da ONG.
+Os dados dos jovens estão fragmentados em múltiplas planilhas separadas por projeto e ano, e informações importantes ficam dispersas em conversas de WhatsApp. Isso gera tempo excessivo na busca por histórico, retrabalho de cadastro e dependência da memória individual da equipe. Como consequência, decisões são tomadas sem base em dados, o atendimento ao aluno perde personalização e há dificuldade em mensurar o impacto social da ONG. Do lado do aluno, falta visibilidade da própria evolução, há retrabalho a cada novo contato com a equipe e o vínculo com a ONG tende a se perder após a formação, enfraquecendo o ciclo de give back.
 
 c) Ganhos
 
-A equipe valoriza ter uma fonte única de dados, dashboards visuais com indicadores automáticos e a possibilidade de identificar rapidamente jovens em risco. Também busca autonomia para criar novos campos sem depender de suporte técnico e maior capacidade de comprovar impacto para captação de recursos.
+A equipe valoriza ter uma fonte única de dados, dashboards visuais com indicadores automáticos e a possibilidade de identificar rapidamente jovens em risco. Também busca autonomia para criar novos campos sem depender de suporte técnico e maior capacidade de comprovar impacto para captação de recursos. Para o aluno, o ganho está em sentir-se acompanhado de forma personalizada, enxergar a própria jornada de forma clara e ter um canal ativo para voltar à rede como mentor.
 
 #### B. Mapa de Valor
 
 a) Produtos e Serviços
 
-A solução é uma aplicação web centralizada para gestão da jornada dos jovens atendidos pela Pulse Mais, desde a entrada na formação até o acompanhamento depois de formados. A plataforma funciona como uma fonte única de dados, permitindo registrar frequência, atividades, eventos, mentorias e indicadores de empregabilidade, além de oferecer visualizações consolidadas da trajetória individual e do impacto coletivo da ONG.
+A solução é uma aplicação web centralizada para gestão da jornada dos jovens atendidos pela Pulse Mais, desde a entrada na formação até o acompanhamento depois de formados. A plataforma funciona como uma fonte única de dados, permitindo registrar frequência, atividades, eventos, mentorias e indicadores de empregabilidade, e disponibiliza um Portal do Aluno no qual o próprio jovem visualiza sua trajetória, atualiza dados e mantém vínculo ativo com a ONG.
 
 b) Aliviadores de Dores
 
@@ -149,7 +149,7 @@ A plataforma substitui as múltiplas planilhas isoladas por um repositório cent
 
 c) Criadores de Ganho
 
-Com o histórico completo acessível em poucos cliques, o atendimento aos jovens se torna mais próximo e personalizado. Os dashboards facilitam a apresentação de resultados a financiadores e parceiros, fortalecendo a captação de recursos. Filtros de busca permitem identificar rapidamente ex-alunos com potencial para se tornarem mentores ou indicações para vagas, fortalecendo a rede da ONG. O portal do aluno, onde o próprio jovem atualiza seus dados, reduz a carga operacional da equipe e mantém a base sempre atualizada.
+Com o histórico completo acessível em poucos cliques, o atendimento aos jovens se torna mais próximo e personalizado. Os dashboards facilitam a apresentação de resultados a financiadores e parceiros, fortalecendo a captação de recursos. Filtros de busca permitem identificar rapidamente ex-alunos com potencial para se tornarem mentores ou indicações para vagas, operacionalizando tecnicamente a cultura de give back que sustenta o modelo Pulse Mais e transformando o ex-aluno em multiplicador da rede. Já o Portal do Aluno mantém o vínculo do jovem com a plataforma após a formação e devolve a ele visibilidade sobre a própria jornada, atuando como mitigação direta ao risco de baixa adesão mapeado na matriz de riscos, ao converter o usuário final em participante ativo do sistema.
 
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
