@@ -1188,11 +1188,6 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
-#igor
-
-
-
-#enzo
 
 ## RF006 — Gestão de Turmas
 
