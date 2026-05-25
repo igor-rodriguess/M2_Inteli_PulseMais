@@ -791,7 +791,15 @@ Na tela de comunicados, o gestor visualiza o histórico de publicações anterio
 
 ### 3.4.2 Tipografia
 
-*Apresente aqui a tipografia da solução, com famílias de fontes e suas respectivas funções*
+A aplicação utiliza exclusivamente a família tipográfica Poppins, fonte geométrica sem serifa desenvolvida pela Indian Type Foundry e disponibilizada gratuitamente pelo Google Fonts. A escolha por uma família tipográfica única garante coesão visual em toda a plataforma, enquanto a variedade de pesos disponíveis na família supre todas as necessidades hierárquicas da interface sem exigir combinações de fontes distintas.
+
+<div align="center">
+  <sub>Figura 41 — Tipografia da plataforma </sub><br>
+  <img src="./assets/tipografiaPulse.png" alt="Tipografia da plataforma" width="1100"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016), onde cada nível tipográfico possui função semântica clara e não é intercambiável com outro, garantindo consistência e previsibilidade para o usuário ao longo de toda a navegação.
 
 ### 3.4.3 Iconografia e imagens 
 
@@ -2307,6 +2315,8 @@ Barros, Pedro. O que é ACID?. Medium, 4 maio 2016. Disponível em: https://medi
 Booch, Grady; Rumbaugh, James; Jacobson, Ivar. UML: Guia do Usuário ed. 3, 2007. Disponível em: https://www.kufunda.net/publicdocs/UML%20Essencial%20(Martin%20Fowler).pdf. Acesso em 08 mai. 2026.
 
 DevMedia. MER e DER: Modelagem de Banco de Dados. Disponível em: https://www.devmedia.com.br/mer-e-der-modelagem-de-bancos-de-dados/14332#:~:text=O%20Modelo%20Entidade%20Relacionamento%20(tamb%C3%A9m,elas%20se%20relacionam%20entre%20si%20(. Acesso em 07 mai 2026.
+
+FROST, Brad. Atomic Design. Brad Frost, 2016. Disponível em: https://atomicdesign.bradfrost.com. Acesso em: mai. 2026.
 
 # <a name="c9"></a>Anexos
 
