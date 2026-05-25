@@ -38,6 +38,21 @@ export class EmpregoController {
     }
   }
 
+  static async listarEmpregos(req: Request, res: Response): Promise<void> {
+    const ra = Number(req.params.ra);
+
+    try {
+      const service = EmpregoService as unknown as {
+        listarEmpregos: (ra: number) => Promise<unknown>;
+      };
+      const resultado = await service.listarEmpregos(ra);
+
+      res.status(200).json(resultado);
+    } catch (error: any) {
+      EmpregoController.responderErro(res, error, 'Erro interno ao listar empregos.');
+    }
+  }
+
   private static responderErro(res: Response, error: any, erroInterno: string): void {
     if (error.status) {
       res.status(error.status).json({
