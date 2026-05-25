@@ -85,7 +85,7 @@ A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuit
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Entre as ONGs que formam jovens de baixa renda em tecnologia, a Pulse Mais entrega uma jornada completa, com metodologia própria, mentoria de executivos, apoio psicológico e doação de equipamentos, enquanto a maioria dos concorrentes aposta em cursos curtos. Esse diferencial se traduz em empregabilidade real: 75 dos 180 jovens formados foram contratados, num mercado de tecnologia que segue carente de profissionais. O ponto fraco está dentro de casa. A gestão ainda funciona em planilhas soltas, o que dificulta comprovar impacto para financiadores exigentes e enfraquece a ONG diante das formações gratuitas oferecidas por big techs.
+Entre as ONGs que formam jovens de baixa renda em tecnologia, a Pulse Mais entrega uma jornada completa, com metodologia própria, mentoria de executivos, apoio psicológico e doação de equipamentos, enquanto a maior parte dos concorrentes aposta em cursos curtos e isolados. O resultado aparece na empregabilidade: 75 dos 180 jovens já formados foram contratados, num mercado de tecnologia ainda carente de profissionais qualificados. O ponto fraco, no entanto, é interno. A gestão roda em planilhas soltas, o que dificulta comprovar impacto para financiadores exigentes e fragiliza a ONG diante das formações gratuitas oferecidas em larga escala pelas big techs. É esse gargalo que a plataforma web deste projeto ataca: ao centralizar a jornada do aluno e gerar métricas de impacto, transforma a Fraqueza dos dados fragmentados em Força de governança e converte a Ameaça da exigência por mensuração em Oportunidade de captação junto a financiadores e à agenda ESG.
 
 
 ### 2.1.3. Solução (sprints 1 a 5)
@@ -123,25 +123,25 @@ O sucesso será medido pela entrega de uma plataforma centralizada que execute t
 
 #### A. Perfil do Cliente
 
-Público-alvo: Equipe interna da Pulse Mais (gestores de projetos, coordenação e diretoria), responsável pela gestão da jornada dos jovens atendidos pela ONG. Como público secundário, alunos e ex-alunos da rede.
+Público-alvo principal: Equipe interna da Pulse Mais (gestores, coordenação e diretoria), responsável pela gestão da jornada dos jovens atendidos pela ONG. Como público secundário, alunos e ex-alunos da rede, que interagem com a solução pelo Portal do Aluno.
 
 a) Tarefas do cliente
 
-A equipe da Pulse Mais precisa cadastrar e acompanhar dados de mais de 180 jovens, registrar frequência em aulas, participação em eventos e entregas de atividades. Também busca monitorar a empregabilidade dos formados, registrar mentorias e atendimentos, gerar relatórios de impacto para financiadores e identificar precocemente jovens em risco de evasão.
+A equipe da Pulse Mais precisa cadastrar e acompanhar dados de mais de 180 jovens, registrar frequência em aulas, participação em eventos e entregas de atividades. Também busca monitorar a empregabilidade dos formados, registrar mentorias e atendimentos, gerar relatórios de impacto para financiadores e identificar precocemente jovens em risco de evasão. Já o aluno precisa atualizar seu próprio cadastro, acompanhar sua trajetória formativa e, no caso dos ex-alunos, retornar à rede como mentor ou indicador de vagas.
 
 b) Dores
 
-Os dados dos jovens estão fragmentados em múltiplas planilhas separadas por projeto e ano, e informações importantes ficam dispersas em conversas de WhatsApp. Isso gera tempo excessivo na busca por histórico, retrabalho de cadastro e dependência da memória individual da equipe. Como consequência, decisões são tomadas sem base em dados, o atendimento ao aluno perde personalização e há dificuldade em mensurar o impacto social da ONG.
+Os dados dos jovens estão fragmentados em múltiplas planilhas separadas por projeto e ano, e informações importantes ficam dispersas em conversas de WhatsApp. Isso gera tempo excessivo na busca por histórico, retrabalho de cadastro e dependência da memória individual da equipe. Como consequência, decisões são tomadas sem base em dados, o atendimento ao aluno perde personalização e há dificuldade em mensurar o impacto social da ONG. Do lado do aluno, falta visibilidade da própria evolução, há retrabalho a cada novo contato com a equipe e o vínculo com a ONG tende a se perder após a formação, enfraquecendo o ciclo de give back.
 
 c) Ganhos
 
-A equipe valoriza ter uma fonte única de dados, dashboards visuais com indicadores automáticos e a possibilidade de identificar rapidamente jovens em risco. Também busca autonomia para criar novos campos sem depender de suporte técnico e maior capacidade de comprovar impacto para captação de recursos.
+A equipe valoriza ter uma fonte única de dados, dashboards visuais com indicadores automáticos e a possibilidade de identificar rapidamente jovens em risco. Também busca autonomia para criar novos campos sem depender de suporte técnico e maior capacidade de comprovar impacto para captação de recursos. Para o aluno, o ganho está em sentir-se acompanhado de forma personalizada, enxergar a própria jornada de forma clara e ter um canal ativo para voltar à rede como mentor.
 
 #### B. Mapa de Valor
 
 a) Produtos e Serviços
 
-A solução é uma aplicação web centralizada para gestão da jornada dos jovens atendidos pela Pulse Mais, desde a entrada na formação até o acompanhamento depois de formados. A plataforma funciona como uma fonte única de dados, permitindo registrar frequência, atividades, eventos, mentorias e indicadores de empregabilidade, além de oferecer visualizações consolidadas da trajetória individual e do impacto coletivo da ONG.
+A solução é uma aplicação web centralizada para gestão da jornada dos jovens atendidos pela Pulse Mais, desde a entrada na formação até o acompanhamento depois de formados. A plataforma funciona como uma fonte única de dados, permitindo registrar frequência, atividades, eventos, mentorias e indicadores de empregabilidade, e disponibiliza um Portal do Aluno no qual o próprio jovem visualiza sua trajetória, atualiza dados e mantém vínculo ativo com a ONG.
 
 b) Aliviadores de Dores
 
@@ -149,7 +149,7 @@ A plataforma substitui as múltiplas planilhas isoladas por um repositório cent
 
 c) Criadores de Ganho
 
-Com o histórico completo acessível em poucos cliques, o atendimento aos jovens se torna mais próximo e personalizado. Os dashboards facilitam a apresentação de resultados a financiadores e parceiros, fortalecendo a captação de recursos. Filtros de busca permitem identificar rapidamente ex-alunos com potencial para se tornarem mentores ou indicações para vagas, fortalecendo a rede da ONG. O portal do aluno, onde o próprio jovem atualiza seus dados, reduz a carga operacional da equipe e mantém a base sempre atualizada.
+Com o histórico completo acessível em poucos cliques, o atendimento aos jovens se torna mais próximo e personalizado. Os dashboards facilitam a apresentação de resultados a financiadores e parceiros, fortalecendo a captação de recursos. Filtros de busca permitem identificar rapidamente ex-alunos com potencial para se tornarem mentores ou indicações para vagas, operacionalizando tecnicamente a cultura de give back que sustenta o modelo Pulse Mais e transformando o ex-aluno em multiplicador da rede. Já o Portal do Aluno mantém o vínculo do jovem com a plataforma após a formação e devolve a ele visibilidade sobre a própria jornada, atuando como mitigação direta ao risco de baixa adesão mapeado na matriz de riscos, ao converter o usuário final em participante ativo do sistema.
 
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
@@ -791,7 +791,15 @@ Na tela de comunicados, o gestor visualiza o histórico de publicações anterio
 
 ### 3.4.2 Tipografia
 
-*Apresente aqui a tipografia da solução, com famílias de fontes e suas respectivas funções*
+A aplicação utiliza exclusivamente a família tipográfica Poppins, fonte geométrica sem serifa desenvolvida pela Indian Type Foundry e disponibilizada gratuitamente pelo Google Fonts. A escolha por uma família tipográfica única garante coesão visual em toda a plataforma, enquanto a variedade de pesos disponíveis na família supre todas as necessidades hierárquicas da interface sem exigir combinações de fontes distintas.
+
+<div align="center">
+  <sub>Figura 41 — Tipografia da plataforma </sub><br>
+  <img src="./assets/tipografiaPulse.png" alt="Tipografia da plataforma" width="1100"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016), onde cada nível tipográfico possui função semântica clara e não é intercambiável com outro, garantindo consistência e previsibilidade para o usuário ao longo de toda a navegação.
 
 ### 3.4.3 Iconografia e imagens 
 
@@ -1145,23 +1153,1021 @@ CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
 
-*posicione aqui uma lista de consultas SQL compostas, realizadas pelo back-end da aplicação web, com sua respectiva lógica proposicional, descrita conforme template abaixo. Lembre-se que para usar LaTeX em markdown, basta você colocar as expressões entre $ ou $$*
+#enzo
 
-*Template de SQL + lógica proposicional*
-#1 | ---
---- | ---
-**Expressão SQL** | SELECT * FROM suppliers WHERE (state = 'California' AND supplier_id <> 900) OR (supplier_id = 100); 
-**Proposições lógicas** | $A$: O estado é 'California' (state = 'California') <br> $B$: O ID do fornecedor não é 900 (supplier_id ≠ 900) <br> $C$: O ID do fornecedor é 100 (supplier_id = 100)
-**Expressão lógica proposicional** | $(A \land B) \lor C$
-**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$(A \land B)$</th> <th>$(A \land B) \lor C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
+Essa consulta SQL é utilizada para buscar informações dos alunos, relacionando dados das tabelas Aluno, Turma, participa e Evento através de múltiplos JOINs. A consulta retorna o nome do aluno, a turma em que ele está matriculado e o tema do evento em que participou. Além disso, aplica condições lógicas utilizando os operadores OR e NOT, selecionando alunos que pertencem à categoria “Risco” ou que participaram de eventos da categoria “Tecnologia”, excluindo aqueles que são ex-alunos. Dessa forma, a consulta permite identificar alunos ativos que possuem relevância para acompanhamento acadêmico e participação em atividades tecnológicas.
+| #107 | Consulta SELECT com múltiplos JOINs e OR + NOT |
+| --- | --- |
+| **Expressão SQL** | SELECT a.nome, t.nome_turma, e.tema FROM Aluno a JOIN Turma t ON a.id_turma = t.id_turma JOIN participa p ON a.ra = p.id_aluno JOIN Evento e ON p.id_evento = e.id_evento WHERE (a.categoria = 'Risco' OR e.categoria = 'Tecnologia') AND NOT (a.ex_aluno = 1); |
+| **Proposições lógicas** | $A$: O aluno é da categoria 'Risco' (a.categoria = 'Risco') <br> $B$: O evento é da categoria 'Tecnologia' (e.categoria = 'Tecnologia') <br> $C$: O aluno é ex-aluno (a.ex_aluno = 1) |
+| **Expressão lógica proposicional** | $(A \lor B) \land \neg C$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$(A \lor B)$</th> <th>$(A \lor B) \land \neg C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>F</td> </tr> </tbody> </table> |
 
-*Dica: edite a tabela verdade fora do markdown, para ter melhor controle*
 
-## 3.7. WebAPI e endpoints (sprints 3 e 4)
+Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O comando altera o valor do campo status para 1, indicando que o alerta foi ativado. A atualização ocorre apenas para os alunos cujos IDs estejam presentes na lista definida pela cláusula IN. Esse tipo de consulta é útil para realizar atualizações em grupo de forma rápida e eficiente, permitindo ativar alertas de múltiplos alunos ao mesmo tempo sem a necessidade de executar vários comandos separados.
+| #118 | UPDATE com condição IN |
+| --- | --- |
+| **Expressão SQL** | UPDATE Alerta SET status = 1 WHERE id_aluno IN (1, 2, 3); |
+| **Proposições lógicas** | $A$: O ID do aluno está na lista (id_aluno IN (1, 2, 3)) <br> $B$: O status do alerta será ativado (status = 1) |
+| **Expressão lógica proposicional** | $A \rightarrow B$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \rightarrow B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-*Utilize um link para outra página de documentação contendo a descrição completa de cada endpoint. Ou descreva aqui cada endpoint criado para seu sistema.* 
+#rapha
 
-*Cada endpoint deve conter endereço, método (GET, POST, PUT, PATCH, DELETE), header, body, formatos de response e os status codes possíveis (200, 201, 204, 400, 401, 403, 404, 409, 422, 500).*
+
+
+
+#miguel
+
+
+
+
+
+#samuel
+## 3.7 WebAPI e endpoints (sprints 3 e 4)
+
+[Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
+
+
+## RF006 — Gestão de Turmas
+
+> **RF006:** O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e definindo o período de início e encerramento.
+
+---
+
+### `GET /gestao/turmas`
+
+**Descrição:** Lista todas as turmas cadastradas, com informações resumidas.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Query Params (opcionais):**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `page` | integer | Página (padrão: 1) |
+| `limit` | integer | Itens por página (padrão: 20) |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "data": [
+    {
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "data_inicio": "2026-02-01",
+      "data_fim": "2026-07-31",
+      "id_coordenador": 3,
+      "total_alunos": 25
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 4
+  }
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar turmas." }
+```
+
+---
+
+### `GET /gestao/turmas/:id`
+
+**Descrição:** Retorna os detalhes completos de uma turma específica, incluindo lista de alunos vinculados.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "id_turma": 1,
+  "nome_turma": "Turma 1 - 2026",
+  "data_inicio": "2026-02-01",
+  "data_fim": "2026-07-31",
+  "id_coordenador": 3,
+  "alunos": [
+    { "ra": 101, "nome": "Carlos Sales", "status": true },
+    { "ra": 102, "nome": "Ana Lima", "status": true }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar turma." }
+```
+
+---
+
+### `POST /gestao/turmas`
+
+**Descrição:** Cadastra uma nova turma, associada a um coordenador.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "nome_turma": "Turma 2 - 2026",
+  "data_inicio": "2026-08-01",
+  "data_fim": "2027-01-31",
+  "id_coordenador": 3
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `nome_turma` | string | ✅ | Nome identificador da turma |
+| `data_inicio` | string (date) | ✅ | Data de início no formato `YYYY-MM-DD` |
+| `data_fim` | string (date) | ✅ | Data de encerramento. Deve ser posterior a `data_inicio` |
+| `id_coordenador` | integer | ✅ | RM do coordenador responsável |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "message": "Turma cadastrada com sucesso.",
+  "id_turma": 5
+}
+```
+
+`400 Bad Request` — campos obrigatórios ausentes
+```json
+{ "error": "Campos obrigatórios ausentes: nome_turma, data_inicio, data_fim, id_coordenador." }
+```
+
+`404 Not Found` — coordenador não encontrado
+```json
+{ "error": "Coordenador não encontrado." }
+```
+
+`422 Unprocessable Entity` — data_fim anterior a data_inicio
+```json
+{ "error": "data_fim deve ser posterior a data_inicio." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao cadastrar turma." }
+```
+
+---
+
+### `PUT /gestao/turmas/:id`
+
+**Descrição:** Atualiza os dados de uma turma existente (substituição completa do registro).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma a ser atualizada |
+
+**Body:**
+```json
+{
+  "nome_turma": "Turma 2 - 2026 (atualizada)",
+  "data_inicio": "2026-08-01",
+  "data_fim": "2027-02-28",
+  "id_coordenador": 4
+}
+```
+
+**Responses:**
+
+`200 OK`
+```json
+{ "message": "Turma atualizada com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`422 Unprocessable Entity`
+```json
+{ "error": "data_fim deve ser posterior a data_inicio." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar turma." }
+```
+
+---
+
+### `POST /gestao/turmas/:id/alunos`
+
+**Descrição:** Associa um aluno já cadastrado a uma turma.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma |
+
+**Body:**
+```json
+{ "ra": 101 }
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `ra` | integer | ✅ | RA do aluno a ser associado |
+
+**Responses:**
+
+`201 Created`
+```json
+{ "message": "Aluno associado à turma com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campo 'ra' é obrigatório." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma ou aluno não encontrado." }
+```
+
+`409 Conflict` — aluno já vinculado à turma
+```json
+{ "error": "Aluno já está associado a esta turma." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao associar aluno." }
+```
+
+---
+## RF007 — Jornada do Aluno (Portal)
+
+> **RF007:** O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade.
+
+---
+
+### `GET /aluno/:ra/jornada`
+
+**Descrição:** Retorna o histórico completo da jornada de um aluno: turmas, aulas, eventos, certificados e empregabilidade. Utilizado pelo portal do aluno para exibir a linha do tempo.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "nome": "Carlos Sales",
+  "turmas": [
+    {
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "data_inicio": "2026-02-01",
+      "data_fim": "2026-07-31",
+      "status": "Em andamento"
+    }
+  ],
+  "aulas": [
+    {
+      "id_aula": 10,
+      "tema": "Introdução a JavaScript",
+      "data": "2026-02-15",
+      "frequencia": true
+    }
+  ],
+  "eventos": [
+    {
+      "id_evento": 3,
+      "tema": "Hackathon Pulse Mais",
+      "data": "2026-03-10",
+      "categoria": "Tecnologia",
+      "frequencia": true
+    }
+  ],
+  "certificados": [
+    {
+      "id_certificado": 2,
+      "nome": "Certificado de Conclusão - Módulo Web",
+      "data": "2026-06-30"
+    }
+  ],
+  "empregabilidade": {
+    "status": "Empregado",
+    "empresa": "Tech Corp",
+    "cargo": "Desenvolvedor Jr.",
+    "data_inicio": "2026-08-01",
+    "faixa_salarial": "3001-5000"
+  }
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar jornada do aluno." }
+```
+
+---
+
+### `GET /aluno/:ra/certificados`
+
+**Descrição:** Lista todos os certificados conquistados pelo aluno.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "certificados": [
+    { "id_certificado": 2, "nome": "Certificado de Conclusão - Módulo Web", "data": "2026-06-30" }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar certificados." }
+```
+
+---
+## RF008 — Registro de Frequência em Aulas e Eventos
+
+> **RF008:** O sistema deve permitir que coordenadores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade.
+
+---
+
+### `POST /gestao/alunos/:ra/frequencia/aulas`
+
+**Descrição:** Registra a presença ou ausência de um aluno em uma aula específica. Não é permitido registrar presença em data futura (RN006).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "id_aula": 10,
+  "data": "2026-03-05",
+  "frequencia": true,
+  "id_coordenador": 3
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `id_aula` | integer | ✅ | ID da aula |
+| `data` | string (date) | ✅ | Data do registro (`YYYY-MM-DD`). Não pode ser futura |
+| `frequencia` | boolean | ✅ | `true` = presente, `false` = ausente |
+| `id_coordenador` | integer | ✅ | RM do coordenador responsável pelo registro |
+
+**Responses:**
+
+`201 Created`
+```json
+{ "message": "Frequência registrada com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes: id_aula, data, frequencia, id_coordenador." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno ou aula não encontrado." }
+```
+
+`409 Conflict` — frequência já registrada para esse par aluno/aula
+```json
+{ "error": "Frequência já registrada para este aluno nesta aula." }
+```
+
+`422 Unprocessable Entity` — data futura
+```json
+{ "error": "Não é possível registrar frequência em data futura." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar frequência." }
+```
+
+---
+
+### `GET /gestao/alunos/:ra/frequencia/aulas`
+
+**Descrição:** Retorna o histórico de frequência de um aluno em aulas.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "frequencias": [
+    { "id_aula": 10, "tema": "Introdução a JavaScript", "data": "2026-02-15", "frequencia": true },
+    { "id_aula": 11, "tema": "CSS Avançado", "data": "2026-02-22", "frequencia": false }
+  ],
+  "total_aulas": 2,
+  "percentual_presenca": 50.0
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar frequência." }
+```
+
+---
+
+### `POST /gestao/alunos/:ra/frequencia/eventos`
+
+**Descrição:** Registra a participação de um aluno em um evento. Segue as mesmas regras de negócio do registro em aulas (RN006).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "id_evento": 3,
+  "data": "2026-03-10",
+  "frequencia": true,
+  "id_coordenador": 3
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `id_evento` | integer | ✅ | ID do evento |
+| `data` | string (date) | ✅ | Data do evento (`YYYY-MM-DD`). Não pode ser futura |
+| `frequencia` | boolean | ✅ | `true` = participou, `false` = não participou |
+| `id_coordenador` | integer | ✅ | RM do coordenador responsável pelo registro |
+
+**Responses:**
+
+`201 Created`
+```json
+{ "message": "Participação em evento registrada com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes: id_evento, data, frequencia, id_coordenador." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno ou evento não encontrado." }
+```
+
+`409 Conflict`
+```json
+{ "error": "Participação já registrada para este aluno neste evento." }
+```
+
+`422 Unprocessable Entity`
+```json
+{ "error": "Não é possível registrar participação em data futura." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar participação em evento." }
+```
+
+---
+
+### `GET /gestao/turmas/:id/frequencia`
+
+**Descrição:** Retorna o consolidado de frequência de todos os alunos de uma turma, útil para a coordenadora visualizar quais alunos estão com presença abaixo do mínimo exigido.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da turma |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "id_turma": 1,
+  "nome_turma": "Turma 1 - 2026",
+  "frequencias": [
+    { "ra": 101, "nome": "Carlos Sales", "percentual_presenca": 95.0, "alerta_evasao": false },
+    { "ra": 102, "nome": "Ana Lima", "percentual_presenca": 80.0, "alerta_evasao": true }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar frequência da turma." }
+```
+
+---
+## RF009 — Registro de Empregabilidade
+
+> **RF009:** O sistema deve permitir que coordenadores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez (RN007, RN008).
+
+---
+
+### `POST /gestao/alunos/:ra/emprego`
+
+**Descrição:** Registra um novo vínculo empregatício para o aluno. O sistema bloqueia o registro se já existir um emprego com status ativo para o aluno (RN007). Atualiza automaticamente o status do aluno para "Empregado".
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "empresa": "Tech Corp",
+  "cargo": "Desenvolvedor Jr.",
+  "data_inicio": "2026-08-01",
+  "faixa_salarial": "3001-5000"
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `empresa` | string | ✅ | Nome da empresa contratante (máx. 70 chars) |
+| `cargo` | string | ✅ | Cargo do aluno (máx. 20 chars) |
+| `data_inicio` | string (date) | ✅ | Data de início do emprego (`YYYY-MM-DD`). Obrigatória conforme RN008 e RN019 |
+| `faixa_salarial` | string | ✅ | Faixa salarial, ex: `"1000-2000"`, `"3001-5000"` (máx. 15 chars) |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "message": "Emprego registrado com sucesso. Status do aluno atualizado para Empregado.",
+  "id_emprego": 7
+}
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes: empresa, cargo, data_inicio, faixa_salarial." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`409 Conflict` — aluno já possui emprego ativo
+```json
+{
+  "error": "Aluno já possui um emprego ativo registrado. Encerre o emprego atual antes de registrar um novo.",
+  "emprego_ativo": {
+    "id_emprego": 5,
+    "empresa": "Old Company",
+    "cargo": "Estagiário",
+    "data_inicio": "2025-06-01"
+  }
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar emprego." }
+```
+
+---
+
+### `PATCH /gestao/alunos/:ra/emprego/:id_emprego`
+
+**Descrição:** Encerra um vínculo empregatício ativo, marcando-o como inativo (histórico). Necessário antes de registrar um novo emprego (RN007). Registros encerrados permanecem no banco como histórico (RN017).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+| `id_emprego` | integer | ID do emprego a ser encerrado |
+
+**Body:**
+```json
+{ "data_encerramento": "2026-12-31" }
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `data_encerramento` | string (date) | ✅ | Data de encerramento do vínculo |
+
+**Responses:**
+
+`200 OK`
+```json
+{ "message": "Emprego encerrado com sucesso. Registro mantido no histórico." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campo 'data_encerramento' é obrigatório." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno ou registro de emprego não encontrado." }
+```
+
+`422 Unprocessable Entity` — data anterior ao início
+```json
+{ "error": "data_encerramento não pode ser anterior a data_inicio do emprego." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao encerrar emprego." }
+```
+
+---
+
+### `GET /gestao/alunos/:ra/emprego`
+
+**Descrição:** Retorna o histórico completo de empregos de um aluno (ativo e anteriores). O emprego ativo é identificado pela ausência de `data_encerramento`.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 101,
+  "historico_empregos": [
+    {
+      "id_emprego": 7,
+      "empresa": "Tech Corp",
+      "cargo": "Desenvolvedor Jr.",
+      "data_inicio": "2026-08-01",
+      "data_encerramento": null,
+      "faixa_salarial": "3001-5000",
+      "ativo": true
+    },
+    {
+      "id_emprego": 5,
+      "empresa": "Old Company",
+      "cargo": "Estagiário",
+      "data_inicio": "2025-06-01",
+      "data_encerramento": "2026-07-31",
+      "faixa_salarial": "1000-2000",
+      "ativo": false
+    }
+  ]
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar histórico de empregos." }
+```
+
+---
+## RF010 — Dashboard de Indicadores
+
+> **RF010:** O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período.
+
+---
+
+### `GET /dashboard`
+
+**Descrição:** Retorna os indicadores consolidados exibidos no dashboard principal da equipe gestora. Registros marcados como histórico (inativos) são ignorados na contagem de empregados (RN009). Alunos com status "evadido" não compõem os indicadores de conclusão (RN018).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Query Params (opcionais):**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `periodo_inicio` | string (date) | Filtrar concluintes a partir desta data |
+| `periodo_fim` | string (date) | Filtrar concluintes até esta data |
+| `id_turma` | integer | Filtrar indicadores por turma específica |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "indicadores_gerais": {
+    "total_alunos_ativos": 87,
+    "total_alunos_formados": 180,
+    "total_jovens_empregados": 75,
+    "total_alertas_evasao_ativos": 3
+  },
+  "frequencia_por_turma": [
+    {
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "media_presenca_percentual": 91.5,
+      "alunos_em_risco": 2
+    }
+  ],
+  "empregabilidade": {
+    "total_empregados_ativos": 75,
+    "taxa_retencao_3_meses": 68.0,
+    "taxa_retencao_6_meses": 61.0,
+    "taxa_retencao_12_meses": 55.0
+  },
+  "concluintes_no_periodo": {
+    "periodo_inicio": "2026-01-01",
+    "periodo_fim": "2026-12-31",
+    "total_concluintes": 42
+  }
+}
+```
+
+`400 Bad Request` — datas em formato inválido
+```json
+{ "error": "Formato de data inválido. Use YYYY-MM-DD." }
+```
+
+`404 Not Found` — quando filtro de turma não existe
+```json
+{ "error": "Turma não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao gerar dados do dashboard." }
+```
+
+---
+
+### `GET /dashboard/frequencia`
+
+**Descrição:** Retorna detalhamento de frequência por aluno, para exibição no componente de frequência do dashboard. Indica quais alunos atingiram o critério de alerta de evasão por faltas (RN012).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Query Params (opcionais):**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id_turma` | integer | Filtrar por turma específica |
+| `apenas_alertas` | boolean | Se `true`, retorna apenas alunos com alerta ativo |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "alunos": [
+    {
+      "ra": 101,
+      "nome": "Carlos Sales",
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "total_aulas": 20,
+      "presencas": 19,
+      "percentual_presenca": 95.0,
+      "alerta_evasao": false
+    },
+    {
+      "ra": 102,
+      "nome": "Ana Lima",
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "total_aulas": 20,
+      "presencas": 15,
+      "percentual_presenca": 75.0,
+      "alerta_evasao": true
+    }
+  ]
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar frequências para o dashboard." }
+```
+
+---
+
+### `GET /dashboard/empregabilidade`
+
+**Descrição:** Retorna indicadores detalhados de empregabilidade, incluindo taxa de retenção nos marcos de 3, 6 e 12 meses (RN019). Registros históricos são ignorados (RN009).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "total_empregados_ativos": 75,
+  "distribuicao_faixa_salarial": [
+    { "faixa": "1000-2000", "quantidade": 20 },
+    { "faixa": "2001-3000", "quantidade": 30 },
+    { "faixa": "3001-5000", "quantidade": 25 }
+  ],
+  "retencao": {
+    "marcos_calculados_apenas_com_data_inicio": true,
+    "taxa_retencao_3_meses": 68.0,
+    "taxa_retencao_6_meses": 61.0,
+    "taxa_retencao_12_meses": 55.0
+  }
+}
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar dados de empregabilidade." }
+```
+
+---
+
+## Resumo dos endpoints RF006–RF010
+
+| RF | Endpoint | Método | Descrição resumida |
+|---|---|---|---|
+| RF006 | `/gestao/turmas` | GET | Lista turmas |
+| RF006 | `/gestao/turmas` | POST | Cria turma |
+| RF006 | `/gestao/turmas/:id` | GET | Detalha turma |
+| RF006 | `/gestao/turmas/:id` | PUT | Atualiza turma |
+| RF006 | `/gestao/turmas/:id/alunos` | POST | Associa aluno à turma |
+| RF007 | `/aluno/:ra/jornada` | GET | Histórico completo da jornada |
+| RF007 | `/aluno/:ra/certificados` | GET | Certificados do aluno |
+| RF008 | `/gestao/alunos/:ra/frequencia/aulas` | POST | Registra frequência em aula |
+| RF008 | `/gestao/alunos/:ra/frequencia/aulas` | GET | Histórico de frequência |
+| RF008 | `/gestao/alunos/:ra/frequencia/eventos` | POST | Registra participação em evento |
+| RF008 | `/gestao/turmas/:id/frequencia` | GET | Frequência consolidada da turma |
+| RF009 | `/gestao/alunos/:ra/emprego` | POST | Registra emprego |
+| RF009 | `/gestao/alunos/:ra/emprego` | GET | Histórico de empregos |
+| RF009 | `/gestao/alunos/:ra/emprego/:id_emprego` | PATCH | Encerra emprego ativo |
+| RF010 | `/dashboard` | GET | Indicadores gerais do dashboard |
+| RF010 | `/dashboard/frequencia` | GET | Detalhamento de frequência |
+| RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
@@ -1300,6 +2306,8 @@ Barros, Pedro. O que é ACID?. Medium, 4 maio 2016. Disponível em: https://medi
 Booch, Grady; Rumbaugh, James; Jacobson, Ivar. UML: Guia do Usuário ed. 3, 2007. Disponível em: https://www.kufunda.net/publicdocs/UML%20Essencial%20(Martin%20Fowler).pdf. Acesso em 08 mai. 2026.
 
 DevMedia. MER e DER: Modelagem de Banco de Dados. Disponível em: https://www.devmedia.com.br/mer-e-der-modelagem-de-bancos-de-dados/14332#:~:text=O%20Modelo%20Entidade%20Relacionamento%20(tamb%C3%A9m,elas%20se%20relacionam%20entre%20si%20(. Acesso em 07 mai 2026.
+
+FROST, Brad. Atomic Design. Brad Frost, 2016. Disponível em: https://atomicdesign.bradfrost.com. Acesso em: mai. 2026.
 
 # <a name="c9"></a>Anexos
 
