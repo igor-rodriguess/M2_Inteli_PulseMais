@@ -1479,6 +1479,298 @@ Authorization: Bearer <token>
 
 ---
 
+## RF003 - Acesso Coordenadora
+
+> **RF003:** O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos Alto Planejado. 
+
+### `GET /coordenadora/:rm`
+
+**Descrição:** Retorna os dados cadastrais da coordenadora autenticado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "rm": 1011,
+  "nome": "Denise Soares",
+  "cargo": "Coordenadora Pedagógica",
+  "setor": "Gestão de pessoas",
+  "email": "denise.soarespulsemais@gmail.com"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Coordenadora não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar Coodenadora." }
+```
+### `GET/coordenadora/:rm/alunos`
+
+**descrição:** Lista todos os alunos vinculados à turma da coordenadora. 
+
+**Headers:** 
+
+```Content-Type: application/json Authorization: Bearer <token>
+
+```
+
+**Path Paramas:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+
+**Responses**
+`200 OK`
+```json
+[
+  {
+    "ra": 1,
+    "nome": "Carlos Sales",
+    "status": "Capacitado",
+    "nivel_formacao": "Ensino Médio",
+    "id_turma": 1,
+    "frequencia": true
+  },
+  {
+    "ra": 2,
+    "nome": "Ana Lima",
+    "status": "Em andamento",
+    "nivel_formacao": "Ensino Médio",
+    "id_turma": 1,
+    "frequencia": false
+  }
+]
+```
+ 
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar alunos." }
+```
+---
+ 
+### `POST /coordenadora/:rm/alunos/:ra/frequencias`
+ 
+**Descrição:** Registra a frequência de um aluno em uma aula.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `id_aula` | integer | Sim | ID da aula |
+| `data` | string | Sim | Data da aula (YYYY-MM-DD) |
+| `frequencia` | boolean | Sim | true = presente, false = ausente |
+ 
+```json
+{
+  "id_aula": 10,
+  "data": "2026-05-25",
+  "frequencia": true
+}
+```
+ 
+`201 Created`
+```json
+{ "message": "Frequência registrada com sucesso." }
+```
+ 
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar frequência." }
+```
+ 
+---
+ 
+### `PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula`
+ 
+**Descrição:** Corrige a frequência de um aluno em uma aula já registrada.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+| `id_aula` | integer | ID da aula |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `frequencia` | boolean | Sim | true = presente, false = ausente |
+ 
+```json
+{
+  "frequencia": false
+}
+```
+ 
+`200 OK`
+```json
+{ "message": "Frequência atualizada com sucesso." }
+```
+ 
+`404 Not Found`
+```json
+{ "error": "Frequência não encontrada." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar frequência." }
+```
+ 
+---
+### `POST /coordenadora/:rm/alunos/:ra/observações`
+ 
+**Descrição:** Registra uma observação qualitativa sobre um aluno.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Sim | Resumo da observação |
+| `observacoes` | string | Não | Observações detalhadas |
+| `data` | string | Sim | Data da observação (YYYY-MM-DD) |
+ 
+```json
+{
+  "info_simplificada": "Aluno demonstrou evolução significativa.",
+  "observacoes": "Participou ativamente das atividades em grupo.",
+  "data": "2026-05-25"
+}
+```
+ 
+`201 Created`
+```json
+{ "message": "Observação registrada com sucesso." }
+```
+ 
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar observação." }
+```
+ 
+---
+ 
+### `POST /coordenadora/:rm/eventos`
+ 
+**Descrição:** Registra um novo evento Alto Planejado.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `tema` | string | Sim | Tema do evento |
+| `sede` | string | Sim | Local do evento |
+| `data` | string | Sim | Data do evento (YYYY-MM-DD) |
+| `categoria` | string | Sim | Categoria do evento |
+ 
+```json
+{
+  "tema": "Workshop de Empregabilidade",
+  "sede": "Sede Central",
+  "data": "2026-06-10",
+  "categoria": "Alto Planejado"
+}
+```
+ 
+`201 Created`
+```json
+{ "message": "Evento registrado com sucesso." }
+```
+ 
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar evento." }
+```
+---
 
 ## RF006 — Gestão de Turmas
 
