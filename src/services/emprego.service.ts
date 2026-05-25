@@ -83,6 +83,57 @@ export class EmpregoService {
     };
   }
 
+  static async listarEmpregos(ra: number): Promise<{
+    ra: number;
+    historico_empregos: Array<{
+      id_emprego: number;
+      empresa: string;
+      cargo: string;
+      data_inicio: string;
+      data_encerramento: string | null;
+      faixa_salarial: string;
+      ativo: boolean;
+    }>;
+  }> {
+    this.validarRa(ra);
+
+    const aluno = await EmpregoRepository.buscarAlunoPorRa(ra);
+
+    if (!aluno) {
+      const erro: any = new Error('Aluno nao encontrado.');
+      erro.status = 404;
+      throw erro;
+    }
+
+    const historico = await pool.query<{
+      id_emprego: number;
+      empresa: string;
+      cargo: string;
+      data_inicio: string;
+      data_encerramento: string | null;
+      faixa_salarial: string;
+      ativo: boolean;
+    }>(
+      `SELECT
+         id_emprego,
+         empresa,
+         cargo,
+         data_inicio,
+         data_encerramento,
+         faixa_salarial,
+         (data_encerramento IS NULL) AS ativo
+       FROM empregabilidade
+       WHERE id_aluno = $1
+       ORDER BY data_inicio DESC`,
+      [ra],
+    );
+
+    return {
+      ra,
+      historico_empregos: historico.rows,
+    };
+  }
+
   private static validarRa(ra: number): void {
     if (!Number.isInteger(ra) || ra <= 0) {
       const erro: any = new Error('RA invalido.');
