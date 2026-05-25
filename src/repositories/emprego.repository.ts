@@ -1,6 +1,11 @@
 import pool from '../config/databaseTeste';
 import { EmpregoAtivo, NovoEmprego } from '../database/models/emprego.model';
 
+type EmpregoParaEncerramento = {
+  id_emprego: number;
+  data_inicio: string;
+};
+
 export class EmpregoRepository {
   static async buscarAlunoPorRa(ra: number): Promise<{ ra: number } | null> {
     const resultado = await pool.query<{ ra: number }>(
@@ -38,6 +43,35 @@ export class EmpregoRepository {
     await pool.query(
       'UPDATE aluno SET status = $1 WHERE ra = $2',
       [status, ra],
+    );
+  }
+
+  static async buscarEmpregoPorId(
+    ra: number,
+    id_emprego: number,
+  ): Promise<EmpregoParaEncerramento | null> {
+    const resultado = await pool.query<EmpregoParaEncerramento>(
+      `SELECT id_emprego, data_inicio
+       FROM empregabilidade
+       WHERE id_aluno = $1
+         AND id_emprego = $2`,
+      [ra, id_emprego],
+    );
+
+    return resultado.rows[0] || null;
+  }
+
+  static async encerrarEmprego(
+    ra: number,
+    id_emprego: number,
+    data_encerramento: string,
+  ): Promise<void> {
+    await pool.query(
+      `UPDATE empregabilidade
+       SET data_encerramento = $1
+       WHERE id_aluno = $2
+         AND id_emprego = $3`,
+      [data_encerramento, ra, id_emprego],
     );
   }
 }
