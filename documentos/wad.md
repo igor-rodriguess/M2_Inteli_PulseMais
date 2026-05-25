@@ -2019,6 +2019,75 @@ Authorization: Bearer <token>
 ```
 ---
 
+## RF005 - Registro de Contatos do Aluno
+
+> **RF005:** O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil Alto Planejado.
+
+> Este requisito é atendido pelo endpoint `PATCH /alunos/:ra` documentado no **RF001**, que permite ao aluno atualizar seus dados de contato.
+
+---
+
+### `PATCH /alunos/:ra`
+
+**Descrição:** Permite que o aluno registre ou atualize seus dados de contato.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Request Body:**
+
+> Todos os campos são opcionais. Envie apenas o que deseja atualizar.
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `email_primario` | string | Não | E-mail principal do aluno |
+| `email_secundario` | string | Não | E-mail secundário do aluno |
+| `tel_primario` | string | Não | Telefone principal do aluno |
+| `tel_secundario` | string | Não | Telefone secundário do aluno |
+
+**Exemplo mínimo** (atualiza só o e-mail primário):
+```json
+{
+  "email_primario": "novo@email.com"
+}
+```
+
+**Exemplo completo:**
+```json
+{
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002"
+}
+```
+
+`200 OK`
+```json
+{ "message": "Dados atualizados com sucesso." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao tentar alterar dados." }
+```
+---
+
 ## RF006 — Gestão de Turmas
 
 > **RF006:** O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e definindo o período de início e encerramento.
