@@ -1219,7 +1219,7 @@ Authorization: Bearer <token>
   "ra": 1,
   "nome": "Carlos Sales",
   "cpf": "202.090.459-50",
-  "foto": "assets/fotoPerfilCarlosSales",
+  "foto": "assets/fotoPerfilCarlosSales.png",
   "data_nasc": "29-08-2007",
   "idTurma": 1,
   "status": "Capacitado",
@@ -1317,6 +1317,169 @@ Authorization: Bearer <token>
 { "error": "Erro interno ao tentar alterar dados." }
 ```
 ---
+
+## RF002 - Acesso Gestor
+
+> **RF002:** O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos.
+
+---
+
+### `GET /gestor/:rm`
+
+**Descrição:** Retorna os dados cadastrais do gestor autenticado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM do gestor |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "rm": 1010,
+  "nome": "Eduardo Freitas",
+  "cargo": "Gestor",
+  "setor": "Administrativo",
+  "email": "eduardo.freitaspulsemais@gmail.com"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Gestor não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar gestor." }
+```
+
+---
+
+## `GET /gestor/:rm/alunos`
+
+**Descrição:** Lista os dados dos alunos para que o gestor possa visualizar.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM do gestor |
+
+**Responses:**
+
+`200 OK`
+```json
+[
+  {
+    "ra": 1,
+    "nome": "Carlos Sales",
+    "status": "Capacitado",
+    "nivel_formacao": "Ensino Médio",
+    "idTurma": 1,
+    "frequencia": true,
+    "empregabilidade": {
+      "empresa": "Tech Corp",
+      "cargo": "Desenvolvedor",
+      "faixa_salarial": "R$: 3000,00"
+    }
+  },
+  {
+    "ra": 2,
+    "nome": "Ana Lima",
+    "status": "Em andamento",
+    "nivel_formacao": "Ensino Médio",
+    "idTurma": 1,
+    "frequencia": false,
+    "empregabilidade": null
+  }
+]
+```
+
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar dados dos alunos." }
+```
+---
+## `GET /gestor/:rm/alunos/:ra `
+
+**Descrição:** Lista os dados de um aluno em específico  para que o gestor possa visualizar.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM do gestor |
+
+**Responses:**
+
+`200 OK`
+```json
+ {
+  "ra": 1,
+  "nome": "Carlos Sales",
+  "foto": "assets/fotoPerfilCarlosSales.png",
+  "idTurma": 1,
+  "status": "Capacitado",
+  "genero": "Masculino",
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002",
+  "cep": "00893-000",
+  "endereco": "Rua Eusébio Mattoso, 1",
+  "renda_familiar": "R$: 1610,00", 
+    "empregabilidade": {
+      "empresa": "Tech Corp",
+      "cargo": "Desenvolvedor",
+      "faixa_salarial": "R$: 3000,00", 
+      "nivel_formacao": "Ensino Superior"
+    }
+
+}; 
+
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar dados dos alunos." }
+```
+
+---
+
+
 ## RF006 — Gestão de Turmas
 
 > **RF006:** O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e definindo o período de início e encerramento.
