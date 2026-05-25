@@ -1771,6 +1771,253 @@ Authorization: Bearer <token>
 { "error": "Erro interno ao registrar evento." }
 ```
 ---
+## RF004 - Acesso Psicóloga
+
+> **RF004:** O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos Alto Planejado.
+
+---
+
+### `GET /psicologa/:rm`
+
+**Descrição:** Retorna os dados cadastrais da psicóloga autenticada.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "rm": 1012,
+  "nome": "Mariana Rodrigues",
+  "cargo": "Psicóloga",
+  "email": "mariana.rodriguespulsemais@gmail.com"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Psicóloga não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar psicóloga." }
+```
+
+---
+
+### `GET /psicologa/:rm/alunos`
+
+**Descrição:** Lista todos os alunos que a psicóloga atende.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+
+**Responses:**
+
+`200 OK`
+```json
+[
+  {
+    "ra": 1,
+    "nome": "Carlos Sales",
+    "status": "Capacitado",
+    "id_turma": 1
+  },
+  {
+    "ra": 2,
+    "nome": "Ana Lima",
+    "status": "Em andamento",
+    "id_turma": 1
+  }
+]
+```
+
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar alunos." }
+```
+
+---
+
+### `POST /psicologa/:rm/alunos/:ra/relatorios`
+
+**Descrição:** Registra um novo prontuário de saúde mental de um aluno.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+| `ra` | integer | RA do aluno |
+
+**Request Body:**
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Sim | Resumo do prontuário |
+| `observacoes` | string | Não | Observações detalhadas |
+| `data` | string | Sim | Data do registro (YYYY-MM-DD) |
+
+```json
+{
+  "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+  "observacoes": "Recomendado acompanhamento semanal.",
+  "data": "2026-05-25"
+}
+```
+
+`201 Created`
+```json
+{ "message": "Prontuário registrado com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar prontuário." }
+```
+
+---
+
+### `GET /psicologa/:rm/alunos/:ra/relatorios`
+
+**Descrição:** Lista todos os prontuários de saúde mental de um aluno.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+[
+  {
+    "id_relatorio": 1,
+    "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+    "observacoes": "Recomendado acompanhamento semanal.",
+    "data": "2026-05-25"
+  },
+  {
+    "id_relatorio": 2,
+    "info_simplificada": "Melhora observada após duas semanas.",
+    "observacoes": "Continuar acompanhamento.",
+    "data": "2026-06-01"
+  }
+]
+```
+
+`404 Not Found`
+```json
+{ "error": "Nenhum prontuário encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar prontuários." }
+```
+
+---
+
+### `PATCH /psicologa/:rm/alunos/:ra/relatorios/:id_relatorio`
+
+**Descrição:** Atualiza um prontuário de saúde mental já registrado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+| `ra` | integer | RA do aluno |
+| `id_relatorio` | integer | ID do prontuário |
+
+**Request Body:**
+
+> Todos os campos são opcionais. Envie apenas o que deseja atualizar.
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Não | Resumo do prontuário |
+| `observacoes` | string | Não | Observações detalhadas |
+
+```json
+{
+  "info_simplificada": "Aluno apresenta melhora significativa.",
+  "observacoes": "Reduzir frequência de sessões."
+}
+```
+
+`200 OK`
+```json
+{ "message": "Prontuário atualizado com sucesso." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Prontuário não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar prontuário." }
+```
+---
 
 ## RF006 — Gestão de Turmas
 
