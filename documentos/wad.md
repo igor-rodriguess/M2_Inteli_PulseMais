@@ -1184,11 +1184,7 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 
 #samuel
-## 3.7. WebAPI e endpoints (sprints 3 e 4)
-
-*Utilize um link para outra página de documentação contendo a descrição completa de cada endpoint. Ou descreva aqui cada endpoint criado para seu sistema.* 
-
-*Cada endpoint deve conter endereço, método (GET, POST, PUT, PATCH, DELETE), header, body, formatos de response e os status codes possíveis (200, 201, 204, 400, 401, 403, 404, 409, 422, 500).*
+## 3.7 WebAPI e endpoints (sprints 3 e 4)
 
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
