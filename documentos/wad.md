@@ -1186,6 +1186,14 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 #samuel
 ## 3.7 WebAPI e endpoints (sprints 3 e 4)
 
+Nesta seção, apresentamos a documentação da Web API e dos endpoints que serão implementados no backend do sistema. O objetivo desta documentação é estabelecer um contrato claro entre o frontend e o backend, definindo as rotas, os dados esperados e as respostas de cada operação, servindo como guia tanto para o desenvolvimento quanto para futuras manutenções do sistema.
+
+A Web API (Application Programming Interface) é um conjunto de regras e protocolos que permite a comunicação entre sistemas por meio da web, definindo como as requisições e respostas devem ser estruturadas (Fielding, 2000). A API do presente projeto segue o padrão REST, utilizando o formato JSON para troca de dados.
+
+Os endpoints são os pontos de acesso disponibilizados pela API, cada um representa uma URL específica que o sistema expõe para receber requisições e retornar respostas, mapeando as operações que o usuário pode realizar, como consultar, registrar ou atualizar dados (Richardson; Ruby, 2007).
+
+Neste primeiro momento, foram mapeados os endpoints referentes aos requisitos funcionais prioritários RF001 a RF010, que serão fundamentais para a arquitetura e o desenvolvimento da solução.
+
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
 # RF001 - Perfil do Aluno (Visualização e edição dos próprios dados)
