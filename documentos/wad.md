@@ -1188,7 +1188,135 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
+# RF001 - Perfil do Aluno (Visualização e edição dos próprios dados)
 
+> **RF001:** O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos. 
+
+---
+
+### `GET /alunos/:ra`
+
+**Descrição:** Retorna os dados cadastrais do aluno autenticado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 1,
+  "nome": "Carlos Sales",
+  "cpf": "202.090.459-50",
+  "foto": "assets/fotoPerfilCarlosSales",
+  "data_nasc": "29-08-2007",
+  "idTurma": 1,
+  "status": "Capacitado",
+  "genero": "Masculino",
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002",
+  "cep": "00893-000",
+  "endereco": "Rua Eusébio Mattoso, 1",
+  "renda_familiar": "R$: 1610,00"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar aluno." }
+```
+
+---
+
+### `PATCH /alunos/:ra`
+
+**Descrição:** Permite que o aluno atualize seus próprios dados cadastrais. Todos os campos são opcionais — apenas os enviados serão atualizados.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Request Body:**
+
+> Todos os campos são opcionais. Envie apenas o que deseja atualizar.
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `genero` | string | Não | Gênero do aluno |
+| `email_primario` | string | Não | E-mail principal |
+| `email_secundario` | string | Não | E-mail secundário |
+| `tel_primario` | string | Não | Telefone principal |
+| `tel_secundario` | string | Não | Telefone secundário |
+| `cep` | string | Não | CEP do endereço |
+| `endereco` | string | Não | Endereço completo |
+| `renda_familiar` | string | Não | Renda familiar |
+
+**Exemplo mínimo** (atualiza só o e-mail e telefone):
+```json
+{
+  "email_primario": "novo@email.com",
+  "tel_primario": "9999-9999"
+}
+```
+
+**Exemplo completo:**
+```json
+{
+  "genero": "Masculino",
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002",
+  "cep": "00893-000",
+  "endereco": "Rua Eusébio Mattoso, 1",
+  "renda_familiar": "R$: 1610,00"
+}
+```
+
+`200 OK`
+```json
+{
+  "message": "Dados atualizados com sucesso."
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao tentar alterar dados." }
+```
+---
 ## RF006 — Gestão de Turmas
 
 > **RF006:** O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e definindo o período de início e encerramento.
