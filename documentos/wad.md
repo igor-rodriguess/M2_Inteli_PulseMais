@@ -85,7 +85,7 @@ A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuit
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Entre as ONGs que formam jovens de baixa renda em tecnologia, a Pulse Mais entrega uma jornada completa, com metodologia própria, mentoria de executivos, apoio psicológico e doação de equipamentos, enquanto a maioria dos concorrentes aposta em cursos curtos. Esse diferencial se traduz em empregabilidade real: 75 dos 180 jovens formados foram contratados, num mercado de tecnologia que segue carente de profissionais. O ponto fraco está dentro de casa. A gestão ainda funciona em planilhas soltas, o que dificulta comprovar impacto para financiadores exigentes e enfraquece a ONG diante das formações gratuitas oferecidas por big techs.
+Entre as ONGs que formam jovens de baixa renda em tecnologia, a Pulse Mais entrega uma jornada completa, com metodologia própria, mentoria de executivos, apoio psicológico e doação de equipamentos, enquanto a maior parte dos concorrentes aposta em cursos curtos e isolados. O resultado aparece na empregabilidade: 75 dos 180 jovens já formados foram contratados, num mercado de tecnologia ainda carente de profissionais qualificados. O ponto fraco, no entanto, é interno. A gestão roda em planilhas soltas, o que dificulta comprovar impacto para financiadores exigentes e fragiliza a ONG diante das formações gratuitas oferecidas em larga escala pelas big techs. É esse gargalo que a plataforma web deste projeto ataca: ao centralizar a jornada do aluno e gerar métricas de impacto, transforma a Fraqueza dos dados fragmentados em Força de governança e converte a Ameaça da exigência por mensuração em Oportunidade de captação junto a financiadores e à agenda ESG.
 
 
 ### 2.1.3. Solução (sprints 1 a 5)
