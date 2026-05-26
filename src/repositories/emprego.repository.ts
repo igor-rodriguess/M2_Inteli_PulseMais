@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { EmpregoAtivo, NovoEmprego } from '../database/models/emprego.model';
+import { EmpregoAtivo, HistoricoEmprego, NovoEmprego } from '../database/models/emprego.model';
 
 type EmpregoParaEncerramento = {
   id_emprego: number;
@@ -73,5 +73,24 @@ export class EmpregoRepository {
          AND id_emprego = $3`,
       [data_encerramento, ra, id_emprego],
     );
+  }
+
+  static async listarEmpregosPorRa(ra: number): Promise<HistoricoEmprego[]> {
+    const resultado = await pool.query<HistoricoEmprego>(
+      `SELECT
+         id_emprego,
+         empresa,
+         cargo,
+         data_inicio,
+         data_encerramento,
+         faixa_salarial,
+         (data_encerramento IS NULL) AS ativo
+       FROM empregabilidade
+       WHERE id_aluno = $1
+       ORDER BY data_inicio DESC`,
+      [ra],
+    );
+
+    return resultado.rows;
   }
 }
