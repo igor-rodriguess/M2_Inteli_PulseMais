@@ -870,13 +870,15 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
 
 ### 3.5.2 Protótipo do coordenador
 
+As seis telas apresentadas cobrem o fluxo completo de navegação da Coordenadora Pedagógica: visualização dos indicadores no dashboard, acompanhamento das turmas, listagem de alunos por grupo ou em visão consolidada, consulta detalhada do perfil individual e envio de comunicados.
+
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Dashboard</sub><br>
   <img src="./assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="1200"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Tela de Dashboard da Coordenadora Pedagógica foi desenvolvida como ponto de entrada do sistema após o login, reunindo em um único ambiente os principais indicadores acompanhados pela equipe pedagógica da Pulse Mais. Na área superior, quatro cards apresentam métricas-síntese: Alunos Ativos, Empregabilidade, Frequência Média e Risco de Evasão, permitindo leitura rápida da situação geral e identificação ágil de alunos em situação de risco. Logo abaixo, o gráfico de Evolução da Jornada compara o número de formados e empregados ao longo dos últimos doze meses, oferecendo uma visão consolidada útil para o planejamento pedagógico e para reuniões com financiadores. O layout em tons de azul e verde mantém a identidade institucional e prioriza hierarquia visual clara, com cards para leitura ágil e gráfico para análise detalhada. Esta tela está diretamente relacionada à US0X, pois atende aos critérios de acompanhamento dos indicadores pedagógicos e identificação de alunos com sinais de evasão.
+O Dashboard de Impacto é a primeira tela que a Coordenadora Pedagógica vê após o login e concentra os indicadores que guiam o dia a dia da equipe da Pulse Mais. Quatro cards no topo resumem a operação com as métricas de Alunos Ativos, Empregabilidade, Frequência Média e Risco de Evasão, ajudando a identificar rapidamente situações que pedem atenção. Logo abaixo, o gráfico de Evolução da Jornada compara formados e empregados nos últimos doze meses e oferece a leitura histórica que sustenta o planejamento pedagógico e as conversas com financiadores; à esquerda, o botão de importação de CSV abre caminho para a migração das planilhas que a instituição ainda usa. A paleta em azul e verde organiza essa hierarquia, deixando claro o que é leitura rápida e o que exige análise. A tela atende às US01, US09 e US10, pois centraliza os indicadores, sinaliza risco de evasão e permite a importação de dados históricos.
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas</sub><br>
@@ -884,17 +886,27 @@ A Tela de Dashboard da Coordenadora Pedagógica foi desenvolvida como ponto de e
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+A Tela de Turmas funciona como ponto de partida para o acompanhamento dos grupos ativos da Pulse Mais. No topo, um resumo informa quantas turmas estão em andamento e quantos alunos a Coordenadora acompanha no total; abaixo, a seção "Geral" abre o acesso à base completa de alunos, e os cards das turmas individuais trazem nome, número de alunos e responsável pedagógico. A separação entre visão geral e turmas específicas atende a dois movimentos distintos da Coordenadora, a consulta ampla e o acompanhamento por grupo, sem misturar os dois fluxos. As cores dos ícones diferenciam cada turma e mantêm a paleta institucional em azul e verde, que dá unidade visual ao restante do sistema.
+
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Geral</sub><br>
   <img src="./assets/prototipoCoordenadoraTurmaGeral.png" alt="Tipografia da plataforma" width="1200"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+Acessada pela seção "Geral" na Tela de Turmas, essa visão reúne todos os alunos da Pulse Mais em uma única listagem, sem o recorte por turma. O layout repete o padrão da Tela de Alunos por Turma, com breadcrumb, busca, filtro e cards clicáveis que levam ao perfil completo, agora com a base inteira disponível para consulta. A visão consolidada serve para buscas pontuais e análises que cruzam grupos, mantendo a paleta em azul e verde para preservar a coerência com o restante do sistema. A tela atende às US01 e US06, pois consolida a base completa de alunos e oferece filtros para identificar perfis específicos.
+
+
+
+
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Específica</sub><br>
   <img src="./assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Tipografia da plataforma" width="1200"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+
+Ao selecionar uma turma específica, a Coordenadora chega à listagem dos alunos daquele grupo. O breadcrumb no topo deixa claro o caminho percorrido, e os campos de busca e filtro ajudam a localizar nomes ou recortar a turma por critérios específicos; cada aluno aparece em um card clicável que dá acesso ao perfil completo, com o indicador de situação ("Ativo" em verde, "Inativo" em vermelho) destacando o status para uma leitura rápida. O arranjo em grade e o uso pontual de cor priorizam a varredura visual em listas grandes, mantendo a coerência com a paleta institucional em azul e verde. A tela atende às US01 e US06, pois centraliza o acesso à turma e oferece filtros para identificar perfis específicos.
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Perfil do Aluno Individual</sub><br>
@@ -903,12 +915,15 @@ A Tela de Dashboard da Coordenadora Pedagógica foi desenvolvida como ponto de e
 </div>
 
 
+A Tela de Perfil Individual abre quando a Coordenadora seleciona um aluno na listagem e reúne, em um só lugar, a trajetória completa do jovem na Pulse Mais. À esquerda ficam os dados cadastrais e pessoais, editáveis pela equipe, e a seção de anotações que registra observações dos mentores ao longo do tempo; à direita, o progresso acadêmico em linha do tempo e o painel de empregabilidade e ensino superior. A divisão em colunas separa o que é registro do que é leitura analítica, deixando a Coordenadora alternar entre atualizar informações e avaliar a evolução sem perder o contexto, enquanto a paleta em azul e verde preserva a coerência com o restante do sistema. A tela atende às US01, US02 e US07, pois centraliza a jornada do aluno, permite a atualização dos dados cadastrais e o registro da situação de empregabilidade.
+
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Comunicados</sub><br>
   <img src="./assets/prototipoCoordenadoraComunicados.png" alt="Tipografia da plataforma" width="1200"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+A Tela de Comunicados centraliza o envio e o histórico dos avisos que a equipe da Pulse Mais dispara para alunos, mentores e demais colaboradores. O Histórico, na parte superior, mostra os comunicados publicados em cards categorizados por tipo (Eventos, Informativo e Aviso) e identificados pelo destinatário; abaixo, o bloco "Novo Comunicado" reúne campos para título, tipo e destinatário, além de um editor de texto formatado para a redação. A categorização visual e a definição clara do destinatário (uma turma específica ou todas) reduzem o risco de envios indevidos e agilizam a consulta ao histórico, mantendo a paleta em azul e verde coerente com o restante do sistema. A tela atende à US08, pois é por ela que os comunicados sobre eventos e oportunidades da instituição chegam aos alunos.
 
 ### 3.5.3 Protótipo do psicológo
 
