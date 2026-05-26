@@ -795,7 +795,7 @@ A aplicação utiliza exclusivamente a família tipográfica Poppins, fonte geom
 
 <div align="center">
   <sub>Figura 41 — Tipografia da plataforma </sub><br>
-  <img src="./assets/tipografiaPulse.png" alt="Tipografia da plataforma" width="1100"><br>
+  <img src="./assets/tipografiaPulse.png" alt="Tipografia da plataforma" width="1200"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
