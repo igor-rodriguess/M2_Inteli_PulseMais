@@ -872,11 +872,22 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Dashboard</sub><br>
-  <img src="./assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="./assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="1200"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 A Tela de Dashboard da Coordenadora Pedagógica foi desenvolvida como ponto de entrada do sistema após o login, reunindo em um único ambiente os principais indicadores acompanhados pela equipe pedagógica da Pulse Mais. Na área superior, quatro cards apresentam métricas-síntese: Alunos Ativos, Empregabilidade, Frequência Média e Risco de Evasão, permitindo leitura rápida da situação geral e identificação ágil de alunos em situação de risco. Logo abaixo, o gráfico de Evolução da Jornada compara o número de formados e empregados ao longo dos últimos doze meses, oferecendo uma visão consolidada útil para o planejamento pedagógico e para reuniões com financiadores. O layout em tons de azul e verde mantém a identidade institucional e prioriza hierarquia visual clara, com cards para leitura ágil e gráfico para análise detalhada. Esta tela está diretamente relacionada à US0X, pois atende aos critérios de acompanhamento dos indicadores pedagógicos e identificação de alunos com sinais de evasão.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas</sub><br>
+  <img src="./assets/prototipoCoordenadoraTurmas.png" alt="Tipografia da plataforma" width="1200"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Turmas da Coordenadora Pedagógica foi desenvolvida para reunir em um único ambiente todas as turmas ativas da Pulse Mais, permitindo acesso rápido a cada grupo de alunos a partir de uma navegação centralizada. No topo, um resumo informa o número total de turmas e alunos acompanhados, seguido pela seção "Geral", que dá acesso à listagem completa de todos os alunos da instituição, e pelos cards das turmas individuais, cada um exibindo nome, quantidade de alunos e responsável pedagógico. A separação entre a visão geral e as turmas específicas atende a dois fluxos distintos de trabalho da Coordenadora: a consulta abrangente da base de alunos e o acompanhamento direcionado por grupo. O layout utiliza ícones coloridos distintos para cada turma, facilitando a identificação visual imediata, enquanto a paleta institucional em tons de azul e verde mantém a consistência com as demais telas do sistema.
+
+
+
 
 ### 3.5.3 Protótipo do psicológo
 
