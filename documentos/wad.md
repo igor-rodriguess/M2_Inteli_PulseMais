@@ -902,6 +902,15 @@ A Tela de Dashboard da Coordenadora Pedagógica foi desenvolvida como ponto de e
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Comunicados</sub><br>
+  <img src="./assets/prototipoCoordenadoraComunicados
+.png" alt="Tipografia da plataforma" width="1200"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
 ### 3.5.3 Protótipo do psicológo
 
 ---
