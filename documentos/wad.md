@@ -884,9 +884,12 @@ A Tela de Dashboard da Coordenadora Pedagógica foi desenvolvida como ponto de e
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Tela de Turmas da Coordenadora Pedagógica foi desenvolvida para reunir em um único ambiente todas as turmas ativas da Pulse Mais, permitindo acesso rápido a cada grupo de alunos a partir de uma navegação centralizada. No topo, um resumo informa o número total de turmas e alunos acompanhados, seguido pela seção "Geral", que dá acesso à listagem completa de todos os alunos da instituição, e pelos cards das turmas individuais, cada um exibindo nome, quantidade de alunos e responsável pedagógico. A separação entre a visão geral e as turmas específicas atende a dois fluxos distintos de trabalho da Coordenadora: a consulta abrangente da base de alunos e o acompanhamento direcionado por grupo. O layout utiliza ícones coloridos distintos para cada turma, facilitando a identificação visual imediata, enquanto a paleta institucional em tons de azul e verde mantém a consistência com as demais telas do sistema.
 
-
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Específica</sub><br>
+  <img src="./assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Tipografia da plataforma" width="1200"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 
 ### 3.5.3 Protótipo do psicológo
