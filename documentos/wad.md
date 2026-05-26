@@ -874,7 +874,7 @@ As seis telas apresentadas cobrem o fluxo completo de navegação da Coordenador
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Dashboard</sub><br>
-  <img src="./assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="1200"><br>
+  <img src="./assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -882,7 +882,7 @@ O Dashboard de Impacto é a primeira tela que a Coordenadora Pedagógica vê ap�
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas</sub><br>
-  <img src="./assets/prototipoCoordenadoraTurmas.png" alt="Tipografia da plataforma" width="1200"><br>
+  <img src="./assets/prototipoCoordenadoraTurmas.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -890,7 +890,7 @@ A Tela de Turmas funciona como ponto de partida para o acompanhamento dos grupos
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Geral</sub><br>
-  <img src="./assets/prototipoCoordenadoraTurmaGeral.png" alt="Tipografia da plataforma" width="1200"><br>
+  <img src="./assets/prototipoCoordenadoraTurmaGeral.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -901,7 +901,7 @@ Acessada pela seção "Geral" na Tela de Turmas, essa visão reúne todos os alu
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Específica</sub><br>
-  <img src="./assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Tipografia da plataforma" width="1200"><br>
+  <img src="./assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -910,7 +910,7 @@ Ao selecionar uma turma específica, a Coordenadora chega à listagem dos alunos
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Perfil do Aluno Individual</sub><br>
-  <img src="./assets/prototipoCoordenadoraPerfilIndividual.png" alt="Tipografia da plataforma" width="1200"><br>
+  <img src="./assets/prototipoCoordenadoraPerfilIndividual.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -919,7 +919,7 @@ A Tela de Perfil Individual abre quando a Coordenadora seleciona um aluno na lis
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Comunicados</sub><br>
-  <img src="./assets/prototipoCoordenadoraComunicados.png" alt="Tipografia da plataforma" width="1200"><br>
+  <img src="./assets/prototipoCoordenadoraComunicados.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
