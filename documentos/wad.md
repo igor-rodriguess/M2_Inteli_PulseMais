@@ -1292,8 +1292,918 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 #samuel
 ## 3.7 WebAPI e endpoints (sprints 3 e 4)
 
+Nesta seção, apresentamos a documentação da Web API e dos endpoints que serão implementados no backend do sistema. O objetivo desta documentação é estabelecer um contrato claro entre o frontend e o backend, definindo as rotas, os dados esperados e as respostas de cada operação, servindo como guia tanto para o desenvolvimento quanto para futuras manutenções do sistema.
+
+A Web API (Application Programming Interface) é um conjunto de regras e protocolos que permite a comunicação entre sistemas por meio da web, definindo como as requisições e respostas devem ser estruturadas (Fielding, 2000). A API do presente projeto segue o padrão REST, utilizando o formato JSON para troca de dados.
+
+Os endpoints são os pontos de acesso disponibilizados pela API, cada um representa uma URL específica que o sistema expõe para receber requisições e retornar respostas, mapeando as operações que o usuário pode realizar, como consultar, registrar ou atualizar dados (Richardson; Ruby, 2007).
+
+Neste primeiro momento, foram mapeados os endpoints referentes aos requisitos funcionais prioritários RF001 a RF010, que serão fundamentais para a arquitetura e o desenvolvimento da solução.
+
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
+# RF001 - Perfil do Aluno (Visualização e edição dos próprios dados)
+
+> **RF001:** O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos. 
+
+---
+
+### `GET /alunos/:ra`
+
+**Descrição:** Retorna os dados cadastrais do aluno autenticado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 1,
+  "nome": "Carlos Sales",
+  "cpf": "202.090.459-50",
+  "foto": "assets/fotoPerfilCarlosSales.png",
+  "data_nasc": "29-08-2007",
+  "idTurma": 1,
+  "status": "Capacitado",
+  "genero": "Masculino",
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002",
+  "cep": "00893-000",
+  "endereco": "Rua Eusébio Mattoso, 1",
+  "renda_familiar": "R$: 1610,00"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar aluno." }
+```
+
+---
+
+### `PATCH /alunos/:ra`
+
+**Descrição:** Permite que o aluno atualize seus próprios dados cadastrais. Todos os campos são opcionais — apenas os enviados serão atualizados.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Request Body:**
+
+> Todos os campos são opcionais. Envie apenas o que deseja atualizar.
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `genero` | string | Não | Gênero do aluno |
+| `email_primario` | string | Não | E-mail principal |
+| `email_secundario` | string | Não | E-mail secundário |
+| `tel_primario` | string | Não | Telefone principal |
+| `tel_secundario` | string | Não | Telefone secundário |
+| `cep` | string | Não | CEP do endereço |
+| `endereco` | string | Não | Endereço completo |
+| `renda_familiar` | string | Não | Renda familiar |
+
+**Exemplo mínimo** (atualiza só o e-mail e telefone):
+```json
+{
+  "email_primario": "novo@email.com",
+  "tel_primario": "9999-9999"
+}
+```
+
+**Exemplo completo:**
+```json
+{
+  "genero": "Masculino",
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002",
+  "cep": "00893-000",
+  "endereco": "Rua Eusébio Mattoso, 1",
+  "renda_familiar": "R$: 1610,00"
+}
+```
+
+`200 OK`
+```json
+{
+  "message": "Dados atualizados com sucesso."
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao tentar alterar dados." }
+```
+---
+
+## RF002 - Acesso Gestor
+
+> **RF002:** O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos.
+
+---
+
+### `GET /gestor/:rm`
+
+**Descrição:** Retorna os dados cadastrais do gestor autenticado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM do gestor |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "rm": 1010,
+  "nome": "Eduardo Freitas",
+  "cargo": "Gestor",
+  "setor": "Administrativo",
+  "email": "eduardo.freitaspulsemais@gmail.com"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Gestor não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar gestor." }
+```
+
+---
+
+## `GET /gestor/:rm/alunos`
+
+**Descrição:** Lista os dados dos alunos para que o gestor possa visualizar.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM do gestor |
+
+**Responses:**
+
+`200 OK`
+```json
+[
+  {
+    "ra": 1,
+    "nome": "Carlos Sales",
+    "status": "Capacitado",
+    "nivel_formacao": "Ensino Médio",
+    "idTurma": 1,
+    "frequencia": true,
+    "empregabilidade": {
+      "empresa": "Tech Corp",
+      "cargo": "Desenvolvedor",
+      "faixa_salarial": "R$: 3000,00"
+    }
+  },
+  {
+    "ra": 2,
+    "nome": "Ana Lima",
+    "status": "Em andamento",
+    "nivel_formacao": "Ensino Médio",
+    "idTurma": 1,
+    "frequencia": false,
+    "empregabilidade": null
+  }
+]
+```
+
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar dados dos alunos." }
+```
+---
+## `GET /gestor/:rm/alunos/:ra `
+
+**Descrição:** Lista os dados de um aluno em específico  para que o gestor possa visualizar.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM do gestor |
+
+**Responses:**
+
+`200 OK`
+```json
+ {
+  "ra": 1,
+  "nome": "Carlos Sales",
+  "foto": "assets/fotoPerfilCarlosSales.png",
+  "idTurma": 1,
+  "status": "Capacitado",
+  "genero": "Masculino",
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002",
+  "cep": "00893-000",
+  "endereco": "Rua Eusébio Mattoso, 1",
+  "renda_familiar": "R$: 1610,00", 
+    "empregabilidade": {
+      "empresa": "Tech Corp",
+      "cargo": "Desenvolvedor",
+      "faixa_salarial": "R$: 3000,00", 
+      "nivel_formacao": "Ensino Superior"
+    }
+
+}; 
+
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar dados dos alunos." }
+```
+
+---
+
+## RF003 - Acesso Coordenadora
+
+> **RF003:** O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos Alto Planejado. 
+
+### `GET /coordenadora/:rm`
+
+**Descrição:** Retorna os dados cadastrais da coordenadora autenticado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "rm": 1011,
+  "nome": "Denise Soares",
+  "cargo": "Coordenadora Pedagógica",
+  "setor": "Gestão de pessoas",
+  "email": "denise.soarespulsemais@gmail.com"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Coordenadora não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar Coodenadora." }
+```
+### `GET/coordenadora/:rm/alunos`
+
+**descrição:** Lista todos os alunos vinculados à turma da coordenadora. 
+
+**Headers:** 
+
+```
+Content-Type: application/json 
+Authorization: Bearer <token>
+
+```
+
+
+**Path Paramas:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+
+**Responses**
+`200 OK`
+```json
+[
+  {
+    "ra": 1,
+    "nome": "Carlos Sales",
+    "status": "Capacitado",
+    "nivel_formacao": "Ensino Médio",
+    "id_turma": 1,
+    "frequencia": true
+  },
+  {
+    "ra": 2,
+    "nome": "Ana Lima",
+    "status": "Em andamento",
+    "nivel_formacao": "Ensino Médio",
+    "id_turma": 1,
+    "frequencia": false
+  }
+]
+```
+ 
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar alunos." }
+```
+---
+ 
+### `POST /coordenadora/:rm/alunos/:ra/frequencias`
+ 
+**Descrição:** Registra a frequência de um aluno em uma aula.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `id_aula` | integer | Sim | ID da aula |
+| `data` | string | Sim | Data da aula (YYYY-MM-DD) |
+| `frequencia` | boolean | Sim | true = presente, false = ausente |
+ 
+```json
+{
+  "id_aula": 10,
+  "data": "2026-05-25",
+  "frequencia": true
+}
+```
+ 
+`201 Created`
+```json
+{ "message": "Frequência registrada com sucesso." }
+```
+ 
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar frequência." }
+```
+ 
+---
+ 
+### `PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula`
+ 
+**Descrição:** Corrige a frequência de um aluno em uma aula já registrada.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+| `id_aula` | integer | ID da aula |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `frequencia` | boolean | Sim | true = presente, false = ausente |
+ 
+```json
+{
+  "frequencia": false
+}
+```
+ 
+`200 OK`
+```json
+{ "message": "Frequência atualizada com sucesso." }
+```
+ 
+`404 Not Found`
+```json
+{ "error": "Frequência não encontrada." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar frequência." }
+```
+ 
+---
+### `POST /coordenadora/:rm/alunos/:ra/observações`
+ 
+**Descrição:** Registra uma observação qualitativa sobre um aluno.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Sim | Resumo da observação |
+| `observacoes` | string | Não | Observações detalhadas |
+| `data` | string | Sim | Data da observação (YYYY-MM-DD) |
+ 
+```json
+{
+  "info_simplificada": "Aluno demonstrou evolução significativa.",
+  "observacoes": "Participou ativamente das atividades em grupo.",
+  "data": "2026-05-25"
+}
+```
+ 
+`201 Created`
+```json
+{ "message": "Observação registrada com sucesso." }
+```
+ 
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar observação." }
+```
+ 
+---
+ 
+### `POST /coordenadora/:rm/eventos`
+ 
+**Descrição:** Registra um novo evento Alto Planejado.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `tema` | string | Sim | Tema do evento |
+| `sede` | string | Sim | Local do evento |
+| `data` | string | Sim | Data do evento (YYYY-MM-DD) |
+| `categoria` | string | Sim | Categoria do evento |
+ 
+```json
+{
+  "tema": "Workshop de Empregabilidade",
+  "sede": "Sede Central",
+  "data": "2026-06-10",
+  "categoria": "Alto Planejado"
+}
+```
+ 
+`201 Created`
+```json
+{ "message": "Evento registrado com sucesso." }
+```
+ 
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar evento." }
+```
+---
+## RF004 - Acesso Psicóloga
+
+> **RF004:** O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos Alto Planejado.
+
+---
+
+### `GET /psicologa/:rm`
+
+**Descrição:** Retorna os dados cadastrais da psicóloga autenticada.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "rm": 1012,
+  "nome": "Mariana Rodrigues",
+  "cargo": "Psicóloga",
+  "email": "mariana.rodriguespulsemais@gmail.com"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Psicóloga não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar psicóloga." }
+```
+
+---
+
+### `GET /psicologa/:rm/alunos`
+
+**Descrição:** Lista todos os alunos que a psicóloga atende.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+
+**Responses:**
+
+`200 OK`
+```json
+[
+  {
+    "ra": 1,
+    "nome": "Carlos Sales",
+    "status": "Capacitado",
+    "id_turma": 1
+  },
+  {
+    "ra": 2,
+    "nome": "Ana Lima",
+    "status": "Em andamento",
+    "id_turma": 1
+  }
+]
+```
+
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar alunos." }
+```
+
+---
+
+### `POST /psicologa/:rm/alunos/:ra/relatorios`
+
+**Descrição:** Registra um novo prontuário de saúde mental de um aluno.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+| `ra` | integer | RA do aluno |
+
+**Request Body:**
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Sim | Resumo do prontuário |
+| `observacoes` | string | Não | Observações detalhadas |
+| `data` | string | Sim | Data do registro (YYYY-MM-DD) |
+
+```json
+{
+  "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+  "observacoes": "Recomendado acompanhamento semanal.",
+  "data": "2026-05-25"
+}
+```
+
+`201 Created`
+```json
+{ "message": "Prontuário registrado com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar prontuário." }
+```
+
+---
+
+### `GET /psicologa/:rm/alunos/:ra/relatorios`
+
+**Descrição:** Lista todos os prontuários de saúde mental de um aluno.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+[
+  {
+    "id_relatorio": 1,
+    "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+    "observacoes": "Recomendado acompanhamento semanal.",
+    "data": "2026-05-25"
+  },
+  {
+    "id_relatorio": 2,
+    "info_simplificada": "Melhora observada após duas semanas.",
+    "observacoes": "Continuar acompanhamento.",
+    "data": "2026-06-01"
+  }
+]
+```
+
+`404 Not Found`
+```json
+{ "error": "Nenhum prontuário encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar prontuários." }
+```
+
+---
+
+### `PATCH /psicologa/:rm/alunos/:ra/relatorios/:id_relatorio`
+
+**Descrição:** Atualiza um prontuário de saúde mental já registrado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+| `ra` | integer | RA do aluno |
+| `id_relatorio` | integer | ID do prontuário |
+
+**Request Body:**
+
+> Todos os campos são opcionais. Envie apenas o que deseja atualizar.
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Não | Resumo do prontuário |
+| `observacoes` | string | Não | Observações detalhadas |
+
+```json
+{
+  "info_simplificada": "Aluno apresenta melhora significativa.",
+  "observacoes": "Reduzir frequência de sessões."
+}
+```
+
+`200 OK`
+```json
+{ "message": "Prontuário atualizado com sucesso." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Prontuário não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar prontuário." }
+```
+---
+
+## RF005 - Registro de Contatos do Aluno
+
+> **RF005:** O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil Alto Planejado.
+
+> Este requisito é atendido pelo endpoint `PATCH /alunos/:ra` documentado no **RF001**, que permite ao aluno atualizar seus dados de contato.
+
+---
+
+### `PATCH /alunos/:ra`
+
+**Descrição:** Permite que o aluno registre ou atualize seus dados de contato.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Request Body:**
+
+> Todos os campos são opcionais. Envie apenas o que deseja atualizar.
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `email_primario` | string | Não | E-mail principal do aluno |
+| `email_secundario` | string | Não | E-mail secundário do aluno |
+| `tel_primario` | string | Não | Telefone principal do aluno |
+| `tel_secundario` | string | Não | Telefone secundário do aluno |
+
+**Exemplo mínimo** (atualiza só o e-mail primário):
+```json
+{
+  "email_primario": "novo@email.com"
+}
+```
+
+**Exemplo completo:**
+```json
+{
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002"
+}
+```
+
+`200 OK`
+```json
+{ "message": "Dados atualizados com sucesso." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao tentar alterar dados." }
+```
+---
 
 ## RF006 — Gestão de Turmas
 
