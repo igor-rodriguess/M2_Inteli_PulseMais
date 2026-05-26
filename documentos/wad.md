@@ -825,6 +825,44 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
 
 ### 3.5.4 Protótipo do aluno
 
+As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: visualização de dados, edição de perfil, acompanhamento da jornada e acesso a comunicados.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta do Aluno - Meus Dados</sub><br>
+  <img src="./assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Descrição:** tela inicial do aluno após o login, exibindo status, RA, turma e data de ingresso. Organiza as informações em dois cards: "Informações de Contato", editável pelo aluno, e "Dados Pessoais", bloqueado para edição e gerenciado exclusivamente pela equipe.
+
+<hr style="width: 50%; margin: auto;">
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta do Aluno - Altera Dados</sub><br>
+  <img src="./assets/prototiposAluno/prototipoAluno2.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Descrição:** ativada pelo botão "Editar", permite ao aluno atualizar e-mails e telefones primário e secundário. O botão "Salvar" persiste as alterações, enquanto "Voltar" cancela sem aplicar mudanças.
+
+<hr style="width: 50%; margin: auto;">
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta do Aluno - Jornada</sub><br>
+  <img src="./assets/prototiposAluno/prototipoAluno3.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Descrição:** apresenta o histórico acadêmico em linha do tempo vertical cronológica. Cada módulo exibe título, descrição e coloração de status: "Concluído" (verde), "Em andamento" (azul) ou "Em breve" (amarelo). Além de uma barra de busca e filtro por período no topo.
+
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta do Aluno - Comunicados</sub><br>
+  <img src="./assets/prototiposAluno/prototipoAluno4.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Descrição:** lista eventos e oportunidades da instituição em cards com imagem, prazo de inscrição, descrição e botões "Ler mais" e "Inscrever-se". Conta com busca por palavra-chave e filtro por mês.
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. 
