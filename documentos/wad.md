@@ -870,7 +870,13 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
 
 ### 3.5.2 Protótipo do coordenador
 
----
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Dashboard</sub><br>
+  <img src="./assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Dashboard da Coordenadora Pedagógica foi desenvolvida como ponto de entrada do sistema após o login, reunindo em um único ambiente os principais indicadores acompanhados pela equipe pedagógica da Pulse Mais. Na área superior, quatro cards apresentam métricas-síntese: Alunos Ativos, Empregabilidade, Frequência Média e Risco de Evasão, permitindo leitura rápida da situação geral e identificação ágil de alunos em situação de risco. Logo abaixo, o gráfico de Evolução da Jornada compara o número de formados e empregados ao longo dos últimos doze meses, oferecendo uma visão consolidada útil para o planejamento pedagógico e para reuniões com financiadores. O layout em tons de azul e verde mantém a identidade institucional e prioriza hierarquia visual clara, com cards para leitura ágil e gráfico para análise detalhada. Esta tela está diretamente relacionada à US0X, pois atende aos critérios de acompanhamento dos indicadores pedagógicos e identificação de alunos com sinais de evasão.
 
 ### 3.5.3 Protótipo do psicológo
 
