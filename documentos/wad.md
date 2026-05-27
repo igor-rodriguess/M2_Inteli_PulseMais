@@ -3220,11 +3220,39 @@ Content-Type: application/json
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-*A RTM consolida a rastreabilidade completa do sistema. Um elo quebrado invalida toda a cadeia — mantenha-a atualizada a cada sprint. A partir da sprint 3 não deve haver lacunas nos fluxos centrais.*
+## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-| Persona | RF    | RN   | Endpoint    | Tela     | Teste | Evidência        |
-|---------|-------|------|-------------|----------|-------|------------------|
-| ...     | RF001 | RN01 | `/usuarios` | Cadastro | CT02  | print, log, relatório de cobertura |
+| Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Evidência |
+|---|---|---|---|---|---|---|---|---|
+| Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno autenticado; 401 sem sessão |
+| Aluno | RF005 | RN010, RN011 | `PATCH` | `/aluno` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
+| Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Retornar turmas, aulas, eventos e status de empregabilidade do aluno |
+| Aluno | RF007 | — | `GET` | `/aluno/:ra/certificados` | Portal do Aluno — Jornada | US03 | CT-A04 | Listar certificados conquistados; 404 para RA inexistente |
+| Aluno | RF011, RF012 | RN012, RN016 | `GET` | `/aluno` | Portal do Aluno — Alertas | US11 | CT-A05 | Exibir banner de alerta quando frequência < limite; ausência de banner quando dentro do limite |
+| Gestor, Coordenador | RF002, RF003 | RN001, RN004 | `GET` | `/gestao/alunos` | Lista de Alunos | US01, US02, US06 | CT-G01 | Retornar lista paginada; 403 para perfil sem permissão |
+| Gestor, Coordenador | RF002, RF003 | RN001 | `POST` | `/gestao/alunos` | Lista de Alunos — Cadastro | US02 | CT-G02 | Criar aluno; 409 para CPF duplicado; 400 para campos obrigatórios ausentes |
+| Gestor, Coordenador | RF002, RF003 | RN004 | `GET` | `/gestao/alunos/:id` | Perfil do Aluno (Gestão) | US02 | CT-G03 | Retornar perfil completo com turma e empregabilidade; 404 para RA inexistente |
+| Coordenador | RF006 | RN001 | `GET` | `/gestao/turmas` | Gestão de Turmas | US01 | CT-G04 | Listar turmas com total de alunos vinculados e paginação |
+| Coordenador | RF006 | RN001 | `POST` | `/gestao/turmas` | Gestão de Turmas — Nova Turma | US01 | CT-G05 | Criar turma; 422 quando `data_fim` anterior a `data_inicio`; 404 coordenador inexistente |
+| Coordenador | RF006 | — | `GET` | `/gestao/turmas/:id` | Gestão de Turmas — Detalhe | US01 | CT-G06 | Retornar turma com lista de alunos vinculados; 404 para ID inexistente |
+| Coordenador | RF006 | — | `PUT` | `/gestao/turmas/:id` | Gestão de Turmas — Editar | US01 | CT-G07 | Substituição completa dos dados; 422 para datas inválidas |
+| Coordenador | RF006 | — | `POST` | `/gestao/turmas/:id/alunos` | Gestão de Turmas — Associar Aluno | US01 | CT-G08 | Associar aluno; 409 para aluno já vinculado; 404 para turma ou aluno inexistente |
+| Coordenador | RF008 | RN006, RN012 | `POST` | `/gestao/alunos/:ra/frequencia/aulas` | Registro de Frequência — Aulas | US09 | CT-G09 | Registrar presença; 422 para data futura (RN006); 409 para registro duplicado |
+| Gestor, Coordenador | RF008 | — | `GET` | `/gestao/alunos/:ra/frequencia/aulas` | Registro de Frequência — Aulas | US09 | CT-G10 | Retornar histórico com percentual de presença |
+| Coordenador | RF008 | RN006 | `POST` | `/gestao/alunos/:ra/frequencia/eventos` | Registro de Frequência — Eventos | US09 | CT-G11 | Registrar participação em evento; 422 para data futura |
+| Gestor, Coordenador | RF008 | RN012 | `GET` | `/gestao/turmas/:id/frequencia` | Dashboard — Frequência por Turma | US09 | CT-G12 | Retornar percentual de presença e flag de alerta por aluno da turma |
+| Coordenador | RF009 | RN007, RN008, RN019 | `POST` | `/gestao/alunos/:ra/emprego` | Registro de Emprego | US07 | CT-G13 | Registrar emprego; 409 se já existir emprego ativo (RN007); marcos de retenção só ativados com `data_inicio` preenchida (RN019) |
+| Coordenador | RF009 | RN007, RN017 | `PATCH` | `/gestao/alunos/:ra/emprego/:id_emprego` | Registro de Emprego — Encerrar | US07 | CT-G14 | Encerrar emprego; 422 para data anterior ao início; registro mantido como histórico (RN017) |
+| Gestor, Coordenador | RF009 | RN009, RN017 | `GET` | `/gestao/alunos/:ra/emprego` | Perfil do Aluno — Empregabilidade | US07 | CT-G15 | Retornar histórico; emprego ativo identificado pela ausência de `data_encerramento`; inativos ignorados nos contadores (RN009) |
+| Gestor, Coordenador | RF010 | RN009, RN018 | `GET` | `/dashboard` | Dashboard — Indicadores Gerais | US01 | CT-G16 | Validar contadores: alunos ativos, formados, empregados e alertas ativos; evadidos excluídos (RN018) |
+| Gestor, Coordenador | RF010 | RN012 | `GET` | `/dashboard/frequencia` | Dashboard — Frequência | US09 | CT-G17 | Retornar frequência consolidada; filtro `apenas_alertas=true` deve retornar só alunos em risco |
+| Gestor, Coordenador | RF010 | RN009, RN019 | `GET` | `/dashboard/empregabilidade` | Dashboard — Empregabilidade | US07 | CT-G18 | Retornar distribuição por faixa salarial e taxas de retenção (3, 6 e 12 meses); marcos só calculados com `data_inicio` preenchida |
+| Gestor, Coordenador | RF011, RF012 | RN012, RN013, RN016 | `GET` | `/gestao/alertas` | Alertas de Evasão | US09 | CT-G19 | Listar alertas ativos gerados automaticamente; filtro por turma; 403 para perfil sem permissão |
+| Psicóloga | RF013 | RN003, RN005, RN014, RN015 | `POST` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Registrar | US05 | CT-P01 | Registrar atendimento; 403 para perfil não-psicólogo (RN003/RN005); registros imutáveis após criação (RN014) |
+| Psicóloga, Gestor | RF013, RF014 | RN002, RN003, RN005 | `GET` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Visualizar | US05 | CT-P02 | Psicóloga recebe histórico completo; Gestor recebe apenas `info_simplificada` (RN002); 403 para outros perfis |
+| Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
+| Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
+| Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do coordenador necessária para salvar |
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
