@@ -4,7 +4,7 @@ const config: Config = {
   preset: 'ts-jest',
   testEnvironment: 'node',
   rootDir: './',
-  testMatch: ['**/__tests__/**/*.spec.ts', '**/__tests__/**/*.test.ts'],
+  testMatch: ['**/*.spec.ts', '**/*.test.ts'],
   moduleFileExtensions: ['ts', 'js', 'json'],
   testTimeout: 15000,
   collectCoverageFrom: ['src/**/*.ts', '!src/**/*.d.ts'],
