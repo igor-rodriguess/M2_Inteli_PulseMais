@@ -898,6 +898,13 @@ O protótipo do gestor foi desenvolvido com o objetivo de centralizar as princip
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+### 3.5.1.5  Tela de Comunicados do Gestor
+<div align="center">
+  <sub>Figura 42 — Protótipo comunicados do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/comunicados.png" alt="Protótipo comunicados do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 ---
 
 ### 3.5.2 Protótipo do coordenador
