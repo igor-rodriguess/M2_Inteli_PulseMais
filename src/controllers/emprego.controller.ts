@@ -2,6 +2,8 @@ import { Request, Response } from 'express';
 import { EmpregoService } from '../services/emprego.service';
 
 export class EmpregoController {
+  static readonly endpointPath = '/gestao/alunos/:ra/emprego';
+
   static async registrarEmprego(req: Request, res: Response): Promise<void> {
     const ra = Number(req.params.ra);
     const data_inicio = req.body.data_inicio ?? req.body.dataInicio;
