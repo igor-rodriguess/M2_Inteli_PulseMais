@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { Aluno } from '../services/aluno.buscar.service';
+import { Aluno } from '../database/models/aluno.buscar.model';
 
 export class AlunoRepository {
   async buscarPorRA(ra: number): Promise<Aluno | null> {

@@ -1,9 +1,5 @@
 import { AlunoRepository } from '../repositories/aluno.buscar.repository';
-
-export interface Aluno {
-  ra: number;
-  nome: string;
-}
+import { Aluno } from '../database/models/aluno.buscar.model';
 
 export class AlunoService {
   constructor(private readonly alunoRepository: AlunoRepository) {}
