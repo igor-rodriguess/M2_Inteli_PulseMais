@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { AlunoController } from '../../controllers/aluno.controller';
-import { AlunoService } from '../../services/aluno.service';
+import { AlunoController } from '../../controllers/aluno.buscar.controller';
+import { AlunoService } from '../../services/aluno.buscar.service';
 
 describe('AlunoController', () => {
   const makeService = () =>

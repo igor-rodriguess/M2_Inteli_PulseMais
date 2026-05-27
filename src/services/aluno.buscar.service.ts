@@ -1,4 +1,4 @@
-import { AlunoRepository } from '../repositories/aluno.repository';
+import { AlunoRepository } from '../repositories/aluno.buscar.repository';
 
 export interface Aluno {
   ra: number;

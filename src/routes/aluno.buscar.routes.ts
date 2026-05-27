@@ -1,7 +1,7 @@
 import {Router} from 'express'; 
-import {AlunoController} from '../controllers/aluno.controller'; 
-import {AlunoService} from '../services/aluno.service'; 
-import {AlunoRepository} from '../repositories/aluno.repository'; 
+import {AlunoController} from '../controllers/aluno.buscar.controller'; 
+import {AlunoService} from '../services/aluno.buscar.service'; 
+import {AlunoRepository} from '../repositories/aluno.buscar.repository'; 
 
 const repositories = new AlunoRepository (); 
 const service = new AlunoService(repositories); 
