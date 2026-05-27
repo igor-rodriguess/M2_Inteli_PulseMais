@@ -876,6 +876,7 @@ O protótipo do gestor foi desenvolvido com o objetivo de centralizar as princip
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+A Tela de Dashboard do Gestor foi desenvolvida para centralizar os principais indicadores da plataforma Pulse Mais em um único ambiente visual, permitindo que a equipe gestora visualize rapidamente informações como quantidade de alunos ativos, percentual de empregabilidade, taxa de conclusão da jornada e indicadores de risco de evasão. A interface utiliza cards informativos e gráficos visuais para facilitar a interpretação dos dados, enquanto o menu lateral possibilita acesso rápido aos módulos da plataforma. A identidade visual em tons de azul e verde transmite organização e clareza, tornando a navegação mais intuitiva. Esta tela está diretamente relacionada à US01, pois atende aos critérios de visualização dos indicadores gerais da instituição.
 
 ### 3.5.1.2  Tela de turmas do Gestor
 <div align="center">
