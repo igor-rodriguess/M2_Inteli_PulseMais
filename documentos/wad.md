@@ -885,6 +885,8 @@ A Tela de Dashboard do Gestor foi desenvolvida para centralizar os principais in
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+A Tela de Turmas do Gestor foi criada para organizar visualmente todas as turmas cadastradas na plataforma, permitindo que os gestores encontrem rapidamente grupos específicos de alunos. Cada turma é apresentada em formato de card contendo informações resumidas, como nome da turma, quantidade de alunos e módulos disponíveis, facilitando o gerenciamento pedagógico e a visualização da estrutura das turmas. O layout foi desenvolvido priorizando simplicidade, legibilidade e organização visual, enquanto as cores utilizadas ajudam na diferenciação entre os grupos e tornam a navegação mais intuitiva. Esta tela possui relação direta com a US06, pois auxilia na segmentação e organização dos alunos.
+
 ### 3.5.1.3  Tela de turma específica do Gestor
 <div align="center">
   <sub>Figura 42 — Protótipo turma específica do Gestor</sub><br>
