@@ -56,4 +56,49 @@ describe('AlunoController', () => {
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar aluno.' });
   });
+  
+
+  // ───── PATCH /alunos/:ra ─────
+
+  it('deve retornar 200 ao atualizar dados do aluno', async () => {
+    const service = makeService();
+    (service as any).atualizar = jest.fn().mockResolvedValueOnce(undefined);
+
+    const controller = new AlunoController(service);
+    const req = { params: { ra: '1' }, body: { email_primario: 'novo@email.com' } } as unknown as Request;
+    const res = makeRes();
+
+    await controller.atualizar(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({ message: 'Dados atualizados com sucesso.' });
+  });
+
+  it('deve retornar 404 quando aluno não for encontrado no atualizar', async () => {
+    const service = makeService();
+    (service as any).atualizar = jest.fn().mockRejectedValueOnce(new Error('Aluno não encontrado.'));
+
+    const controller = new AlunoController(service);
+    const req = { params: { ra: '99' }, body: { email_primario: 'novo@email.com' } } as unknown as Request;
+    const res = makeRes();
+
+    await controller.atualizar(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Aluno não encontrado.' });
+  });
+
+  it('deve retornar 500 quando ocorrer erro inesperado no atualizar', async () => {
+    const service = makeService();
+    (service as any).atualizar = jest.fn().mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const controller = new AlunoController(service);
+    const req = { params: { ra: '1' }, body: { email_primario: 'novo@email.com' } } as unknown as Request;
+    const res = makeRes();
+
+    await controller.atualizar(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao tentar alterar dados.' });
+  });
 });
