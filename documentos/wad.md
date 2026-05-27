@@ -829,7 +829,7 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta do Aluno - Meus Dados</sub><br>
-  <img src="./assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="./assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1 ," width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
