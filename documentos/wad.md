@@ -1210,8 +1210,6 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-*A RTM consolida a rastreabilidade completa do sistema. Um elo quebrado invalida toda a cadeia — mantenha-a atualizada a cada sprint. A partir da sprint 3 não deve haver lacunas nos fluxos centrais.*
-
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Evidência |
 |---|---|---|---|---|---|---|---|---|
 | Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno autenticado; 401 sem sessão |
