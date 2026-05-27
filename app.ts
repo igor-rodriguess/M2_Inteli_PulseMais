@@ -13,7 +13,7 @@ app.use(express.json());
 app.use('/', exemploRoutes);
 app.use('/', alunoRoutes); 
 app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
-app.use('/', empregoRoutes);
+app.use('/gestao', empregoRoutes);
 
 app.get('/health', (req: Request, res: Response) => {
     res.status(200).json({

@@ -1,10 +1,9 @@
 import { Router } from 'express';
-import { EmpregoController } from '../controllers/emprego.controller.ts';
+import { EmpregoController } from '../controllers/emprego.controller';
 
 const router = Router();
 
 router.post('/alunos/:ra/emprego', EmpregoController.registrarEmprego);
-router.patch('/alunos/:ra/emprego', EmpregoController.encerrarEmprego);
-router.get('/alunos/:ra/emprego', EmpregoController.listarEmpregos);
+router.patch('/alunos/:ra/emprego/:id_emprego', EmpregoController.encerrarEmprego);
 
 export default router;
