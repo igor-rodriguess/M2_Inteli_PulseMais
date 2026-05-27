@@ -866,6 +866,7 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
 
 ### 3.5.1 Protótipo do gestor
 
+O protótipo do gestor foi desenvolvido com o objetivo de centralizar as principais funcionalidades administrativas e pedagógicas da plataforma Pulse Mais em uma interface intuitiva e organizada. As telas foram projetadas priorizando usabilidade, clareza visual e facilidade de navegação, permitindo que gestores e coordenadores acompanhem informações importantes sobre os alunos, turmas, comunicados e indicadores institucionais de maneira prática e eficiente.
 
 ### 3.5.1.1  Tela de Dashboard do Gestor
 
@@ -875,6 +876,7 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+A Tela de Dashboard do Gestor foi desenvolvida para centralizar os principais indicadores da plataforma Pulse Mais em um único ambiente visual, permitindo que a equipe gestora visualize rapidamente informações como quantidade de alunos ativos, percentual de empregabilidade, taxa de conclusão da jornada e indicadores de risco de evasão. A interface utiliza cards informativos e gráficos visuais para facilitar a interpretação dos dados, enquanto o menu lateral possibilita acesso rápido aos módulos da plataforma. A identidade visual em tons de azul e verde transmite organização e clareza, tornando a navegação mais intuitiva. Esta tela está diretamente relacionada à US01, pois atende aos critérios de visualização dos indicadores gerais da instituição.
 
 
 ### 3.5.1.2  Tela de turmas do Gestor
@@ -884,6 +886,8 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+A Tela de Turmas do Gestor foi criada para organizar visualmente todas as turmas cadastradas na plataforma, permitindo que os gestores encontrem rapidamente grupos específicos de alunos. Cada turma é apresentada em formato de card contendo informações resumidas, como nome da turma, quantidade de alunos e módulos disponíveis, facilitando o gerenciamento pedagógico e a visualização da estrutura das turmas. O layout foi desenvolvido priorizando simplicidade, legibilidade e organização visual, enquanto as cores utilizadas ajudam na diferenciação entre os grupos e tornam a navegação mais intuitiva. Esta tela possui relação direta com a US06, pois auxilia na segmentação e organização dos alunos.
+
 
 ### 3.5.1.3  Tela de turma específica do Gestor
 <div align="center">
@@ -892,6 +896,9 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+A Tela de Turma Específica apresenta detalhadamente os alunos pertencentes a uma turma selecionada, exibindo cada participante em formato de card individual com foto, nome completo, situação de empregabilidade e indicadores visuais de status. O principal objetivo da interface é permitir que gestores e coordenadores acompanhem rapidamente a situação dos alunos de maneira organizada e prática. Na parte superior da tela, foram adicionados filtros e campos de busca para facilitar a localização de alunos específicos, enquanto os indicadores coloridos ajudam na identificação rápida de situações importantes relacionadas ao acompanhamento dos jovens. Esta tela está relacionada às US06 e US07.
+
+
 ### 3.5.1.4  Tela de Perfil Individual do Gestor
 <div align="center">
   <sub>Figura 42 — Protótipo perfil individual do Gestor</sub><br>
@@ -899,12 +906,18 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+A Tela de Perfil Individual do Gestor centraliza todas as informações relacionadas a um aluno específico dentro da plataforma, apresentando dados pessoais, informações de contato, histórico da jornada, situação de empregabilidade e anotações realizadas pela equipe pedagógica. O objetivo da interface é oferecer uma visão completa da trajetória do aluno na instituição, permitindo acompanhamento individualizado e atualização constante das informações. Os dados foram organizados em blocos para facilitar a leitura e reduzir a poluição visual da tela, enquanto indicadores visuais representam o progresso do aluno ao longo da jornada institucional. Esta tela está associada às US02, US03 e US07.
+
+
 ### 3.5.1.5  Tela de Comunicados do Gestor
 <div align="center">
   <sub>Figura 42 — Protótipo comunicados do Gestor</sub><br>
   <img src="./assets/prototiposGestor/comunicados.png" alt="Protótipo comunicados do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+A Tela de Comunicados foi desenvolvida para centralizar o envio e gerenciamento das mensagens institucionais da Pulse Mais, permitindo que a equipe acompanhe o histórico de comunicados enviados aos alunos. Na parte superior da interface, os comunicados anteriores são exibidos em cards contendo título, categoria, descrição resumida e data de envio, facilitando a consulta das mensagens já publicadas. A parte inferior da tela apresenta um formulário para criação de novos comunicados com campos de título, destinatários, tipo de mensagem e editor de texto, tornando o processo de envio mais simples e organizado. Esta tela está diretamente relacionada à US08.
+
 
 ---
 
