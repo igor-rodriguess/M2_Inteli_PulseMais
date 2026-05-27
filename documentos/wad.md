@@ -866,7 +866,6 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
 
 ### 3.5.1 Protótipo do gestor
 
-O protótipo do gestor foi desenvolvido com o objetivo de centralizar as principais funcionalidades administrativas e pedagógicas da plataforma Pulse Mais em uma interface intuitiva e organizada. As telas foram projetadas priorizando usabilidade, clareza visual e facilidade de navegação, permitindo que gestores e coordenadores acompanhem informações importantes sobre os alunos, turmas, comunicados e indicadores institucionais de maneira prática e eficiente.
 
 ### 3.5.1.1  Tela de Dashboard do Gestor
 
@@ -876,7 +875,7 @@ O protótipo do gestor foi desenvolvido com o objetivo de centralizar as princip
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Tela de Dashboard do Gestor foi desenvolvida para centralizar os principais indicadores da plataforma Pulse Mais em um único ambiente visual, permitindo que a equipe gestora visualize rapidamente informações como quantidade de alunos ativos, percentual de empregabilidade, taxa de conclusão da jornada e indicadores de risco de evasão. A interface utiliza cards informativos e gráficos visuais para facilitar a interpretação dos dados, enquanto o menu lateral possibilita acesso rápido aos módulos da plataforma. A identidade visual em tons de azul e verde transmite organização e clareza, tornando a navegação mais intuitiva. Esta tela está diretamente relacionada à US01, pois atende aos critérios de visualização dos indicadores gerais da instituição.
+
 
 ### 3.5.1.2  Tela de turmas do Gestor
 <div align="center">
@@ -885,7 +884,6 @@ A Tela de Dashboard do Gestor foi desenvolvida para centralizar os principais in
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Tela de Turmas do Gestor foi criada para organizar visualmente todas as turmas cadastradas na plataforma, permitindo que os gestores encontrem rapidamente grupos específicos de alunos. Cada turma é apresentada em formato de card contendo informações resumidas, como nome da turma, quantidade de alunos e módulos disponíveis, facilitando o gerenciamento pedagógico e a visualização da estrutura das turmas. O layout foi desenvolvido priorizando simplicidade, legibilidade e organização visual, enquanto as cores utilizadas ajudam na diferenciação entre os grupos e tornam a navegação mais intuitiva. Esta tela possui relação direta com a US06, pois auxilia na segmentação e organização dos alunos.
 
 ### 3.5.1.3  Tela de turma específica do Gestor
 <div align="center">
