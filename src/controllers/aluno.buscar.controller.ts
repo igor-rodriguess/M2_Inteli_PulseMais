@@ -20,6 +20,21 @@ export class AlunoController {
   }
 
   async atualizar(req: Request, res: Response): Promise<Response> {
-    return res.status(501).json({ error: 'Metodo ainda nao implementado.' });
+    try {
+      const ra = Number(req.params.ra);
+      const dados = req.body;
+
+      await this.alunoService.atualizar(ra, dados);
+
+      return res.status(200).json({ message: 'Dados atualizados com sucesso.' });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Erro inesperado';
+
+      if (message === 'Aluno não encontrado.') {
+        return res.status(404).json({ error: message });
+      }
+
+      return res.status(500).json({ error: 'Erro interno ao tentar alterar dados.' });
+    }
   }
 }

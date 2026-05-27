@@ -4,7 +4,7 @@ import { AlunoService } from '../../services/aluno.buscar.service';
 
 describe('AlunoController', () => {
   const makeService = () =>
-    ({ buscarPorRA: jest.fn() } as unknown as jest.Mocked<AlunoService>);
+     ({ buscarPorRA: jest.fn(), atualizar: jest.fn() } as unknown as jest.Mocked<AlunoService>);
 
   const makeRes = () => {
     const res = {} as Response;
@@ -56,7 +56,7 @@ describe('AlunoController', () => {
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar aluno.' });
   });
-  
+
 
   // ───── PATCH /alunos/:ra ─────
 
