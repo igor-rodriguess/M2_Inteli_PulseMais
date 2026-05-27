@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { PsicologoController } from '../../controllers/psicologo.buscar.controller';
+import { PsicologoController } from '../../controllers/psicologo.controller';
 import { PsicologoService } from '../../services/psicologoservice';
 
 describe('PsicologoController', () => {
