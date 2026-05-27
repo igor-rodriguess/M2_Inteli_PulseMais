@@ -47,4 +47,31 @@ export class EmpregoController {
 
     res.status(500).json({ error: erroInterno });
   }
+
+  static async encerrarEmprego(req: Request, res: Response): Promise<void> {
+    const { ra, id_emprego } = req.params;
+    const { data_encerramento } = req.body;
+
+    if (!data_encerramento) {
+      res.status(400).json({ error: "Campo 'data_encerramento' é obrigatório." });
+      return;
+    }
+
+    try {
+      const resultado = await EmpregoService.encerrarEmprego(
+        Number(ra),
+        Number(id_emprego),
+        data_encerramento
+      );
+      res.status(200).json(resultado);
+    } catch (error: any) {
+      if (error.status === 404) {
+        res.status(404).json({ error: error.message });
+      } else if (error.status === 422) {
+        res.status(422).json({ error: error.message });
+      } else {
+        res.status(500).json({ error: 'Erro interno ao encerrar emprego.' });
+      }
+    }
+  }
 }
