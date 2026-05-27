@@ -891,6 +891,13 @@ O protótipo do gestor foi desenvolvido com o objetivo de centralizar as princip
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+### 3.5.1.4  Tela de Perfil Individual do Gestor
+<div align="center">
+  <sub>Figura 42 — Protótipo perfil individual do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/perfil.png" alt="Protótipo perfil individual do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 ---
 
 ### 3.5.2 Protótipo do coordenador
