@@ -927,7 +927,21 @@ A Tela de Comunicados centraliza o envio e o histórico dos avisos que a equipe 
 
 ### 3.5.3 Protótipo do psicológo
 
+O protótipo de alta fidelidade desenvolvido para a psicóloga tem como objetivo centralizar o cadastro de alunos e seus respectivos relatórios em um ambiente de acesso exclusivo à profissional responsável pelo acompanhamento. Com isso, o processo se torna mais visual e intuitivo, otimizando o trabalho da coordenação e viabilizando um acompanhamento mais aprofundado de cada aluno, com dados relevantes, registros de prontuário e feedbacks pontuais direcionados diretamente à equipe envolvida.
+
+As duas telas apresentadas cobrem o fluxo completo de navegação da psicóloga: a listagem geral de alunos e o acompanhamento individual, com acesso integrado a prontuários e histórico de feedbacks. O protótipo atende aos requisitos funcionais RF004 e RF013, bem como à User Story US05.
 ---
+
+Nesta tela, a psicóloga tem acesso à lista completa de alunos,  tanto os já atendidos quanto os com atendimentos futuros agendados. A interface oferece uma visão geral de cada estudante, exibindo número de matrícula e status atualizado, classificado em três categorias: requer atenção, estável ou em acompanhamento. A profissional também pode filtrar os alunos por categoria e registrar novos atendimentos diretamente pela plataforma.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da piscóloga - lista geral de alunos </sub><br>
+  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa1.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+---
+
 
 ### 3.5.4 Protótipo do aluno
 
