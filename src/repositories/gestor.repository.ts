@@ -31,7 +31,11 @@ export class GestorRepository {
       FROM aluno a
       LEFT JOIN frequenta f ON f.id_aluno = a.ra
       LEFT JOIN empregabilidade e ON e.id_aluno = a.ra
-      WHERE $1 = $1`,
+      WHERE EXISTS (
+        SELECT 1
+        FROM gestor g
+        WHERE g.rm = $1
+      )`,
       [rm],
     );
 
