@@ -1,5 +1,5 @@
-import { AlunoRepository } from '../repositories/aluno.buscar.repository';
-import { Aluno } from '../database/models/aluno.buscar.model';
+import { Aluno } from '../database/models/aluno.model';
+import { AlunoRepository } from '../repositories/aluno.repository';
 
 export class AlunoService {
   constructor(private readonly alunoRepository: AlunoRepository) {}

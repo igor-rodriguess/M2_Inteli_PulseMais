@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { AlunoController } from '../../controllers/aluno.buscar.controller';
-import { AlunoService } from '../../services/aluno.buscar.service';
+import { AlunoController } from '../../controllers/aluno.controller';
+import { AlunoService } from '../../services/aluno.service';
 
 describe('AlunoController', () => {
   const makeService = () =>
@@ -18,7 +18,21 @@ describe('AlunoController', () => {
 
   it('deve retornar 200 com os dados do aluno', async () => {
     const service = makeService();
-    const aluno = { ra: 1, nome: 'Carlos Sales' };
+    const aluno = {
+      ra: 1,
+      nome: 'Carlos Sales',
+      cpf: '12345678900',
+      foto: 'foto.png',
+      data_nasc: '2000-01-01',
+      id_turma: 1,
+      status: 'ativo',
+      genero: 'masculino',
+      email_primario: 'carlos@email.com',
+      tel_primario: '11999999999',
+      cep: '00000000',
+      endereco: 'Rua Teste',
+      renda_familiar: '1000',
+    };
     service.buscarPorRA.mockResolvedValueOnce(aluno);
 
     const controller = new AlunoController(service);

@@ -1,6 +1,6 @@
 ﻿import express, { Request, Response } from 'express';
 import exemploRoutes from './src/routes/exemploRoutes';
-import alunoRoutes from './src/routes/aluno.buscar.routes';
+import alunoRoutes from './src/routes/aluno.routes';
 
 const app = express();
 

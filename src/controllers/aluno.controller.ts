@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { AlunoService } from '../services/aluno.buscar.service';
+import { AlunoService } from '../services/aluno.service';
 
 export class AlunoController {
   constructor(private readonly alunoService: AlunoService) {}
