@@ -796,51 +796,79 @@ Para utilizá-lo, o leitor deve consultar cada seção como uma referência a se
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-**Cores principais**
+# Cores principais
 
-A paleta de cores da aplicação foi definida com base na identidade visual da Pulse Mais, adotando o azul #003870 (Deep Navy Blue) como cor primária, conforme especificado no guia oficial da marca. Essa tonalidade foi aplicada nos elementos de maior destaque da interface, como a barra de navegação superior e os componentes estruturais da aplicação, com o objetivo de reforçar a representatividade institucional e fortalecer a identidade visual do produto.
+A paleta de cores da aplicação foi definida com base na identidade visual da Pulse Mais, adotando os tons de azul `#003870` (Deep Navy Blue) e `#0C253D` (Midnight Blue) como cores primárias, conforme especificado no guia visual da marca. Essas tonalidades foram aplicadas nos elementos de maior destaque da interface, como barra de navegação superior, componentes estruturais e áreas institucionais da aplicação, com o objetivo de reforçar a representatividade da marca e fortalecer a identidade visual do produto.
 
-A partir dessa base, foram derivadas quatro variações tonais dentro do mesmo escopo cromático, cada uma com papel definido na hierarquia visual da interface, preservando a coesão estética e garantindo variedade entre os componentes da aplicação.
+## `#003870` — Azul principal institucional (Deep Navy Blue)
 
-**#003870 — Azul principal institucional (Deep Navy Blue):** Cor primária da aplicação, aplicada na barra de navegação superior, nos componentes estruturais de maior destaque e nas áreas de forte representação da marca. Serve como base cromática de toda a interface, transmitindo confiança, estabilidade e alinhamento com a identidade visual da Pulse Mais.
+Cor primária da aplicação, aplicada na barra de navegação superior, nos componentes estruturais de maior destaque e nas áreas de forte representação da marca. Serve como base cromática de toda a interface, transmitindo confiança, estabilidade e alinhamento com a identidade visual da Pulse Mais.
 
-**#0C253D — Azul escuro de contraste (Midnight Blue):** Aplicado em menus laterais e áreas secundárias de grande dimensão. Cria profundidade visual e estabelece separação hierárquica entre as seções, evitando que o uso contínuo de uma única tonalidade torne a interface visualmente monótona.
+## `#0C253D` — Azul escuro de contraste (Midnight Blue)
 
-**#5696D6 — Azul interativo (Soft Blue):** Utilizado em botões, estados ativos e indicadores de interação. Seu papel é destacar as ações disponíveis ao usuário e facilitar a identificação de componentes clicáveis, mantendo coerência com a identidade visual sem comprometer a usabilidade.
+Aplicado em menus laterais, rodapés e áreas secundárias de grande dimensão. Cria profundidade visual e estabelece separação hierárquica entre as seções, evitando que o uso contínuo de uma única tonalidade torne a interface visualmente monótona.
 
-**#99CCFF — Azul claro auxiliar (Light Sky Blue):** Aplicado em bordas suaves, detalhes gráficos e fundos secundários. Suaviza a composição visual e auxilia na separação sutil entre elementos, conferindo leveza estética à interface.
+---
 
-**#CCE6FF — Azul claro de apoio (Ice Blue):** Utilizado em fundos passivos, estados neutros e áreas de menor destaque, reduzindo a predominância do branco puro e trazendo uma sensação visual mais moderna e agradável à interface. Proporciona organização e leveza visual, melhorando a legibilidade dos componentes e equilibrando as áreas de maior peso cromático da aplicação.
+# Cores secundárias
 
-**Cores neutras**
+As cores secundárias foram definidas para complementar a identidade visual principal da aplicação, auxiliando na criação de contraste, hierarquia visual e destaque para elementos interativos. Essas tonalidades mantêm coerência com a paleta principal, preservando a unidade estética da interface e proporcionando maior flexibilidade visual entre os componentes.
 
-As cores neutras atuam como elementos de equilíbrio visual na interface, auxiliando na organização dos componentes, na legibilidade das informações e na criação de contraste e separação hierárquica entre seções. Sua aplicação reduz o excesso de estímulos visuais das cores primárias, proporcionando uma experiência mais limpa e confortável ao usuário.
+## `#5696D6` — Azul interativo (Soft Blue)
 
-**#FFFFFF — Branco principal (White):** Responsável por permitir o contraste visual entre os elementos azuis e os demais componentes da solução. Foi utilizado em cards, campos de preenchimento, áreas de conteúdo e superfícies principais da interface. Sua aplicação proporciona uma experiência visual mais limpa e organizada, além de favorecer a leitura e destacar os elementos interativos do sistema.
+Utilizado em botões, estados ativos, links e indicadores de interação. Seu papel é destacar as ações disponíveis ao usuário e facilitar a identificação de componentes clicáveis, mantendo coerência com a identidade visual sem comprometer a usabilidade.
 
-**#F5F7FA — Cinza claro de fundo (Light Gray Blue):** Utilizado para reduzir a predominância do branco puro no fundo da aplicação, trazendo uma aparência mais moderna e confortável visualmente. Sua utilização ocorre principalmente em fundos gerais e superfícies secundárias, criando contraste equilibrado com os demais elementos da interface sem comprometer a identidade visual da solução.
+## `#99CCFF` — Azul claro auxiliar (Light Sky Blue)
 
-**#C7D2E0 — Cinza de borda (Cool Gray):** Utilizado em divisores, bordas e contornos suaves dos componentes. Sua função é auxiliar na separação visual entre elementos de maneira sutil e elegante, permitindo uma melhor organização estrutural da interface sem criar excesso de contraste visual.
+Aplicado em bordas suaves, detalhes gráficos, ícones secundários e fundos de apoio. Sua utilização suaviza a composição visual da interface e auxilia na separação sutil entre elementos, trazendo leveza estética e sensação de modernidade ao sistema.
 
-**#1F2937 — Texto principal (Dark Slate):** Escolhido para destacar as informações mais relevantes da aplicação, sendo utilizado em títulos, conteúdos principais e textos de maior importância visual. Sua tonalidade proporciona alto contraste e excelente legibilidade, facilitando a leitura e evitando o uso excessivo do preto puro, o que contribui para uma composição visual mais harmoniosa.
+---
 
-**#4B5563 — Texto secundário (Medium Gray):** Utilizado em labels, descrições, subtítulos e informações complementares. Sua aplicação auxilia na construção da hierarquia textual da interface, diferenciando conteúdos principais de secundários e proporcionando maior organização visual e coerência entre os elementos textuais da aplicação.
+# Cores neutras
 
-**Cores de interação e feedback**
+As cores neutras atuam como elementos de equilíbrio visual na interface, auxiliando na organização dos componentes, na legibilidade das informações e na criação de contraste e separação hierárquica entre seções. Sua aplicação reduz o excesso de estímulos visuais das cores primárias e secundárias, proporcionando uma experiência mais limpa e confortável ao usuário.
+
+## `#FFFFFF` — Branco principal (White)
+
+Responsável por permitir o contraste visual entre os elementos da interface e os componentes de destaque da solução. Foi utilizado em cards, campos de preenchimento, áreas de conteúdo e superfícies principais da interface. Sua aplicação proporciona uma experiência visual mais limpa e organizada, além de favorecer a leitura e destacar os elementos interativos do sistema.
+
+## `#F5F7FA` — Cinza claro de fundo (Light Gray Blue)
+
+Utilizado para reduzir a predominância do branco puro no fundo da aplicação, trazendo uma aparência mais moderna e confortável visualmente. Sua utilização ocorre principalmente em fundos gerais e superfícies secundárias, criando contraste equilibrado com os demais elementos da interface sem comprometer a identidade visual da solução.
+
+## `#DADCE4` — Cinza neutro auxiliar (Soft Neutral Gray)
+
+Utilizado em divisores, bordas e contornos suaves dos componentes. Sua função é auxiliar na separação visual entre elementos de maneira sutil e elegante, permitindo melhor organização estrutural da interface sem criar excesso de contraste visual.
+
+---
+
+# Cores de interação e feedback
 
 As cores de interação e feedback foram definidas para facilitar a comunicação visual entre o sistema e o usuário, permitindo a identificação rápida de estados, alertas, confirmações e erros. Além da função estética, essas tonalidades contribuem diretamente para a usabilidade e acessibilidade da interface.
 
-**#22C55E — Verde de sucesso (Modern Green):** Utilizado para representar ações concluídas corretamente, confirmações e estados positivos do sistema. Sua aplicação ocorre em mensagens de sucesso, indicadores de status e validações concluídas, transmitindo segurança e clareza visual ao usuário.
+## `#22C55E` — Verde de sucesso (Modern Green)
 
-**#DCFCE7 — Fundo de sucesso suave (Soft Green):** Utilizado como apoio visual em notificações e áreas relacionadas a estados positivos da aplicação. Sua tonalidade reduz a intensidade visual do verde principal, mantendo a comunicação do estado sem causar excesso de contraste.
+Utilizado para representar ações concluídas corretamente, confirmações e estados positivos do sistema. Sua aplicação ocorre em mensagens de sucesso, indicadores de status e validações concluídas, transmitindo segurança e clareza visual ao usuário.
 
-**#F4B400 — Amarelo de alerta (Warning Yellow):** Aplicado em avisos, notificações de atenção e estados intermediários que exigem observação do usuário. Sua função é destacar informações importantes sem representar erro crítico, auxiliando na comunicação visual de pendências e alertas preventivos.
+## `#DCFCE7` — Fundo de sucesso suave (Soft Green)
 
-**#FEF3C7 — Fundo de alerta suave (Soft Yellow):** Utilizado como base visual para notificações de atenção e avisos do sistema. Sua aplicação proporciona destaque moderado aos alertas, mantendo a interface visualmente equilibrada e confortável.
+Utilizado como apoio visual em notificações e áreas relacionadas a estados positivos da aplicação. Sua tonalidade reduz a intensidade visual do verde principal, mantendo a comunicação do estado sem causar excesso de contraste.
 
-**#EF4444 — Vermelho de erro (Modern Red):** Utilizado para representar falhas, erros de validação e ações críticas dentro da aplicação. Sua função é alertar visualmente o usuário sobre problemas que exigem correção ou atenção imediata, garantindo rápida identificação dos estados negativos do sistema.
+## `#F4B400` — Amarelo de alerta (Warning Yellow)
 
-**#FEE2E2 — Fundo de erro suave (Soft Red):** Utilizado como apoio visual em mensagens de erro e notificações críticas. Sua tonalidade suaviza o impacto visual do vermelho principal, permitindo destaque sem comprometer a harmonia estética da interface.
+Aplicado em avisos, notificações de atenção e estados intermediários que exigem observação do usuário. Sua função é destacar informações importantes sem representar erro crítico, auxiliando na comunicação visual de pendências e alertas preventivos.
+
+## `#FEF3C7` — Fundo de alerta suave (Soft Yellow)
+
+Utilizado como base visual para notificações de atenção e avisos do sistema. Sua aplicação proporciona destaque moderado aos alertas, mantendo a interface visualmente equilibrada e confortável.
+
+## `#EF4444` — Vermelho de erro (Modern Red)
+
+Utilizado para representar falhas, erros de validação e ações críticas dentro da aplicação. Sua função é alertar visualmente o usuário sobre problemas que exigem correção ou atenção imediata, garantindo rápida identificação dos estados negativos do sistema.
+
+## `#FEE2E2` — Fundo de erro suave (Soft Red)
+
+Utilizado como apoio visual em mensagens de erro e notificações críticas. Sua tonalidade suaviza o impacto visual do vermelho principal, permitindo destaque sem comprometer a harmonia estética da interface.
 
 ### 3.4.2 Tipografia
 
@@ -1564,7 +1592,6 @@ Authorization: Bearer <token>
 > **RF002:** O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos.
 
 ---
-
 ### `GET /gestor/:rm`
 
 **Descrição:** Retorna os dados cadastrais do gestor autenticado.
