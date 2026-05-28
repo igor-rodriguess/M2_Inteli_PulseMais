@@ -11,3 +11,9 @@ export interface AlunoAtendido {
   status: string;
   id_turma: number;
 }
+
+export interface RegistrarProntuario {
+  info_simplificada: string;
+  observacoes?: string;
+  data: string;
+}

@@ -1,11 +1,5 @@
 import { PsicologoRepository } from '../repositories/psicologo.repository';
-import { AlunoAtendido, Psicologo } from '../database/models/psicologo.model';
-
-export interface RegistrarProntuario {
-  info_simplificada: string;
-  observacoes?: string;
-  data: string;
-}
+import { AlunoAtendido, Psicologo, RegistrarProntuario } from '../database/models/psicologo.model';
 
 export class PsicologoService {
   constructor(private readonly psicologoRepository: PsicologoRepository) { }

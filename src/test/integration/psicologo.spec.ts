@@ -53,4 +53,56 @@ describe('PsicologoRoutes', () => {
     expect(response.body).toEqual({ error: 'RM invalido.' });
     expect(queryMock).not.toHaveBeenCalled();
   });
+
+  it('POST /psicologa/:rm/alunos/:ra/relatorios deve registrar prontuario com sucesso', async () => {
+    const body = {
+      info_simplificada: 'Aluno apresenta sinais de ansiedade.',
+      observacoes: 'Recomendado acompanhamento semanal.',
+      data: '2026-05-25',
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .post('/psicologa/1/alunos/1/relatorios')
+      .send(body);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual({ message: 'Prontuário registrado com sucesso.' });
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO relatorio'),
+      [
+        'Aluno apresenta sinais de ansiedade.',
+        'Recomendado acompanhamento semanal.',
+        '2026-05-25',
+        1,
+        1,
+      ],
+    );
+  });
+
+  it('POST /psicologa/:rm/alunos/:ra/relatorios deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
+    const response = await request(app)
+      .post('/psicologa/1/alunos/1/relatorios')
+      .send({ observacoes: 'Recomendado acompanhamento semanal.' });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'Campos obrigatórios ausentes.' });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /psicologa/:rm/alunos/:ra/relatorios deve retornar 500 quando ocorrer erro inesperado', async () => {
+    const body = {
+      info_simplificada: 'Aluno apresenta sinais de ansiedade.',
+      observacoes: 'Recomendado acompanhamento semanal.',
+      data: '2026-05-25',
+    };
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .post('/psicologa/1/alunos/1/relatorios')
+      .send(body);
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao registrar prontuário.' });
+  });
 });

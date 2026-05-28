@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { AlunoAtendido, Psicologo } from '../database/models/psicologo.model';
+import { AlunoAtendido, Psicologo, RegistrarProntuario } from '../database/models/psicologo.model';
 
 export class PsicologoRepository {
   async buscarRmPsi(rm: number): Promise<Psicologo | null> {
@@ -22,5 +22,24 @@ export class PsicologoRepository {
     );
 
     return result.rows;
+  }
+
+  async registrarProntuario(rm: number, ra: number, dados: RegistrarProntuario): Promise<void> {
+    await pool.query(
+      `INSERT INTO relatorio (
+        info_simplificada,
+        observacoes,
+        data,
+        id_aluno,
+        id_psicologo
+      ) VALUES ($1, $2, $3, $4, $5)`,
+      [
+        dados.info_simplificada,
+        dados.observacoes ?? '',
+        dados.data,
+        ra,
+        rm,
+      ],
+    )
   }
 }

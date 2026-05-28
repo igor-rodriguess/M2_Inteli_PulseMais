@@ -45,7 +45,7 @@ export class PsicologoController {
         }
     }
 
-    async resgistrarProntuario(req: Request, res: Response): Promise<Response> {
+    async registrarProntuario(req: Request, res: Response): Promise<Response> {
         try {
             const rm = Number(req.params.rm)
             const ra = Number(req.params.ra)

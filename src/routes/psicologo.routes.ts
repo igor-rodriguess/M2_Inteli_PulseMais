@@ -14,6 +14,15 @@ router.get('/psicologa/:rm/alunos', (req, res, next) => {
     controller.buscarAlunos(req, res).catch(next); 
 });
 
+router.post('/psicologa/:rm/alunos/:ra/relatorios', (req, res, next) => {
+    console.log('[ROUTE] POST /psicologa/:rm/alunos/:ra/relatorios - Requisição recebida', {
+        rm: req.params.rm,
+        ra: req.params.ra,
+        body: req.body,
+    }); 
+    controller.registrarProntuario(req, res).catch(next); 
+});
+
 router.get('/psicologa/:rm', (req, res, next) => {
     console.log('[ROUTE] GET /psicologa/:rm - Requisição recebida', { rm: req.params.rm}); 
     controller.buscarRmPsi(req, res).catch(next); 

@@ -10,7 +10,7 @@ describe('PsicologoController', () => {
     ({
         buscarRmPsi: jest.fn(),
         buscarAlunosPorRm: jest.fn(),
-        resgistrarProntuario: jest.fn(),
+        registrarProntuario: jest.fn(),
     } as unknown as jest.Mocked<PsicologoService>);
 
     const makeRes = () => {
@@ -145,21 +145,21 @@ describe('PsicologoController', () => {
             observacoes: 'Recomendado acompanhamento semanal.',
             data: '2026-05-25',
         };
-        service.resgistrarProntuario.mockRejectedValueOnce(undefined);
+        service.registrarProntuario.mockResolvedValueOnce(undefined);
 
         const controller = new PsicologoController(service);
         const res = makeRes();
 
-        await controller.resgistrarProntuario(makeReq({ rm: '1', ra: '1' }, body), res);
+        await controller.registrarProntuario(makeReq({ rm: '1', ra: '1' }, body), res);
 
-        expect(service.resgistrarProntuario).toHaveBeenCalledWith(1);
-        expect(res.status).toHaveBeenCalledWith(200);
+        expect(service.registrarProntuario).toHaveBeenCalledWith(1, 1, body);
+        expect(res.status).toHaveBeenCalledWith(201);
         expect(res.json).toHaveBeenCalledWith({
             message: 'Prontuário registrado com sucesso.',
         });
     });
 
-    it('deve retornar 404 quando campos obrigatorios estiverem ausentes', async () => {
+    it('deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
         const service = makeService();
 
         const body = {
@@ -180,27 +180,28 @@ describe('PsicologoController', () => {
     });
 
     it('deve retornar 500 quando ocorrer erro inesperado ao registrar prontuario', async () => {
-    const service = makeService();
+        const service = makeService();
 
-    const body = {
-        info_simplificada: 'Aluno apresenta sinais de ansiedade.',
-        observacoes: 'Recomendado acompanhamento semanal.',
-        data: '2026-05-25',
-    };
+        const body = {
+            info_simplificada: 'Aluno apresenta sinais de ansiedade.',
+            observacoes: 'Recomendado acompanhamento semanal.',
+            data: '2026-05-25',
+        };
 
-    service.registrarProntuario.mockRejectedValueOnce(new Error('Erro no banco'));
+        service.registrarProntuario.mockRejectedValueOnce(new Error('Erro no banco'));
 
-    const controller = new PsicologoController(service);
-    const res = makeRes();
+        const controller = new PsicologoController(service);
+        const res = makeRes();
 
-    await controller.registrarProntuario(
-        makeReq({ rm: '1', ra: '1' }, body),
-        res,
-    );
+        await controller.registrarProntuario(
+            makeReq({ rm: '1', ra: '1' }, body),
+            res,
+        );
 
-    expect(service.registrarProntuario).toHaveBeenCalledWith(1, 1, body);
-    expect(res.status).toHaveBeenCalledWith(500);
-    expect(res.json).toHaveBeenCalledWith({
-        error: 'Erro interno ao registrar prontuário.',
+        expect(service.registrarProntuario).toHaveBeenCalledWith(1, 1, body);
+        expect(res.status).toHaveBeenCalledWith(500);
+        expect(res.json).toHaveBeenCalledWith({
+            error: 'Erro interno ao registrar prontuário.',
+        });
     });
-})
+});
