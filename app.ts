@@ -1,12 +1,14 @@
 ﻿import express, { Request, Response } from 'express';
 import exemploRoutes from './src/routes/exemploRoutes';
 import alunoRoutes from './src/routes/aluno.routes';
+import psicologoRoutes from './src/routes/psicologo.routes';
 
 const app = express();
 
 app.use(express.json());
 app.use('/', exemploRoutes);
 app.use('/', alunoRoutes); 
+app.use('/', psicologoRoutes);
 
 app.get('/health', (req: Request, res: Response) => {
     res.status(200).json({

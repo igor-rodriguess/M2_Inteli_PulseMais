@@ -6,6 +6,11 @@ export class PsicologoController {
     async buscarRmPsi(req: Request, res: Response): Promise<Response> {
         try {
             const rm = Number(req.params.rm)
+
+            if (!Number.isInteger(rm) || rm <= 0) {
+                return res.status(400).json({ error: 'RM invalido.' })
+            }
+
             const psicologo = await this.psicologoService.buscarRmPsi(rm)
 
             if (!psicologo) {

@@ -1,8 +1,11 @@
 import { Request, Response } from 'express';
 import { PsicologoController } from '../../controllers/psicologo.controller';
-import { PsicologoService } from '../../services/psicologoservice';
+import { PsicologoService } from '../../services/psicologo.service';
 
 describe('PsicologoController', () => {
+
+    // GET/psicologa/:rm
+
     const makeService = () =>
         ({ buscarRmPsi: jest.fn() } as unknown as jest.Mocked<PsicologoService>);
 
@@ -38,7 +41,7 @@ describe('PsicologoController', () => {
         const controller = new PsicologoController(service);
         const res = makeRes();
 
-        await controller.buscarRmPsi(makeReq({ ra: '100' }), res);
+        await controller.buscarRmPsi(makeReq({ rm: '100' }), res);
 
         expect(res.status).toHaveBeenCalledWith(404);
         expect(res.json).toHaveBeenCalledWith({ error: 'Psicóloga não encontrada.' });
@@ -52,10 +55,24 @@ describe('PsicologoController', () => {
         const controller = new PsicologoController(service);
         const res = makeRes();
 
-        await controller.buscarRmPsi(makeReq({ ra: '1' }), res);
+        await controller.buscarRmPsi(makeReq({ rm: '1' }), res);
 
         expect(res.status).toHaveBeenCalledWith(500);
         expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar psicólogo.' });
     })
+
+    it('deve retornar 400 quando RM for invalido', async () => {
+        const service = makeService();
+        const controller = new PsicologoController(service);
+        const res = makeRes();
+
+        await controller.buscarRmPsi(makeReq({ rm: 'abc' }), res);
+
+        expect(service.buscarRmPsi).not.toHaveBeenCalled();
+        expect(res.status).toHaveBeenCalledWith(400);
+        expect(res.json).toHaveBeenCalledWith({ error: 'RM invalido.' });
+    })
+
+    // 
 
 })
