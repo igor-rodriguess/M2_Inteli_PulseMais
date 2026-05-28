@@ -18,4 +18,4 @@ export class GestorController {
       return res.status(500).json({ error: 'Erro interno ao buscar gestor.' });
     }
   }
-}
+};
