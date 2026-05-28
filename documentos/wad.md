@@ -942,6 +942,15 @@ Nesta tela, a psicóloga tem acesso à lista completa de alunos,  tanto os já a
 
 ---
 
+Nesta tela, a psicóloga acessa informações mais detalhadas e pessoais de cada aluno, como endereço e turma. É neste espaço que ela registra o prontuário, anota os feedbacks mais relevantes do atendimento e documenta o retorno do próprio aluno sobre o processo. Trata-se da área central do sistema,  onde ocorre, de fato, o acompanhamento individualizado de cada estudante. 
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da piscóloga - Visualização específica de um aluno </sub><br>
+  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa2.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+---
 
 ### 3.5.4 Protótipo do aluno
 
