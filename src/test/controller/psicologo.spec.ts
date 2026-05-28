@@ -7,7 +7,10 @@ describe('PsicologoController', () => {
     // GET/psicologa/:rm
 
     const makeService = () =>
-        ({ buscarRmPsi: jest.fn() } as unknown as jest.Mocked<PsicologoService>);
+        ({
+            buscarRmPsi: jest.fn(),
+            buscarAlunosPorRm: jest.fn(),
+        } as unknown as jest.Mocked<PsicologoService>);
 
     const makeRes = () => {
         const res = {} as Response;
@@ -73,6 +76,62 @@ describe('PsicologoController', () => {
         expect(res.json).toHaveBeenCalledWith({ error: 'RM invalido.' });
     })
 
-    // 
+    // GET /psicologa/:rm/alunos
+
+    it('deve retornar 200 com os alunos atendidos pela psicologa', async () => {
+        const service = makeService();
+        const alunos = [
+            {
+                ra: 1,
+                nome: 'Carlos Sales',
+                status: 'Capacitado',
+                id_turma: 1,
+            },
+            {
+                ra: 2,
+                nome: 'Ana Lima',
+                status: 'Em andamento',
+                id_turma: 1,
+            },
+        ];
+        service.buscarAlunosPorRm.mockResolvedValueOnce(alunos);
+
+        const controller = new PsicologoController(service);
+        const res = makeRes();
+
+        await controller.buscarAlunos(makeReq({ rm: '1' }), res);
+
+        expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(1);
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.json).toHaveBeenCalledWith(alunos);
+    });
+
+    it('deve retornar 404 quando nenhum aluno for encontrado para a psicologa', async () => {
+        const service = makeService();
+        service.buscarAlunosPorRm.mockResolvedValueOnce([]);
+
+        const controller = new PsicologoController(service);
+        const res = makeRes();
+
+        await controller.buscarAlunos(makeReq({ rm: '99' }), res);
+
+        expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(99);
+        expect(res.status).toHaveBeenCalledWith(404);
+        expect(res.json).toHaveBeenCalledWith({ error: 'Nenhum aluno encontrado.' });
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado ao buscar alunos da psicologa', async () => {
+        const service = makeService();
+        service.buscarAlunosPorRm.mockRejectedValueOnce(new Error('Erro no banco'));
+
+        const controller = new PsicologoController(service);
+        const res = makeRes();
+
+        await controller.buscarAlunos(makeReq({ rm: '1' }), res);
+
+        expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(1);
+        expect(res.status).toHaveBeenCalledWith(500);
+        expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar alunos.' });
+    });
 
 })
