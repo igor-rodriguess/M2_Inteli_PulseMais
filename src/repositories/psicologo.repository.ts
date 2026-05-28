@@ -61,13 +61,13 @@ export class PsicologoRepository {
     idRelatorio: number,
     dados: AtualizarProntuario,
   ): Promise<boolean> {
-    const campos = Object.keys(dados) as string[];
+    const campos = Object.keys(dados) as (keyof AtualizarProntuario)[];
 
     if (campos.length === 0) {
       return false;
     }
 
-    const sets = campos.map((campo, index) => `${campo} = $${index + 1}`).join(', ');
+    const sets = campos.map((campo, index) => `${String(campo)} = $${index + 1}`).join(', ');
     const valores = campos.map(campo => dados[campo]);
 
     valores.push(rm as any, ra as any, idRelatorio as any);

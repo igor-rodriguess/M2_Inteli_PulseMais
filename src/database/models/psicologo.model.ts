@@ -24,3 +24,8 @@ export interface Prontuario {
   observacoes: string;
   data: string;
 }
+
+export interface AtualizarProntuario {
+  info_simplificada?: string;
+  observacoes?: string;
+}
