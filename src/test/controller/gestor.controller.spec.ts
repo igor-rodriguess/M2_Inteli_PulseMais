@@ -4,7 +4,10 @@ import { GestorService } from '../../services/gestor.service';
 
 describe('GestorController', () => {
   const makeService = () =>
-    ({ buscarPorRm: jest.fn() } as unknown as jest.Mocked<GestorService>);
+    ({
+      buscarPorRm: jest.fn(),
+      listarAlunos: jest.fn(),
+    } as unknown as jest.Mocked<GestorService>);
 
   const makeRes = () => {
     const res = {} as Response;
@@ -71,6 +74,83 @@ describe('GestorController', () => {
     await controller.buscarPorRm(makeReq({ rm: 'abc' }), res);
 
     expect(service.buscarPorRm).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({ error: 'RM invalido.' });
+  });
+
+  it('deve retornar 200 com a lista de alunos do gestor', async () => {
+    const service = makeService();
+    const alunos = [
+      {
+        ra: 1,
+        nome: 'Carlos Sales',
+        status: 'Capacitado',
+        nivel_formacao: 'Ensino Médio',
+        idTurma: 1,
+        frequencia: true,
+        empregabilidade: {
+          empresa: 'Tech Corp',
+          cargo: 'Desenvolvedor',
+          faixa_salarial: 'R$: 3000,00',
+        },
+      },
+      {
+        ra: 2,
+        nome: 'Ana Lima',
+        status: 'Em andamento',
+        nivel_formacao: 'Ensino Médio',
+        idTurma: 1,
+        frequencia: false,
+        empregabilidade: null,
+      },
+    ];
+    service.listarAlunos.mockResolvedValueOnce(alunos);
+
+    const controller = new GestorController(service);
+    const res = makeRes();
+
+    await controller.listarAlunos(makeReq({ rm: '1010' }), res);
+
+    expect(service.listarAlunos).toHaveBeenCalledWith(1010);
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith(alunos);
+  });
+
+  it('deve retornar 404 quando nenhum aluno for encontrado para o gestor', async () => {
+    const service = makeService();
+    service.listarAlunos.mockResolvedValueOnce([]);
+
+    const controller = new GestorController(service);
+    const res = makeRes();
+
+    await controller.listarAlunos(makeReq({ rm: '1010' }), res);
+
+    expect(service.listarAlunos).toHaveBeenCalledWith(1010);
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Nenhum aluno encontrado.' });
+  });
+
+  it('deve retornar 500 quando ocorrer erro ao buscar alunos do gestor', async () => {
+    const service = makeService();
+    service.listarAlunos.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const controller = new GestorController(service);
+    const res = makeRes();
+
+    await controller.listarAlunos(makeReq({ rm: '1010' }), res);
+
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar dados dos alunos.' });
+  });
+
+  it('deve retornar 400 quando RM for invalido ao listar alunos', async () => {
+    const service = makeService();
+    const controller = new GestorController(service);
+    const res = makeRes();
+
+    await controller.listarAlunos(makeReq({ rm: 'abc' }), res);
+
+    expect(service.listarAlunos).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ error: 'RM invalido.' });
   });
