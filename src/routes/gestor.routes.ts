@@ -1,10 +1,10 @@
 import { Router } from "express";
 import {GestorController} from '../controllers/gestor.controller'; 
 import {GestorService} from '../services/gestor.service'; 
-import {GestorRepository} from '../repositories/gestor.respository'; 
+import {GestorRepository} from '../repositories/gestor.repository'; 
 
-const respository = new GestorRepository(); 
-const service = new GestorService(respository); 
+const repository = new GestorRepository(); 
+const service = new GestorService(repository); 
 const controller = new GestorController(service); 
 
 const router = Router(); 
