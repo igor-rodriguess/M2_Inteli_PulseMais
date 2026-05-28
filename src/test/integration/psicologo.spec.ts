@@ -105,4 +105,48 @@ describe('PsicologoRoutes', () => {
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao registrar prontuário.' });
   });
+  it('GET /psicologa/:rm/alunos/:ra/relatorios deve retornar prontuarios do aluno', async () => {
+    const prontuarios = [
+      {
+        id_relatorio: 1,
+        info_simplificada: 'Aluno apresenta sinais de ansiedade.',
+        observacoes: 'Recomendado acompanhamento semanal.',
+        data: '2026-05-25',
+      },
+      {
+        id_relatorio: 2,
+        info_simplificada: 'Melhora observada após duas semanas.',
+        observacoes: 'Continuar acompanhamento.',
+        data: '2026-06-01',
+      },
+    ];
+    queryMock.mockResolvedValueOnce({ rows: prontuarios });
+
+    const response = await request(app).get('/psicologa/1/alunos/1/relatorios');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(prontuarios);
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('FROM relatorio'),
+      [1, 1],
+    );
+  });
+
+  it('GET /psicologa/:rm/alunos/:ra/relatorios deve retornar 404 quando nenhum prontuario existir', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+
+    const response = await request(app).get('/psicologa/1/alunos/99/relatorios');
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: 'Nenhum prontuário encontrado.' });
+  });
+
+  it('GET /psicologa/:rm/alunos/:ra/relatorios deve retornar 500 quando ocorrer erro inesperado', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app).get('/psicologa/1/alunos/1/relatorios');
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao buscar prontuários.' });
+  });
 });

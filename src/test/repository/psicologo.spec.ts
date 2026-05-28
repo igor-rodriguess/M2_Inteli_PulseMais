@@ -93,4 +93,43 @@ describe('PsicologoRepository', () => {
       ],
     );
   });
+  it('deve buscar prontuarios do aluno usando query parametrizada', async () => {
+    const prontuarios = [
+      {
+        id_relatorio: 1,
+        info_simplificada: 'Aluno apresenta sinais de ansiedade.',
+        observacoes: 'Recomendado acompanhamento semanal.',
+        data: '2026-05-25',
+      },
+      {
+        id_relatorio: 2,
+        info_simplificada: 'Melhora observada após duas semanas.',
+        observacoes: 'Continuar acompanhamento.',
+        data: '2026-06-01',
+      },
+    ];
+    queryMock.mockResolvedValueOnce({ rows: prontuarios });
+    const repository = new PsicologoRepository();
+
+    const resultado = await repository.buscarProntuarios(1, 1);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('FROM relatorio'),
+      [1, 1],
+    );
+    expect(resultado).toEqual(prontuarios);
+  });
+
+  it('deve retornar lista vazia quando nenhum prontuario for encontrado', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+    const repository = new PsicologoRepository();
+
+    const resultado = await repository.buscarProntuarios(1, 99);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('FROM relatorio'),
+      [1, 99],
+    );
+    expect(resultado).toEqual([]);
+  });
 });
