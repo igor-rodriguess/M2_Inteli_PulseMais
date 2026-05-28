@@ -482,6 +482,13 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+Um diagrama de classes arquitetural mostra como o código está organizado em camadas para implementar o sistema. 
+Cada classe está dividida entre Controller, Service, Repository e Model.
+
+Para desenvolver esse diagrama, os requisitos funcionais foram fundamentais para a criação do diagrama, por exemplo, o RF007 explica por que o AlunoService injeta um JornadaRepository.
+Esse diagrama possui 2 tipos de setas, as setas tracejadas, que representam dependência entre camadas — Controller → Service → Repository, nunca o contrário. Já as setas sólidas indicam que o Service valida com o Model antes de persistir.
+
+
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
 A arquitetura do sistema foi modelada utilizando diagramas de sequência para detalhar a interação entre os componentes e as responsabilidades de cada ator. 
