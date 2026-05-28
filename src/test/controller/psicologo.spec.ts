@@ -7,10 +7,11 @@ describe('PsicologoController', () => {
     // GET/psicologa/:rm
 
     const makeService = () =>
-        ({
-            buscarRmPsi: jest.fn(),
-            buscarAlunosPorRm: jest.fn(),
-        } as unknown as jest.Mocked<PsicologoService>);
+    ({
+        buscarRmPsi: jest.fn(),
+        buscarAlunosPorRm: jest.fn(),
+        resgistrarProntuario: jest.fn(),
+    } as unknown as jest.Mocked<PsicologoService>);
 
     const makeRes = () => {
         const res = {} as Response;
@@ -19,8 +20,8 @@ describe('PsicologoController', () => {
         return res
     }
 
-    const makeReq = (params: object) =>
-        ({ params } as unknown as Request)
+    const makeReq = (params: object, body: object = {}) =>
+        ({ params, body } as unknown as Request)
 
     it('Deve retornar 200 com os dados da psicologa', async () => {
         const service = makeService()
@@ -134,4 +135,72 @@ describe('PsicologoController', () => {
         expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar alunos.' });
     });
 
+    // POST /psicologa/:rm/alunos/:ra/relatorios
+
+    it('deve retornar 201 quando registrar prontuario com sucesso', async () => {
+        const service = makeService();
+
+        const body = {
+            info_simplificada: 'Aluno apresenta sinais de ansiedade.',
+            observacoes: 'Recomendado acompanhamento semanal.',
+            data: '2026-05-25',
+        };
+        service.resgistrarProntuario.mockRejectedValueOnce(undefined);
+
+        const controller = new PsicologoController(service);
+        const res = makeRes();
+
+        await controller.resgistrarProntuario(makeReq({ rm: '1', ra: '1' }, body), res);
+
+        expect(service.resgistrarProntuario).toHaveBeenCalledWith(1);
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.json).toHaveBeenCalledWith({
+            message: 'Prontuário registrado com sucesso.',
+        });
+    });
+
+    it('deve retornar 404 quando campos obrigatorios estiverem ausentes', async () => {
+        const service = makeService();
+
+        const body = {
+            observacoes: 'Recomendado acompanhamento semanal.',
+        }
+
+        const controller = new PsicologoController(service);
+        const res = makeRes();
+
+        await controller.registrarProntuario(
+            makeReq({ rm: '1', ra: '1' }, body),
+            res,
+        );
+
+        expect(service.registrarProntuario).not.toHaveBeenCalled();
+        expect(res.status).toHaveBeenCalledWith(400);
+        expect(res.json).toHaveBeenCalledWith({ error: 'Campos obrigatórios ausentes.' });
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado ao registrar prontuario', async () => {
+    const service = makeService();
+
+    const body = {
+        info_simplificada: 'Aluno apresenta sinais de ansiedade.',
+        observacoes: 'Recomendado acompanhamento semanal.',
+        data: '2026-05-25',
+    };
+
+    service.registrarProntuario.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const controller = new PsicologoController(service);
+    const res = makeRes();
+
+    await controller.registrarProntuario(
+        makeReq({ rm: '1', ra: '1' }, body),
+        res,
+    );
+
+    expect(service.registrarProntuario).toHaveBeenCalledWith(1, 1, body);
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({
+        error: 'Erro interno ao registrar prontuário.',
+    });
 })
