@@ -17,3 +17,10 @@ export interface RegistrarProntuario {
   observacoes?: string;
   data: string;
 }
+
+export interface Prontuario {
+  id_relatorio: number;
+  info_simplificada: string;
+  observacoes: string;
+  data: string;
+}

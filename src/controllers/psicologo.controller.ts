@@ -72,4 +72,28 @@ export class PsicologoController {
             })
         }
     }
+
+    async buscarProntuarios(req: Request, res: Response): Promise<Response> {
+        try {
+            const rm = Number(req.params.rm)
+            const ra = Number(req.params.ra)
+
+            if (!Number.isInteger(rm) || rm <= 0 || !Number.isInteger(ra) || ra <= 0) {
+                return res.status(400).json({ error: 'Parametros invalidos.' })
+            }
+
+            const prontuarios = await this.psicologoService.buscarProntuarios(rm, ra)
+
+            if (prontuarios.length === 0) {
+                return res.status(404).json({ error: 'Nenhum prontuário encontrado.' })
+            }
+
+            return res.status(200).json(prontuarios)
+        }
+        catch {
+            return res.status(500).json({
+                error: 'Erro interno ao buscar prontuários.',
+            })
+        }
+    }
 }

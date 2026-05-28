@@ -1,5 +1,5 @@
 import { PsicologoRepository } from '../repositories/psicologo.repository';
-import { AlunoAtendido, Psicologo, RegistrarProntuario } from '../database/models/psicologo.model';
+import { AlunoAtendido, Psicologo, Prontuario, RegistrarProntuario } from '../database/models/psicologo.model';
 
 export class PsicologoService {
   constructor(private readonly psicologoRepository: PsicologoRepository) { }
@@ -18,5 +18,9 @@ export class PsicologoService {
     dados: RegistrarProntuario,
   ): Promise<void> {
     await this.psicologoRepository.registrarProntuario(rm, ra, dados);
+  }
+
+  async buscarProntuarios(rm: number, ra: number): Promise<Prontuario[]> {
+    return this.psicologoRepository.buscarProntuarios(rm, ra);
   }
 }

@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { AlunoAtendido, Psicologo, RegistrarProntuario } from '../database/models/psicologo.model';
+import { AlunoAtendido, Psicologo, Prontuario, RegistrarProntuario } from '../database/models/psicologo.model';
 
 export class PsicologoRepository {
   async buscarRmPsi(rm: number): Promise<Psicologo | null> {
@@ -41,5 +41,17 @@ export class PsicologoRepository {
         rm,
       ],
     )
+  }
+
+  async buscarProntuarios(rm: number, ra: number): Promise<Prontuario[]> {
+    const result = await pool.query<Prontuario>(
+      `SELECT id_relatorio, info_simplificada, observacoes, data
+       FROM relatorio
+       WHERE id_psicologo = $1 AND id_aluno = $2
+       ORDER BY data ASC, id_relatorio ASC`,
+      [rm, ra],
+    );
+
+    return result.rows;
   }
 }
