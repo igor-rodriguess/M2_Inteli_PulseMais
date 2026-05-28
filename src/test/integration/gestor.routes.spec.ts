@@ -1,6 +1,6 @@
 import request from 'supertest';
 import pool from '../../config/databaseTeste';
-import { AlunoGestor } from '../../database/models/gestor.model';
+import { AlunoDetalhadoGestor, AlunoGestor } from '../../database/models/gestor.model';
 import app from '../../../app';
 
 jest.mock('../../config/databaseTeste', () => ({
@@ -37,6 +37,28 @@ describe('GestorRoutes', () => {
       empregabilidade: null,
     },
   ];
+
+  const alunoDetalhado: AlunoDetalhadoGestor = {
+    ra: 1,
+    nome: 'Carlos Sales',
+    foto: 'assets/fotoPerfilCarlosSales.png',
+    idTurma: 1,
+    status: 'Capacitado',
+    genero: 'Masculino',
+    email_primario: 'Carlos.sales@gmail.com',
+    email_secundario: 'sales.carlos@gmail.com',
+    tel_primario: '9494-9494',
+    tel_secundario: '9272-4002',
+    cep: '00893-000',
+    endereco: 'Rua Eusebio Mattoso, 1',
+    renda_familiar: 'R$: 1610,00',
+    empregabilidade: {
+      empresa: 'Tech Corp',
+      cargo: 'Desenvolvedor',
+      faixa_salarial: 'R$: 3000,00',
+      nivel_formacao: 'Ensino Superior',
+    },
+  };
 
   beforeEach(() => {
     queryMock.mockReset();
@@ -76,6 +98,53 @@ describe('GestorRoutes', () => {
     queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
 
     const response = await request(app).get('/gestor/1010/alunos');
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao buscar dados dos alunos.' });
+  });
+
+  it('GET /gestor/:rm/alunos/:ra deve retornar aluno especifico do gestor', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [alunoDetalhado] });
+
+    const response = await request(app).get('/gestor/1010/alunos/1');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(alunoDetalhado);
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE a.ra = $2'),
+      [1010, 1],
+    );
+  });
+
+  it('GET /gestor/:rm/alunos/:ra deve retornar 404 quando aluno nao for encontrado', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+
+    const response = await request(app).get('/gestor/1010/alunos/99');
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: 'Nenhum aluno encontrado.' });
+  });
+
+  it('GET /gestor/:rm/alunos/:ra deve retornar 400 quando RM for invalido', async () => {
+    const response = await request(app).get('/gestor/abc/alunos/1');
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'RM invalido.' });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('GET /gestor/:rm/alunos/:ra deve retornar 400 quando RA for invalido', async () => {
+    const response = await request(app).get('/gestor/1010/alunos/abc');
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'RA invalido.' });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('GET /gestor/:rm/alunos/:ra deve retornar 500 quando ocorrer erro inesperado', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app).get('/gestor/1010/alunos/1');
 
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao buscar dados dos alunos.' });

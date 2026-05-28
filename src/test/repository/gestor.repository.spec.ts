@@ -1,5 +1,5 @@
 import pool from '../../config/databaseTeste';
-import { AlunoGestor, Gestor } from '../../database/models/gestor.model';
+import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../../database/models/gestor.model';
 import { GestorRepository } from '../../repositories/gestor.repository';
 
 jest.mock('../../config/databaseTeste', () => ({
@@ -42,6 +42,28 @@ describe('GestorRepository', () => {
       empregabilidade: null,
     },
   ];
+
+  const alunoDetalhado: AlunoDetalhadoGestor = {
+    ra: 1,
+    nome: 'Carlos Sales',
+    foto: 'assets/fotoPerfilCarlosSales.png',
+    idTurma: 1,
+    status: 'Capacitado',
+    genero: 'Masculino',
+    email_primario: 'Carlos.sales@gmail.com',
+    email_secundario: 'sales.carlos@gmail.com',
+    tel_primario: '9494-9494',
+    tel_secundario: '9272-4002',
+    cep: '00893-000',
+    endereco: 'Rua Eusebio Mattoso, 1',
+    renda_familiar: 'R$: 1610,00',
+    empregabilidade: {
+      empresa: 'Tech Corp',
+      cargo: 'Desenvolvedor',
+      faixa_salarial: 'R$: 3000,00',
+      nivel_formacao: 'Ensino Superior',
+    },
+  };
 
   beforeEach(() => {
     queryMock.mockReset();
@@ -97,5 +119,35 @@ describe('GestorRepository', () => {
       [1010],
     );
     expect(resultado).toEqual([]);
+  });
+
+  it('deve buscar aluno especifico do gestor usando RM e RA como parametros', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [alunoDetalhado] });
+    const repository = new GestorRepository();
+
+    const resultado = await repository.buscarAlunoPorRa(1010, 1);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE a.ra = $2'),
+      [1010, 1],
+    );
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE g.rm = $1'),
+      [1010, 1],
+    );
+    expect(resultado).toEqual(alunoDetalhado);
+  });
+
+  it('deve retornar null quando aluno especifico nao for encontrado', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+    const repository = new GestorRepository();
+
+    const resultado = await repository.buscarAlunoPorRa(1010, 99);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE a.ra = $2'),
+      [1010, 99],
+    );
+    expect(resultado).toBeNull();
   });
 });
