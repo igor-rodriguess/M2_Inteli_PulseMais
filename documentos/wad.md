@@ -478,7 +478,7 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 
 <div align="center">
   <sub>Figura 11 — Diagrama de Classes Arquitetural</sub><br>
-  <img src="./assets/DiagramaDeClassesArquitetural.png" width="100%" alt="Diagrama de Classes Arquitetural"><br>
+  <img src="./assets/diagramaDeClassesArquitetural.png" width="100%" alt="Diagrama de Classes Arquitetural"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
