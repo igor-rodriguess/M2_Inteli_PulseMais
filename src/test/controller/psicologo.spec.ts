@@ -12,6 +12,7 @@ describe('PsicologoController', () => {
         buscarAlunosPorRm: jest.fn(),
         registrarProntuario: jest.fn(),
         buscarProntuarios: jest.fn(),
+        atualizarProntuario: jest.fn(),
     } as unknown as jest.Mocked<PsicologoService>);
 
     const makeRes = () => {
@@ -205,6 +206,7 @@ describe('PsicologoController', () => {
             error: 'Erro interno ao registrar prontuário.',
         });
     });
+    
     // GET /psicologa/:rm/alunos/:ra/relatorios
 
     it('deve retornar 200 com os prontuarios do aluno', async () => {
@@ -262,6 +264,75 @@ describe('PsicologoController', () => {
         expect(res.status).toHaveBeenCalledWith(500);
         expect(res.json).toHaveBeenCalledWith({
             error: 'Erro interno ao buscar prontuários.',
+        });
+    });
+
+    // PATCH /psicologa/:rm/alunos/:ra/relatorios/:id_relatorio
+
+    it('deve retornar 200 quando atualizar prontuario com sucesso', async () => {
+        const service = makeService();
+        const body = {
+            info_simplificada: 'Aluno apresenta melhora significativa.',
+            observacoes: 'Reduzir frequência de sessões.',
+        };
+        (service as any).atualizarProntuario.mockResolvedValueOnce(true);
+
+        const controller = new PsicologoController(service);
+        const res = makeRes();
+
+        await (controller as any).atualizarProntuario(
+            makeReq({ rm: '1', ra: '1', id_relatorio: '1' }, body),
+            res,
+        );
+
+        expect((service as any).atualizarProntuario).toHaveBeenCalledWith(1, 1, 1, body);
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.json).toHaveBeenCalledWith({
+            message: 'Prontuário atualizado com sucesso.',
+        });
+    });
+
+    it('deve retornar 404 quando prontuario nao for encontrado para atualizar', async () => {
+        const service = makeService();
+        const body = {
+            info_simplificada: 'Aluno apresenta melhora significativa.',
+        };
+        (service as any).atualizarProntuario.mockResolvedValueOnce(false);
+
+        const controller = new PsicologoController(service);
+        const res = makeRes();
+
+        await (controller as any).atualizarProntuario(
+            makeReq({ rm: '1', ra: '1', id_relatorio: '99' }, body),
+            res,
+        );
+
+        expect((service as any).atualizarProntuario).toHaveBeenCalledWith(1, 1, 99, body);
+        expect(res.status).toHaveBeenCalledWith(404);
+        expect(res.json).toHaveBeenCalledWith({
+            error: 'Prontuário não encontrado.',
+        });
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado ao atualizar prontuario', async () => {
+        const service = makeService();
+        const body = {
+            observacoes: 'Reduzir frequência de sessões.',
+        };
+        (service as any).atualizarProntuario.mockRejectedValueOnce(new Error('Erro no banco'));
+
+        const controller = new PsicologoController(service);
+        const res = makeRes();
+
+        await (controller as any).atualizarProntuario(
+            makeReq({ rm: '1', ra: '1', id_relatorio: '1' }, body),
+            res,
+        );
+
+        expect((service as any).atualizarProntuario).toHaveBeenCalledWith(1, 1, 1, body);
+        expect(res.status).toHaveBeenCalledWith(500);
+        expect(res.json).toHaveBeenCalledWith({
+            error: 'Erro interno ao atualizar prontuário.',
         });
     });
 });
