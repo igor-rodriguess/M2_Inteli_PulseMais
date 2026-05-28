@@ -474,6 +474,14 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 | **Agregação** | Linha sólida com losango vazio na ponta | Uma entidade é "parte de" outra, mas pode existir de forma independente se a principal for removida | Uma Aula faz parte de uma Turma, mas se a Turma for encerrada, o registro da Aula pode ser mantido |
 | **Composição** | Linha sólida com losango preenchido na ponta | Uma entidade depende completamente da outra para existir, se o "todo" for removido, a "parte" também deixa de existir | O Prontuário (Relatório) de saúde mental depende completamente do Aluno. Se o aluno for removido, o prontuário perde sua razão de existir |
 
+### 3.2.3.1. Diagrama de Classes Arquitetural
+
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes Arquitetural</sub><br>
+  <img src="./assets/DiagramaDeClassesArquitetural.png" width="100%" alt="Diagrama de Classes Arquitetural"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
 A arquitetura do sistema foi modelada utilizando diagramas de sequência para detalhar a interação entre os componentes e as responsabilidades de cada ator. 
