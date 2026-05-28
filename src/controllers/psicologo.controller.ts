@@ -96,4 +96,33 @@ export class PsicologoController {
             })
         }
     }
+
+    async atualizarProntuario(req: Request, res: Response): Promise<Response> {
+        try {
+            const rm = Number(req.params.rm)
+            const ra = Number(req.params.ra)
+            const idRelatorio = Number(req.params.id_relatorio)
+            const dados = req.body ?? {}
+
+            const atualizado = await this.psicologoService.atualizarProntuario(
+                rm,
+                ra,
+                idRelatorio,
+                dados,
+            )
+
+            if (!atualizado) {
+                return res.status(404).json({ error: 'Prontuário não encontrado.' })
+            }
+
+            return res.status(200).json({
+                message: 'Prontuário atualizado com sucesso.',
+            })
+        }
+        catch {
+            return res.status(500).json({
+                error: 'Erro interno ao atualizar prontuário.',
+            })
+        }
+    }
 }
