@@ -4,7 +4,7 @@ import { Aluno } from '../database/models/aluno.buscar.model';
 export class AlunoRepository {
   async buscarPorRA(ra: number): Promise<Aluno | null> {
     const result = await pool.query<Aluno>(
-      'SELECT ra, nome FROM aluno WHERE ra = $1',
+      'SELECT ra, nome, cpf, foto, data_nasc, id_turma, status, genero, email_primario, email_secundario, tel_primario, tel_secundario, cep, endereco, renda_familiar FROM aluno WHERE ra = $1',
       [ra],
     );
 
