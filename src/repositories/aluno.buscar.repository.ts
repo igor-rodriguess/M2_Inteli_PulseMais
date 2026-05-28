@@ -10,4 +10,19 @@ export class AlunoRepository {
 
     return result.rows[0] ?? null;
   }
-}
+
+  async atualizar(ra: number, dados: Partial<Aluno>): Promise<void> {
+    const campos = Object.keys(dados) as (keyof Aluno)[];
+
+    if (campos.length === 0) return;
+
+    const sets = campos.map((campo, i) => `${campo} = $${i + 1}`).join(', ');
+    const valores = campos.map(campo => dados[campo]);
+    valores.push(ra as any);
+
+    await pool.query(
+      `UPDATE aluno SET ${sets} WHERE ra = $${valores.length}`,
+      valores,
+    );
+  }
+} 
