@@ -149,4 +149,56 @@ describe('PsicologoRoutes', () => {
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao buscar prontuários.' });
   });
+  it('PATCH /psicologa/:rm/alunos/:ra/relatorios/:id_relatorio deve atualizar prontuario com sucesso', async () => {
+    const body = {
+      info_simplificada: 'Aluno apresenta melhora significativa.',
+      observacoes: 'Reduzir frequencia de sessoes.',
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .patch('/psicologa/1/alunos/1/relatorios/1')
+      .send(body);
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ message: 'Prontuário atualizado com sucesso.' });
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE relatorio SET info_simplificada = $1, observacoes = $2'),
+      [
+        'Aluno apresenta melhora significativa.',
+        'Reduzir frequencia de sessoes.',
+        1,
+        1,
+        1,
+      ],
+    );
+  });
+
+  it('PATCH /psicologa/:rm/alunos/:ra/relatorios/:id_relatorio deve retornar 404 quando prontuario nao existir', async () => {
+    const body = {
+      info_simplificada: 'Aluno apresenta melhora significativa.',
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 0 });
+
+    const response = await request(app)
+      .patch('/psicologa/1/alunos/1/relatorios/99')
+      .send(body);
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: 'Prontuário não encontrado.' });
+  });
+
+  it('PATCH /psicologa/:rm/alunos/:ra/relatorios/:id_relatorio deve retornar 500 quando ocorrer erro inesperado', async () => {
+    const body = {
+      observacoes: 'Reduzir frequencia de sessoes.',
+    };
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .patch('/psicologa/1/alunos/1/relatorios/1')
+      .send(body);
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao atualizar prontuário.' });
+  });
 });

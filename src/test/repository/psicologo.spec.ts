@@ -132,4 +132,57 @@ describe('PsicologoRepository', () => {
     );
     expect(resultado).toEqual([]);
   });
+
+  it('deve atualizar prontuario usando query parametrizada', async () => {
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+    const repository = new PsicologoRepository();
+    const dados = {
+      info_simplificada: 'Aluno apresenta melhora significativa.',
+      observacoes: 'Reduzir frequencia de sessoes.',
+    };
+
+    const resultado = await repository.atualizarProntuario(1, 1, 1, dados);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE relatorio SET info_simplificada = $1, observacoes = $2'),
+      [
+        'Aluno apresenta melhora significativa.',
+        'Reduzir frequencia de sessoes.',
+        1,
+        1,
+        1,
+      ],
+    );
+    expect(resultado).toBe(true);
+  });
+
+  it('deve retornar false quando nenhum prontuario for atualizado', async () => {
+    queryMock.mockResolvedValueOnce({ rowCount: 0 });
+    const repository = new PsicologoRepository();
+    const dados = {
+      info_simplificada: 'Aluno apresenta melhora significativa.',
+    };
+
+    const resultado = await repository.atualizarProntuario(1, 1, 99, dados);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE relatorio SET info_simplificada = $1'),
+      [
+        'Aluno apresenta melhora significativa.',
+        1,
+        1,
+        99,
+      ],
+    );
+    expect(resultado).toBe(false);
+  });
+
+  it('nao deve executar query quando nenhum campo for enviado para atualizar prontuario', async () => {
+    const repository = new PsicologoRepository();
+
+    const resultado = await repository.atualizarProntuario(1, 1, 1, {});
+
+    expect(queryMock).not.toHaveBeenCalled();
+    expect(resultado).toBe(false);
+  });
 });
