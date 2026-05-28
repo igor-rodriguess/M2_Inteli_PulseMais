@@ -62,4 +62,16 @@ describe('GestorController', () => {
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar gestor.' });
   });
+
+  it('deve retornar 400 quando RM for invalido', async () => {
+    const service = makeService();
+    const controller = new GestorController(service);
+    const res = makeRes();
+
+    await controller.buscarPorRm(makeReq({ rm: 'abc' }), res);
+
+    expect(service.buscarPorRm).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({ error: 'RM invalido.' });
+  });
 });
