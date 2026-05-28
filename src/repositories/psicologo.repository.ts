@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { AlunoAtendido, Psicologo, Prontuario, RegistrarProntuario } from '../database/models/psicologo.model';
+import { AlunoAtendido, Psicologo, Prontuario, RegistrarProntuario, AtualizarProntuario } from '../database/models/psicologo.model';
 
 export class PsicologoRepository {
   async buscarRmPsi(rm: number): Promise<Psicologo | null> {
@@ -53,5 +53,33 @@ export class PsicologoRepository {
     );
 
     return result.rows;
+  }
+
+  async atualizarProntuario(
+    rm: number,
+    ra: number,
+    idRelatorio: number,
+    dados: AtualizarProntuario,
+  ): Promise<boolean> {
+    const campos = Object.keys(dados) as string[];
+
+    if (campos.length === 0) {
+      return false;
+    }
+
+    const sets = campos.map((campo, index) => `${campo} = $${index + 1}`).join(', ');
+    const valores = campos.map(campo => dados[campo]);
+
+    valores.push(rm as any, ra as any, idRelatorio as any);
+
+    const result = await pool.query(
+      `UPDATE relatorio SET ${sets}
+       WHERE id_psicologo = $${valores.length - 2}
+       AND id_aluno = $${valores.length - 1}
+       AND id_relatorio = $${valores.length}`,
+      valores,
+    );
+
+    return (result.rowCount ?? 0) > 0;
   }
 }
