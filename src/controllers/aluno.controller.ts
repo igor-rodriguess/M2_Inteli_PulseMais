@@ -1,12 +1,32 @@
 import { Request, Response } from 'express';
 import { AlunoService } from '../services/aluno.service';
 
+const camposAtualizaveis = new Set([
+  'foto',
+  'data_nasc',
+  'id_turma',
+  'status',
+  'genero',
+  'email_primario',
+  'email_secundario',
+  'tel_primario',
+  'tel_secundario',
+  'cep',
+  'endereco',
+  'renda_familiar',
+]);
+
 export class AlunoController {
   constructor(private readonly alunoService: AlunoService) {}
 
   async buscarPorRa(req: Request, res: Response): Promise<Response> {
     try {
       const ra = Number(req.params.ra);
+
+      if (!Number.isInteger(ra) || ra <= 0) {
+        return res.status(400).json({ error: 'RA invalido.' });
+      }
+
       const aluno = await this.alunoService.buscarPorRA(ra);
 
       if (!aluno) {
@@ -22,7 +42,25 @@ export class AlunoController {
   async atualizar(req: Request, res: Response): Promise<Response> {
     try {
       const ra = Number(req.params.ra);
-      const dados = req.body;
+      const dados = req.body ?? {};
+      const campos = Object.keys(dados);
+
+      if (!Number.isInteger(ra) || ra <= 0) {
+        return res.status(400).json({ error: 'RA invalido.' });
+      }
+
+      if (campos.length === 0) {
+        return res.status(400).json({ error: 'Informe ao menos um campo para atualizar.' });
+      }
+
+      const camposInvalidos = campos.filter(campo => !camposAtualizaveis.has(campo));
+
+      if (camposInvalidos.length > 0) {
+        return res.status(400).json({
+          error: 'Campos invalidos para atualizacao.',
+          campos: camposInvalidos,
+        });
+      }
 
       await this.alunoService.atualizar(ra, dados);
 

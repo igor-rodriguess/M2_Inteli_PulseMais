@@ -71,6 +71,18 @@ describe('AlunoController', () => {
     expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar aluno.' });
   });
 
+  it('deve retornar 400 quando RA da busca for invalido', async () => {
+    const service = makeService();
+    const controller = new AlunoController(service);
+    const res = makeRes();
+
+    await controller.buscarPorRa(makeReq({ ra: 'abc' }), res);
+
+    expect(service.buscarPorRA).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({ error: 'RA invalido.' });
+  });
+
 
   // ───── PATCH /alunos/:ra ─────
 
@@ -114,5 +126,47 @@ describe('AlunoController', () => {
 
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao tentar alterar dados.' });
+  });
+
+  it('deve retornar 400 quando RA do atualizar for invalido', async () => {
+    const service = makeService();
+    const controller = new AlunoController(service);
+    const req = { params: { ra: 'abc' }, body: { email_primario: 'novo@email.com' } } as unknown as Request;
+    const res = makeRes();
+
+    await controller.atualizar(req, res);
+
+    expect(service.atualizar).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({ error: 'RA invalido.' });
+  });
+
+  it('deve retornar 400 quando atualizar sem campos', async () => {
+    const service = makeService();
+    const controller = new AlunoController(service);
+    const req = { params: { ra: '1' }, body: {} } as unknown as Request;
+    const res = makeRes();
+
+    await controller.atualizar(req, res);
+
+    expect(service.atualizar).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Informe ao menos um campo para atualizar.' });
+  });
+
+  it('deve retornar 400 quando atualizar campos bloqueados ou inexistentes', async () => {
+    const service = makeService();
+    const controller = new AlunoController(service);
+    const req = { params: { ra: '1' }, body: { cpf: '00000000000', campo_inexistente: 'x' } } as unknown as Request;
+    const res = makeRes();
+
+    await controller.atualizar(req, res);
+
+    expect(service.atualizar).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({
+      error: 'Campos invalidos para atualizacao.',
+      campos: ['cpf', 'campo_inexistente'],
+    });
   });
 });
