@@ -1,5 +1,5 @@
 import { GestorRepository } from '../repositories/gestor.repository';
-import { AlunoGestor, Gestor } from '../database/models/gestor.model';
+import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../database/models/gestor.model';
 
 export class GestorService {
   constructor(private readonly gestorRepository: GestorRepository) {}
@@ -10,5 +10,9 @@ export class GestorService {
 
   async listarAlunos(rm: number): Promise<AlunoGestor[]> {
     return this.gestorRepository.listarAlunos(rm);
+  }
+
+  async buscarAlunoPorRa(rm: number, ra: number): Promise<AlunoDetalhadoGestor | null> {
+    return this.gestorRepository.buscarAlunoPorRa(rm, ra);
   }
 }; 

@@ -17,3 +17,25 @@ export interface AlunoGestor {
     faixa_salarial: string;
   } | null;
 }
+
+export interface AlunoDetalhadoGestor {
+  ra: number;
+  nome: string;
+  foto: string | null;
+  idTurma: number | null;
+  status: string;
+  genero: string;
+  email_primario: string;
+  email_secundario?: string | null;
+  tel_primario: string;
+  tel_secundario?: string | null;
+  cep: string;
+  endereco: string;
+  renda_familiar: string;
+  empregabilidade: {
+    empresa: string;
+    cargo: string;
+    faixa_salarial: string;
+    nivel_formacao: string | null;
+  } | null;
+}

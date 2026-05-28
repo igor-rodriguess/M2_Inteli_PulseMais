@@ -21,4 +21,13 @@ router.get('/gestor/:rm/alunos', (req, res, next) => {
   controller.listarAlunos(req, res).catch(next);
 });
 
+// GET /gestor/:rm/alunos/:ra - RF002
+router.get('/gestor/:rm/alunos/:ra', (req, res, next) => {
+  console.log('[ROUTE] GET /gestor/:rm/alunos/:ra - Requisicao recebida', {
+    rm: req.params.rm,
+    ra: req.params.ra,
+  });
+  controller.buscarAlunoPorRa(req, res).catch(next);
+});
+
 export default router;
