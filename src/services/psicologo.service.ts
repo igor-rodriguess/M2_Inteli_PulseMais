@@ -1,5 +1,5 @@
 import { PsicologoRepository } from '../repositories/psicologo.repository';
-import { AlunoAtendido, Psicologo, Prontuario, RegistrarProntuario } from '../database/models/psicologo.model';
+import { AlunoAtendido, Psicologo, Prontuario, RegistrarProntuario, AtualizarProntuario } from '../database/models/psicologo.model';
 
 export class PsicologoService {
   constructor(private readonly psicologoRepository: PsicologoRepository) { }
@@ -22,5 +22,14 @@ export class PsicologoService {
 
   async buscarProntuarios(rm: number, ra: number): Promise<Prontuario[]> {
     return this.psicologoRepository.buscarProntuarios(rm, ra);
+  }
+
+  async atualizarProntuario(
+    rm: number,
+    ra: number,
+    idRelatorio: number,
+    dados: AtualizarProntuario,
+  ): Promise<boolean> {
+    return this.psicologoRepository.atualizarProntuario(rm, ra, idRelatorio, dados);
   }
 }
