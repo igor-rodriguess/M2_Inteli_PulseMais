@@ -8,6 +8,7 @@ describe('CoordenadoraController', () => {
       buscarPorRm: jest.fn(),
       listarAlunos: jest.fn(),
       registrarFrequencia: jest.fn(),
+      atualizarFrequencia: jest.fn(),
     } as unknown as jest.Mocked<CoordenadoraService>);
 
   const makeRes = () => {
@@ -206,6 +207,73 @@ describe('CoordenadoraController', () => {
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({
       error: 'Erro interno ao registrar frequência.',
+    });
+  });
+  // PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula
+
+  it('deve retornar 200 quando atualizar frequencia com sucesso', async () => {
+    const service = makeService();
+    const body = {
+      frequencia: false,
+    };
+    (service as any).atualizarFrequencia.mockResolvedValueOnce(true);
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await (controller as any).atualizarFrequencia(
+      makeReq({ rm: '1011', ra: '1', id_aula: '10' }, body),
+      res,
+    );
+
+    expect((service as any).atualizarFrequencia).toHaveBeenCalledWith(1011, 1, 10, body);
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith({
+      message: 'Frequência atualizada com sucesso.',
+    });
+  });
+
+  it('deve retornar 404 quando frequencia nao for encontrada para atualizar', async () => {
+    const service = makeService();
+    const body = {
+      frequencia: false,
+    };
+    (service as any).atualizarFrequencia.mockResolvedValueOnce(false);
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await (controller as any).atualizarFrequencia(
+      makeReq({ rm: '1011', ra: '1', id_aula: '10' }, body),
+      res,
+    );
+
+    expect((service as any).atualizarFrequencia).toHaveBeenCalledWith(1011, 1, 10, body);
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json).toHaveBeenCalledWith({
+      error: 'Frequência não encontrada.',
+    });
+  });
+
+  it('deve retornar 500 quando ocorrer erro inesperado ao atualizar frequencia', async () => {
+    const service = makeService();
+    const body = {
+      frequencia: false,
+    };
+    (service as any).atualizarFrequencia.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await (controller as any).atualizarFrequencia(
+      makeReq({ rm: '1011', ra: '1', id_aula: '10' }, body),
+      res,
+    );
+
+    expect((service as any).atualizarFrequencia).toHaveBeenCalledWith(1011, 1, 10, body);
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({
+      error: 'Erro interno ao atualizar frequência.',
     });
   });
 });
