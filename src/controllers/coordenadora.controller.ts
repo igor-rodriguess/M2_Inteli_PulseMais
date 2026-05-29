@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { CoordenadoraService } from '../services/coordenadora.service';
 
 export class CoordenadoraController {
-  constructor(private readonly coordenadoraService: CoordenadoraService) {}
+  constructor(private readonly coordenadoraService: CoordenadoraService) { }
 
   async buscarPorRm(req: Request, res: Response): Promise<Response> {
     try {
@@ -81,6 +81,39 @@ export class CoordenadoraController {
     } catch {
       return res.status(500).json({
         error: 'Erro interno ao atualizar frequência.',
+      });
+    }
+  }
+
+  async registrarObservacao(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+      const ra = Number(req.params.ra);
+
+      const {
+        info_simplificada,
+        observacoes,
+        data,
+      } = req.body ?? {};
+
+      if (!info_simplificada || !data) {
+        return res.status(400).json({
+          error: 'Campos obrigatórios ausentes.',
+        });
+      }
+
+      await this.coordenadoraService.registrarObservacao(rm, ra, {
+        info_simplificada,
+        observacoes,
+        data,
+      });
+
+      return res.status(201).json({
+        message: 'Observação registrada com sucesso.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao registrar observação.',
       });
     }
   }

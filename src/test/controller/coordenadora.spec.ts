@@ -4,14 +4,14 @@ import { CoordenadoraService } from '../../services/coordenadora.service';
 
 describe('CoordenadoraController', () => {
   const makeService = () =>
-    ({
-      buscarPorRm: jest.fn(),
-      listarAlunos: jest.fn(),
-      registrarFrequencia: jest.fn(),
-      atualizarFrequencia: jest.fn(),
-      registrarObservacao: jest.fn(),
+  ({
+    buscarPorRm: jest.fn(),
+    listarAlunos: jest.fn(),
+    registrarFrequencia: jest.fn(),
+    atualizarFrequencia: jest.fn(),
+    registrarObservacao: jest.fn(),
 
-    } as unknown as jest.Mocked<CoordenadoraService>);
+  } as unknown as jest.Mocked<CoordenadoraService>);
 
   const makeRes = () => {
     const res = {} as Response;
