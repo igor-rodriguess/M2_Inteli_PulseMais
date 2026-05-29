@@ -59,4 +59,29 @@ export class CoordenadoraController {
       });
     }
   }
+
+  async atualizarFrequencia(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+      const ra = Number(req.params.ra);
+      const idAula = Number(req.params.id_aula);
+      const { frequencia } = req.body ?? {};
+
+      const atualizado = await this.coordenadoraService.atualizarFrequencia(rm, ra, idAula, {
+        frequencia,
+      });
+
+      if (!atualizado) {
+        return res.status(404).json({ error: 'Frequência não encontrada.' });
+      }
+
+      return res.status(200).json({
+        message: 'Frequência atualizada com sucesso.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao atualizar frequência.',
+      });
+    }
+  }
 }
