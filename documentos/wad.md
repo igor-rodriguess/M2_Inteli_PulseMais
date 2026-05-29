@@ -3513,7 +3513,124 @@ Content-Type: application/json
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
-*Descreva e ilustre aqui o desenvolvimento da primeira versão do sistema web. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos.*
+A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-end da aplicação. O time configurou o servidor em Node.js com TypeScript, modelou o banco PostgreSQL conforme a seção 3.6 e implementou 9 dos 10 requisitos funcionais definidos na seção 3.1.1. A arquitetura segue o padrão MVC em camadas (routes → controller → service → repository → model), usa Jest para os testes automatizados e Git para versionamento.
+
+### (a) O que foi implementado
+
+**Configuração do servidor e estrutura do projeto**
+
+A estrutura de pastas do projeto segue o padrão MVC, com diretórios dedicados a controllers, services, repositories, routes e models, mais middlewares, database e config. Essa divisão de responsabilidades facilitou a distribuição paralela das tarefas entre os integrantes do time ao longo da sprint. As variáveis sensíveis ficam isoladas em um arquivo .env ignorado pelo Git, acompanhado de um .env.example versionado que documenta as variáveis necessárias para reproduzir o ambiente.
+
+O servidor foi montado em Node.js com Express, tendo TypeScript como linguagem principal. Foram instaladas as dependências express, cors e dotenv, e os arquivos server.ts e app.ts definem o ponto de entrada da aplicação. Uma rota de health check em /health retorna status 200 com uma mensagem que identifica o servidor; essa rota é útil nos testes locais e na validação rápida durante o deploy.
+
+<div align="center">
+  <sub>Figura 1 — Estrutura de pastas do projeto seguindo o padrão MVC</sub><br>
+  <img src="./assets/secao4_1/estruturaPastas.png" width="35%" alt="Estrutura MVC"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 2 — Arquivo app.ts com as rotas registradas e health check</sub><br>
+  <img src="./assets/secao4_1/appTs.png" width="85%" alt="app.ts"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Camada de persistência**
+
+A conexão com o PostgreSQL usa o driver oficial pg, com um Pool configurado para até 10 conexões simultâneas, idle timeout de 30 segundos, connection timeout de 10 segundos e SSL habilitado em produção. A variável DATABASE_URL é validada na inicialização: se não estiver definida, a aplicação interrompe a execução em vez de falhar de forma silenciosa mais adiante. O time preferiu trabalhar diretamente com o pg em vez de adotar um ORM, tanto para ter mais controle sobre as queries quanto porque elas acompanham de perto as consultas SQL já definidas na seção 3.6.4.
+
+<div align="center">
+  <sub>Figura 3 — Configuração da conexão com o banco PostgreSQL</sub><br>
+  <img src="./assets/secao4_1/connectionDB.png" width="80%" alt="connection.ts"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A modelagem física foi escrita em um script de migração que cria as 14 tabelas previstas no modelo físico da seção 3.6.3: quatro entidades de usuário (aluno, gestor, coordenador, psicologo), sete entidades de domínio (turma, aula, evento, certificado, empregabilidade, relatorio, alerta) e três tabelas associativas, que representam os relacionamentos N:N do modelo (contem, para turma–aula; frequenta, para aluno–aula; e participa, para aluno–evento). As chaves primárias usam sequences auto-incrementais, e a integridade referencial fica garantida por FOREIGN KEYs e constraints CHECK aplicadas no próprio banco.
+
+
+<div align="center">
+  <sub>Figura 4 — Script de migração (parte 1): tabelas alerta, aluno, aula e certificado</sub><br>
+  <img src="./assets/secao4_1/migrationSQL1.png" width="80%" alt="migration parte 1"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 5 — Script de migração (parte 2): tabelas contem, coordenador, empregabilidade, evento, frequenta e gestor</sub><br>
+  <img src="./assets/secao4_1/migrationSQL2.png" width="80%" alt="migration parte 2"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 6 — Script de migração (parte 3): tabelas participa, psicologo, relatorio e turma</sub><br>
+  <img src="./assets/secao4_1/migrationSQL3.png" width="80%" alt="migration parte 3"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A conexão foi validada com um script de teste que roda uma consulta simples e retorna a hora atual do servidor PostgreSQL, confirmando que o pool está funcionando.
+
+<div align="center">
+  <sub>Figura 7 — Teste de conexão com o banco bem-sucedido</sub><br>
+  <img src="./assets/secao4_1/testConnection.png" width="80%" alt="Conexão OK"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Endpoints REST**
+
+Dos 10 requisitos funcionais previstos na seção 3.1.1, 9 foram entregues nesta sprint:
+
+| RF | Descrição | Status |
+|----|-----------|--------|
+| RF001 | Perfil do aluno — visualização e edição dos próprios dados cadastrais | Entregue |
+| RF002 | Perfil do gestor — busca por RM, listagem de alunos vinculados e busca de aluno específico | Entregue |
+| RF003 | Perfil da coordenadora — base para gestão acadêmica e registros qualitativos | Entregue |
+| RF004 | Perfil da psicóloga — base para registro e consulta de relatórios | Entregue |
+| RF005 | Registro de contatos do aluno (e-mail e telefone primário/secundário) | Entregue |
+| RF006 | Gestão de Turmas — 5 endpoints (GET com paginação e total_alunos, GET por ID, POST com validação de coordenador e datas, PUT preservando id_coordenador, e POST de associação aluno–turma) | Entregue |
+| RF007 | Jornada do Aluno — 2 endpoints (consolidação de turmas, aulas, eventos, certificados e emprego; listagem de certificados ordenada por data) | Entregue |
+| RF008 | Registro de Frequência — 4 endpoints cobrindo aulas, eventos e percentual de presença por turma, com sinalização do critério de alerta de evasão por aluno, conforme RN012 | Entregue |
+| RF009 | Registro de Empregabilidade — 3 endpoints (POST, PATCH e GET), respeitando RN007 (único emprego ativo por aluno) e RN017 (preservação do histórico de alunos evadidos) | Entregue |
+| RF010 | Dashboard de Indicadores | Repriorizado para a sprint 4 |
+
+Os endpoints retornam os status HTTP adequados a cada cenário (200 para sucesso, 400 para parâmetros inválidos, 404 para recurso inexistente, 409 para conflito de duplicata, 422 para violação de regra de negócio e 500 para erro interno), seguindo as convenções definidas na documentação da WebAPI na seção 3.7. A próxima imagem reúne os endpoints implementados na sprint.
+
+<div align="center">
+  <sub>Figura 8 — Endpoints REST implementados na sprint 3</sub><br>
+  <img src="./assets/secao4_1/endpoints.png" width="90%" alt="Tabela de endpoints"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Validação de dados**
+
+A validação de entrada segue o mesmo padrão em todos os endpoints. Os campos obrigatórios são verificados por desestruturação do body e checagem condicional, retornando 400 com mensagem descritiva quando faltam. A RN006, que proíbe registros com data futura, é checada antes da chamada ao service e retorna 422 quando violada. Duplicatas são detectadas por uma consulta de verificação antes de cada INSERT, o que cobre frequência em aulas, frequência em eventos e associação de aluno a turma, retornando 409 quando o registro já existe. No módulo de aluno, os campos editáveis seguem uma allowlist implementada como Set<string> no controller: qualquer campo fora dela é rejeitado com 400, e a resposta informa quais campos foram invalidados.
+
+**Testes automatizados**
+
+A suíte de testes foi montada com Jest e cobre as quatro camadas do back-end: controller, service, repository e a integração com as rotas. Até o fechamento da sprint, 26 testes distribuídos em 5 suítes passam com sucesso. Os cenários cobrem retornos de sucesso (200), recurso não encontrado (404), parâmetros inválidos (400), erro interno (500) e a comunicação entre as camadas. O time decidiu investir em testes já na primeira sprint de implementação para dar segurança às refatorações das próximas sprints, principalmente na integração com o front-end e na inclusão da camada de autenticação.
+
+<div align="center">
+  <sub>Figura 9 — Suíte de testes Jest executada com 26 testes aprovados</sub><br>
+  <img src="./assets/secao4_1/testesJest.png" width="80%" alt="26 testes passando"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+### (b) O que não foi concluído
+
+O único requisito funcional pendente é o RF010 — Dashboard de Indicadores, repriorizado de forma planejada para a sprint 4. Ele envolve agregações complexas de frequência, empregabilidade e taxa de retenção em diferentes janelas de tempo, e o time avaliou que valia mais a pena consolidar primeiro os endpoints transacionais (CRUD e registros simples) do que avançar cedo demais em um endpoint analítico, que só faz sentido validar visualmente com dados reais.
+
+A camada de autenticação (JWT e hashing de senhas com bcrypt) e o middleware de autorização por perfil de rota também não entraram nesta sprint, o que está de acordo com o planejamento original: a seção 3.8 do WAD prevê esses itens para a sprint 5. Por enquanto, os endpoints respondem sem proteção, e isso será resolvido na entrega final.
+
+### (c) Dificuldades técnicas enfrentadas e próximos passos
+
+**Dificuldades técnicas**
+
+A principal dificuldade da sprint foi a adaptação ao TypeScript. Parte do time vinha de outras linguagens, e lidar com tipagem estática, organização de imports e erros de compilação tomou boa parte do tempo no início do desenvolvimento. Mesmo assim, a tipagem valeu a pena: vários bugs apareceram já em tempo de compilação, antes de chegarem aos testes.
+
+Outra dificuldade, também resolvida durante a sprint, foi um bug no schema da tabela coordenador. A primeira versão da migration definia id_turma como chave primária, enquanto o repository correspondente fazia consultas com WHERE rm = $1. Esse desencontro entre o modelo físico e a camada de acesso a dados fazia o POST de turma retornar 404 mesmo com um RM válido. O time identificou o problema durante a integração entre as camadas e corrigiu ainda na sprint, separando a PK rm da FK id_turma e ajustando a migration.
+
+**Próximos passos (sprint 4)**
+
+A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard de Indicadores), com as agregações previstas na seção 3.1.4; iniciar a integração com o front-end, aplicando o Guia de Estilos da seção 3.4 e o Protótipo de Alta Fidelidade da seção 3.5; consolidar os testes de integração automatizados, conforme a seção 5.1; atualizar a documentação técnica (RTM, Matriz RF→RN→Endpoint e diagramas de sequência) para refletir o código que de fato foi implementado; e preparar a infraestrutura para a camada de autenticação prevista na sprint 5.
+
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
