@@ -370,6 +370,29 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF016 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
 | RF017 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
 
+### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
+
+
+| ID    | Descrição | Prioridade | Status |
+|-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------------|
+| RF001 | O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | Alto | Planejado |
+| RF002 | O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | Alto | Planejado |
+| RF003 | O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos | Alto | Planejado |
+| RF004 | O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos | Alto | Planejado |
+| RF005 | O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil | Alto | Planejado |
+| RF006 | O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e professores a cada turma e definindo o período de início e encerramento | Alto | Planejado |
+| RF007 | O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade registrada pela equipe | Alto | Planejado |
+| RF008 | O sistema deve permitir que coordenadores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade | Alto | Planejado |
+| RF009 | O sistema deve permitir que coordenadores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez | Alto | Planejado |
+| RF010 | O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período | Alto | Planejado |
+| RF011 | O sistema deve gerar um alerta para a equipe gestora quando um aluno atingir 1 falta no módulo em uma turma ou deixar de entregar duas ou mais atividades consecutivas, sinalizando risco de evasão | Média | Planejado |
+| RF012 | O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal | Média | Planejado |
+| RF013 | O sistema deve permitir que o psicólogo registre observações individuais sobre o aluno no prontuário de saúde mental, com data e identificação do profissional. | Média | Planejado |
+| RF014 | O sistema deve tornar o prontuário de saúde mental acessível apenas ao psicólogo, exibindo para os gestores somente a informação de dados gerais de condição de estabilidade emocional, sem acesso ao conteúdo das observações | Média | Planejado |
+| RF015 | O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero | Média | Planejado |
+| RF016 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
+| RF017 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
+
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
 | ID   | Descrição | RF associado |
@@ -1038,6 +1061,29 @@ A Tela de Comunicados centraliza o envio e o histórico dos avisos que a equipe 
 
 ### 3.5.3 Protótipo do psicológo
 
+O protótipo de alta fidelidade desenvolvido para a psicóloga tem como objetivo centralizar o cadastro de alunos e seus respectivos relatórios em um ambiente de acesso exclusivo à profissional responsável pelo acompanhamento. Com isso, o processo se torna mais visual e intuitivo, otimizando o trabalho da coordenação e viabilizando um acompanhamento mais aprofundado de cada aluno, com dados relevantes, registros de prontuário e feedbacks pontuais direcionados diretamente à equipe envolvida.
+
+As duas telas apresentadas cobrem o fluxo completo de navegação da psicóloga: a listagem geral de alunos e o acompanhamento individual, com acesso integrado a prontuários e histórico de feedbacks. O protótipo atende aos requisitos funcionais RF004 e RF013, bem como à User Story US05.
+
+
+Nesta tela, a psicóloga tem acesso à lista completa de alunos,  tanto os já atendidos quanto os com atendimentos futuros agendados. A interface oferece uma visão geral de cada estudante, exibindo número de matrícula e status atualizado, classificado em três categorias: requer atenção, estável ou em acompanhamento. A profissional também pode filtrar os alunos por categoria e registrar novos atendimentos diretamente pela plataforma.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da piscóloga - lista geral de alunos </sub><br>
+  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa1.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+---
+
+Nesta tela, a psicóloga acessa informações mais detalhadas e pessoais de cada aluno, como endereço e turma. É neste espaço que ela registra o prontuário, anota os feedbacks mais relevantes do atendimento e documenta o retorno do próprio aluno sobre o processo. Trata-se da área central do sistema,  onde ocorre, de fato, o acompanhamento individualizado de cada estudante. 
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da piscóloga - Visualização específica de um aluno </sub><br>
+  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa2.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 ---
 
 ### 3.5.4 Protótipo do aluno
@@ -1080,6 +1126,43 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
 </div>
 
 **Descrição:** lista eventos e oportunidades da instituição em cards com imagem, prazo de inscrição, descrição e botões "Ler mais" e "Inscrever-se". Conta com busca por palavra-chave e filtro por mês.
+
+#### Aluno versão mobile
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Meus Dados (Mobile) é a primeira tela que o aluno vê após o login na versão mobile, desenvolvida para garantir que alunos sem acesso a um computador possam consultar suas informações cadastrais pelo celular. O cabeçalho azul institucional concentra logo, ícones de notificação, identificação do aluno e menu hambúrguer, seguido pelas abas "Meus Dados", "Jornada" e "Comunicados", que substituem o menu lateral do desktop. O card principal exibe nome, RA e a badge "Capacitado" em verde, com o botão "Editar" no canto superior direito. As informações são organizadas em coluna única e agrupadas em "Informações de Contato" (e-mails e telefones primário e secundário) e "Dados Pessoais" (data de nascimento, gênero, turma, renda familiar, endereço e observações), priorizando a varredura por scroll natural ao polegar. A tela atende às US03 e US04, pois centraliza o acesso do aluno à sua jornada e aos seus dados de contato.
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados Editar</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Edição de Perfil (Mobile) é ativada pelo botão "Editar" da tela "Meus Dados" e permite que o aluno atualize seus dados de contato pelo celular. O cabeçalho institucional e o card do aluno permanecem no topo para preservar o contexto, com o botão "Voltar" retornando à tela anterior sem aplicar alterações. Os campos editáveis, e-mails e telefones primário e secundário, são apresentados empilhados verticalmente, com espaçamento confortável para toque, enquanto os botões "Cancelar" e "Salvar" ficam alinhados à direita ao final do formulário, ao alcance do polegar. A ausência dos campos de dados pessoais reforça que o aluno só pode editar seus dados cadastrais básicos, deixando jornada e empregabilidade sob responsabilidade da equipe. A tela atende à US04, pois é por ela que o aluno registra e atualiza seus contatos primário e secundário.
+
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno - Jornada</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+A Tela de Jornada (Mobile) apresenta o histórico acadêmico do aluno em linha do tempo vertical adaptada ao formato reduzido da tela. O cabeçalho institucional e as abas permanecem no topo, com "Jornada" destacada, e os módulos cursados são exibidos em cards alinhados a uma linha do tempo lateral à esquerda, marcada por ícones circulares verdes para etapas concluídas e azul para a em andamento. Cada card apresenta título (Comunicação, Lógica, Desenvolvimento Web e Inserção Profissional), breve descrição, badge de status ("Concluído" ou "Em andamento") e o link "ver mais" para detalhes, reforçando a noção de continuidade da trajetória dentro da Pulse Mais. A tela atende à US03, pois devolve ao jovem a visibilidade da própria jornada, com nome, período e status de conclusão de cada programa cursado.
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno - Comunicados</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileComunicados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Comunicados (Mobile) centraliza o histórico de avisos, eventos e oportunidades publicados pela equipe da Pulse Mais, permitindo que o aluno acompanhe as iniciativas da instituição pelo celular. O cabeçalho institucional é mantido no topo com a aba "Comunicados" destacada, seguido pela barra de busca que facilita a localização de mensagens por título ou conteúdo. Os comunicados aparecem em cards verticais empilhados, cada um com etiqueta de categoria ("Evento"), indicador temporal, título em destaque e botão "Ver detalhes" em azul institucional ocupando toda a largura; a faixa colorida superior diferencia os tipos (azul para hackathon, verde para carreira), criando hierarquia visual para identificação rápida. A tela atende à US08, pois é por ela que os comunicados sobre eventos e oportunidades da instituição chegam aos alunos.
+
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. 
@@ -1422,11 +1505,24 @@ CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
 
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
+## Introdução
+
+As consultas SQL são comandos usados para se comunicar com um banco de dados, permitindo buscar, atualizar ou remover informações armazenadas em tabelas. Toda vez que você faz login em um sistema, pesquisa um produto ou consulta um extrato, há consultas sendo executadas nos bastidores para encontrar exatamente o que você precisa.
+
+Para construir essas consultas, utilizamos **operadores lógicos** que funcionam como o raciocínio do dia a dia:
+
+- **AND (E)**: exige que todas as condições sejam verdadeiras.
+- **OR (OU)**: basta que uma das condições seja verdadeira.
+- **NOT (NÃO)**: inverte a condição, excluindo determinados registros.
+
+Esses operadores podem ser combinados com recursos como `JOIN` (que conecta tabelas diferentes), `LIKE` (que busca padrões de texto) e `IN` (que verifica se um valor pertence a uma lista), tornando as consultas mais precisas e poderosas.
+
+A importância dessas consultas está em apoiar a **tomada de decisão**: elas permitem identificar problemas, segmentar informações e manter os dados atualizados. Cada consulta apresentada a seguir vem acompanhada de sua **expressão lógica proposicional** e **tabela verdade**, mostrando a estrutura lógica formal por trás de cada comando SQL.
 
 #enzo
 
 Essa consulta SQL é utilizada para buscar informações dos alunos, relacionando dados das tabelas Aluno, Turma, participa e Evento através de múltiplos JOINs. A consulta retorna o nome do aluno, a turma em que ele está matriculado e o tema do evento em que participou. Além disso, aplica condições lógicas utilizando os operadores OR e NOT, selecionando alunos que pertencem à categoria “Risco” ou que participaram de eventos da categoria “Tecnologia”, excluindo aqueles que são ex-alunos. Dessa forma, a consulta permite identificar alunos ativos que possuem relevância para acompanhamento acadêmico e participação em atividades tecnológicas.
-| #107 | Consulta SELECT com múltiplos JOINs e OR + NOT |
+| #1 | Consulta SELECT com múltiplos JOINs e OR + NOT |
 | --- | --- |
 | **Expressão SQL** | SELECT a.nome, t.nome_turma, e.tema FROM Aluno a JOIN Turma t ON a.id_turma = t.id_turma JOIN participa p ON a.ra = p.id_aluno JOIN Evento e ON p.id_evento = e.id_evento WHERE (a.categoria = 'Risco' OR e.categoria = 'Tecnologia') AND NOT (a.ex_aluno = 1); |
 | **Proposições lógicas** | $A$: O aluno é da categoria 'Risco' (a.categoria = 'Risco') <br> $B$: O evento é da categoria 'Tecnologia' (e.categoria = 'Tecnologia') <br> $C$: O aluno é ex-aluno (a.ex_aluno = 1) |
@@ -1435,7 +1531,7 @@ Essa consulta SQL é utilizada para buscar informações dos alunos, relacionand
 
 
 Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O comando altera o valor do campo status para 1, indicando que o alerta foi ativado. A atualização ocorre apenas para os alunos cujos IDs estejam presentes na lista definida pela cláusula IN. Esse tipo de consulta é útil para realizar atualizações em grupo de forma rápida e eficiente, permitindo ativar alertas de múltiplos alunos ao mesmo tempo sem a necessidade de executar vários comandos separados.
-| #118 | UPDATE com condição IN |
+| #2 | UPDATE com condição IN |
 | --- | --- |
 | **Expressão SQL** | UPDATE Alerta SET status = 1 WHERE id_aluno IN (1, 2, 3); |
 | **Proposições lógicas** | $A$: O ID do aluno está na lista (id_aluno IN (1, 2, 3)) <br> $B$: O status do alerta será ativado (status = 1) |
@@ -1463,6 +1559,25 @@ Para realizar uma atualização na tabela Empregabilidade, alterando o status do
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$\neg B$</th>  <th>$A \land \neg B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> </tbody> </table> |
 
 #miguel
+
+Esta consulta tem como objetivo identificar alunos em risco de evasão que estão atualmente ativos no programa. A consulta busca alunos cujo status seja "ativo" E que possuam alertas ativos vinculados ao seu registro. É uma consulta crítica para a equipe pedagógica, pois permite o monitoramento proativo de alunos que precisam de intervenção imediata para evitar a desistência do curso.
+
+#5 |  SELECT com WHERE e AND
+--- | ---
+**Expressão SQL** | SELECT * FROM Aluno a, Alerta al WHERE (a.status = 'ativo' AND al.status = TRUE);
+**Proposições lógicas** | $A$: O status do aluno é 'ativo' (a.status = 'ativo') <br> $B$: O status do alerta é verdadeiro (al.status = TRUE)
+**Expressão lógica proposicional** | $A \land B$
+**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
+
+
+Esta consulta tem como objetivo buscar alunos cujo nome inicie com a letra "A" OU que possuam e-mail primário do domínio Gmail. É útil para campanhas de comunicação segmentada, permitindo localizar alunos por diferentes critérios de identificação de forma flexível, sem exigir que todas as condições sejam atendidas simultaneamente.
+
+#6 |  SELECT com LIKE e OR
+--- | ---
+**Expressão SQL** | SELECT * FROM Aluno WHERE (nome LIKE 'A%' OR email_primario LIKE '%@gmail.com');
+**Proposições lógicas** | $A$: O nome do aluno começa com 'A' (nome LIKE 'A%') <br> $B$: O e-mail primário pertence ao domínio Gmail (email_primario LIKE '%@gmail.com')
+**Expressão lógica proposicional** | $A \lor B$
+**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
 
 
 
@@ -3421,7 +3536,124 @@ Content-Type: application/json
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
-*Descreva e ilustre aqui o desenvolvimento da primeira versão do sistema web. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos.*
+A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-end da aplicação. O time configurou o servidor em Node.js com TypeScript, modelou o banco PostgreSQL conforme a seção 3.6 e implementou 9 dos 10 requisitos funcionais definidos na seção 3.1.1. A arquitetura segue o padrão MVC em camadas (routes → controller → service → repository → model), usa Jest para os testes automatizados e Git para versionamento.
+
+### (a) O que foi implementado
+
+**Configuração do servidor e estrutura do projeto**
+
+A estrutura de pastas do projeto segue o padrão MVC, com diretórios dedicados a controllers, services, repositories, routes e models, mais middlewares, database e config. Essa divisão de responsabilidades facilitou a distribuição paralela das tarefas entre os integrantes do time ao longo da sprint. As variáveis sensíveis ficam isoladas em um arquivo .env ignorado pelo Git, acompanhado de um .env.example versionado que documenta as variáveis necessárias para reproduzir o ambiente.
+
+O servidor foi montado em Node.js com Express, tendo TypeScript como linguagem principal. Foram instaladas as dependências express, cors e dotenv, e os arquivos server.ts e app.ts definem o ponto de entrada da aplicação. Uma rota de health check em /health retorna status 200 com uma mensagem que identifica o servidor; essa rota é útil nos testes locais e na validação rápida durante o deploy.
+
+<div align="center">
+  <sub>Figura 1 — Estrutura de pastas do projeto seguindo o padrão MVC</sub><br>
+  <img src="./assets/secao4_1/estruturaPastas.png" width="35%" alt="Estrutura MVC"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 2 — Arquivo app.ts com as rotas registradas e health check</sub><br>
+  <img src="./assets/secao4_1/appTs.png" width="85%" alt="app.ts"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Camada de persistência**
+
+A conexão com o PostgreSQL usa o driver oficial pg, com um Pool configurado para até 10 conexões simultâneas, idle timeout de 30 segundos, connection timeout de 10 segundos e SSL habilitado em produção. A variável DATABASE_URL é validada na inicialização: se não estiver definida, a aplicação interrompe a execução em vez de falhar de forma silenciosa mais adiante. O time preferiu trabalhar diretamente com o pg em vez de adotar um ORM, tanto para ter mais controle sobre as queries quanto porque elas acompanham de perto as consultas SQL já definidas na seção 3.6.4.
+
+<div align="center">
+  <sub>Figura 3 — Configuração da conexão com o banco PostgreSQL</sub><br>
+  <img src="./assets/secao4_1/connectionDB.png" width="80%" alt="connection.ts"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A modelagem física foi escrita em um script de migração que cria as 14 tabelas previstas no modelo físico da seção 3.6.3: quatro entidades de usuário (aluno, gestor, coordenador, psicologo), sete entidades de domínio (turma, aula, evento, certificado, empregabilidade, relatorio, alerta) e três tabelas associativas, que representam os relacionamentos N:N do modelo (contem, para turma–aula; frequenta, para aluno–aula; e participa, para aluno–evento). As chaves primárias usam sequences auto-incrementais, e a integridade referencial fica garantida por FOREIGN KEYs e constraints CHECK aplicadas no próprio banco.
+
+
+<div align="center">
+  <sub>Figura 4 — Script de migração (parte 1): tabelas alerta, aluno, aula e certificado</sub><br>
+  <img src="./assets/secao4_1/migrationSQL1.png" width="80%" alt="migration parte 1"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 5 — Script de migração (parte 2): tabelas contem, coordenador, empregabilidade, evento, frequenta e gestor</sub><br>
+  <img src="./assets/secao4_1/migrationSQL2.png" width="80%" alt="migration parte 2"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 6 — Script de migração (parte 3): tabelas participa, psicologo, relatorio e turma</sub><br>
+  <img src="./assets/secao4_1/migrationSQL3.png" width="80%" alt="migration parte 3"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A conexão foi validada com um script de teste que roda uma consulta simples e retorna a hora atual do servidor PostgreSQL, confirmando que o pool está funcionando.
+
+<div align="center">
+  <sub>Figura 7 — Teste de conexão com o banco bem-sucedido</sub><br>
+  <img src="./assets/secao4_1/testConnection.png" width="80%" alt="Conexão OK"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Endpoints REST**
+
+Dos 10 requisitos funcionais previstos na seção 3.1.1, 9 foram entregues nesta sprint:
+
+| RF | Descrição | Status |
+|----|-----------|--------|
+| RF001 | Perfil do aluno — visualização e edição dos próprios dados cadastrais | Entregue |
+| RF002 | Perfil do gestor — busca por RM, listagem de alunos vinculados e busca de aluno específico | Entregue |
+| RF003 | Perfil da coordenadora — base para gestão acadêmica e registros qualitativos | Entregue |
+| RF004 | Perfil da psicóloga — base para registro e consulta de relatórios | Entregue |
+| RF005 | Registro de contatos do aluno (e-mail e telefone primário/secundário) | Entregue |
+| RF006 | Gestão de Turmas — 5 endpoints (GET com paginação e total_alunos, GET por ID, POST com validação de coordenador e datas, PUT preservando id_coordenador, e POST de associação aluno–turma) | Entregue |
+| RF007 | Jornada do Aluno — 2 endpoints (consolidação de turmas, aulas, eventos, certificados e emprego; listagem de certificados ordenada por data) | Entregue |
+| RF008 | Registro de Frequência — 4 endpoints cobrindo aulas, eventos e percentual de presença por turma, com sinalização do critério de alerta de evasão por aluno, conforme RN012 | Entregue |
+| RF009 | Registro de Empregabilidade — 3 endpoints (POST, PATCH e GET), respeitando RN007 (único emprego ativo por aluno) e RN017 (preservação do histórico de alunos evadidos) | Entregue |
+| RF010 | Dashboard de Indicadores | Repriorizado para a sprint 4 |
+
+Os endpoints retornam os status HTTP adequados a cada cenário (200 para sucesso, 400 para parâmetros inválidos, 404 para recurso inexistente, 409 para conflito de duplicata, 422 para violação de regra de negócio e 500 para erro interno), seguindo as convenções definidas na documentação da WebAPI na seção 3.7. A próxima imagem reúne os endpoints implementados na sprint.
+
+<div align="center">
+  <sub>Figura 8 — Endpoints REST implementados na sprint 3</sub><br>
+  <img src="./assets/secao4_1/endpoints.png" width="90%" alt="Tabela de endpoints"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Validação de dados**
+
+A validação de entrada segue o mesmo padrão em todos os endpoints. Os campos obrigatórios são verificados por desestruturação do body e checagem condicional, retornando 400 com mensagem descritiva quando faltam. A RN006, que proíbe registros com data futura, é checada antes da chamada ao service e retorna 422 quando violada. Duplicatas são detectadas por uma consulta de verificação antes de cada INSERT, o que cobre frequência em aulas, frequência em eventos e associação de aluno a turma, retornando 409 quando o registro já existe. No módulo de aluno, os campos editáveis seguem uma allowlist implementada como Set<string> no controller: qualquer campo fora dela é rejeitado com 400, e a resposta informa quais campos foram invalidados.
+
+**Testes automatizados**
+
+A suíte de testes foi montada com Jest e cobre as quatro camadas do back-end: controller, service, repository e a integração com as rotas. Até o fechamento da sprint, 26 testes distribuídos em 5 suítes passam com sucesso. Os cenários cobrem retornos de sucesso (200), recurso não encontrado (404), parâmetros inválidos (400), erro interno (500) e a comunicação entre as camadas. O time decidiu investir em testes já na primeira sprint de implementação para dar segurança às refatorações das próximas sprints, principalmente na integração com o front-end e na inclusão da camada de autenticação.
+
+<div align="center">
+  <sub>Figura 9 — Suíte de testes Jest executada com 26 testes aprovados</sub><br>
+  <img src="./assets/secao4_1/testesJest.png" width="80%" alt="26 testes passando"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+### (b) O que não foi concluído
+
+O único requisito funcional pendente é o RF010 — Dashboard de Indicadores, repriorizado de forma planejada para a sprint 4. Ele envolve agregações complexas de frequência, empregabilidade e taxa de retenção em diferentes janelas de tempo, e o time avaliou que valia mais a pena consolidar primeiro os endpoints transacionais (CRUD e registros simples) do que avançar cedo demais em um endpoint analítico, que só faz sentido validar visualmente com dados reais.
+
+A camada de autenticação (JWT e hashing de senhas com bcrypt) e o middleware de autorização por perfil de rota também não entraram nesta sprint, o que está de acordo com o planejamento original: a seção 3.8 do WAD prevê esses itens para a sprint 5. Por enquanto, os endpoints respondem sem proteção, e isso será resolvido na entrega final.
+
+### (c) Dificuldades técnicas enfrentadas e próximos passos
+
+**Dificuldades técnicas**
+
+A principal dificuldade da sprint foi a adaptação ao TypeScript. Parte do time vinha de outras linguagens, e lidar com tipagem estática, organização de imports e erros de compilação tomou boa parte do tempo no início do desenvolvimento. Mesmo assim, a tipagem valeu a pena: vários bugs apareceram já em tempo de compilação, antes de chegarem aos testes.
+
+Outra dificuldade, também resolvida durante a sprint, foi um bug no schema da tabela coordenador. A primeira versão da migration definia id_turma como chave primária, enquanto o repository correspondente fazia consultas com WHERE rm = $1. Esse desencontro entre o modelo físico e a camada de acesso a dados fazia o POST de turma retornar 404 mesmo com um RM válido. O time identificou o problema durante a integração entre as camadas e corrigiu ainda na sprint, separando a PK rm da FK id_turma e ajustando a migration.
+
+**Próximos passos (sprint 4)**
+
+A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard de Indicadores), com as agregações previstas na seção 3.1.4; iniciar a integração com o front-end, aplicando o Guia de Estilos da seção 3.4 e o Protótipo de Alta Fidelidade da seção 3.5; consolidar os testes de integração automatizados, conforme a seção 5.1; atualizar a documentação técnica (RTM, Matriz RF→RN→Endpoint e diagramas de sequência) para refletir o código que de fato foi implementado; e preparar a infraestrutura para a camada de autenticação prevista na sprint 5.
+
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
