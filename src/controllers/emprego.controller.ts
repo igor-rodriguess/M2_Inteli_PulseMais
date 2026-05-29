@@ -6,9 +6,10 @@ export class EmpregoController {
 
   static async registrarEmprego(req: Request, res: Response): Promise<void> {
     const ra = Number(req.params.ra);
-    const data_inicio = req.body.data_inicio ?? req.body.dataInicio;
-    const faixa_salarial = req.body.faixa_salarial ?? req.body.faixaSalarial;
-    const { empresa, cargo } = req.body;
+    const body = req.body ?? {};
+    const data_inicio = body.data_inicio ?? body.dataInicio;
+    const faixa_salarial = body.faixa_salarial ?? body.faixaSalarial;
+    const { empresa, cargo } = body;
 
     const camposFaltando = [];
 
@@ -50,6 +51,32 @@ export class EmpregoController {
       res.status(200).json(resultado);
     } catch (error: any) {
       EmpregoController.responderErro(res, error, 'Erro interno ao listar empregos.');
+    }
+  }
+
+  static async encerrarEmprego(req: Request, res: Response): Promise<void> {
+    const ra = Number(req.params.ra);
+    const id_emprego = Number(req.params.id_emprego);
+    const body = req.body ?? {};
+    const data_encerramento = body.data_encerramento ?? body.dataEncerramento;
+
+    if (!data_encerramento) {
+      res.status(400).json({
+        error: 'Campo obrigatorio ausente: data_encerramento.',
+      });
+      return;
+    }
+
+    try {
+      const resultado = await EmpregoService.encerrarEmprego(
+        ra,
+        id_emprego,
+        data_encerramento,
+      );
+
+      res.status(200).json(resultado);
+    } catch (error: any) {
+      EmpregoController.responderErro(res, error, 'Erro interno ao encerrar emprego.');
     }
   }
 
