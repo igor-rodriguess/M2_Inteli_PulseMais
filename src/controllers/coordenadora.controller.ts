@@ -33,4 +33,30 @@ export class CoordenadoraController {
       return res.status(500).json({ error: 'Erro interno ao buscar alunos.' });
     }
   }
+
+  async registrarFrequencia(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+      const ra = Number(req.params.ra);
+      const { id_aula, data, frequencia } = req.body ?? {};
+
+      if (!id_aula || !data || frequencia === undefined) {
+        return res.status(400).json({ error: 'Campos obrigatórios ausentes.' });
+      }
+
+      await this.coordenadoraService.registrarFrequencia(rm, ra, {
+        id_aula,
+        data,
+        frequencia,
+      });
+
+      return res.status(201).json({
+        message: 'Frequência registrada com sucesso.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao registrar frequência.',
+      });
+    }
+  }
 }
