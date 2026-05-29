@@ -3481,7 +3481,59 @@ Content-Type: application/json
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
-*Descreva e ilustre aqui o desenvolvimento da primeira versão do sistema web. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos.*
+<div align="center">
+  <sub>Figura 1 — Estrutura de pastas do projeto seguindo o padrão MVC</sub><br>
+  <img src="./assets/secao4_1/estruturaPastas.png" width="35%" alt="Estrutura MVC"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 2 — Arquivo app.ts com as rotas registradas e health check</sub><br>
+  <img src="./assets/secao4_1/appTs.png" width="85%" alt="app.ts"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 3 — Configuração da conexão com o banco PostgreSQL</sub><br>
+  <img src="./assets/secao4_1/connectionDB.png" width="80%" alt="connection.ts"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 4 — Script de migração (parte 1): tabelas alerta, aluno, aula e certificado</sub><br>
+  <img src="./assets/secao4_1/migrationSQL1.png" width="80%" alt="migration parte 1"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 5 — Script de migração (parte 2): tabelas contem, coordenador, empregabilidade, evento, frequenta e gestor</sub><br>
+  <img src="./assets/secao4_1/migrationSQL2.png" width="80%" alt="migration parte 2"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 6 — Script de migração (parte 3): tabelas participa, psicologo, relatorio e turma</sub><br>
+  <img src="./assets/secao4_1/migrationSQL3.png" width="80%" alt="migration parte 3"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 7 — Teste de conexão com o banco bem-sucedido</sub><br>
+  <img src="./assets/secao4_1/testConnection.png" width="80%" alt="Conexão OK"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 8 — Endpoints REST implementados na sprint 3</sub><br>
+  <img src="./assets/secao4_1/endpoints.png" width="90%" alt="Tabela de endpoints"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 9 — Suíte de testes Jest executada com 26 testes aprovados</sub><br>
+  <img src="./assets/secao4_1/testesJest.png" width="80%" alt="26 testes passando"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
