@@ -2,6 +2,7 @@
 import exemploRoutes from './src/routes/exemploRoutes';
 import alunoRoutes from './src/routes/aluno.routes';
 import empregoRoutes from './src/routes/emprego.routes';
+import pool from './src/config/databaseTeste';
 
 import gestorRoutes from './src/routes/gestor.routes';
 
@@ -21,6 +22,61 @@ app.get('/health', (req: Request, res: Response) => {
         message: 'Servidor Pulse Mais rodando',
         timestamp: new Date()
     });
+});
+
+app.get('/health/db', async (req: Request, res: Response) => {
+    try {
+        const conexao = await pool.query(
+            'SELECT current_database() AS database, current_user AS usuario',
+        );
+        const colunas = await pool.query(
+            `SELECT table_name, column_name, data_type
+             FROM information_schema.columns
+             WHERE table_schema = 'public'
+               AND table_name IN ('aluno', 'empregabilidade')
+             ORDER BY table_name, ordinal_position`,
+        );
+        const aluno = await pool.query(
+            'SELECT ra, nome, status FROM aluno WHERE ra = $1',
+            [101],
+        );
+
+        const temDataEncerramento = colunas.rows.some(
+            coluna =>
+                coluna.table_name === 'empregabilidade' &&
+                coluna.column_name === 'data_encerramento',
+        );
+        const colunaStatus = colunas.rows.find(
+            coluna => coluna.table_name === 'aluno' && coluna.column_name === 'status',
+        );
+
+        res.status(200).json({
+            status: 'ok',
+            conexao: conexao.rows[0],
+            verificacoes: {
+                tabelaAlunoExiste: colunas.rows.some(coluna => coluna.table_name === 'aluno'),
+                tabelaEmpregabilidadeExiste: colunas.rows.some(
+                    coluna => coluna.table_name === 'empregabilidade',
+                ),
+                empregabilidadeTemDataEncerramento: temDataEncerramento,
+                alunoStatusTipo: colunaStatus?.data_type ?? null,
+                aluno101Existe: aluno.rows.length > 0,
+            },
+            aluno101: aluno.rows[0] ?? null,
+        });
+    } catch (error: any) {
+        res.status(503).json({
+            status: 'error',
+            error: 'Banco de dados indisponivel ou schema invalido.',
+            debug: {
+                message: error?.message,
+                code: error?.code,
+                table: error?.table,
+                column: error?.column,
+                detail: error?.detail,
+            },
+        });
+    }
 });
 
 if (require.main === module) {

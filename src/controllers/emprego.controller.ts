@@ -89,6 +89,27 @@ export class EmpregoController {
       return;
     }
 
-    res.status(500).json({ error: erroInterno });
+    console.error('[EmpregoController]', {
+      message: error?.message,
+      code: error?.code,
+      detail: error?.detail,
+      table: error?.table,
+      column: error?.column,
+    });
+
+    res.status(500).json({
+      error: erroInterno,
+      ...(process.env.NODE_ENV !== 'production'
+        ? {
+            debug: {
+              message: error?.message,
+              code: error?.code,
+              table: error?.table,
+              column: error?.column,
+              detail: error?.detail,
+            },
+          }
+        : {}),
+    });
   }
 }

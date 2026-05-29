@@ -21,6 +21,8 @@ export class EmpregoRepository {
       `SELECT id_emprego, empresa, cargo, data_inicio
        FROM empregabilidade
        WHERE id_aluno = $1
+         AND data_encerramento IS NULL
+       ORDER BY data_inicio DESC
        LIMIT 1`,
       [ra],
     );
