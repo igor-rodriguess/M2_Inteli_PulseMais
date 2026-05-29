@@ -1,5 +1,5 @@
-import { PsicologoRepository } from '../repositories/Psicologo.repository';
-import { Psicologo } from '../database/models/Psicologo.model';
+import { PsicologoRepository } from '../repositories/psicologo.repository';
+import { Psicologo } from '../database/models/psicologo.model';
 
 export class PsicologoService {
   constructor(private readonly psicologoRepository: PsicologoRepository) {}

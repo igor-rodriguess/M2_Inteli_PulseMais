@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { PsicologoController } from '../../controllers/psicologo.controller';
-import { PsicologoService } from '../../services/psicologoservice';
+import { PsicologoService } from '../../services/psicologo.service';
 
 describe('PsicologoController', () => {
     const makeService = () =>
