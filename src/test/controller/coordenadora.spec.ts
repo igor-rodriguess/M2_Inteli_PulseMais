@@ -10,6 +10,7 @@ describe('CoordenadoraController', () => {
     registrarFrequencia: jest.fn(),
     atualizarFrequencia: jest.fn(),
     registrarObservacao: jest.fn(),
+    registrarEvento: jest.fn(),
 
   } as unknown as jest.Mocked<CoordenadoraService>);
 
@@ -138,6 +139,81 @@ describe('CoordenadoraController', () => {
     expect(service.listarAlunos).toHaveBeenCalledWith(1011);
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar alunos.' });
+  });
+
+  // POST /coordenadora/:rm/eventos
+
+  it('deve retornar 201 quando registrar evento com sucesso', async () => {
+    const service = makeService();
+    const body = {
+      tema: 'Workshop de Empregabilidade',
+      sede: 'Sede Central',
+      data: '2026-06-10',
+      categoria: 'Alto Planejado',
+    };
+    (service as any).registrarEvento.mockResolvedValueOnce(undefined);
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await (controller as any).registrarEvento(
+      makeReq({ rm: '1011' }, body),
+      res,
+    );
+
+    expect((service as any).registrarEvento).toHaveBeenCalledWith(1011, body);
+    expect(res.status).toHaveBeenCalledWith(201);
+    expect(res.json).toHaveBeenCalledWith({
+      message: 'Evento registrado com sucesso.',
+    });
+  });
+
+  it('deve retornar 400 quando campos obrigatorios do evento estiverem ausentes', async () => {
+    const service = makeService();
+    const body = {
+      tema: 'Workshop de Empregabilidade',
+      sede: 'Sede Central',
+      data: '2026-06-10',
+    };
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await (controller as any).registrarEvento(
+      makeReq({ rm: '1011' }, body),
+      res,
+    );
+
+    expect((service as any).registrarEvento).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({
+      error: 'Campos obrigatórios ausentes.',
+    });
+  });
+
+  it('deve retornar 500 quando ocorrer erro inesperado ao registrar evento', async () => {
+    const service = makeService();
+    const body = {
+      tema: 'Workshop de Empregabilidade',
+      sede: 'Sede Central',
+      data: '2026-06-10',
+      categoria: 'Alto Planejado',
+    };
+    (service as any).registrarEvento.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await (controller as any).registrarEvento(
+      makeReq({ rm: '1011' }, body),
+      res,
+    );
+
+    expect((service as any).registrarEvento).toHaveBeenCalledWith(1011, body);
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({
+      error: 'Erro interno ao registrar evento.',
+    });
   });
 
   // POST /coordenadora/:rm/alunos/:ra/frequencias

@@ -1,4 +1,4 @@
-import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarFrequencia, RegistrarObservacao } from '../database/models/coordenadora.model';
+import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao } from '../database/models/coordenadora.model';
 import { CoordenadoraRepository } from '../repositories/coordenadora.repository';
 
 export class CoordenadoraService {
@@ -32,12 +32,15 @@ export class CoordenadoraService {
   async registrarObservacao(
     rm: number,
     ra: number,
-    observacao: {
-      info_simplificada: string;
-      observacoes?: string;
-      data: string;
-    },
+    observacao: RegistrarObservacao,
   ): Promise<void> {
     await this.coordenadoraRepository.registrarObservacao(rm, ra, observacao);
   };
+
+  async registrarEvento(
+    rm: number,
+    evento: RegistrarEvento,
+  ): Promise<void> {
+    await this.coordenadoraRepository.registrarEvento(rm, evento);
+  }
 }

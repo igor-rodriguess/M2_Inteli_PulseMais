@@ -106,6 +106,64 @@ describe('CoordenadoraRoutes', () => {
     expect(response.body).toEqual({ error: 'Erro interno ao buscar alunos.' });
   });
 
+  it('POST /coordenadora/:rm/eventos deve registrar evento com sucesso', async () => {
+    const body = {
+      tema: 'Workshop de Empregabilidade',
+      sede: 'Sede Central',
+      data: '2026-06-10',
+      categoria: 'Alto Planejado',
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .post('/coordenadora/1011/eventos')
+      .send(body);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual({ message: 'Evento registrado com sucesso.' });
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO evento'),
+      [
+        'Workshop de Empregabilidade',
+        'Sede Central',
+        '2026-06-10',
+        'Alto Planejado',
+        1011,
+      ],
+    );
+  });
+
+  it('POST /coordenadora/:rm/eventos deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
+    const response = await request(app)
+      .post('/coordenadora/1011/eventos')
+      .send({
+        tema: 'Workshop de Empregabilidade',
+        sede: 'Sede Central',
+        data: '2026-06-10',
+      });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'Campos obrigatórios ausentes.' });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /coordenadora/:rm/eventos deve retornar 500 quando ocorrer erro inesperado', async () => {
+    const body = {
+      tema: 'Workshop de Empregabilidade',
+      sede: 'Sede Central',
+      data: '2026-06-10',
+      categoria: 'Alto Planejado',
+    };
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .post('/coordenadora/1011/eventos')
+      .send(body);
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao registrar evento.' });
+  });
+
   it('POST /coordenadora/:rm/alunos/:ra/frequencias deve registrar frequencia com sucesso', async () => {
     const body = {
       id_aula: 10,

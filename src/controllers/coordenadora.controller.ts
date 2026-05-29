@@ -117,4 +117,37 @@ export class CoordenadoraController {
       });
     }
   }
+
+  async registrarEvento(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+      const {
+        tema,
+        sede,
+        data,
+        categoria,
+      } = req.body ?? {};
+
+      if (!tema || !sede || !data || !categoria) {
+        return res.status(400).json({
+          error: 'Campos obrigatórios ausentes.',
+        });
+      }
+
+      await this.coordenadoraService.registrarEvento(rm, {
+        tema,
+        sede,
+        data,
+        categoria,
+      });
+
+      return res.status(201).json({
+        message: 'Evento registrado com sucesso.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao registrar evento.',
+      });
+    }
+  }
 }

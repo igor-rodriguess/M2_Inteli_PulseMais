@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarFrequencia, RegistrarObservacao, } from '../database/models/coordenadora.model';
+import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, } from '../database/models/coordenadora.model';
 
 export class CoordenadoraRepository {
   async buscarPorRm(rm: number): Promise<Coordenadora | null> {
@@ -105,6 +105,33 @@ export class CoordenadoraRepository {
         dados.info_simplificada,
         dados.observacoes,
         dados.data,
+        rm,
+      ],
+    );
+  }
+
+  async registrarEvento(
+    rm: number,
+    dados: RegistrarEvento,
+  ): Promise<void> {
+    await pool.query(
+      `INSERT INTO evento (
+      tema,
+      sede,
+      data,
+      categoria
+    )
+    SELECT $1, $2, $3, $4
+    WHERE EXISTS (
+      SELECT 1
+      FROM coordenadora
+      WHERE coordenadora.rm = $5
+    )`,
+      [
+        dados.tema,
+        dados.sede,
+        dados.data,
+        dados.categoria,
         rm,
       ],
     );

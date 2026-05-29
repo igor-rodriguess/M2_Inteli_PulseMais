@@ -19,6 +19,14 @@ router.get('/coordenadora/:rm/alunos', (req, res, next) => {
   controller.listarAlunos(req, res).catch(next);
 });
 
+router.post('/coordenadora/:rm/eventos', (req, res, next) => {
+  console.log('[ROUTE] POST /coordenadora/:rm/eventos - Requisicao recebida', {
+    rm: req.params.rm,
+    body: req.body,
+  });
+  controller.registrarEvento(req, res).catch(next);
+});
+
 router.post('/coordenadora/:rm/alunos/:ra/frequencias', (req, res, next) => {
   console.log('[ROUTE] POST /coordenadora/:rm/alunos/:ra/frequencias - Requisicao recebida', {
     rm: req.params.rm,

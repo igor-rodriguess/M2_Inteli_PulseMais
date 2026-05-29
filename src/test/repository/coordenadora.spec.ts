@@ -159,6 +159,45 @@ describe('CoordenadoraRepository', () => {
     expect(resultado).toBe(false);
   });
 
+  it('deve registrar evento usando query parametrizada', async () => {
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+    const repository = new CoordenadoraRepository();
+    const dados = {
+      tema: 'Workshop de Empregabilidade',
+      sede: 'Sede Central',
+      data: '2026-06-10',
+      categoria: 'Alto Planejado',
+    };
+
+    await (repository as any).registrarEvento(1011, dados);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO evento'),
+      [
+        'Workshop de Empregabilidade',
+        'Sede Central',
+        '2026-06-10',
+        'Alto Planejado',
+        1011,
+      ],
+    );
+  });
+
+  it('deve propagar erro quando falhar ao registrar evento', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+    const repository = new CoordenadoraRepository();
+    const dados = {
+      tema: 'Workshop de Empregabilidade',
+      sede: 'Sede Central',
+      data: '2026-06-10',
+      categoria: 'Alto Planejado',
+    };
+
+    await expect(
+      (repository as any).registrarEvento(1011, dados),
+    ).rejects.toThrow('Erro no banco');
+  });
+
   it('deve registrar observacao usando query parametrizada', async () => {
     queryMock.mockResolvedValueOnce({ rowCount: 1 });
     const repository = new CoordenadoraRepository();

@@ -30,3 +30,10 @@ export interface RegistrarObservacao {
   observacoes?: string;
   data: string;
 }
+
+export interface RegistrarEvento {
+  tema: string;
+  sede: string;
+  data: string;
+  categoria: string;
+}
