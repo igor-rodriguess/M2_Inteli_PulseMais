@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { Coordenadora } from '../database/models/coordenadora.model';
+import { AlunoCoordenadora, Coordenadora } from '../database/models/coordenadora.model';
 
 export class CoordenadoraRepository {
   async buscarPorRm(rm: number): Promise<Coordenadora | null> {
@@ -9,5 +9,28 @@ export class CoordenadoraRepository {
     );
 
     return result.rows[0] ?? null;
+  }
+
+  async listarAlunos(rm: number): Promise<AlunoCoordenadora[]> {
+    const result = await pool.query<AlunoCoordenadora>(
+      `SELECT
+        aluno.ra,
+        aluno.nome,
+        aluno.status,
+        aluno.nivel_formacao,
+        aluno.id_turma,
+        COALESCE(frequenta.frequencia, false) AS frequencia
+       FROM aluno
+       LEFT JOIN frequenta ON frequenta.id_aluno = aluno.ra
+       WHERE EXISTS (
+        SELECT 1
+        FROM coordenadora
+        WHERE coordenadora.rm = $1
+       )
+       ORDER BY aluno.ra`,
+      [rm],
+    );
+
+    return result.rows;
   }
 }
