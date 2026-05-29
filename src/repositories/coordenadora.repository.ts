@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { AlunoCoordenadora, Coordenadora } from '../database/models/coordenadora.model';
+import { AlunoCoordenadora, Coordenadora, RegistrarFrequencia } from '../database/models/coordenadora.model';
 
 export class CoordenadoraRepository {
   async buscarPorRm(rm: number): Promise<Coordenadora | null> {
@@ -32,5 +32,26 @@ export class CoordenadoraRepository {
     );
 
     return result.rows;
+  }
+
+  async registrarFrequencia(
+    rm: number,
+    ra: number,
+    dados: RegistrarFrequencia,
+  ): Promise<void> {
+    await pool.query(
+      `INSERT INTO frequenta (
+        id_aluno,
+        id_aula,
+        data,
+        frequencia
+      ) VALUES ($1, $2, $3, $4)`,
+      [
+        ra,
+        dados.id_aula,
+        dados.data,
+        dados.frequencia,
+      ],
+    );
   }
 }

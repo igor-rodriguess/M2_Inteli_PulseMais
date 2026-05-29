@@ -14,3 +14,9 @@ export interface AlunoCoordenadora {
   id_turma: number;
   frequencia: boolean;
 }
+
+export interface RegistrarFrequencia {
+  id_aula: number;
+  data: string;
+  frequencia: boolean;
+}
