@@ -785,11 +785,92 @@ Na tela de comunicados, o gestor visualiza o histórico de publicações anterio
 
 ## 3.4. Guia de estilos (sprint 3)
 
-*Descreva aqui orientações gerais para o leitor sobre como utilizar os componentes do guia de estilos de sua solução*
+Nesta seção, desenvolvemos o guia de estilos, documento com regras do que pode e não pode ser feito pela marca (CANVA, 2024) reunindo as informações visuais que orientam o desenvolvimento e a manutenção da interface da aplicação, abrangendo os principais elementos que compõem sua identidade visual: paleta de cores, tipografia, iconografia e imagens.
 
+Para utilizá-lo, o leitor deve consultar cada seção como uma referência a ser seguida, ou seja, os valores, estilos e especificações apresentados não são sugestões, mas padrões a serem respeitados. Ao criar novos componentes ou telas, verifique a paleta de cores definida antes de aplicar qualquer cor, utilize exclusivamente as fontes e pesos tipográficos indicados e siga as diretrizes de iconografia e imagens para manter a coerência visual. Em caso de futuras alterações no projeto, quaisquer modificações devem partir dos padrões aqui estabelecidos, garantindo que a identidade visual da aplicação permaneça uniforme e consistente.
+ 
+ 
 ### 3.4.1 Cores
 
-*Apresente aqui a paleta de cores, com seus códigos de aplicação e suas respectivas funções*
+<div align="center">
+  <sub> Figura 41 — Paleta de cores </sub><br>
+  <img src="./assets/paletaDeCores.png" alt="Paleta de cores" width="600"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+# Cores principais
+
+A paleta de cores da aplicação foi definida com base na identidade visual da Pulse Mais, adotando os tons de azul `#003870` (Deep Navy Blue) e `#0C253D` (Midnight Blue) como cores primárias, conforme especificado no guia visual da marca. Essas tonalidades foram aplicadas nos elementos de maior destaque da interface, como barra de navegação superior, componentes estruturais e áreas institucionais da aplicação, com o objetivo de reforçar a representatividade da marca e fortalecer a identidade visual do produto.
+
+## `#003870` — Azul principal institucional (Deep Navy Blue)
+
+Cor primária da aplicação, aplicada na barra de navegação superior, nos componentes estruturais de maior destaque e nas áreas de forte representação da marca. Serve como base cromática de toda a interface, transmitindo confiança, estabilidade e alinhamento com a identidade visual da Pulse Mais.
+
+## `#0C253D` — Azul escuro de contraste (Midnight Blue)
+
+Aplicado em menus laterais, rodapés e áreas secundárias de grande dimensão. Cria profundidade visual e estabelece separação hierárquica entre as seções, evitando que o uso contínuo de uma única tonalidade torne a interface visualmente monótona.
+
+---
+
+# Cores secundárias
+
+As cores secundárias foram definidas para complementar a identidade visual principal da aplicação, auxiliando na criação de contraste, hierarquia visual e destaque para elementos interativos. Essas tonalidades mantêm coerência com a paleta principal, preservando a unidade estética da interface e proporcionando maior flexibilidade visual entre os componentes.
+
+## `#5696D6` — Azul interativo (Soft Blue)
+
+Utilizado em botões, estados ativos, links e indicadores de interação. Seu papel é destacar as ações disponíveis ao usuário e facilitar a identificação de componentes clicáveis, mantendo coerência com a identidade visual sem comprometer a usabilidade.
+
+## `#99CCFF` — Azul claro auxiliar (Light Sky Blue)
+
+Aplicado em bordas suaves, detalhes gráficos, ícones secundários e fundos de apoio. Sua utilização suaviza a composição visual da interface e auxilia na separação sutil entre elementos, trazendo leveza estética e sensação de modernidade ao sistema.
+
+---
+
+# Cores neutras
+
+As cores neutras atuam como elementos de equilíbrio visual na interface, auxiliando na organização dos componentes, na legibilidade das informações e na criação de contraste e separação hierárquica entre seções. Sua aplicação reduz o excesso de estímulos visuais das cores primárias e secundárias, proporcionando uma experiência mais limpa e confortável ao usuário.
+
+## `#FFFFFF` — Branco principal (White)
+
+Responsável por permitir o contraste visual entre os elementos da interface e os componentes de destaque da solução. Foi utilizado em cards, campos de preenchimento, áreas de conteúdo e superfícies principais da interface. Sua aplicação proporciona uma experiência visual mais limpa e organizada, além de favorecer a leitura e destacar os elementos interativos do sistema.
+
+## `#F5F7FA` — Cinza claro de fundo (Light Gray Blue)
+
+Utilizado para reduzir a predominância do branco puro no fundo da aplicação, trazendo uma aparência mais moderna e confortável visualmente. Sua utilização ocorre principalmente em fundos gerais e superfícies secundárias, criando contraste equilibrado com os demais elementos da interface sem comprometer a identidade visual da solução.
+
+## `#DADCE4` — Cinza neutro auxiliar (Soft Neutral Gray)
+
+Utilizado em divisores, bordas e contornos suaves dos componentes. Sua função é auxiliar na separação visual entre elementos de maneira sutil e elegante, permitindo melhor organização estrutural da interface sem criar excesso de contraste visual.
+
+---
+
+# Cores de interação e feedback
+
+As cores de interação e feedback foram definidas para facilitar a comunicação visual entre o sistema e o usuário, permitindo a identificação rápida de estados, alertas, confirmações e erros. Além da função estética, essas tonalidades contribuem diretamente para a usabilidade e acessibilidade da interface.
+
+## `#22C55E` — Verde de sucesso (Modern Green)
+
+Utilizado para representar ações concluídas corretamente, confirmações e estados positivos do sistema. Sua aplicação ocorre em mensagens de sucesso, indicadores de status e validações concluídas, transmitindo segurança e clareza visual ao usuário.
+
+## `#DCFCE7` — Fundo de sucesso suave (Soft Green)
+
+Utilizado como apoio visual em notificações e áreas relacionadas a estados positivos da aplicação. Sua tonalidade reduz a intensidade visual do verde principal, mantendo a comunicação do estado sem causar excesso de contraste.
+
+## `#F4B400` — Amarelo de alerta (Warning Yellow)
+
+Aplicado em avisos, notificações de atenção e estados intermediários que exigem observação do usuário. Sua função é destacar informações importantes sem representar erro crítico, auxiliando na comunicação visual de pendências e alertas preventivos.
+
+## `#FEF3C7` — Fundo de alerta suave (Soft Yellow)
+
+Utilizado como base visual para notificações de atenção e avisos do sistema. Sua aplicação proporciona destaque moderado aos alertas, mantendo a interface visualmente equilibrada e confortável.
+
+## `#EF4444` — Vermelho de erro (Modern Red)
+
+Utilizado para representar falhas, erros de validação e ações críticas dentro da aplicação. Sua função é alertar visualmente o usuário sobre problemas que exigem correção ou atenção imediata, garantindo rápida identificação dos estados negativos do sistema.
+
+## `#FEE2E2` — Fundo de erro suave (Soft Red)
+
+Utilizado como apoio visual em mensagens de erro e notificações críticas. Sua tonalidade suaviza o impacto visual do vermelho principal, permitindo destaque sem comprometer a harmonia estética da interface.
 
 ### 3.4.2 Tipografia
 
@@ -797,7 +878,7 @@ A aplicação utiliza exclusivamente a família tipográfica Poppins, fonte geom
 
 <div align="center">
   <sub>Figura 41 — Tipografia da plataforma </sub><br>
-  <img src="./assets/tipografiaPulse.png" alt="Tipografia da plataforma" width="1100"><br>
+  <img src="./assets/tipografiaPulse.png" alt="Tipografia da plataforma" width="1200"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -805,13 +886,178 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
 
 ### 3.4.3 Iconografia e imagens 
 
-*(esta subseção é opcional, caso não existam ícones e imagens, apague esta subseção)*
+A iconografia do projeto desempenha um papel essencial na construção da identidade visual da plataforma, tornando a navegação mais intuitiva, organizada e acessível. Para garantir consistência visual e compatibilidade com aplicações web, foi utilizada a biblioteca [Material Design Icons](https://www.figma.com/community/file/1014241558898418245) disponível no Figma, reconhecida por oferecer ícones modernos, padronizados e de fácil compreensão.
 
-*posicione aqui imagens e textos contendo exemplos padronizados de ícones e imagens, com seus respectivos atributos de aplicação, utilizadas na solução*
+<div align="center">
+  <sub>Figura 42 — Iconografia da plataforma </sub><br>
+  <img src="./assets/iconografia.png" alt="Iconografia da plataforma" width="1100"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Os elementos visuais foram selecionados com base em critérios de simplicidade, clareza e coerência com as funcionalidades do sistema, representando áreas como perfil, dashboard, notificações, calendário, documentos e mensagens. Além disso, todos os ícones foram aplicados de forma uniforme em estilo, tamanho e cores, garantindo harmonia visual e uma experiência consistente em todas as telas da plataforma.
 
 ## 3.5 Protótipo de alta fidelidade (sprint 3)
 
-*posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)*
+O protótipo de alta fidelidade para plataforma Pulse Mais foi desenvolvido utilizando a ferramenta Figma com o objetivo de representar visualmente a versão final do sistema de forma mais próxima da aplicação real. Durante o processo de prototipação, foram definidos elementos como identidade visual, tipografia, componentes interativos, organização das informações e fluxos de navegação, priorizando usabilidade, acessibilidade e experiência do usuário. As telas desenvolvidas contemplam os diferentes perfis da plataforma, permitindo uma navegação intuitiva e organizada, além de possibilitar a validação das funcionalidades antes da etapa de desenvolvimento. A seguir, são apresentadas algumas imagens demonstrativas do protótipo de alta fidelidade elaborado pela equipe, bem como o link público para acesso ao protótipo completo no Figma: https://www.figma.com/design/b8tL1GIVmP91w0cSl2tS6I/wireframes?node-id=0-1&m=dev&t=dlMHlEUuagufVuaA-1 .
+
+### 3.5.1 Protótipo do gestor
+
+O protótipo do gestor foi desenvolvido com o objetivo de centralizar as principais funcionalidades administrativas e pedagógicas da plataforma Pulse Mais em uma interface intuitiva e organizada. As telas foram projetadas priorizando usabilidade, clareza visual e facilidade de navegação, permitindo que gestores e coordenadores acompanhem informações importantes sobre os alunos, turmas, comunicados e indicadores institucionais de maneira prática e eficiente.
+
+### 3.5.1.1  Tela de Dashboard do Gestor
+
+<div align="center">
+  <sub>Figura 42 — Protótipo inicial e dashboard do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/dashboard.png" alt="Protótipo inicial e dashboard do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Dashboard do Gestor foi desenvolvida para centralizar os principais indicadores da plataforma Pulse Mais em um único ambiente visual, permitindo que a equipe gestora visualize rapidamente informações como quantidade de alunos ativos, percentual de empregabilidade, taxa de conclusão da jornada e indicadores de risco de evasão. A interface utiliza cards informativos e gráficos visuais para facilitar a interpretação dos dados, enquanto o menu lateral possibilita acesso rápido aos módulos da plataforma. A identidade visual em tons de azul e verde transmite organização e clareza, tornando a navegação mais intuitiva. Esta tela está diretamente relacionada à US01, pois atende aos critérios de visualização dos indicadores gerais da instituição.
+
+
+### 3.5.1.2  Tela de turmas do Gestor
+<div align="center">
+  <sub>Figura 42 — Protótipo turmas do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/turmas.png" alt="Protótipo turmas do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Turmas do Gestor foi criada para organizar visualmente todas as turmas cadastradas na plataforma, permitindo que os gestores encontrem rapidamente grupos específicos de alunos. Cada turma é apresentada em formato de card contendo informações resumidas, como nome da turma, quantidade de alunos e módulos disponíveis, facilitando o gerenciamento pedagógico e a visualização da estrutura das turmas. O layout foi desenvolvido priorizando simplicidade, legibilidade e organização visual, enquanto as cores utilizadas ajudam na diferenciação entre os grupos e tornam a navegação mais intuitiva. Esta tela possui relação direta com a US06, pois auxilia na segmentação e organização dos alunos.
+
+
+### 3.5.1.3  Tela de turma específica do Gestor
+<div align="center">
+  <sub>Figura 42 — Protótipo turma específica do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/turma.png" alt="Protótipo turma específica do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Turma Específica apresenta detalhadamente os alunos pertencentes a uma turma selecionada, exibindo cada participante em formato de card individual com foto, nome completo, situação de empregabilidade e indicadores visuais de status. O principal objetivo da interface é permitir que gestores e coordenadores acompanhem rapidamente a situação dos alunos de maneira organizada e prática. Na parte superior da tela, foram adicionados filtros e campos de busca para facilitar a localização de alunos específicos, enquanto os indicadores coloridos ajudam na identificação rápida de situações importantes relacionadas ao acompanhamento dos jovens. Esta tela está relacionada às US06 e US07.
+
+
+### 3.5.1.4  Tela de Perfil Individual do Gestor
+<div align="center">
+  <sub>Figura 42 — Protótipo perfil individual do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/perfil.png" alt="Protótipo perfil individual do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Perfil Individual do Gestor centraliza todas as informações relacionadas a um aluno específico dentro da plataforma, apresentando dados pessoais, informações de contato, histórico da jornada, situação de empregabilidade e anotações realizadas pela equipe pedagógica. O objetivo da interface é oferecer uma visão completa da trajetória do aluno na instituição, permitindo acompanhamento individualizado e atualização constante das informações. Os dados foram organizados em blocos para facilitar a leitura e reduzir a poluição visual da tela, enquanto indicadores visuais representam o progresso do aluno ao longo da jornada institucional. Esta tela está associada às US02, US03 e US07.
+
+
+### 3.5.1.5  Tela de Comunicados do Gestor
+<div align="center">
+  <sub>Figura 42 — Protótipo comunicados do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/comunicados.png" alt="Protótipo comunicados do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Comunicados foi desenvolvida para centralizar o envio e gerenciamento das mensagens institucionais da Pulse Mais, permitindo que a equipe acompanhe o histórico de comunicados enviados aos alunos. Na parte superior da interface, os comunicados anteriores são exibidos em cards contendo título, categoria, descrição resumida e data de envio, facilitando a consulta das mensagens já publicadas. A parte inferior da tela apresenta um formulário para criação de novos comunicados com campos de título, destinatários, tipo de mensagem e editor de texto, tornando o processo de envio mais simples e organizado. Esta tela está diretamente relacionada à US08.
+
+
+---
+
+### 3.5.2 Protótipo do coordenador
+
+As seis telas apresentadas cobrem o fluxo completo de navegação da Coordenadora Pedagógica: visualização dos indicadores no dashboard, acompanhamento das turmas, listagem de alunos por grupo ou em visão consolidada, consulta detalhada do perfil individual e envio de comunicados.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Dashboard</sub><br>
+  <img src="./assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+O Dashboard de Impacto é a primeira tela que a Coordenadora Pedagógica vê após o login e concentra os indicadores que guiam o dia a dia da equipe da Pulse Mais. Quatro cards no topo resumem a operação com as métricas de Alunos Ativos, Empregabilidade, Frequência Média e Risco de Evasão, ajudando a identificar rapidamente situações que pedem atenção. Logo abaixo, o gráfico de Evolução da Jornada compara formados e empregados nos últimos doze meses e oferece a leitura histórica que sustenta o planejamento pedagógico e as conversas com financiadores; à esquerda, o botão de importação de CSV abre caminho para a migração das planilhas que a instituição ainda usa. A paleta em azul e verde organiza essa hierarquia, deixando claro o que é leitura rápida e o que exige análise. A tela atende às US01, US09 e US10, pois centraliza os indicadores, sinaliza risco de evasão e permite a importação de dados históricos.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas</sub><br>
+  <img src="./assets/prototipoCoordenadoraTurmas.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Turmas funciona como ponto de partida para o acompanhamento dos grupos ativos da Pulse Mais. No topo, um resumo informa quantas turmas estão em andamento e quantos alunos a Coordenadora acompanha no total; abaixo, a seção "Geral" abre o acesso à base completa de alunos, e os cards das turmas individuais trazem nome, número de alunos e responsável pedagógico. A separação entre visão geral e turmas específicas atende a dois movimentos distintos da Coordenadora, a consulta ampla e o acompanhamento por grupo, sem misturar os dois fluxos. As cores dos ícones diferenciam cada turma e mantêm a paleta institucional em azul e verde, que dá unidade visual ao restante do sistema.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Geral</sub><br>
+  <img src="./assets/prototipoCoordenadoraTurmaGeral.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Acessada pela seção "Geral" na Tela de Turmas, essa visão reúne todos os alunos da Pulse Mais em uma única listagem, sem o recorte por turma. O layout repete o padrão da Tela de Alunos por Turma, com breadcrumb, busca, filtro e cards clicáveis que levam ao perfil completo, agora com a base inteira disponível para consulta. A visão consolidada serve para buscas pontuais e análises que cruzam grupos, mantendo a paleta em azul e verde para preservar a coerência com o restante do sistema. A tela atende às US01 e US06, pois consolida a base completa de alunos e oferece filtros para identificar perfis específicos.
+
+
+
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Específica</sub><br>
+  <img src="./assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+Ao selecionar uma turma específica, a Coordenadora chega à listagem dos alunos daquele grupo. O breadcrumb no topo deixa claro o caminho percorrido, e os campos de busca e filtro ajudam a localizar nomes ou recortar a turma por critérios específicos; cada aluno aparece em um card clicável que dá acesso ao perfil completo, com o indicador de situação ("Ativo" em verde, "Inativo" em vermelho) destacando o status para uma leitura rápida. O arranjo em grade e o uso pontual de cor priorizam a varredura visual em listas grandes, mantendo a coerência com a paleta institucional em azul e verde. A tela atende às US01 e US06, pois centraliza o acesso à turma e oferece filtros para identificar perfis específicos.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Perfil do Aluno Individual</sub><br>
+  <img src="./assets/prototipoCoordenadoraPerfilIndividual.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+A Tela de Perfil Individual abre quando a Coordenadora seleciona um aluno na listagem e reúne, em um só lugar, a trajetória completa do jovem na Pulse Mais. À esquerda ficam os dados cadastrais e pessoais, editáveis pela equipe, e a seção de anotações que registra observações dos mentores ao longo do tempo; à direita, o progresso acadêmico em linha do tempo e o painel de empregabilidade e ensino superior. A divisão em colunas separa o que é registro do que é leitura analítica, deixando a Coordenadora alternar entre atualizar informações e avaliar a evolução sem perder o contexto, enquanto a paleta em azul e verde preserva a coerência com o restante do sistema. A tela atende às US01, US02 e US07, pois centraliza a jornada do aluno, permite a atualização dos dados cadastrais e o registro da situação de empregabilidade.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Comunicados</sub><br>
+  <img src="./assets/prototipoCoordenadoraComunicados.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Comunicados centraliza o envio e o histórico dos avisos que a equipe da Pulse Mais dispara para alunos, mentores e demais colaboradores. O Histórico, na parte superior, mostra os comunicados publicados em cards categorizados por tipo (Eventos, Informativo e Aviso) e identificados pelo destinatário; abaixo, o bloco "Novo Comunicado" reúne campos para título, tipo e destinatário, além de um editor de texto formatado para a redação. A categorização visual e a definição clara do destinatário (uma turma específica ou todas) reduzem o risco de envios indevidos e agilizam a consulta ao histórico, mantendo a paleta em azul e verde coerente com o restante do sistema. A tela atende à US08, pois é por ela que os comunicados sobre eventos e oportunidades da instituição chegam aos alunos.
+
+### 3.5.3 Protótipo do psicológo
+
+---
+
+### 3.5.4 Protótipo do aluno
+
+As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: visualização de dados, edição de perfil, acompanhamento da jornada e acesso a comunicados.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta do Aluno - Meus Dados</sub><br>
+  <img src="./assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Descrição:** tela inicial do aluno após o login, exibindo status, RA, turma e data de ingresso. Organiza as informações em dois cards: "Informações de Contato", editável pelo aluno, e "Dados Pessoais", bloqueado para edição e gerenciado exclusivamente pela equipe.
+
+<hr style="width: 50%; margin: auto;">
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta do Aluno - Altera Dados</sub><br>
+  <img src="./assets/prototiposAluno/prototipoAluno2.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Descrição:** ativada pelo botão "Editar", permite ao aluno atualizar e-mails e telefones primário e secundário. O botão "Salvar" persiste as alterações, enquanto "Voltar" cancela sem aplicar mudanças.
+
+<hr style="width: 50%; margin: auto;">
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta do Aluno - Jornada</sub><br>
+  <img src="./assets/prototiposAluno/prototipoAluno3.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Descrição:** apresenta o histórico acadêmico em linha do tempo vertical cronológica. Cada módulo exibe título, descrição e coloração de status: "Concluído" (verde), "Em andamento" (azul) ou "Em breve" (amarelo). Além de uma barra de busca e filtro por período no topo.
+
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta do Aluno - Comunicados</sub><br>
+  <img src="./assets/prototiposAluno/prototipoAluno4.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Descrição:** lista eventos e oportunidades da instituição em cards com imagem, prazo de inscrição, descrição e botões "Ler mais" e "Inscrever-se". Conta com busca por palavra-chave e filtro por mês.
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. 
@@ -1176,8 +1422,23 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 #rapha
 
+Em seguida, essa consulta realiza a junção entre as tabelas Aluno, Relatório e Psicólogo com o objetivo de listar informações relacionadas aos atendimentos psicológicos realizados para alunos ativos. A instrução seleciona o nome do aluno, a data do relatório, as observações registradas e o nome do psicólogo responsável. O relacionamento ocorre por meio das chaves estrangeiras id_aluno e id_psicologo, conectando os dados dos alunos aos relatórios e aos profissionais responsáveis. Além disso, a cláusula WHERE filtra apenas os psicólogos cujo cargo seja “clinica” e alunos com status “ativo”, retornando somente os registros que atendem a esses critérios.
 
+| 3 | SELECT com JOIN e condição AND |
+| --- | --- |
+| **Expressão SQL** | SELECT a.nome, r.data, r.observacoes, p.nome FROM Aluno a JOIN Relatório r ON r.id_aluno = a.ra JOIN Psicologo p ON r.id_psicologo = p.rm WHERE p.cargo = 'clinica' AND a.status = 'ativo'; |
+| **Proposições lógicas** | $A$: O cargo da psicóloga é clínica (p.cargo = 'clinica') <br> $B$: O status do aluno é ativo, não evadido. (a.status = 'ativo') |
+| **Expressão lógica proposicional** | $A \land B$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
+Para realizar uma atualização na tabela Empregabilidade, alterando o status do vínculo de emprego de um aluno para “inativo” e registrando a data de encerramento com a data atual do sistema (CURRENT_DATE). A atualização ocorre apenas para o aluno identificado pelo parâmetro :id_aluno, aluno recebido pelo sistema, e somente quando existe uma data de início cadastrada, garantindo que apenas registros válidos de empregabilidade sejam encerrados. Essa operação é útil para controlar o histórico profissional dos alunos e manter os dados de empregabilidade atualizados no banco de dados.
+
+| 4 | UPDATE com condição AND + NOT |
+| --- | --- |
+| **Expressão SQL** | UPDATE Empregabilidade SET status = 'inativo', data_encerramento = CURRENT_DATE WHERE id_aluno = :id_aluno AND NOT data_inicio IS NULL; |
+| **Proposições lógicas** | $A$: O ID do aluno é igual ao ID recebido (id_aluno = :id_aluno) <br> $B$: A data de início é nula (data_inicio IS NULL) |
+| **Expressão lógica proposicional** | $A \land \neg B$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$\neg B$</th>  <th>$A \land \neg B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> </tbody> </table> |
 
 #miguel
 
@@ -1186,10 +1447,938 @@ Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O coma
 
 
 #samuel
+
+Essa consulta SQL é utilizada para buscar os eventos cadastrados no sistema, filtrando os registros na tabela Evento. O filtro retorna todos os campos associados ao evento que atendam aos critérios especificados. Nesse caso, foi aplicado condições lógicas utilizando o operador OR, selecionando os eventos cuja sede seja a FIAP ou a Alest ou aqueles que estão na categoria Palestra. Dessa forma, a consulta permite identificar e concentrar em uma única listagem todas as atividades institucionais de interesse realizadas nessas localidades específicas ou que possuam esse formato de apresentação.
+
+| 7 | SELECT com WHERE e OR |
+| --- | --- |
+| **Expressão SQL** | SELECT * FROM Evento e WHERE e.sede = ‘FIAP’ OR e.sede = ‘Alest’ OR e.categoria = ‘Palestra’|
+| **Proposições lógicas** | $A$: A sede do evento é FIAP <br> $B$: A sede do evento é Alest <br> $C$: A categoria do evento é 'Palestra'|
+| **Expressão lógica proposicional** | $A \lor B \lor C$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B \lor C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+
+Essa consulta SQL é utilizada para excluir os registros de notificações do sistema na tabela Alerta. Nesse caso, a operação remove as linhas que atendam simultaneamente aos critérios estipulados de tipagem e ciclo de vida do aviso. Além disso, aplica condições lógicas utilizando os operadores IN e AND, selecionando para exclusão apenas os alertas cujo tipo seja informativo ou lembrete, e que estejam com o status resolvido. Dessa forma, a consulta permite eliminar históricos de comunicações secundárias que já foram totalmente processadas e concluídas pelos usuários.
+
+| 8 | DELETE com condição IN + AND |
+| --- | --- |
+| **Expressão SQL** | DELETE FROM Alerta WHERE tipo IN (‘informativo’, ‘lembrete’) AND status = ‘resolvido’|
+| **Proposições lógicas** | $A$: O tipo do alerta é informativo ou lembrete)  <br> $B$: O status do alerta é resolvido <br> $C$: O alerta será excluído |
+| **Expressão lógica proposicional** | $(A \land B) \rightarrow C$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$(A \land B)$</th> <th>$(A \land B) \rightarrow C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+
 ## 3.7 WebAPI e endpoints (sprints 3 e 4)
+
+Nesta seção, apresentamos a documentação da Web API e dos endpoints que serão implementados no backend do sistema. O objetivo desta documentação é estabelecer um contrato claro entre o frontend e o backend, definindo as rotas, os dados esperados e as respostas de cada operação, servindo como guia tanto para o desenvolvimento quanto para futuras manutenções do sistema.
+
+A Web API (Application Programming Interface) é um conjunto de regras e protocolos que permite a comunicação entre sistemas por meio da web, definindo como as requisições e respostas devem ser estruturadas (Fielding, 2000). A API do presente projeto segue o padrão REST, utilizando o formato JSON para troca de dados.
+
+Os endpoints são os pontos de acesso disponibilizados pela API, cada um representa uma URL específica que o sistema expõe para receber requisições e retornar respostas, mapeando as operações que o usuário pode realizar, como consultar, registrar ou atualizar dados (Richardson; Ruby, 2007).
+
+Neste primeiro momento, foram mapeados os endpoints referentes aos requisitos funcionais prioritários RF001 a RF010, que serão fundamentais para a arquitetura e o desenvolvimento da solução.
 
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
+# RF001 - Perfil do Aluno (Visualização e edição dos próprios dados)
+
+> **RF001:** O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos. 
+
+---
+
+### `GET /alunos/:ra`
+
+**Descrição:** Retorna os dados cadastrais do aluno autenticado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "ra": 1,
+  "nome": "Carlos Sales",
+  "cpf": "202.090.459-50",
+  "foto": "assets/fotoPerfilCarlosSales.png",
+  "data_nasc": "29-08-2007",
+  "idTurma": 1,
+  "status": "Capacitado",
+  "genero": "Masculino",
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002",
+  "cep": "00893-000",
+  "endereco": "Rua Eusébio Mattoso, 1",
+  "renda_familiar": "R$: 1610,00"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar aluno." }
+```
+
+---
+
+### `PATCH /alunos/:ra`
+
+**Descrição:** Permite que o aluno atualize seus próprios dados cadastrais. Todos os campos são opcionais — apenas os enviados serão atualizados.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Request Body:**
+
+> Todos os campos são opcionais. Envie apenas o que deseja atualizar.
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `genero` | string | Não | Gênero do aluno |
+| `email_primario` | string | Não | E-mail principal |
+| `email_secundario` | string | Não | E-mail secundário |
+| `tel_primario` | string | Não | Telefone principal |
+| `tel_secundario` | string | Não | Telefone secundário |
+| `cep` | string | Não | CEP do endereço |
+| `endereco` | string | Não | Endereço completo |
+| `renda_familiar` | string | Não | Renda familiar |
+
+**Exemplo mínimo** (atualiza só o e-mail e telefone):
+```json
+{
+  "email_primario": "novo@email.com",
+  "tel_primario": "9999-9999"
+}
+```
+
+**Exemplo completo:**
+```json
+{
+  "genero": "Masculino",
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002",
+  "cep": "00893-000",
+  "endereco": "Rua Eusébio Mattoso, 1",
+  "renda_familiar": "R$: 1610,00"
+}
+```
+
+`200 OK`
+```json
+{
+  "message": "Dados atualizados com sucesso."
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao tentar alterar dados." }
+```
+---
+
+## RF002 - Acesso Gestor
+
+> **RF002:** O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos.
+
+---
+### `GET /gestor/:rm`
+
+**Descrição:** Retorna os dados cadastrais do gestor autenticado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM do gestor |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "rm": 1010,
+  "nome": "Eduardo Freitas",
+  "cargo": "Gestor",
+  "setor": "Administrativo",
+  "email": "eduardo.freitaspulsemais@gmail.com"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Gestor não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar gestor." }
+```
+
+---
+
+## `GET /gestor/:rm/alunos`
+
+**Descrição:** Lista os dados dos alunos para que o gestor possa visualizar.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM do gestor |
+
+**Responses:**
+
+`200 OK`
+```json
+[
+  {
+    "ra": 1,
+    "nome": "Carlos Sales",
+    "status": "Capacitado",
+    "nivel_formacao": "Ensino Médio",
+    "idTurma": 1,
+    "frequencia": true,
+    "empregabilidade": {
+      "empresa": "Tech Corp",
+      "cargo": "Desenvolvedor",
+      "faixa_salarial": "R$: 3000,00"
+    }
+  },
+  {
+    "ra": 2,
+    "nome": "Ana Lima",
+    "status": "Em andamento",
+    "nivel_formacao": "Ensino Médio",
+    "idTurma": 1,
+    "frequencia": false,
+    "empregabilidade": null
+  }
+]
+```
+
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar dados dos alunos." }
+```
+---
+## `GET /gestor/:rm/alunos/:ra `
+
+**Descrição:** Lista os dados de um aluno em específico  para que o gestor possa visualizar.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM do gestor |
+
+**Responses:**
+
+`200 OK`
+```json
+ {
+  "ra": 1,
+  "nome": "Carlos Sales",
+  "foto": "assets/fotoPerfilCarlosSales.png",
+  "idTurma": 1,
+  "status": "Capacitado",
+  "genero": "Masculino",
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002",
+  "cep": "00893-000",
+  "endereco": "Rua Eusébio Mattoso, 1",
+  "renda_familiar": "R$: 1610,00", 
+    "empregabilidade": {
+      "empresa": "Tech Corp",
+      "cargo": "Desenvolvedor",
+      "faixa_salarial": "R$: 3000,00", 
+      "nivel_formacao": "Ensino Superior"
+    }
+
+}; 
+
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar dados dos alunos." }
+```
+
+---
+
+## RF003 - Acesso Coordenadora
+
+> **RF003:** O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos Alto Planejado. 
+
+### `GET /coordenadora/:rm`
+
+**Descrição:** Retorna os dados cadastrais da coordenadora autenticado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "rm": 1011,
+  "nome": "Denise Soares",
+  "cargo": "Coordenadora Pedagógica",
+  "setor": "Gestão de pessoas",
+  "email": "denise.soarespulsemais@gmail.com"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Coordenadora não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar Coodenadora." }
+```
+### `GET/coordenadora/:rm/alunos`
+
+**descrição:** Lista todos os alunos vinculados à turma da coordenadora. 
+
+**Headers:** 
+
+```
+Content-Type: application/json 
+Authorization: Bearer <token>
+
+```
+
+
+**Path Paramas:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+
+**Responses**
+`200 OK`
+```json
+[
+  {
+    "ra": 1,
+    "nome": "Carlos Sales",
+    "status": "Capacitado",
+    "nivel_formacao": "Ensino Médio",
+    "id_turma": 1,
+    "frequencia": true
+  },
+  {
+    "ra": 2,
+    "nome": "Ana Lima",
+    "status": "Em andamento",
+    "nivel_formacao": "Ensino Médio",
+    "id_turma": 1,
+    "frequencia": false
+  }
+]
+```
+ 
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar alunos." }
+```
+---
+ 
+### `POST /coordenadora/:rm/alunos/:ra/frequencias`
+ 
+**Descrição:** Registra a frequência de um aluno em uma aula.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `id_aula` | integer | Sim | ID da aula |
+| `data` | string | Sim | Data da aula (YYYY-MM-DD) |
+| `frequencia` | boolean | Sim | true = presente, false = ausente |
+ 
+```json
+{
+  "id_aula": 10,
+  "data": "2026-05-25",
+  "frequencia": true
+}
+```
+ 
+`201 Created`
+```json
+{ "message": "Frequência registrada com sucesso." }
+```
+ 
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar frequência." }
+```
+ 
+---
+ 
+### `PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula`
+ 
+**Descrição:** Corrige a frequência de um aluno em uma aula já registrada.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+| `id_aula` | integer | ID da aula |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `frequencia` | boolean | Sim | true = presente, false = ausente |
+ 
+```json
+{
+  "frequencia": false
+}
+```
+ 
+`200 OK`
+```json
+{ "message": "Frequência atualizada com sucesso." }
+```
+ 
+`404 Not Found`
+```json
+{ "error": "Frequência não encontrada." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar frequência." }
+```
+ 
+---
+### `POST /coordenadora/:rm/alunos/:ra/observações`
+ 
+**Descrição:** Registra uma observação qualitativa sobre um aluno.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Sim | Resumo da observação |
+| `observacoes` | string | Não | Observações detalhadas |
+| `data` | string | Sim | Data da observação (YYYY-MM-DD) |
+ 
+```json
+{
+  "info_simplificada": "Aluno demonstrou evolução significativa.",
+  "observacoes": "Participou ativamente das atividades em grupo.",
+  "data": "2026-05-25"
+}
+```
+ 
+`201 Created`
+```json
+{ "message": "Observação registrada com sucesso." }
+```
+ 
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar observação." }
+```
+ 
+---
+ 
+### `POST /coordenadora/:rm/eventos`
+ 
+**Descrição:** Registra um novo evento Alto Planejado.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+ 
+**Request Body:**
+ 
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `tema` | string | Sim | Tema do evento |
+| `sede` | string | Sim | Local do evento |
+| `data` | string | Sim | Data do evento (YYYY-MM-DD) |
+| `categoria` | string | Sim | Categoria do evento |
+ 
+```json
+{
+  "tema": "Workshop de Empregabilidade",
+  "sede": "Sede Central",
+  "data": "2026-06-10",
+  "categoria": "Alto Planejado"
+}
+```
+ 
+`201 Created`
+```json
+{ "message": "Evento registrado com sucesso." }
+```
+ 
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+ 
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar evento." }
+```
+---
+## RF004 - Acesso Psicóloga
+
+> **RF004:** O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos Alto Planejado.
+
+---
+
+### `GET /psicologa/:rm`
+
+**Descrição:** Retorna os dados cadastrais da psicóloga autenticada.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "rm": 1012,
+  "nome": "Mariana Rodrigues",
+  "cargo": "Psicóloga",
+  "email": "mariana.rodriguespulsemais@gmail.com"
+}
+```
+
+`404 Not Found`
+```json
+{ "error": "Psicóloga não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar psicóloga." }
+```
+
+---
+
+### `GET /psicologa/:rm/alunos`
+
+**Descrição:** Lista todos os alunos que a psicóloga atende.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+
+**Responses:**
+
+`200 OK`
+```json
+[
+  {
+    "ra": 1,
+    "nome": "Carlos Sales",
+    "status": "Capacitado",
+    "id_turma": 1
+  },
+  {
+    "ra": 2,
+    "nome": "Ana Lima",
+    "status": "Em andamento",
+    "id_turma": 1
+  }
+]
+```
+
+`404 Not Found`
+```json
+{ "error": "Nenhum aluno encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar alunos." }
+```
+
+---
+
+### `POST /psicologa/:rm/alunos/:ra/relatorios`
+
+**Descrição:** Registra um novo prontuário de saúde mental de um aluno.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+| `ra` | integer | RA do aluno |
+
+**Request Body:**
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Sim | Resumo do prontuário |
+| `observacoes` | string | Não | Observações detalhadas |
+| `data` | string | Sim | Data do registro (YYYY-MM-DD) |
+
+```json
+{
+  "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+  "observacoes": "Recomendado acompanhamento semanal.",
+  "data": "2026-05-25"
+}
+```
+
+`201 Created`
+```json
+{ "message": "Prontuário registrado com sucesso." }
+```
+
+`400 Bad Request`
+```json
+{ "error": "Campos obrigatórios ausentes." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar prontuário." }
+```
+
+---
+
+### `GET /psicologa/:rm/alunos/:ra/relatorios`
+
+**Descrição:** Lista todos os prontuários de saúde mental de um aluno.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+| `ra` | integer | RA do aluno |
+
+**Responses:**
+
+`200 OK`
+```json
+[
+  {
+    "id_relatorio": 1,
+    "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+    "observacoes": "Recomendado acompanhamento semanal.",
+    "data": "2026-05-25"
+  },
+  {
+    "id_relatorio": 2,
+    "info_simplificada": "Melhora observada após duas semanas.",
+    "observacoes": "Continuar acompanhamento.",
+    "data": "2026-06-01"
+  }
+]
+```
+
+`404 Not Found`
+```json
+{ "error": "Nenhum prontuário encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar prontuários." }
+```
+
+---
+
+### `PATCH /psicologa/:rm/alunos/:ra/relatorios/:id_relatorio`
+
+**Descrição:** Atualiza um prontuário de saúde mental já registrado.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+| `ra` | integer | RA do aluno |
+| `id_relatorio` | integer | ID do prontuário |
+
+**Request Body:**
+
+> Todos os campos são opcionais. Envie apenas o que deseja atualizar.
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Não | Resumo do prontuário |
+| `observacoes` | string | Não | Observações detalhadas |
+
+```json
+{
+  "info_simplificada": "Aluno apresenta melhora significativa.",
+  "observacoes": "Reduzir frequência de sessões."
+}
+```
+
+`200 OK`
+```json
+{ "message": "Prontuário atualizado com sucesso." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Prontuário não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar prontuário." }
+```
+---
+
+## RF005 - Registro de Contatos do Aluno
+
+> **RF005:** O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil Alto Planejado.
+
+> Este requisito é atendido pelo endpoint `PATCH /alunos/:ra` documentado no **RF001**, que permite ao aluno atualizar seus dados de contato.
+
+---
+
+### `PATCH /alunos/:ra`
+
+**Descrição:** Permite que o aluno registre ou atualize seus dados de contato.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Request Body:**
+
+> Todos os campos são opcionais. Envie apenas o que deseja atualizar.
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `email_primario` | string | Não | E-mail principal do aluno |
+| `email_secundario` | string | Não | E-mail secundário do aluno |
+| `tel_primario` | string | Não | Telefone principal do aluno |
+| `tel_secundario` | string | Não | Telefone secundário do aluno |
+
+**Exemplo mínimo** (atualiza só o e-mail primário):
+```json
+{
+  "email_primario": "novo@email.com"
+}
+```
+
+**Exemplo completo:**
+```json
+{
+  "email_primario": "Carlos.sales@gmail.com",
+  "email_secundario": "sales.carlos@gmail.com",
+  "tel_primario": "9494-9494",
+  "tel_secundario": "9272-4002"
+}
+```
+
+`200 OK`
+```json
+{ "message": "Dados atualizados com sucesso." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao tentar alterar dados." }
+```
+---
 
 ## RF006 — Gestão de Turmas
 
@@ -2191,11 +3380,39 @@ Content-Type: application/json
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-*A RTM consolida a rastreabilidade completa do sistema. Um elo quebrado invalida toda a cadeia — mantenha-a atualizada a cada sprint. A partir da sprint 3 não deve haver lacunas nos fluxos centrais.*
+## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-| Persona | RF    | RN   | Endpoint    | Tela     | Teste | Evidência        |
-|---------|-------|------|-------------|----------|-------|------------------|
-| ...     | RF001 | RN01 | `/usuarios` | Cadastro | CT02  | print, log, relatório de cobertura |
+| Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Evidência |
+|---|---|---|---|---|---|---|---|---|
+| Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno autenticado; 401 sem sessão |
+| Aluno | RF005 | RN010, RN011 | `PATCH` | `/aluno` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
+| Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Retornar turmas, aulas, eventos e status de empregabilidade do aluno |
+| Aluno | RF007 | — | `GET` | `/aluno/:ra/certificados` | Portal do Aluno — Jornada | US03 | CT-A04 | Listar certificados conquistados; 404 para RA inexistente |
+| Aluno | RF011, RF012 | RN012, RN016 | `GET` | `/aluno` | Portal do Aluno — Alertas | US11 | CT-A05 | Exibir banner de alerta quando frequência < limite; ausência de banner quando dentro do limite |
+| Gestor, Coordenador | RF002, RF003 | RN001, RN004 | `GET` | `/gestao/alunos` | Lista de Alunos | US01, US02, US06 | CT-G01 | Retornar lista paginada; 403 para perfil sem permissão |
+| Gestor, Coordenador | RF002, RF003 | RN001 | `POST` | `/gestao/alunos` | Lista de Alunos — Cadastro | US02 | CT-G02 | Criar aluno; 409 para CPF duplicado; 400 para campos obrigatórios ausentes |
+| Gestor, Coordenador | RF002, RF003 | RN004 | `GET` | `/gestao/alunos/:id` | Perfil do Aluno (Gestão) | US02 | CT-G03 | Retornar perfil completo com turma e empregabilidade; 404 para RA inexistente |
+| Coordenador | RF006 | RN001 | `GET` | `/gestao/turmas` | Gestão de Turmas | US01 | CT-G04 | Listar turmas com total de alunos vinculados e paginação |
+| Coordenador | RF006 | RN001 | `POST` | `/gestao/turmas` | Gestão de Turmas — Nova Turma | US01 | CT-G05 | Criar turma; 422 quando `data_fim` anterior a `data_inicio`; 404 coordenador inexistente |
+| Coordenador | RF006 | — | `GET` | `/gestao/turmas/:id` | Gestão de Turmas — Detalhe | US01 | CT-G06 | Retornar turma com lista de alunos vinculados; 404 para ID inexistente |
+| Coordenador | RF006 | — | `PUT` | `/gestao/turmas/:id` | Gestão de Turmas — Editar | US01 | CT-G07 | Substituição completa dos dados; 422 para datas inválidas |
+| Coordenador | RF006 | — | `POST` | `/gestao/turmas/:id/alunos` | Gestão de Turmas — Associar Aluno | US01 | CT-G08 | Associar aluno; 409 para aluno já vinculado; 404 para turma ou aluno inexistente |
+| Coordenador | RF008 | RN006, RN012 | `POST` | `/gestao/alunos/:ra/frequencia/aulas` | Registro de Frequência — Aulas | US09 | CT-G09 | Registrar presença; 422 para data futura (RN006); 409 para registro duplicado |
+| Gestor, Coordenador | RF008 | — | `GET` | `/gestao/alunos/:ra/frequencia/aulas` | Registro de Frequência — Aulas | US09 | CT-G10 | Retornar histórico com percentual de presença |
+| Coordenador | RF008 | RN006 | `POST` | `/gestao/alunos/:ra/frequencia/eventos` | Registro de Frequência — Eventos | US09 | CT-G11 | Registrar participação em evento; 422 para data futura |
+| Gestor, Coordenador | RF008 | RN012 | `GET` | `/gestao/turmas/:id/frequencia` | Dashboard — Frequência por Turma | US09 | CT-G12 | Retornar percentual de presença e flag de alerta por aluno da turma |
+| Coordenador | RF009 | RN007, RN008, RN019 | `POST` | `/gestao/alunos/:ra/emprego` | Registro de Emprego | US07 | CT-G13 | Registrar emprego; 409 se já existir emprego ativo (RN007); marcos de retenção só ativados com `data_inicio` preenchida (RN019) |
+| Coordenador | RF009 | RN007, RN017 | `PATCH` | `/gestao/alunos/:ra/emprego/:id_emprego` | Registro de Emprego — Encerrar | US07 | CT-G14 | Encerrar emprego; 422 para data anterior ao início; registro mantido como histórico (RN017) |
+| Gestor, Coordenador | RF009 | RN009, RN017 | `GET` | `/gestao/alunos/:ra/emprego` | Perfil do Aluno — Empregabilidade | US07 | CT-G15 | Retornar histórico; emprego ativo identificado pela ausência de `data_encerramento`; inativos ignorados nos contadores (RN009) |
+| Gestor, Coordenador | RF010 | RN009, RN018 | `GET` | `/dashboard` | Dashboard — Indicadores Gerais | US01 | CT-G16 | Validar contadores: alunos ativos, formados, empregados e alertas ativos; evadidos excluídos (RN018) |
+| Gestor, Coordenador | RF010 | RN012 | `GET` | `/dashboard/frequencia` | Dashboard — Frequência | US09 | CT-G17 | Retornar frequência consolidada; filtro `apenas_alertas=true` deve retornar só alunos em risco |
+| Gestor, Coordenador | RF010 | RN009, RN019 | `GET` | `/dashboard/empregabilidade` | Dashboard — Empregabilidade | US07 | CT-G18 | Retornar distribuição por faixa salarial e taxas de retenção (3, 6 e 12 meses); marcos só calculados com `data_inicio` preenchida |
+| Gestor, Coordenador | RF011, RF012 | RN012, RN013, RN016 | `GET` | `/gestao/alertas` | Alertas de Evasão | US09 | CT-G19 | Listar alertas ativos gerados automaticamente; filtro por turma; 403 para perfil sem permissão |
+| Psicóloga | RF013 | RN003, RN005, RN014, RN015 | `POST` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Registrar | US05 | CT-P01 | Registrar atendimento; 403 para perfil não-psicólogo (RN003/RN005); registros imutáveis após criação (RN014) |
+| Psicóloga, Gestor | RF013, RF014 | RN002, RN003, RN005 | `GET` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Visualizar | US05 | CT-P02 | Psicóloga recebe histórico completo; Gestor recebe apenas `info_simplificada` (RN002); 403 para outros perfis |
+| Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
+| Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
+| Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do coordenador necessária para salvar |
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
