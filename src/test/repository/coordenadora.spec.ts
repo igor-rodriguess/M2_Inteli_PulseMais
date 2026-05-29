@@ -158,4 +158,41 @@ describe('CoordenadoraRepository', () => {
     );
     expect(resultado).toBe(false);
   });
+
+  it('deve registrar observacao usando query parametrizada', async () => {
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+    const repository = new CoordenadoraRepository();
+    const dados = {
+      info_simplificada: 'Aluno demonstrou evolução significativa.',
+      observacoes: 'Participou ativamente das atividades em grupo.',
+      data: '2026-05-25',
+    };
+
+    await (repository as any).registrarObservacao(1011, 1, dados);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO observacao'),
+      [
+        1,
+        'Aluno demonstrou evolução significativa.',
+        'Participou ativamente das atividades em grupo.',
+        '2026-05-25',
+        1011,
+      ],
+    );
+  });
+
+  it('deve propagar erro quando falhar ao registrar observacao', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+    const repository = new CoordenadoraRepository();
+    const dados = {
+      info_simplificada: 'Aluno demonstrou evolução significativa.',
+      observacoes: 'Participou ativamente das atividades em grupo.',
+      data: '2026-05-25',
+    };
+
+    await expect(
+      (repository as any).registrarObservacao(1011, 1, dados),
+    ).rejects.toThrow('Erro no banco');
+  });
 });

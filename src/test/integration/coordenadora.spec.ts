@@ -159,6 +159,61 @@ describe('CoordenadoraRoutes', () => {
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao registrar frequência.' });
   });
+  it('POST /coordenadora/:rm/alunos/:ra/observações deve registrar observacao com sucesso', async () => {
+    const body = {
+      info_simplificada: 'Aluno demonstrou evolução significativa.',
+      observacoes: 'Participou ativamente das atividades em grupo.',
+      data: '2026-05-25',
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .post('/coordenadora/1011/alunos/1/observações')
+      .send(body);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual({ message: 'Observação registrada com sucesso.' });
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO observacao'),
+      [
+        1,
+        'Aluno demonstrou evolução significativa.',
+        'Participou ativamente das atividades em grupo.',
+        '2026-05-25',
+        1011,
+      ],
+    );
+  });
+
+  it('POST /coordenadora/:rm/alunos/:ra/observações deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
+    const response = await request(app)
+      .post('/coordenadora/1011/alunos/1/observações')
+      .send({
+        observacoes: 'Participou ativamente das atividades em grupo.',
+        data: '2026-05-25',
+      });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'Campos obrigatórios ausentes.' });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /coordenadora/:rm/alunos/:ra/observações deve retornar 500 quando ocorrer erro inesperado', async () => {
+    const body = {
+      info_simplificada: 'Aluno demonstrou evolução significativa.',
+      observacoes: 'Participou ativamente das atividades em grupo.',
+      data: '2026-05-25',
+    };
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .post('/coordenadora/1011/alunos/1/observações')
+      .send(body);
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao registrar observação.' });
+  });
+
   it('PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula deve atualizar frequencia com sucesso', async () => {
     const body = {
       frequencia: false,

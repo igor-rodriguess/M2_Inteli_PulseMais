@@ -28,6 +28,18 @@ router.post('/coordenadora/:rm/alunos/:ra/frequencias', (req, res, next) => {
   controller.registrarFrequencia(req, res).catch(next);
 });
 
+router.post([
+  '/coordenadora/:rm/alunos/:ra/observa%C3%A7%C3%B5es',
+  '/coordenadora/:rm/alunos/:ra/observações',
+], (req, res, next) => {
+  console.log('[ROUTE] POST /coordenadora/:rm/alunos/:ra/observações - Requisicao recebida', {
+    rm: req.params.rm,
+    ra: req.params.ra,
+    body: req.body,
+  });
+  controller.registrarObservacao(req, res).catch(next);
+});
+
 router.patch('/coordenadora/:rm/alunos/:ra/frequencias/:id_aula', (req, res, next) => {
   console.log('[ROUTE] PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula - Requisicao recebida', {
     rm: req.params.rm,
