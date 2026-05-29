@@ -18,4 +18,19 @@ export class CoordenadoraController {
       return res.status(500).json({ error: 'Erro interno ao buscar Coodenadora.' });
     }
   }
+
+  async listarAlunos(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+      const alunos = await this.coordenadoraService.listarAlunos(rm);
+
+      if (alunos.length === 0) {
+        return res.status(404).json({ error: 'Nenhum aluno encontrado.' });
+      }
+
+      return res.status(200).json(alunos);
+    } catch {
+      return res.status(500).json({ error: 'Erro interno ao buscar alunos.' });
+    }
+  }
 }
