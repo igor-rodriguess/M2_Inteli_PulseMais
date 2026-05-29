@@ -485,8 +485,26 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 Um diagrama de classes arquitetural mostra como o código está organizado em camadas para implementar o sistema. 
 Cada classe está dividida entre Controller, Service, Repository e Model.
 
+#### Controller
+O Diagrama contém oito controllers, cada um responsável por um domínio do sistema: AlunoController, CoordenadorController, PsicologoController, GestorController, TurmaController, FrequenciaController, DashboardController e EmpregoController. Todos os métodos seguem o padrão +(nome)(req, res) : void, o que indica que eles apenas recebem a requisição e delegam para o Service — sem nenhuma lógica de negócio própria.
+
+#### Service
+É a coluna central. Cada Service declara seus repositórios como atributos privados e expõe os métodos de negócio publicamente. Um detalhe importante é que um Service pode depender de múltiplos Repositories. O DashboardService, por exemplo, agrega dados de quatro fontes diferentes: AlunoRepository, EmpregoRepository, FrequenciaRepository e TurmaRepository, porque gerar indicadores consolidados exige cruzar vários domínios ao mesmo tempo. Já o AlunoService depende apenas de AlunoRepository, CertificadoRepository e JornadaRepository, refletindo um escopo mais restrito.
+
+#### Repository
+É a coluna da direita. Cada Repository tem um único atributo (db: Database) e métodos que mapeiam diretamente operações no banco. A nomenclatura é consistente em todo o sistema: findByRa() busca por RA do aluno, findByRm() busca por RM do gestor ou coordenador, create() insere um registro, update() atualiza e findAll() lista todos. O EmpregoRepository é um bom exemplo de repository mais rico, pois além do CRUD básico expõe countAlivos() : integer e calcularRetencao() : RetencaoIndicadores, que são consultas analíticas ao banco.
+
+#### Model
+Fica no rodapé do diagrama e contém apenas interfaces. Todas seguem o mesmo contrato: um atributo schema: JoiSchema e um método validate(dados) : ValidationResult. Essa camada existe para isolar a validação de dados das outras camadas — os Services não precisam conhecer as regras de formato, apenas chamam validate() e recebem o resultado.
+
+#### Relacionamentos
+O diagrama usa dois tipos de seta. A seta sólida (———>) indica uma associação direta, usada principalmente entre Services/Repositories e seus Models correspondentes. A seta tracejada (- - ->) indica dependência mais fraca, usada entre Controllers e Services e entre Services e Repositories — o que está alinhado com injeção de dependência.
+
+#### Fluxo completo
+Uma requisição entra pelo Controller, que chama o Service. O Service valida os dados via Model, aplica a lógica de negócio e chama o Repository. O Repository executa a operação no banco e devolve o resultado, que sobe pela cadeia até a resposta HTTP ser enviada ao cliente.
+
 Para desenvolver esse diagrama, os requisitos funcionais foram fundamentais para a criação do diagrama, por exemplo, o RF007 explica por que o AlunoService injeta um JornadaRepository.
-Esse diagrama possui 2 tipos de setas, as setas tracejadas, que representam dependência entre camadas — Controller → Service → Repository, nunca o contrário. Já as setas sólidas indicam que o Service valida com o Model antes de persistir.
+
 
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
