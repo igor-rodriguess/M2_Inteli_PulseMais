@@ -3487,9 +3487,9 @@ A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-e
 
 **Configuração do servidor e estrutura do projeto**
 
-A estrutura de pastas do projeto segue o padrão MVC, com diretórios dedicados a `controllers`, `services`, `repositories`, `routes` e `models`, mais `middlewares`, `database` e `config` (Figura 1). Essa divisão de responsabilidades facilitou a distribuição paralela das tarefas entre os integrantes do time ao longo da sprint. As variáveis sensíveis ficam isoladas em um arquivo `.env` ignorado pelo Git, acompanhado de um `.env.example` versionado que documenta as variáveis necessárias para reproduzir o ambiente.
+A estrutura de pastas do projeto segue o padrão MVC, com diretórios dedicados a controllers, services, repositories, routes e models, mais middlewares, database e config. Essa divisão de responsabilidades facilitou a distribuição paralela das tarefas entre os integrantes do time ao longo da sprint. As variáveis sensíveis ficam isoladas em um arquivo .env ignorado pelo Git, acompanhado de um .env.example versionado que documenta as variáveis necessárias para reproduzir o ambiente.
 
-O servidor foi montado em Node.js com Express, tendo TypeScript como linguagem principal. Foram instaladas as dependências `express`, `cors` e `dotenv`, e os arquivos `server.ts` e `app.ts` definem o ponto de entrada da aplicação. Uma rota de *health check* em `/health` retorna status 200 com uma mensagem que identifica o servidor; essa rota é útil nos testes locais e na validação rápida durante o deploy.
+O servidor foi montado em Node.js com Express, tendo TypeScript como linguagem principal. Foram instaladas as dependências express, cors e dotenv, e os arquivos server.ts e app.ts definem o ponto de entrada da aplicação. Uma rota de health check em /health retorna status 200 com uma mensagem que identifica o servidor; essa rota é útil nos testes locais e na validação rápida durante o deploy.
 
 <div align="center">
   <sub>Figura 1 — Estrutura de pastas do projeto seguindo o padrão MVC</sub><br>
@@ -3505,7 +3505,7 @@ O servidor foi montado em Node.js com Express, tendo TypeScript como linguagem p
 
 **Camada de persistência**
 
-A conexão com o PostgreSQL usa o driver oficial `pg`, com um Pool configurado para até 10 conexões simultâneas, *idle timeout* de 30 segundos, *connection timeout* de 10 segundos e SSL habilitado em produção. A variável `DATABASE_URL` é validada na inicialização: se não estiver definida, a aplicação interrompe a execução em vez de falhar de forma silenciosa mais adiante. O time preferiu trabalhar diretamente com o `pg` em vez de adotar um ORM, tanto para ter mais controle sobre as queries quanto porque elas acompanham de perto as consultas SQL já definidas na seção 3.6.4.
+A conexão com o PostgreSQL usa o driver oficial pg, com um Pool configurado para até 10 conexões simultâneas, idle timeout de 30 segundos, connection timeout de 10 segundos e SSL habilitado em produção. A variável DATABASE_URL é validada na inicialização: se não estiver definida, a aplicação interrompe a execução em vez de falhar de forma silenciosa mais adiante. O time preferiu trabalhar diretamente com o pg em vez de adotar um ORM, tanto para ter mais controle sobre as queries quanto porque elas acompanham de perto as consultas SQL já definidas na seção 3.6.4.
 
 <div align="center">
   <sub>Figura 3 — Configuração da conexão com o banco PostgreSQL</sub><br>
@@ -3513,7 +3513,7 @@ A conexão com o PostgreSQL usa o driver oficial `pg`, com um Pool configurado p
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A modelagem física foi escrita em um script de migração que cria as 14 tabelas previstas no modelo físico da seção 3.6.3: quatro entidades de usuário (`aluno`, `gestor`, `coordenador`, `psicologo`), sete entidades de domínio (`turma`, `aula`, `evento`, `certificado`, `empregabilidade`, `relatorio`, `alerta`) e três tabelas associativas, que representam os relacionamentos N:N do modelo (`contem`, para turma–aula; `frequenta`, para aluno–aula; e `participa`, para aluno–evento). As chaves primárias usam *sequences* auto-incrementais, e a integridade referencial fica garantida por FOREIGN KEYs e constraints CHECK aplicadas no próprio banco.
+A modelagem física foi escrita em um script de migração que cria as 14 tabelas previstas no modelo físico da seção 3.6.3: quatro entidades de usuário (aluno, gestor, coordenador, psicologo), sete entidades de domínio (turma, aula, evento, certificado, empregabilidade, relatorio, alerta) e três tabelas associativas, que representam os relacionamentos N:N do modelo (contem, para turma–aula; frequenta, para aluno–aula; e participa, para aluno–evento). As chaves primárias usam sequences auto-incrementais, e a integridade referencial fica garantida por FOREIGN KEYs e constraints CHECK aplicadas no próprio banco.
 
 
 <div align="center">
@@ -3553,7 +3553,7 @@ Dos 10 requisitos funcionais previstos na seção 3.1.1, 9 foram entregues nesta
 | RF003 | Perfil da coordenadora — base para gestão acadêmica e registros qualitativos | Entregue |
 | RF004 | Perfil da psicóloga — base para registro e consulta de relatórios | Entregue |
 | RF005 | Registro de contatos do aluno (e-mail e telefone primário/secundário) | Entregue |
-| RF006 | Gestão de Turmas — 5 endpoints (GET com paginação e `total_alunos`, GET por ID, POST com validação de coordenador e datas, PUT preservando `id_coordenador`, e POST de associação aluno–turma) | Entregue |
+| RF006 | Gestão de Turmas — 5 endpoints (GET com paginação e total_alunos, GET por ID, POST com validação de coordenador e datas, PUT preservando id_coordenador, e POST de associação aluno–turma) | Entregue |
 | RF007 | Jornada do Aluno — 2 endpoints (consolidação de turmas, aulas, eventos, certificados e emprego; listagem de certificados ordenada por data) | Entregue |
 | RF008 | Registro de Frequência — 4 endpoints cobrindo aulas, eventos e percentual de presença por turma, com sinalização do critério de alerta de evasão por aluno, conforme RN012 | Entregue |
 | RF009 | Registro de Empregabilidade — 3 endpoints (POST, PATCH e GET), respeitando RN007 (único emprego ativo por aluno) e RN017 (preservação do histórico de alunos evadidos) | Entregue |
@@ -3569,7 +3569,7 @@ Os endpoints retornam os status HTTP adequados a cada cenário (200 para sucesso
 
 **Validação de dados**
 
-A validação de entrada segue o mesmo padrão em todos os endpoints. Os campos obrigatórios são verificados por desestruturação do body e checagem condicional, retornando 400 com mensagem descritiva quando faltam. A RN006, que proíbe registros com data futura, é checada antes da chamada ao service e retorna 422 quando violada. Duplicatas são detectadas por uma consulta de verificação antes de cada INSERT, o que cobre frequência em aulas, frequência em eventos e associação de aluno a turma, retornando 409 quando o registro já existe. No módulo de aluno, os campos editáveis seguem uma *allowlist* implementada como `Set<string>` no controller: qualquer campo fora dela é rejeitado com 400, e a resposta informa quais campos foram invalidados.
+A validação de entrada segue o mesmo padrão em todos os endpoints. Os campos obrigatórios são verificados por desestruturação do body e checagem condicional, retornando 400 com mensagem descritiva quando faltam. A RN006, que proíbe registros com data futura, é checada antes da chamada ao service e retorna 422 quando violada. Duplicatas são detectadas por uma consulta de verificação antes de cada INSERT, o que cobre frequência em aulas, frequência em eventos e associação de aluno a turma, retornando 409 quando o registro já existe. No módulo de aluno, os campos editáveis seguem uma allowlist implementada como Set<string> no controller: qualquer campo fora dela é rejeitado com 400, e a resposta informa quais campos foram invalidados.
 
 **Testes automatizados**
 
@@ -3593,7 +3593,7 @@ A camada de autenticação (JWT e hashing de senhas com bcrypt) e o middleware d
 
 A principal dificuldade da sprint foi a adaptação ao TypeScript. Parte do time vinha de outras linguagens, e lidar com tipagem estática, organização de imports e erros de compilação tomou boa parte do tempo no início do desenvolvimento. Mesmo assim, a tipagem valeu a pena: vários bugs apareceram já em tempo de compilação, antes de chegarem aos testes.
 
-Outra dificuldade, também resolvida durante a sprint, foi um bug no schema da tabela `coordenador`. A primeira versão da migration definia `id_turma` como chave primária, enquanto o repository correspondente fazia consultas com `WHERE rm = $1`. Esse desencontro entre o modelo físico e a camada de acesso a dados fazia o POST de turma retornar 404 mesmo com um RM válido. O time identificou o problema durante a integração entre as camadas e corrigiu ainda na sprint, separando a PK `rm` da FK `id_turma` e ajustando a migration.
+Outra dificuldade, também resolvida durante a sprint, foi um bug no schema da tabela coordenador. A primeira versão da migration definia id_turma como chave primária, enquanto o repository correspondente fazia consultas com WHERE rm = $1. Esse desencontro entre o modelo físico e a camada de acesso a dados fazia o POST de turma retornar 404 mesmo com um RM válido. O time identificou o problema durante a integração entre as camadas e corrigiu ainda na sprint, separando a PK rm da FK id_turma e ajustando a migration.
 
 **Próximos passos (sprint 4)**
 
