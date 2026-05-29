@@ -7,6 +7,7 @@ describe('CoordenadoraController', () => {
     ({
       buscarPorRm: jest.fn(),
       listarAlunos: jest.fn(),
+      registrarFrequencia: jest.fn(),
     } as unknown as jest.Mocked<CoordenadoraService>);
 
   const makeRes = () => {
@@ -16,8 +17,8 @@ describe('CoordenadoraController', () => {
     return res;
   };
 
-  const makeReq = (params: object) =>
-    ({ params } as unknown as Request);
+  const makeReq = (params: object, body: object = {}) =>
+    ({ params, body } as unknown as Request);
 
   // GET /coordenadora/:rm
 
@@ -134,5 +135,77 @@ describe('CoordenadoraController', () => {
     expect(service.listarAlunos).toHaveBeenCalledWith(1011);
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar alunos.' });
+  });
+
+  // POST /coordenadora/:rm/alunos/:ra/frequencias
+
+  it('deve retornar 201 quando registrar frequencia com sucesso', async () => {
+    const service = makeService();
+    const body = {
+      id_aula: 10,
+      data: '2026-05-25',
+      frequencia: true,
+    };
+    (service as any).registrarFrequencia.mockResolvedValueOnce(undefined);
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await (controller as any).registrarFrequencia(
+      makeReq({ rm: '1011', ra: '1' }, body),
+      res,
+    );
+
+    expect((service as any).registrarFrequencia).toHaveBeenCalledWith(1011, 1, body);
+    expect(res.status).toHaveBeenCalledWith(201);
+    expect(res.json).toHaveBeenCalledWith({
+      message: 'Frequência registrada com sucesso.',
+    });
+  });
+
+  it('deve retornar 400 quando campos obrigatorios da frequencia estiverem ausentes', async () => {
+    const service = makeService();
+    const body = {
+      data: '2026-05-25',
+      frequencia: true,
+    };
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await (controller as any).registrarFrequencia(
+      makeReq({ rm: '1011', ra: '1' }, body),
+      res,
+    );
+
+    expect((service as any).registrarFrequencia).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({
+      error: 'Campos obrigatórios ausentes.',
+    });
+  });
+
+  it('deve retornar 500 quando ocorrer erro inesperado ao registrar frequencia', async () => {
+    const service = makeService();
+    const body = {
+      id_aula: 10,
+      data: '2026-05-25',
+      frequencia: true,
+    };
+    (service as any).registrarFrequencia.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await (controller as any).registrarFrequencia(
+      makeReq({ rm: '1011', ra: '1' }, body),
+      res,
+    );
+
+    expect((service as any).registrarFrequencia).toHaveBeenCalledWith(1011, 1, body);
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({
+      error: 'Erro interno ao registrar frequência.',
+    });
   });
 });
