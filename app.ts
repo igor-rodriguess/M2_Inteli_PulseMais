@@ -1,7 +1,7 @@
 ﻿import express, { Request, Response } from 'express';
 import exemploRoutes from './src/routes/exemploRoutes';
 import alunoRoutes from './src/routes/aluno.routes';
-
+import empregoRoutes from './src/routes/emprego.routes';
 
 import gestorRoutes from './src/routes/gestor.routes';
 
@@ -13,6 +13,7 @@ app.use(express.json());
 app.use('/', exemploRoutes);
 app.use('/', alunoRoutes); 
 app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
+app.use('/', empregoRoutes);
 
 app.get('/health', (req: Request, res: Response) => {
     res.status(200).json({
