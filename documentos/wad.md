@@ -1112,6 +1112,12 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados Editar</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="500"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. 
