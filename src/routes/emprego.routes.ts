@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { EmpregoController } from '../controllers/empregoController';
+import { EmpregoController } from '../controllers/emprego.controller.ts';
 
 const router = Router();
 
