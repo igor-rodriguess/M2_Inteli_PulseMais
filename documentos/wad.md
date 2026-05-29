@@ -1104,6 +1104,43 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
 
 **Descrição:** lista eventos e oportunidades da instituição em cards com imagem, prazo de inscrição, descrição e botões "Ler mais" e "Inscrever-se". Conta com busca por palavra-chave e filtro por mês.
 
+#### Aluno versão mobile
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Meus Dados (Mobile) é a primeira tela que o aluno vê após o login na versão mobile, desenvolvida para garantir que alunos sem acesso a um computador possam consultar suas informações cadastrais pelo celular. O cabeçalho azul institucional concentra logo, ícones de notificação, identificação do aluno e menu hambúrguer, seguido pelas abas "Meus Dados", "Jornada" e "Comunicados", que substituem o menu lateral do desktop. O card principal exibe nome, RA e a badge "Capacitado" em verde, com o botão "Editar" no canto superior direito. As informações são organizadas em coluna única e agrupadas em "Informações de Contato" (e-mails e telefones primário e secundário) e "Dados Pessoais" (data de nascimento, gênero, turma, renda familiar, endereço e observações), priorizando a varredura por scroll natural ao polegar. A tela atende às US03 e US04, pois centraliza o acesso do aluno à sua jornada e aos seus dados de contato.
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados Editar</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Edição de Perfil (Mobile) é ativada pelo botão "Editar" da tela "Meus Dados" e permite que o aluno atualize seus dados de contato pelo celular. O cabeçalho institucional e o card do aluno permanecem no topo para preservar o contexto, com o botão "Voltar" retornando à tela anterior sem aplicar alterações. Os campos editáveis, e-mails e telefones primário e secundário, são apresentados empilhados verticalmente, com espaçamento confortável para toque, enquanto os botões "Cancelar" e "Salvar" ficam alinhados à direita ao final do formulário, ao alcance do polegar. A ausência dos campos de dados pessoais reforça que o aluno só pode editar seus dados cadastrais básicos, deixando jornada e empregabilidade sob responsabilidade da equipe. A tela atende à US04, pois é por ela que o aluno registra e atualiza seus contatos primário e secundário.
+
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno - Jornada</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+A Tela de Jornada (Mobile) apresenta o histórico acadêmico do aluno em linha do tempo vertical adaptada ao formato reduzido da tela. O cabeçalho institucional e as abas permanecem no topo, com "Jornada" destacada, e os módulos cursados são exibidos em cards alinhados a uma linha do tempo lateral à esquerda, marcada por ícones circulares verdes para etapas concluídas e azul para a em andamento. Cada card apresenta título (Comunicação, Lógica, Desenvolvimento Web e Inserção Profissional), breve descrição, badge de status ("Concluído" ou "Em andamento") e o link "ver mais" para detalhes, reforçando a noção de continuidade da trajetória dentro da Pulse Mais. A tela atende à US03, pois devolve ao jovem a visibilidade da própria jornada, com nome, período e status de conclusão de cada programa cursado.
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno - Comunicados</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileComunicados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Comunicados (Mobile) centraliza o histórico de avisos, eventos e oportunidades publicados pela equipe da Pulse Mais, permitindo que o aluno acompanhe as iniciativas da instituição pelo celular. O cabeçalho institucional é mantido no topo com a aba "Comunicados" destacada, seguido pela barra de busca que facilita a localização de mensagens por título ou conteúdo. Os comunicados aparecem em cards verticais empilhados, cada um com etiqueta de categoria ("Evento"), indicador temporal, título em destaque e botão "Ver detalhes" em azul institucional ocupando toda a largura; a faixa colorida superior diferencia os tipos (azul para hackathon, verde para carreira), criando hierarquia visual para identificação rápida. A tela atende à US08, pois é por ela que os comunicados sobre eventos e oportunidades da instituição chegam aos alunos.
+
+
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. 
 A partir do escopo da PulseMais, dos requisitos funcionais e das User Stories, foram identificadas 11 entidades principais e seus respectivos atributos, além dos relacionamentos entre elas. Nesse contexto, a cardinalidade foi definida para indicar quantas ocorrências de uma entidade podem se relacionar com outra, como em relações do tipo um-para-um (1:1), um-para-muitos (1:N) ou muitos-para-muitos (N:M). 
