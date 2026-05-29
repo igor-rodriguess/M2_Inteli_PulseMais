@@ -5,3 +5,12 @@ export interface Coordenadora {
   setor: string;
   email: string;
 }
+
+export interface AlunoCoordenadora {
+  ra: number;
+  nome: string;
+  status: string;
+  nivel_formacao: string;
+  id_turma: number;
+  frequencia: boolean;
+}
