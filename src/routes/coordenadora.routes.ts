@@ -14,4 +14,9 @@ router.get('/coordenadora/:rm', (req, res, next) => {
   controller.buscarPorRm(req, res).catch(next);
 });
 
+router.get('/coordenadora/:rm/alunos', (req, res, next) => {
+  console.log('[ROUTE] GET /coordenadora/:rm/alunos - Requisicao recebida', { rm: req.params.rm });
+  controller.listarAlunos(req, res).catch(next);
+});
+
 export default router;

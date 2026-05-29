@@ -1,7 +1,7 @@
 import request from 'supertest';
 import pool from '../../config/databaseTeste';
 import app from '../../../app';
-import { Coordenadora } from '../../database/models/coordenadora.model';
+import { AlunoCoordenadora, Coordenadora } from '../../database/models/coordenadora.model';
 
 jest.mock('../../config/databaseTeste', () => ({
   __esModule: true,
@@ -20,6 +20,25 @@ describe('CoordenadoraRoutes', () => {
     setor: 'Gestao de pessoas',
     email: 'denise.soarespulsemais@gmail.com',
   };
+
+  const alunos: AlunoCoordenadora[] = [
+    {
+      ra: 1,
+      nome: 'Carlos Sales',
+      status: 'Capacitado',
+      nivel_formacao: 'Ensino Medio',
+      id_turma: 1,
+      frequencia: true,
+    },
+    {
+      ra: 2,
+      nome: 'Ana Lima',
+      status: 'Em andamento',
+      nivel_formacao: 'Ensino Medio',
+      id_turma: 1,
+      frequencia: false,
+    },
+  ];
 
   beforeEach(() => {
     queryMock.mockReset();
@@ -54,5 +73,36 @@ describe('CoordenadoraRoutes', () => {
 
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao buscar Coodenadora.' });
+  });
+
+  it('GET /coordenadora/:rm/alunos deve retornar alunos vinculados a coordenadora', async () => {
+    queryMock.mockResolvedValueOnce({ rows: alunos });
+
+    const response = await request(app).get('/coordenadora/1011/alunos');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(alunos);
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE coordenadora.rm = $1'),
+      [1011],
+    );
+  });
+
+  it('GET /coordenadora/:rm/alunos deve retornar 404 quando nenhum aluno for encontrado', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+
+    const response = await request(app).get('/coordenadora/1011/alunos');
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: 'Nenhum aluno encontrado.' });
+  });
+
+  it('GET /coordenadora/:rm/alunos deve retornar 500 quando ocorrer erro inesperado', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app).get('/coordenadora/1011/alunos');
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao buscar alunos.' });
   });
 });

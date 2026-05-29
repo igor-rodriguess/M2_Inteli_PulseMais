@@ -1,5 +1,5 @@
 import pool from '../../config/databaseTeste';
-import { Coordenadora } from '../../database/models/coordenadora.model';
+import { AlunoCoordenadora, Coordenadora } from '../../database/models/coordenadora.model';
 import { CoordenadoraRepository } from '../../repositories/coordenadora.repository';
 
 jest.mock('../../config/databaseTeste', () => ({
@@ -19,6 +19,25 @@ describe('CoordenadoraRepository', () => {
     setor: 'Gestao de pessoas',
     email: 'denise.soarespulsemais@gmail.com',
   };
+
+  const alunos: AlunoCoordenadora[] = [
+    {
+      ra: 1,
+      nome: 'Carlos Sales',
+      status: 'Capacitado',
+      nivel_formacao: 'Ensino Medio',
+      id_turma: 1,
+      frequencia: true,
+    },
+    {
+      ra: 2,
+      nome: 'Ana Lima',
+      status: 'Em andamento',
+      nivel_formacao: 'Ensino Medio',
+      id_turma: 1,
+      frequencia: false,
+    },
+  ];
 
   beforeEach(() => {
     queryMock.mockReset();
@@ -48,5 +67,31 @@ describe('CoordenadoraRepository', () => {
       [9999],
     );
     expect(resultado).toBeNull();
+  });
+
+  it('deve listar alunos vinculados a coordenadora usando RM como parametro', async () => {
+    queryMock.mockResolvedValueOnce({ rows: alunos });
+    const repository = new CoordenadoraRepository();
+
+    const resultado = await repository.listarAlunos(1011);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE coordenadora.rm = $1'),
+      [1011],
+    );
+    expect(resultado).toEqual(alunos);
+  });
+
+  it('deve retornar lista vazia quando nenhum aluno for encontrado', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+    const repository = new CoordenadoraRepository();
+
+    const resultado = await repository.listarAlunos(1011);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE coordenadora.rm = $1'),
+      [1011],
+    );
+    expect(resultado).toEqual([]);
   });
 });
