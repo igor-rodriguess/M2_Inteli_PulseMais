@@ -3481,6 +3481,16 @@ Content-Type: application/json
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
+A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-end da aplicação. O time configurou o servidor em Node.js com TypeScript, modelou o banco PostgreSQL conforme a seção 3.6 e implementou 9 dos 10 requisitos funcionais definidos na seção 3.1.1. A arquitetura segue o padrão MVC em camadas (routes → controller → service → repository → model), usa Jest para os testes automatizados e Git para versionamento.
+
+### (a) O que foi implementado
+
+**Configuração do servidor e estrutura do projeto**
+
+A estrutura de pastas do projeto segue o padrão MVC, com diretórios dedicados a `controllers`, `services`, `repositories`, `routes` e `models`, mais `middlewares`, `database` e `config` (Figura 1). Essa divisão de responsabilidades facilitou a distribuição paralela das tarefas entre os integrantes do time ao longo da sprint. As variáveis sensíveis ficam isoladas em um arquivo `.env` ignorado pelo Git, acompanhado de um `.env.example` versionado que documenta as variáveis necessárias para reproduzir o ambiente.
+
+O servidor foi montado em Node.js com Express, tendo TypeScript como linguagem principal. Foram instaladas as dependências `express`, `cors` e `dotenv`, e os arquivos `server.ts` e `app.ts` definem o ponto de entrada da aplicação. Uma rota de *health check* em `/health` retorna status 200 com uma mensagem que identifica o servidor; essa rota é útil nos testes locais e na validação rápida durante o deploy.
+
 <div align="center">
   <sub>Figura 1 — Estrutura de pastas do projeto seguindo o padrão MVC</sub><br>
   <img src="./assets/secao4_1/estruturaPastas.png" width="35%" alt="Estrutura MVC"><br>
@@ -3493,11 +3503,18 @@ Content-Type: application/json
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+**Camada de persistência**
+
+A conexão com o PostgreSQL usa o driver oficial `pg`, com um Pool configurado para até 10 conexões simultâneas, *idle timeout* de 30 segundos, *connection timeout* de 10 segundos e SSL habilitado em produção. A variável `DATABASE_URL` é validada na inicialização: se não estiver definida, a aplicação interrompe a execução em vez de falhar de forma silenciosa mais adiante. O time preferiu trabalhar diretamente com o `pg` em vez de adotar um ORM, tanto para ter mais controle sobre as queries quanto porque elas acompanham de perto as consultas SQL já definidas na seção 3.6.4.
+
 <div align="center">
   <sub>Figura 3 — Configuração da conexão com o banco PostgreSQL</sub><br>
   <img src="./assets/secao4_1/connectionDB.png" width="80%" alt="connection.ts"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+A modelagem física foi escrita em um script de migração que cria as 14 tabelas previstas no modelo físico da seção 3.6.3: quatro entidades de usuário (`aluno`, `gestor`, `coordenador`, `psicologo`), sete entidades de domínio (`turma`, `aula`, `evento`, `certificado`, `empregabilidade`, `relatorio`, `alerta`) e três tabelas associativas, que representam os relacionamentos N:N do modelo (`contem`, para turma–aula; `frequenta`, para aluno–aula; e `participa`, para aluno–evento). As chaves primárias usam *sequences* auto-incrementais, e a integridade referencial fica garantida por FOREIGN KEYs e constraints CHECK aplicadas no próprio banco.
+
 
 <div align="center">
   <sub>Figura 4 — Script de migração (parte 1): tabelas alerta, aluno, aula e certificado</sub><br>
@@ -3517,11 +3534,18 @@ Content-Type: application/json
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+A conexão foi validada com um script de teste que roda uma consulta simples e retorna a hora atual do servidor PostgreSQL, confirmando que o pool está funcionando.
+
 <div align="center">
   <sub>Figura 7 — Teste de conexão com o banco bem-sucedido</sub><br>
   <img src="./assets/secao4_1/testConnection.png" width="80%" alt="Conexão OK"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+
+
+
+
 
 <div align="center">
   <sub>Figura 8 — Endpoints REST implementados na sprint 3</sub><br>
