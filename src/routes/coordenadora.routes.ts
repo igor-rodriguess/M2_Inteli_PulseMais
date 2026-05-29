@@ -28,4 +28,14 @@ router.post('/coordenadora/:rm/alunos/:ra/frequencias', (req, res, next) => {
   controller.registrarFrequencia(req, res).catch(next);
 });
 
+router.patch('/coordenadora/:rm/alunos/:ra/frequencias/:id_aula', (req, res, next) => {
+  console.log('[ROUTE] PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula - Requisicao recebida', {
+    rm: req.params.rm,
+    ra: req.params.ra,
+    id_aula: req.params.id_aula,
+    body: req.body,
+  });
+  controller.atualizarFrequencia(req, res).catch(next);
+});
+
 export default router;

@@ -159,4 +159,54 @@ describe('CoordenadoraRoutes', () => {
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao registrar frequência.' });
   });
+  it('PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula deve atualizar frequencia com sucesso', async () => {
+    const body = {
+      frequencia: false,
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .patch('/coordenadora/1011/alunos/1/frequencias/10')
+      .send(body);
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ message: 'Frequência atualizada com sucesso.' });
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE frequenta'),
+      [
+        false,
+        1,
+        10,
+        1011,
+      ],
+    );
+  });
+
+  it('PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula deve retornar 404 quando frequencia nao existir', async () => {
+    const body = {
+      frequencia: false,
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 0 });
+
+    const response = await request(app)
+      .patch('/coordenadora/1011/alunos/1/frequencias/10')
+      .send(body);
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: 'Frequência não encontrada.' });
+  });
+
+  it('PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula deve retornar 500 quando ocorrer erro inesperado', async () => {
+    const body = {
+      frequencia: false,
+    };
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .patch('/coordenadora/1011/alunos/1/frequencias/10')
+      .send(body);
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao atualizar frequência.' });
+  });
 });

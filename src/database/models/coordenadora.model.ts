@@ -20,3 +20,7 @@ export interface RegistrarFrequencia {
   data: string;
   frequencia: boolean;
 }
+
+export interface AtualizarFrequencia {
+  frequencia: boolean;
+}

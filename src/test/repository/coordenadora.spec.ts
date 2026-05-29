@@ -116,4 +116,46 @@ describe('CoordenadoraRepository', () => {
       ],
     );
   });
+
+  it('deve atualizar frequencia usando query parametrizada', async () => {
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+    const repository = new CoordenadoraRepository();
+    const dados = {
+      frequencia: false,
+    };
+
+    const resultado = await repository.atualizarFrequencia(1011, 1, 10, dados);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE frequenta'),
+      [
+        false,
+        1,
+        10,
+        1011,
+      ],
+    );
+    expect(resultado).toBe(true);
+  });
+
+  it('deve retornar false quando nenhuma frequencia for atualizada', async () => {
+    queryMock.mockResolvedValueOnce({ rowCount: 0 });
+    const repository = new CoordenadoraRepository();
+    const dados = {
+      frequencia: false,
+    };
+
+    const resultado = await repository.atualizarFrequencia(1011, 1, 10, dados);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE frequenta'),
+      [
+        false,
+        1,
+        10,
+        1011,
+      ],
+    );
+    expect(resultado).toBe(false);
+  });
 });
