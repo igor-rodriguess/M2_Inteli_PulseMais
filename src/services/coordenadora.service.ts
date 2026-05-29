@@ -29,7 +29,7 @@ export class CoordenadoraService {
     return this.coordenadoraRepository.atualizarFrequencia(rm, ra, idAula, dados);
   }
 
-  registrarObservacao(
+  async registrarObservacao(
     rm: number,
     ra: number,
     observacao: {
@@ -37,5 +37,7 @@ export class CoordenadoraService {
       observacoes?: string;
       data: string;
     },
-  ): Promise<void>;
+  ): Promise<void> {
+    await this.coordenadoraRepository.registrarObservacao(rm, ra, observacao);
+  };
 }
