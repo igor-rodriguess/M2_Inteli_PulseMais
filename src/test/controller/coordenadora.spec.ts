@@ -6,6 +6,7 @@ describe('CoordenadoraController', () => {
   const makeService = () =>
     ({
       buscarPorRm: jest.fn(),
+      listarAlunos: jest.fn(),
     } as unknown as jest.Mocked<CoordenadoraService>);
 
   const makeRes = () => {
@@ -71,5 +72,67 @@ describe('CoordenadoraController', () => {
     expect(res.json).toHaveBeenCalledWith({
       error: 'Erro interno ao buscar Coodenadora.',
     });
+  });
+
+  // GET /coordenadora/:rm/alunos
+
+  it('deve retornar 200 com os alunos vinculados a turma da coordenadora', async () => {
+    const service = makeService();
+    const alunos = [
+      {
+        ra: 1,
+        nome: 'Carlos Sales',
+        status: 'Capacitado',
+        nivel_formacao: 'Ensino Medio',
+        id_turma: 1,
+        frequencia: true,
+      },
+      {
+        ra: 2,
+        nome: 'Ana Lima',
+        status: 'Em andamento',
+        nivel_formacao: 'Ensino Medio',
+        id_turma: 1,
+        frequencia: false,
+      },
+    ];
+    service.listarAlunos.mockResolvedValueOnce(alunos);
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await controller.listarAlunos(makeReq({ rm: '1011' }), res);
+
+    expect(service.listarAlunos).toHaveBeenCalledWith(1011);
+    expect(res.status).toHaveBeenCalledWith(200);
+    expect(res.json).toHaveBeenCalledWith(alunos);
+  });
+
+  it('deve retornar 404 quando nenhum aluno for encontrado para a coordenadora', async () => {
+    const service = makeService();
+    service.listarAlunos.mockResolvedValueOnce([]);
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await controller.listarAlunos(makeReq({ rm: '1011' }), res);
+
+    expect(service.listarAlunos).toHaveBeenCalledWith(1011);
+    expect(res.status).toHaveBeenCalledWith(404);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Nenhum aluno encontrado.' });
+  });
+
+  it('deve retornar 500 quando ocorrer erro inesperado ao buscar alunos da coordenadora', async () => {
+    const service = makeService();
+    service.listarAlunos.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const controller = new CoordenadoraController(service);
+    const res = makeRes();
+
+    await controller.listarAlunos(makeReq({ rm: '1011' }), res);
+
+    expect(service.listarAlunos).toHaveBeenCalledWith(1011);
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar alunos.' });
   });
 });
