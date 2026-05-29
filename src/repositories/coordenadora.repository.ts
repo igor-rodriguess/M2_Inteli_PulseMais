@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { AlunoCoordenadora, Coordenadora, RegistrarFrequencia } from '../database/models/coordenadora.model';
+import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarFrequencia } from '../database/models/coordenadora.model';
 
 export class CoordenadoraRepository {
   async buscarPorRm(rm: number): Promise<Coordenadora | null> {
@@ -53,5 +53,32 @@ export class CoordenadoraRepository {
         dados.frequencia,
       ],
     );
+  }
+
+  async atualizarFrequencia(
+    rm: number,
+    ra: number,
+    idAula: number,
+    dados: AtualizarFrequencia,
+  ): Promise<boolean> {
+    const result = await pool.query(
+      `UPDATE frequenta
+       SET frequencia = $1
+       WHERE id_aluno = $2
+       AND id_aula = $3
+       AND EXISTS (
+        SELECT 1
+        FROM coordenadora
+        WHERE coordenadora.rm = $4
+       )`,
+      [
+        dados.frequencia,
+        ra,
+        idAula,
+        rm,
+      ],
+    );
+
+    return (result.rowCount ?? 0) > 0;
   }
 }
