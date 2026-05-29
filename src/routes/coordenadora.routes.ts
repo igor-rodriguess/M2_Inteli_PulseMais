@@ -1,0 +1,17 @@
+import { Router } from 'express';
+import { CoordenadoraController } from '../controllers/coordenadora.controller';
+import { CoordenadoraRepository } from '../repositories/coordenadora.repository';
+import { CoordenadoraService } from '../services/coordenadora.service';
+
+const repository = new CoordenadoraRepository();
+const service = new CoordenadoraService(repository);
+const controller = new CoordenadoraController(service);
+
+const router = Router();
+
+router.get('/coordenadora/:rm', (req, res, next) => {
+  console.log('[ROUTE] GET /coordenadora/:rm - Requisicao recebida', { rm: req.params.rm });
+  controller.buscarPorRm(req, res).catch(next);
+});
+
+export default router;
