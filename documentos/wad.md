@@ -3542,16 +3542,38 @@ A conexão foi validada com um script de teste que roda uma consulta simples e r
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+**Endpoints REST**
 
+Dos 10 requisitos funcionais previstos na seção 3.1.1, 9 foram entregues nesta sprint:
 
+| RF | Descrição | Status |
+|----|-----------|--------|
+| RF001 | Perfil do aluno — visualização e edição dos próprios dados cadastrais | Entregue |
+| RF002 | Perfil do gestor — busca por RM, listagem de alunos vinculados e busca de aluno específico | Entregue |
+| RF003 | Perfil da coordenadora — base para gestão acadêmica e registros qualitativos | Entregue |
+| RF004 | Perfil da psicóloga — base para registro e consulta de relatórios | Entregue |
+| RF005 | Registro de contatos do aluno (e-mail e telefone primário/secundário) | Entregue |
+| RF006 | Gestão de Turmas — 5 endpoints (GET com paginação e `total_alunos`, GET por ID, POST com validação de coordenador e datas, PUT preservando `id_coordenador`, e POST de associação aluno–turma) | Entregue |
+| RF007 | Jornada do Aluno — 2 endpoints (consolidação de turmas, aulas, eventos, certificados e emprego; listagem de certificados ordenada por data) | Entregue |
+| RF008 | Registro de Frequência — 4 endpoints cobrindo aulas, eventos e percentual de presença por turma, com sinalização do critério de alerta de evasão por aluno, conforme RN012 | Entregue |
+| RF009 | Registro de Empregabilidade — 3 endpoints (POST, PATCH e GET), respeitando RN007 (único emprego ativo por aluno) e RN017 (preservação do histórico de alunos evadidos) | Entregue |
+| RF010 | Dashboard de Indicadores | Repriorizado para a sprint 4 |
 
-
+Os endpoints retornam os status HTTP adequados a cada cenário (200 para sucesso, 400 para parâmetros inválidos, 404 para recurso inexistente, 409 para conflito de duplicata, 422 para violação de regra de negócio e 500 para erro interno), seguindo as convenções definidas na documentação da WebAPI na seção 3.7. A próxima imagem reúne os endpoints implementados na sprint.
 
 <div align="center">
   <sub>Figura 8 — Endpoints REST implementados na sprint 3</sub><br>
   <img src="./assets/secao4_1/endpoints.png" width="90%" alt="Tabela de endpoints"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+**Validação de dados**
+
+A validação de entrada segue o mesmo padrão em todos os endpoints. Os campos obrigatórios são verificados por desestruturação do body e checagem condicional, retornando 400 com mensagem descritiva quando faltam. A RN006, que proíbe registros com data futura, é checada antes da chamada ao service e retorna 422 quando violada. Duplicatas são detectadas por uma consulta de verificação antes de cada INSERT, o que cobre frequência em aulas, frequência em eventos e associação de aluno a turma, retornando 409 quando o registro já existe. No módulo de aluno, os campos editáveis seguem uma *allowlist* implementada como `Set<string>` no controller: qualquer campo fora dela é rejeitado com 400, e a resposta informa quais campos foram invalidados.
+
+**Testes automatizados**
+
+A suíte de testes foi montada com Jest e cobre as quatro camadas do back-end: controller, service, repository e a integração com as rotas. Até o fechamento da sprint, **26 testes distribuídos em 5 suítes passam com sucesso** (Figura 9). Os cenários cobrem retornos de sucesso (200), recurso não encontrado (404), parâmetros inválidos (400), erro interno (500) e a comunicação entre as camadas. O time decidiu investir em testes já na primeira sprint de implementação para dar segurança às refatorações das próximas sprints, principalmente na integração com o front-end e na inclusão da camada de autenticação.
 
 <div align="center">
   <sub>Figura 9 — Suíte de testes Jest executada com 26 testes aprovados</sub><br>
