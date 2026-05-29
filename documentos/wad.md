@@ -463,11 +463,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-<div align="center">
-  <sub>Figura 10 — Diagrama de Arquitetura em Camadas Detalhado</sub><br>
-  <img src="./assets/ArquiteturaEmCamadasDetalhado.png" width="70%" alt="Diagrama de Arquitetura em Camadas Detalhado"><br>
-  <sup>Fonte: Autores, 2026.</sup>
-</div>
+
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
