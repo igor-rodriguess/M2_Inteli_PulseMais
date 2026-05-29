@@ -1,8 +1,8 @@
-import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarFrequencia } from '../database/models/coordenadora.model';
+import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarFrequencia, RegistrarObservacao } from '../database/models/coordenadora.model';
 import { CoordenadoraRepository } from '../repositories/coordenadora.repository';
 
 export class CoordenadoraService {
-  constructor(private readonly coordenadoraRepository: CoordenadoraRepository) {}
+  constructor(private readonly coordenadoraRepository: CoordenadoraRepository) { }
 
   async buscarPorRm(rm: number): Promise<Coordenadora | null> {
     return this.coordenadoraRepository.buscarPorRm(rm);
@@ -28,4 +28,14 @@ export class CoordenadoraService {
   ): Promise<boolean> {
     return this.coordenadoraRepository.atualizarFrequencia(rm, ra, idAula, dados);
   }
+
+  registrarObservacao(
+    rm: number,
+    ra: number,
+    observacao: {
+      info_simplificada: string;
+      observacoes?: string;
+      data: string;
+    },
+  ): Promise<void>;
 }
