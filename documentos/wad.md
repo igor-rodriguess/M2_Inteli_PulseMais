@@ -457,7 +457,17 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
 
-*Posicione aqui o diagrama de arquitetura da solução, indicando as camadas principais (Controller, Service, Repository, Model) e suas responsabilidades. Atualize sempre que necessário.*
+<div align="center">
+  <sub>Figura 10 — Diagrama de Arquitetura em Camadas</sub><br>
+  <img src="./assets/ArquiteturaEmCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 10 — Diagrama de Arquitetura em Camadas Detalhado</sub><br>
+  <img src="./assets/ArquiteturaEmCamadasDetalhado.png" width="70%" alt="Diagrama de Arquitetura em Camadas Detalhado"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
