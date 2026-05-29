@@ -526,7 +526,31 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 
 ### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
 
-*Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto.*
+A arquitetura da plataforma foi organizada em camadas, seguindo a separação entre rotas, controllers, services, repositories e banco de dados. Este projeto prevê módulos com regras distintas para aluno, coordenador, gestor e psicólogo, a adoção dos padrões abaixo tem como objetivo evitar que regras de negócio, consultas SQL, validação de entrada e respostas HTTP fiquem concentradas nos mesmos arquivos.
+
+| Padrão | Onde se aplica no projeto | Necessidade real atendida | Princípios SOLID relacionados |
+|---|---|---|---|
+| **Arquitetura em camadas / MVC adaptado para API** | Separação entre routes, controllers, services, repositories, database e modelos/contratos de dados. | O sistema possui quatro perfis com permissões completamente diferentes (aluno, coordenadora, psicóloga e gestor), cada um com rotas, regras de negócio e restrições de acesso distintas. Sem a separação em camadas, uma mudança na lógica de autorização da psicóloga, por exemplo, poderia quebrar o fluxo de frequência da coordenadora.  | SRP, OCP |
+| **Repository Pattern** | Classes de repositório responsáveis por acesso ao PostgreSQL. | O WAD exige consultas complexas, como histórico da jornada do aluno e frequência consolidada por turma. O Repository isola SQL, JOINs e detalhes de persistência para que a regra de negócio não dependa diretamente do banco. Sua utilização contribui no isolamento da camada de acesso a dados (DAL) com a camada de negócio, mais conhecida como camada de domínio. | SRP, DIP |
+| **Service Layer Pattern** | Classes de serviço entre controller e repository. | Regras como: impedir frequência em data futura (RN006), bloquear mais de um emprego ativo (RN007). Pertencem à lógica de negócio, não ao controller. Esse padrão define um conjunto de serviços para lidar com a lógica de negócios e atuar como intermediário entre diferentes camadas de uma aplicação. | SRP, OCP |
+| **DTO (Data Transfer Object)** | Contratos de entrada e saída dos endpoints definidos na seção de API, por exemplo cadastro de emprego. | O sistema lida com dados sensíveis. Este padrão permite controlar quais campos entram e saem de cada rota. DTOs são usados principalmente para transferir dados entre o backend e o frontend sem expor diretamente as entidades do banco de dados. Isso melhora a segurança, a manutenção do código e a organização dos dados. | SRP, ISP |
+| **Strategy Pattern** | É aplicado na camada de services, especificamente no controle de autorização por perfil de usuário.  | O sistema possui quatro perfis com comportamentos radicalmente diferentes para uma mesma operação. Quando a rota GET /psicologo/alunos/:id/prontuario é acessada, o que o sistema deve retornar depende inteiramente de quem está fazendo a requisição. Sem o Strategy, isso seria resolvido com uma cadeia de if/else dentro do service, tornando o código frágil e difícil de manter. | OCP, DIP |
+| **Factory Pattern** | Criação centralizada de conexões, repositórios, estratégias e validadores. A configuração do Pool PostgreSQL em `src/database/connection.ts` e `src/config/databaseTeste.ts` já representa o início dessa centralização. | O projeto precisa alternar configurações entre ambiente local, teste e produção, além de instanciar componentes por módulo. A Factory reduz duplicação de configuração e evita criação manual espalhada pela aplicação. Sem a Factory, cada repositório precisaria verificar individualmente o ambiente e montar sua própria configuração de conexão, espalhando lógica de infraestrutura por toda a aplicação. Isso seria especialmente problemático nos testes dos endpoints documentados na RTM, onde o banco de teste precisa ser isolado do banco real para não comprometer dados dos alunos. | SRP, DIP |
+| **Singleton** |  Uma única instância é criada no momento do carregamento do módulo e reutilizada em todas as rotas que a importam. | Componentes sem estado de requisição, como services, repositories e conexão compartilhada, não precisam ser recriados a cada chamada. Isso simplifica o uso nas rotas e evita múltiplas inicializações desnecessárias. | SRP |
+| **Middleware** | Interceptação de requisições antes dos controllers. | Regras de autenticação, autorização por perfil e auditoria de acesso precisam ser aplicadas de forma consistente em rotas de aluno, gestor, coordenador e psicólogo, principalmente nos prontuários e dados de jornada. | SRP, ISP |
+
+
+#### Princípios SOLID aplicados
+
+| Princípio | Aplicação no projeto | Justificativa |
+|---|---|---|
+| **S — Single Responsibility Principle** | Controllers lidam com HTTP, services com regras de negócio, repositories com banco e middlewares com autenticação/autorização. | Evita arquivos com múltiplas responsabilidades e facilita manutenção dos módulos previstos no WAD. |
+| **O — Open/Closed Principle** | Novas estratégias de alerta, filtros e indicadores podem ser adicionadas sem alterar o fluxo principal dos services. | As regras da Pulse Mais podem mudar ao longo das sprints; o sistema precisa aceitar novos critérios com baixo impacto. |
+| **L — Liskov Substitution Principle** | Estratégias e repositórios devem seguir contratos comuns para poderem ser substituídos por implementações equivalentes. | Permite trocar uma estratégia de cálculo ou um repositório real por mock em testes sem quebrar o service que os utiliza. |
+| **I — Interface Segregation Principle** | Contratos devem ser pequenos e específicos, como interfaces separadas para leitura de aluno, escrita de frequência, cálculo de dashboard e acesso a prontuário. | Cada módulo usa apenas os métodos de que precisa, evitando dependência de interfaces grandes e genéricas. |
+| **D — Dependency Inversion Principle** | Services devem depender de abstrações de repositories e estratégias, não de detalhes concretos de PostgreSQL ou de uma regra fixa. | Reduz acoplamento com infraestrutura, facilita testes automatizados e permite alterar a forma de persistência ou cálculo com menor impacto. |
+
+Portanto, os padrões escolhidos não foram adotados apenas por formalidade. Eles respondem a necessidades concretas do projeto: centralizar dados antes dispersos em planilhas, proteger informações sensíveis, consolidar indicadores confiáveis, permitir regras de alerta ajustáveis e manter a API organizada para que novos endpoints sejam implementados sem comprometer módulos já existentes.
 
 ## 3.3. Wireframes (sprint 2)
 Nessa seção, desenvolvemos os wireframes de baixa fidelidade e wireflows da nossa aplicação web. Wireframes são representações visuais simplificadas de uma interface, que, no desenvolvimento do nosso projeto, foram utilizados para mapear e planejar o layout e a organização dos elementos presentes na nossa plataforma web ainda na fase inicial de desenvolvimento (Aela, 2023). Já os wireflows são diagramas que representam o fluxo de navegação entre as telas, mostrando por onde o usuário passa ao realizar determinadas ações, como cadastro, login, acesso a informações e submissão de dados.
@@ -1016,6 +1040,29 @@ A Tela de Comunicados centraliza o envio e o histórico dos avisos que a equipe 
 
 ### 3.5.3 Protótipo do psicológo
 
+O protótipo de alta fidelidade desenvolvido para a psicóloga tem como objetivo centralizar o cadastro de alunos e seus respectivos relatórios em um ambiente de acesso exclusivo à profissional responsável pelo acompanhamento. Com isso, o processo se torna mais visual e intuitivo, otimizando o trabalho da coordenação e viabilizando um acompanhamento mais aprofundado de cada aluno, com dados relevantes, registros de prontuário e feedbacks pontuais direcionados diretamente à equipe envolvida.
+
+As duas telas apresentadas cobrem o fluxo completo de navegação da psicóloga: a listagem geral de alunos e o acompanhamento individual, com acesso integrado a prontuários e histórico de feedbacks. O protótipo atende aos requisitos funcionais RF004 e RF013, bem como à User Story US05.
+
+
+Nesta tela, a psicóloga tem acesso à lista completa de alunos,  tanto os já atendidos quanto os com atendimentos futuros agendados. A interface oferece uma visão geral de cada estudante, exibindo número de matrícula e status atualizado, classificado em três categorias: requer atenção, estável ou em acompanhamento. A profissional também pode filtrar os alunos por categoria e registrar novos atendimentos diretamente pela plataforma.
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da piscóloga - lista geral de alunos </sub><br>
+  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa1.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+---
+
+Nesta tela, a psicóloga acessa informações mais detalhadas e pessoais de cada aluno, como endereço e turma. É neste espaço que ela registra o prontuário, anota os feedbacks mais relevantes do atendimento e documenta o retorno do próprio aluno sobre o processo. Trata-se da área central do sistema,  onde ocorre, de fato, o acompanhamento individualizado de cada estudante. 
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da piscóloga - Visualização específica de um aluno </sub><br>
+  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa2.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 ---
 
 ### 3.5.4 Protótipo do aluno
@@ -1058,6 +1105,43 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
 </div>
 
 **Descrição:** lista eventos e oportunidades da instituição em cards com imagem, prazo de inscrição, descrição e botões "Ler mais" e "Inscrever-se". Conta com busca por palavra-chave e filtro por mês.
+
+#### Aluno versão mobile
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Meus Dados (Mobile) é a primeira tela que o aluno vê após o login na versão mobile, desenvolvida para garantir que alunos sem acesso a um computador possam consultar suas informações cadastrais pelo celular. O cabeçalho azul institucional concentra logo, ícones de notificação, identificação do aluno e menu hambúrguer, seguido pelas abas "Meus Dados", "Jornada" e "Comunicados", que substituem o menu lateral do desktop. O card principal exibe nome, RA e a badge "Capacitado" em verde, com o botão "Editar" no canto superior direito. As informações são organizadas em coluna única e agrupadas em "Informações de Contato" (e-mails e telefones primário e secundário) e "Dados Pessoais" (data de nascimento, gênero, turma, renda familiar, endereço e observações), priorizando a varredura por scroll natural ao polegar. A tela atende às US03 e US04, pois centraliza o acesso do aluno à sua jornada e aos seus dados de contato.
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados Editar</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Edição de Perfil (Mobile) é ativada pelo botão "Editar" da tela "Meus Dados" e permite que o aluno atualize seus dados de contato pelo celular. O cabeçalho institucional e o card do aluno permanecem no topo para preservar o contexto, com o botão "Voltar" retornando à tela anterior sem aplicar alterações. Os campos editáveis, e-mails e telefones primário e secundário, são apresentados empilhados verticalmente, com espaçamento confortável para toque, enquanto os botões "Cancelar" e "Salvar" ficam alinhados à direita ao final do formulário, ao alcance do polegar. A ausência dos campos de dados pessoais reforça que o aluno só pode editar seus dados cadastrais básicos, deixando jornada e empregabilidade sob responsabilidade da equipe. A tela atende à US04, pois é por ela que o aluno registra e atualiza seus contatos primário e secundário.
+
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno - Jornada</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+A Tela de Jornada (Mobile) apresenta o histórico acadêmico do aluno em linha do tempo vertical adaptada ao formato reduzido da tela. O cabeçalho institucional e as abas permanecem no topo, com "Jornada" destacada, e os módulos cursados são exibidos em cards alinhados a uma linha do tempo lateral à esquerda, marcada por ícones circulares verdes para etapas concluídas e azul para a em andamento. Cada card apresenta título (Comunicação, Lógica, Desenvolvimento Web e Inserção Profissional), breve descrição, badge de status ("Concluído" ou "Em andamento") e o link "ver mais" para detalhes, reforçando a noção de continuidade da trajetória dentro da Pulse Mais. A tela atende à US03, pois devolve ao jovem a visibilidade da própria jornada, com nome, período e status de conclusão de cada programa cursado.
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno - Comunicados</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileComunicados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Comunicados (Mobile) centraliza o histórico de avisos, eventos e oportunidades publicados pela equipe da Pulse Mais, permitindo que o aluno acompanhe as iniciativas da instituição pelo celular. O cabeçalho institucional é mantido no topo com a aba "Comunicados" destacada, seguido pela barra de busca que facilita a localização de mensagens por título ou conteúdo. Os comunicados aparecem em cards verticais empilhados, cada um com etiqueta de categoria ("Evento"), indicador temporal, título em destaque e botão "Ver detalhes" em azul institucional ocupando toda a largura; a faixa colorida superior diferencia os tipos (azul para hackathon, verde para carreira), criando hierarquia visual para identificação rápida. A tela atende à US08, pois é por ela que os comunicados sobre eventos e oportunidades da instituição chegam aos alunos.
+
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. 
