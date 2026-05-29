@@ -1108,19 +1108,25 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
 
 <div align="center">
   <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="500"><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados Editar</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="500"><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 21 — Wireframe Portal do Aluno - Jornada</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="500"><br>
+  <img src="./assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno - Comunicados</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileComunicados.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
