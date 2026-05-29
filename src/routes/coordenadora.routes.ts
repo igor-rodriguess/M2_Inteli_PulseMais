@@ -19,4 +19,13 @@ router.get('/coordenadora/:rm/alunos', (req, res, next) => {
   controller.listarAlunos(req, res).catch(next);
 });
 
+router.post('/coordenadora/:rm/alunos/:ra/frequencias', (req, res, next) => {
+  console.log('[ROUTE] POST /coordenadora/:rm/alunos/:ra/frequencias - Requisicao recebida', {
+    rm: req.params.rm,
+    ra: req.params.ra,
+    body: req.body,
+  });
+  controller.registrarFrequencia(req, res).catch(next);
+});
+
 export default router;

@@ -94,4 +94,26 @@ describe('CoordenadoraRepository', () => {
     );
     expect(resultado).toEqual([]);
   });
+
+  it('deve registrar frequencia usando query parametrizada', async () => {
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+    const repository = new CoordenadoraRepository();
+    const dados = {
+      id_aula: 10,
+      data: '2026-05-25',
+      frequencia: true,
+    };
+
+    await repository.registrarFrequencia(1011, 1, dados);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO frequenta'),
+      [
+        1,
+        10,
+        '2026-05-25',
+        true,
+      ],
+    );
+  });
 });
