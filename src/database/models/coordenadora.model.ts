@@ -24,3 +24,9 @@ export interface RegistrarFrequencia {
 export interface AtualizarFrequencia {
   frequencia: boolean;
 }
+
+export interface RegistrarObservacao {
+  info_simplificada: string;
+  observacoes?: string;
+  data: string;
+}
