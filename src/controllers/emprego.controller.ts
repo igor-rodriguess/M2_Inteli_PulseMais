@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { EmpregoService } from '../services/empregoService';
+import { EmpregoService } from '../services/emprego.service';
 
 export class EmpregoController {
 
