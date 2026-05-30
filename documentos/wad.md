@@ -519,6 +519,49 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 | **Agregação** | Linha sólida com losango vazio na ponta | Uma entidade é "parte de" outra, mas pode existir de forma independente se a principal for removida | Uma Aula faz parte de uma Turma, mas se a Turma for encerrada, o registro da Aula pode ser mantido |
 | **Composição** | Linha sólida com losango preenchido na ponta | Uma entidade depende completamente da outra para existir, se o "todo" for removido, a "parte" também deixa de existir | O Prontuário (Relatório) de saúde mental depende completamente do Aluno. Se o aluno for removido, o prontuário perde sua razão de existir |
 
+### 3.2.3.1. Diagrama de Classes Arquitetural
+
+Um diagrama de classes arquitetural é uma representação visual da estrutura estática de um sistema de software, com foco em como as responsabilidades estão distribuídas entre as grandes camadas da aplicação. Diferente de um diagrama de classes de domínio, que descreve entidades do mundo real e seus atributos, o diagrama arquitetural mostra os componentes técnicos do código — controllers, services, repositories e models — e como eles se relacionam entre si para processar uma requisição.
+O diagrama está dividido entre Controller, Service, Repository e Model.
+Como um Diagrama contendo toda estrutura implementada ficaria muito extenso, foi criado 4 diagramas, um para cada usuário:
+
+#### Aluno
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes Arquitetural Aluno</sub><br>
+  <img src="./assets/diagramaDeClassesArquiteturalAluno.png" width="100%" alt="Diagrama de Classes Arquitetural Aluno"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Cobre as operações do aluno e da sua jornada na instituição. O AlunoController delega para o AlunoService, que acessa dados cadastrais completos do jovem — contatos, endereço, renda familiar, nível de formação. O JornadaController e JornadaService gerenciam a trajetória do aluno na Pulse Mais, com operações de busca, registro e atualização via JornadaRepository. O EmpregoController registra e encerra vínculos profissionais; o EmpregoRepository também expõe countAlivos() e calcularRetencao() para alimentar o dashboard. O FrequenciaRepository distingue frequência de aula de frequência de evento, e expõe consultas para o dashboard via findAllForDashboard. Na camada Model, AlunoModel e AlunoDetalhadoModel definem os campos do perfil, e RegistrarFrequencia define os campos mínimos para registrar uma presença.
+
+#### Coordenador
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes Arquitetural Coordenador</sub><br>
+  <img src="./assets/diagramaDeClassesArquiteturalCoordenadora.png" width="100%" alt="Diagrama de Classes Arquitetural Coordenador"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Cobre o perfil da coordenadora e os indicadores institucionais. O CoordenadorService é o de maior número de dependências do sistema: acessa CoordenadoraRepository, AlunoRepository, FrequenciaRepository, ObservacaoRepository e EventoRepository, refletindo o papel central da coordenadora no acompanhamento diário. O DashboardService agrega dados de quatro repositories — AlunoRepository, EmpregoRepository, FrequenciaRepository e TurmaRepository — para gerar os indicadores do período. Na camada Model, as classes Coordenadora, AlunoCoordenadora, RegistrarObservacao, RegistrarEvento e Turma definem as estruturas de dados específicas para esse perfil.
+
+#### Psicólogo
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
+  <img src="./assets/diagramaDeClassesArquiteturalPsicologo.png" width="100%" alt="Diagrama de Classes Arquitetural Psicologo"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+O mais enxuto dos quatro e o mais restrito em termos de acesso. O PsicologoService depende de três repositories: PsicologaRepository para autenticação por RM, AlunoRepository para listar alunos e RelatorioRepository para criar, buscar e atualizar prontuários. O RelatorioRepository não é acessado por nenhum outro service do sistema — essa separação implementa no nível do código a restrição de privacidade dos dados de saúde mental. O Model apresenta apenas a classe Psicologo com ID, RM, nome, cargo e email.
+Vale ressaltar que ainda não foi implementado a funcionalidade dos relatórios, portanto não foi implementada no diagrama.
+
+#### Gestor
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
+  <img src="./assets/diagramaDeClassesArquiteturalGestor.png" width="100%" alt="Diagrama de Classes Arquitetural Gestor"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Apresenta o perfil do gestor e é o diagrama mais abrangente. O GestorService depende do GestorRepository, que expõe findAllAlunos() e findAlunoByRa() retornando objetos do tipo AlunoGestor. Essa classe de dados é a mais completa do sistema: além dos campos de identidade, inclui frequência, empregabilidade, empresa, cargo e faixa salarial — tudo que o gestor precisa para analisar o impacto da instituição. Os relacionamentos pertence a e gerenciado por entre AlunoGestor, Turma e Gestor são explicitados na camada Model.
+
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
 A arquitetura do sistema foi modelada utilizando diagramas de sequência para detalhar a interação entre os componentes e as responsabilidades de cada ator. 
