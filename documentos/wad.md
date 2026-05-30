@@ -475,12 +475,34 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 | **Composição** | Linha sólida com losango preenchido na ponta | Uma entidade depende completamente da outra para existir, se o "todo" for removido, a "parte" também deixa de existir | O Prontuário (Relatório) de saúde mental depende completamente do Aluno. Se o aluno for removido, o prontuário perde sua razão de existir |
 
 ### 3.2.3.1. Diagrama de Classes Arquitetural
-
+#### Aluno
 <div align="center">
-  <sub>Figura 11 — Diagrama de Classes Arquitetural</sub><br>
-  <img src="./assets/diagramaDeClassesArquitetural.png" width="100%" alt="Diagrama de Classes Arquitetural"><br>
+  <sub>Figura 11 — Diagrama de Classes Arquitetural Aluno</sub><br>
+  <img src="./assets/diagramaDeClassesArquiteturalAluno.png" width="100%" alt="Diagrama de Classes Arquitetural Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+#### Coordenador
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes Arquitetural Coordenador</sub><br>
+  <img src="./assets/diagramaDeClassesArquiteturalCoordenador.png" width="100%" alt="Diagrama de Classes Arquitetural Coordenador"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+#### Psicólogo
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
+  <img src="./assets/diagramaDeClassesArquiteturalPsicologo.png" width="100%" alt="Diagrama de Classes Arquitetural Psicologo"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+#### Gestor
+<div align="center">
+  <sub>Figura 11 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
+  <img src="./assets/diagramaDeClassesArquiteturalGestor.png" width="100%" alt="Diagrama de Classes Arquitetural Gestor"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 
 Um diagrama de classes arquitetural mostra como o código está organizado em camadas para implementar o sistema. 
 Cada classe está dividida entre Controller, Service, Repository e Model.
