@@ -4,158 +4,150 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nexus API — Documentação</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #ffffff;
-    --surface: #f7f7f5;
-    --surface2: #f0f0ec;
-    --border: #e4e4df;
-    --border2: #d4d4ce;
-    --text: #1a1a18;
-    --text-mid: #4a4a45;
-    --text-muted: #8a8a83;
-    --accent: #0047FF;
-    --get: #0047FF;
-    --post: #007A4D;
-    --put: #B54708;
-    --patch: #6E3CB5;
-    --delete: #C01048;
-    --get-bg: #EFF4FF;
-    --post-bg: #ECFDF3;
-    --put-bg: #FFF6ED;
-    --patch-bg: #F5F0FF;
-    --delete-bg: #FFF1F3;
-    --sidebar-w: 256px;
-    --code-bg: #f7f7f5;
-    --code-border: #e4e4df;
+    --bg: #0a0d14;
+    --surface: #111520;
+    --surface2: #161b28;
+    --border: #1e2535;
+    --border2: #252d3f;
+    --accent: #4f9eff;
+    --accent2: #7c5dfa;
+    --accent3: #00d9a0;
+    --text: #d6e0f0;
+    --text-muted: #5a6a85;
+    --text-dim: #8899b4;
+    --get: #4f9eff;
+    --post: #00d9a0;
+    --put: #f0a742;
+    --patch: #c77dff;
+    --delete: #ff5c7a;
+    --rf-badge: #1e2d4a;
+    --rf-text: #4f9eff;
+    --gutter: 280px;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; font-size: 14px; }
+  html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Syne', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     display: flex;
-    -webkit-font-smoothing: antialiased;
   }
 
   /* ── SIDEBAR ── */
   .sidebar {
-    width: var(--sidebar-w);
+    width: var(--gutter);
     min-height: 100vh;
-    background: var(--bg);
+    background: var(--surface);
     border-right: 1px solid var(--border);
     position: fixed;
     top: 0; left: 0;
     overflow-y: auto;
     z-index: 100;
-    padding-bottom: 40px;
+    display: flex;
+    flex-direction: column;
   }
 
   .sidebar-brand {
-    padding: 24px 20px 20px;
+    padding: 28px 24px 20px;
     border-bottom: 1px solid var(--border);
-    margin-bottom: 8px;
   }
 
-  .brand-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 9px;
+  .brand-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    color: var(--accent3);
+    letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--text-muted);
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
   }
 
   .brand-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.01em;
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
-  .brand-version {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
+  .brand-sub {
+    font-size: 11px;
     color: var(--text-muted);
-    margin-top: 3px;
+    margin-top: 4px;
   }
 
-  .nav-group {
-    padding: 16px 12px 4px;
+  .sidebar-section {
+    padding: 20px 16px 8px;
   }
 
-  .nav-group-title {
-    font-family: 'IBM Plex Mono', monospace;
+  .sidebar-section-title {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-weight: 700;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--text-muted);
     padding: 0 8px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .nav-item {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 8px;
-    border-radius: 4px;
+    padding: 7px 8px;
+    border-radius: 6px;
     text-decoration: none;
-    color: var(--text-mid);
+    color: var(--text-dim);
     font-size: 12.5px;
-    font-weight: 400;
-    transition: background 0.1s, color 0.1s;
+    font-weight: 500;
+    transition: all 0.15s;
+    cursor: pointer;
   }
 
-  .nav-item:hover { background: var(--surface); color: var(--text); }
-  .nav-item.active { background: var(--surface2); color: var(--text); font-weight: 500; }
+  .nav-item:hover { background: var(--border); color: var(--text); }
+  .nav-item.active { background: rgba(79, 158, 255, 0.1); color: var(--accent); }
 
   .nav-method {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
-    font-weight: 600;
-    width: 36px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 3px;
+    min-width: 38px;
     text-align: center;
     flex-shrink: 0;
-    letter-spacing: 0.04em;
   }
 
-  .nav-method.get    { color: var(--get); }
-  .nav-method.post   { color: var(--post); }
-  .nav-method.put    { color: var(--put); }
-  .nav-method.patch  { color: var(--patch); }
-  .nav-method.delete { color: var(--delete); }
+  .nav-method.get    { background: rgba(79,158,255,.15); color: var(--get); }
+  .nav-method.post   { background: rgba(0,217,160,.15);  color: var(--post); }
+  .nav-method.put    { background: rgba(240,167,66,.15); color: var(--put); }
+  .nav-method.patch  { background: rgba(199,125,255,.15);color: var(--patch); }
+  .nav-method.delete { background: rgba(255,92,122,.15); color: var(--delete); }
 
   .nav-path {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: inherit;
   }
 
   /* ── MAIN ── */
-  .main {
-    margin-left: var(--sidebar-w);
-    flex: 1;
-    min-width: 0;
-  }
+  .main { margin-left: var(--gutter); flex: 1; min-width: 0; }
 
-  /* ── TOP BAR ── */
+  /* ── HEADER ── */
   .top-bar {
-    background: var(--bg);
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
-    padding: 0 48px;
-    height: 48px;
+    padding: 20px 48px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -164,482 +156,441 @@
     z-index: 50;
   }
 
-  .top-breadcrumb {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .top-title {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
   }
 
-  .top-breadcrumb span { color: var(--text-mid); }
+  .top-title span { color: var(--accent); }
 
-  .top-pill {
-    font-family: 'IBM Plex Mono', monospace;
+  .version-pill {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
-    font-weight: 500;
-    background: var(--surface);
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    padding: 3px 9px;
-    border-radius: 3px;
+    font-weight: 700;
+    background: rgba(79,158,255,.12);
+    color: var(--accent);
+    border: 1px solid rgba(79,158,255,.25);
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
   }
 
   /* ── CONTENT ── */
-  .content {
-    max-width: 860px;
-    padding: 52px 48px 100px;
-  }
+  .content { max-width: 900px; margin: 0 auto; padding: 48px 48px 80px; }
 
   /* ── HERO ── */
   .hero {
-    margin-bottom: 48px;
+    margin-bottom: 56px;
     padding-bottom: 40px;
     border-bottom: 1px solid var(--border);
   }
 
   .hero-eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 500;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
-    margin-bottom: 14px;
+    color: var(--accent3);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
   }
 
   .hero h1 {
-    font-size: 32px;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    color: var(--text);
-    line-height: 1.15;
-    margin-bottom: 14px;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 16px;
   }
 
+  .hero h1 em { font-style: normal; color: var(--accent); }
+
   .hero-desc {
-    font-size: 14px;
-    color: var(--text-mid);
+    font-size: 15px;
+    color: var(--text-dim);
     line-height: 1.7;
-    max-width: 600px;
+    max-width: 640px;
     margin-bottom: 24px;
   }
 
-  .hero-meta {
-    display: flex;
-    gap: 0;
-    flex-wrap: wrap;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    width: fit-content;
-  }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; }
 
   .meta-item {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     color: var(--text-muted);
-    padding: 8px 16px;
-    border-right: 1px solid var(--border);
   }
 
-  .meta-item:last-child { border-right: none; }
+  .meta-item strong { color: var(--text-dim); }
 
-  .meta-item strong {
-    color: var(--text-mid);
-    font-weight: 500;
+  .meta-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent3);
+    flex-shrink: 0;
   }
 
-  /* ── BASE URL ── */
-  .base-url-block {
-    background: var(--surface);
+  /* ── RF SECTION ── */
+  .rf-section { margin-bottom: 64px; scroll-margin-top: 80px; }
+
+  .rf-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rf-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--rf-badge);
+    color: var(--rf-text);
+    border: 1px solid rgba(79,158,255,.2);
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .rf-title { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.01em; line-height: 1.3; }
+
+  .rf-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.6;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── ENDPOINT CARD ── */
+  .endpoint-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    scroll-margin-top: 80px;
+    transition: border-color 0.2s;
+  }
+
+  .endpoint-card:hover { border-color: var(--border2); }
+
+  .endpoint-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface2);
+    transition: background 0.15s;
+  }
+
+  .endpoint-head:hover { background: #191f2f; }
+
+  .method-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 5px;
+    min-width: 54px;
+    text-align: center;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+  }
+
+  .method-badge.get    { background: rgba(79,158,255,.15); color: var(--get);    border: 1px solid rgba(79,158,255,.25); }
+  .method-badge.post   { background: rgba(0,217,160,.15);  color: var(--post);   border: 1px solid rgba(0,217,160,.25); }
+  .method-badge.put    { background: rgba(240,167,66,.15); color: var(--put);    border: 1px solid rgba(240,167,66,.25); }
+  .method-badge.patch  { background: rgba(199,125,255,.15);color: var(--patch);  border: 1px solid rgba(199,125,255,.3); }
+  .method-badge.delete { background: rgba(255,92,122,.15); color: var(--delete); border: 1px solid rgba(255,92,122,.25); }
+
+  .endpoint-path { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500; color: #fff; flex: 1; }
+  .endpoint-summary { font-size: 12px; color: var(--text-muted); text-align: right; max-width: 260px; }
+
+  .chevron { width: 16px; height: 16px; color: var(--text-muted); flex-shrink: 0; transition: transform 0.2s; }
+
+  .endpoint-body { display: none; border-top: 1px solid var(--border); padding: 24px 20px; }
+  .endpoint-body.open { display: block; }
+  .endpoint-card.open .chevron { transform: rotate(180deg); }
+
+  /* ── INSIDE ENDPOINT ── */
+  .ep-grid { display: grid; grid-template-columns: 140px 1fr; gap: 0; }
+
+  .ep-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    padding-top: 14px;
+  }
+
+  .ep-value {
+    padding: 12px 0 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .ep-grid .ep-label:last-of-type,
+  .ep-grid .ep-value:last-of-type { border-bottom: none; }
+
+  pre {
+    background: #090c12;
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 12px 16px;
-    margin-bottom: 40px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: #8899b4;
+    margin: 4px 0;
+  }
+
+  .json-key     { color: #7c9cbf; }
+  .json-str     { color: #6fbf8a; }
+  .json-num     { color: #c77dff; }
+  .json-bool    { color: #f0a742; }
+  .json-null    { color: #ff5c7a; }
+  .json-comment { color: #3a4a62; font-style: italic; }
+
+  .params-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    margin: 4px 0;
+  }
+
+  .params-table th {
+    text-align: left;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(0,0,0,.2);
+  }
+
+  .params-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(30,37,53,.6);
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+
+  .params-table tr:last-child td { border-bottom: none; }
+
+  .param-name  { color: #fff; }
+  .param-type  { color: var(--patch); }
+  .req-tag {
+    font-size: 9px;
+    background: rgba(255,92,122,.15);
+    color: var(--delete);
+    border: 1px solid rgba(255,92,122,.2);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .status-list  { display: flex; flex-direction: column; gap: 6px; margin: 4px 0; }
+
+  .status-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+  }
+
+  .status-code { font-weight: 700; min-width: 36px; flex-shrink: 0; }
+  .s2  { color: var(--post); }
+  .s4  { color: var(--put); }
+  .s40 { color: var(--delete); }
+  .s5  { color: #ff5c7a; }
+  .status-text { color: var(--text-muted); font-size: 11px; }
+
+  .rf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--rf-badge);
+    color: var(--rf-text);
+    border: 1px solid rgba(79,158,255,.2);
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-top: 4px;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .base-url-block {
+    background: #090c12;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 48px;
     display: flex;
     align-items: center;
     gap: 16px;
+    flex-wrap: wrap;
   }
 
   .base-url-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-weight: 700;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--text-muted);
     flex-shrink: 0;
   }
 
   .base-url-value {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    color: var(--text);
-    font-weight: 500;
-  }
-
-  /* ── OVERVIEW ── */
-  .overview-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    margin-bottom: 48px;
-  }
-
-  .overview-card {
-    background: var(--bg);
-    padding: 20px 24px;
-  }
-
-  .ov-num {
-    font-size: 26px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-bottom: 3px;
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  .ov-label {
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-
-  /* ── SECTION DIVIDER ── */
-  .section-divider {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin: 52px 0 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .section-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* ── RF SECTION ── */
-  .rf-section {
-    margin-bottom: 56px;
-    scroll-margin-top: 64px;
-  }
-
-  .rf-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .rf-badge {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    background: var(--surface);
-    color: var(--text-mid);
-    border: 1px solid var(--border);
-    padding: 4px 8px;
-    border-radius: 3px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    margin-top: 1px;
-    letter-spacing: 0.02em;
-  }
-
-  .rf-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: -0.01em;
-    line-height: 1.3;
-  }
-
-  .rf-desc {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-top: 3px;
-    line-height: 1.5;
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  /* ── ENDPOINT CARD ── */
-  .endpoint-card {
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    margin-bottom: 10px;
-    overflow: hidden;
-    scroll-margin-top: 64px;
-  }
-
-  .endpoint-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 16px;
-    cursor: pointer;
-    user-select: none;
-    background: var(--bg);
-    transition: background 0.1s;
-  }
-
-  .endpoint-head:hover { background: var(--surface); }
-  .endpoint-card.open > .endpoint-head { background: var(--surface); }
-
-  .method-badge {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 3px;
-    min-width: 52px;
-    text-align: center;
-    flex-shrink: 0;
-    letter-spacing: 0.04em;
-    border: 1px solid transparent;
-  }
-
-  .method-badge.get    { background: var(--get-bg); color: var(--get); border-color: #C7D7FE; }
-  .method-badge.post   { background: var(--post-bg); color: var(--post); border-color: #ABEFC6; }
-  .method-badge.put    { background: var(--put-bg); color: var(--put); border-color: #FECDAA; }
-  .method-badge.patch  { background: var(--patch-bg); color: var(--patch); border-color: #DDD6FE; }
-  .method-badge.delete { background: var(--delete-bg); color: var(--delete); border-color: #FECDD6; }
-
-  .endpoint-path {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
+    color: var(--accent3);
     flex: 1;
-  }
-
-  .endpoint-summary {
-    font-size: 12px;
-    color: var(--text-muted);
-    text-align: right;
-  }
-
-  .chevron {
-    width: 14px; height: 14px;
-    color: var(--text-muted);
-    flex-shrink: 0;
-    transition: transform 0.2s;
-  }
-
-  .endpoint-body {
-    display: none;
-    border-top: 1px solid var(--border);
-  }
-
-  .endpoint-body.open { display: block; }
-  .endpoint-card.open .chevron { transform: rotate(180deg); }
-
-  /* ── ENDPOINT BODY GRID ── */
-  .ep-grid {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-  }
-
-  .ep-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: flex-start;
-    background: var(--surface);
-  }
-
-  .ep-value {
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-    color: var(--text-mid);
-    line-height: 1.6;
-    border-left: 1px solid var(--border);
-  }
-
-  .ep-grid > .ep-label:last-of-type,
-  .ep-grid > .ep-value:last-of-type {
-    border-bottom: none;
-  }
-
-  /* Code blocks */
-  pre {
-    background: var(--code-bg);
-    border: 1px solid var(--code-border);
-    border-radius: 4px;
-    padding: 12px 14px;
-    overflow-x: auto;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11.5px;
-    line-height: 1.65;
-    color: var(--text-mid);
-  }
-
-  .json-key     { color: #0047FF; }
-  .json-str     { color: #007A4D; }
-  .json-num     { color: #B54708; }
-  .json-bool    { color: #6E3CB5; }
-  .json-null    { color: #C01048; }
-  .json-comment { color: #b0b0a8; font-style: italic; }
-
-  /* Params table */
-  .params-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-
-  .params-table th {
-    text-align: left;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    padding: 5px 10px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface2);
-  }
-
-  .params-table td {
-    padding: 7px 10px;
-    border-bottom: 1px solid var(--border);
-    color: var(--text-mid);
-    vertical-align: top;
-    font-size: 12px;
-  }
-
-  .params-table tr:last-child td { border-bottom: none; }
-
-  .param-name {
-    font-family: 'IBM Plex Mono', monospace;
-    color: var(--text);
-    font-size: 11.5px;
-  }
-
-  .param-type {
-    font-family: 'IBM Plex Mono', monospace;
-    color: var(--patch);
-    font-size: 11px;
-  }
-
-  .req-tag {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 9px;
-    background: var(--delete-bg);
-    color: var(--delete);
-    border: 1px solid #FECDD6;
-    padding: 1px 5px;
-    border-radius: 2px;
-  }
-
-  /* Status codes */
-  .status-list { display: flex; flex-direction: column; gap: 5px; }
-
-  .status-row {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-  }
-
-  .status-code {
-    font-weight: 600;
-    min-width: 32px;
-    flex-shrink: 0;
-  }
-
-  .s2  { color: var(--post); }
-  .s4  { color: var(--put); }
-  .s40 { color: var(--delete); }
-  .s5  { color: #6b0020; }
-
-  .status-text { color: var(--text-muted); font-size: 11px; font-family: 'IBM Plex Sans', sans-serif; }
-
-  /* RF links */
-  .rf-links { display: flex; flex-wrap: wrap; gap: 5px; }
-
-  .rf-link {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10px;
-    font-weight: 600;
-    background: var(--surface);
-    color: var(--text-mid);
-    border: 1px solid var(--border);
-    padding: 2px 7px;
-    border-radius: 3px;
-    text-decoration: none;
-    letter-spacing: 0.03em;
   }
 
   .header-note {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--text-mid);
-    padding: 9px 12px;
-    background: var(--surface);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    background: rgba(0,0,0,.2);
     border: 1px solid var(--border);
-    border-radius: 4px;
-    line-height: 1.7;
-  }
-
-  .inline-code {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    background: var(--surface);
-    color: var(--text);
-    padding: 1px 5px;
-    border-radius: 3px;
-    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 4px 0;
   }
 
   .ep-value p { margin-bottom: 6px; }
   .ep-value p:last-child { margin-bottom: 0; }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 4px; height: 4px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .overview-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .ov-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .ov-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .section-divider {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    margin: 48px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .inline-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: rgba(79,158,255,.1);
+    color: var(--accent);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  /* NEW badge for newly added endpoints */
+  .new-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    background: rgba(0,217,160,.15);
+    color: var(--accent3);
+    border: 1px solid rgba(0,217,160,.3);
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+    margin-left: 4px;
+  }
 </style>
 </head>
 <body>
 
-<!-- SIDEBAR -->
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
 <aside class="sidebar">
   <div class="sidebar-brand">
-    <span class="brand-label">Pulse Mais · Nexus</span>
-    <div class="brand-name">API Reference</div>
-    <div class="brand-version">Sprint 3–4 · v1.0</div>
+    <span class="brand-tag">Pulse Mais · Nexus</span>
+    <div class="brand-name">API Docs</div>
+    <div class="brand-sub">Documentação WebAPI — Sprint 3–4</div>
   </div>
 
-  <div class="nav-group">
-    <div class="nav-group-title">RF001–005 · Alunos</div>
+  <!-- RF001–005 incluindo autenticação -->
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">RF004 · Autenticação <span class="new-badge">NEW</span></div>
+    <a class="nav-item" href="#post-login">
+      <span class="nav-method post">POST</span>
+      <span class="nav-path">/auth/login</span>
+    </a>
+    <a class="nav-item" href="#post-logout">
+      <span class="nav-method post">POST</span>
+      <span class="nav-path">/auth/logout</span>
+    </a>
+    <a class="nav-item" href="#get-auth-me">
+      <span class="nav-method get">GET</span>
+      <span class="nav-path">/auth/me</span>
+    </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">RF001–005 · Alunos</div>
     <a class="nav-item" href="#rf001-005">
       <span class="nav-method get">GET</span>
       <span class="nav-path">/aluno</span>
@@ -660,10 +611,18 @@
       <span class="nav-method get">GET</span>
       <span class="nav-path">/gestao/alunos/:id</span>
     </a>
+    <a class="nav-item" href="#patch-gestao-alunos-id">
+      <span class="nav-method patch">PATCH</span>
+      <span class="nav-path">/gestao/alunos/:id</span>
+    </a>
+    <a class="nav-item" href="#patch-gestao-alunos-status">
+      <span class="nav-method patch">PATCH</span>
+      <span class="nav-path">/gestao/alunos/:id/status</span>
+    </a>
   </div>
 
-  <div class="nav-group">
-    <div class="nav-group-title">RF006 · Turmas</div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">RF006 · Turmas</div>
     <a class="nav-item" href="#get-turmas">
       <span class="nav-method get">GET</span>
       <span class="nav-path">/gestao/turmas</span>
@@ -686,8 +645,8 @@
     </a>
   </div>
 
-  <div class="nav-group">
-    <div class="nav-group-title">RF007 · Jornada</div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">RF007 · Jornada do Aluno</div>
     <a class="nav-item" href="#get-jornada">
       <span class="nav-method get">GET</span>
       <span class="nav-path">/aluno/:ra/jornada</span>
@@ -698,8 +657,8 @@
     </a>
   </div>
 
-  <div class="nav-group">
-    <div class="nav-group-title">RF008 · Frequência</div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">RF008 · Frequência</div>
     <a class="nav-item" href="#post-freq-aulas">
       <span class="nav-method post">POST</span>
       <span class="nav-path">…/frequencia/aulas</span>
@@ -718,8 +677,8 @@
     </a>
   </div>
 
-  <div class="nav-group">
-    <div class="nav-group-title">RF009 · Empregabilidade</div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">RF009 · Empregabilidade</div>
     <a class="nav-item" href="#post-emprego">
       <span class="nav-method post">POST</span>
       <span class="nav-path">…/emprego</span>
@@ -734,8 +693,8 @@
     </a>
   </div>
 
-  <div class="nav-group">
-    <div class="nav-group-title">RF010 · Dashboard</div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">RF010 · Dashboard</div>
     <a class="nav-item" href="#get-dashboard">
       <span class="nav-method get">GET</span>
       <span class="nav-path">/dashboard</span>
@@ -750,8 +709,8 @@
     </a>
   </div>
 
-  <div class="nav-group">
-    <div class="nav-group-title">RF011–014 · Alertas &amp; Saúde</div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">RF011–014 · Alertas &amp; Saúde</div>
     <a class="nav-item" href="#get-alertas">
       <span class="nav-method get">GET</span>
       <span class="nav-path">/gestao/alertas</span>
@@ -766,8 +725,8 @@
     </a>
   </div>
 
-  <div class="nav-group">
-    <div class="nav-group-title">RF015–017 · Extras</div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">RF015–017 · Extras</div>
     <a class="nav-item" href="#get-filtros">
       <span class="nav-method get">GET</span>
       <span class="nav-path">/gestao/alunos (filtros)</span>
@@ -783,11 +742,11 @@
   </div>
 </aside>
 
-<!-- MAIN -->
+<!-- ═══════════════ MAIN ═══════════════ -->
 <main class="main">
   <div class="top-bar">
-    <span class="top-breadcrumb">Nexus · <span>WebAPI Reference</span></span>
-    <span class="top-pill">v1.0 · 2026</span>
+    <span class="top-title">Nexus · <span>WebAPI Reference</span></span>
+    <span class="version-pill">v1.0 · 2026</span>
   </div>
 
   <div class="content">
@@ -795,16 +754,16 @@
     <!-- HERO -->
     <div class="hero">
       <div class="hero-eyebrow">Documentação da API REST</div>
-      <h1>Nexus WebAPI</h1>
+      <h1>Nexus <em>WebAPI</em></h1>
       <p class="hero-desc">
         Documentação completa dos endpoints da plataforma Nexus, desenvolvida para a Pulse Mais.
         Todos os endpoints seguem arquitetura REST, retornam JSON e estão vinculados aos Requisitos Funcionais (RF) e Regras de Negócio (RN) definidos no WAD.
       </p>
       <div class="hero-meta">
-        <div class="meta-item"><strong>Formato</strong>&nbsp;JSON</div>
-        <div class="meta-item"><strong>Autenticação</strong>&nbsp;Session-based</div>
-        <div class="meta-item"><strong>Banco</strong>&nbsp;PostgreSQL</div>
-        <div class="meta-item"><strong>Runtime</strong>&nbsp;Node.js</div>
+        <div class="meta-item"><div class="meta-dot"></div><strong>Formato:</strong> JSON</div>
+        <div class="meta-item"><div class="meta-dot"></div><strong>Autenticação:</strong> Session-based</div>
+        <div class="meta-item"><div class="meta-dot"></div><strong>Banco:</strong> PostgreSQL</div>
+        <div class="meta-item"><div class="meta-dot"></div><strong>Runtime:</strong> Node.js</div>
       </div>
     </div>
 
@@ -814,22 +773,187 @@
       <span class="base-url-value">http://localhost:3000/api/v1</span>
     </div>
 
-    <!-- OVERVIEW -->
+    <!-- OVERVIEW — atualizado com novos endpoints -->
     <div class="overview-grid">
-      <div class="overview-card"><div class="ov-num">17</div><div class="ov-label">Endpoints</div></div>
+      <div class="overview-card"><div class="ov-num">22</div><div class="ov-label">Endpoints</div></div>
       <div class="overview-card"><div class="ov-num">17</div><div class="ov-label">Req. Funcionais</div></div>
       <div class="overview-card"><div class="ov-num">19</div><div class="ov-label">Regras de Negócio</div></div>
     </div>
 
-    <!-- ══ RF001–005 ══ -->
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- RF004  AUTENTICAÇÃO  (NEW)               -->
+    <!-- ════════════════════════════════════════ -->
+    <div class="section-divider">Autenticação · RF004 <span class="new-badge" style="font-size:10px;margin-left:4px">NEW</span></div>
+
+    <div class="rf-section" id="rf004">
+      <div class="rf-header">
+        <div class="rf-badge">RF004</div>
+        <div>
+          <div class="rf-title">Autenticação e Controle de Sessão</div>
+          <div class="rf-desc">Login com e-mail e senha, gerenciamento de sessão via cookie e verificação de perfil ativo. Perfis: aluno, coordenador, gestor, psicólogo (RN001).</div>
+        </div>
+      </div>
+
+      <!-- POST /auth/login -->
+      <div class="endpoint-card" id="post-login">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge post">POST</span>
+          <span class="endpoint-path">/auth/login</span>
+          <span class="endpoint-summary">Autenticar usuário</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">
+              Valida credenciais e inicia sessão. Ao autenticar com sucesso, o servidor define o cookie <span class="inline-code">session_id</span> e retorna o perfil do usuário com seu papel (<span class="inline-code">role</span>).
+              Usuários com <span class="inline-code">status = false</span> são bloqueados (RN001).
+            </div>
+
+            <span class="ep-label">Headers</span>
+            <div class="ep-value"><div class="header-note">Content-Type: application/json</div></div>
+
+            <span class="ep-label">Body</span>
+            <div class="ep-value">
+<pre>{
+  <span class="json-key">"email"</span>: <span class="json-str">"carlos@email.com"</span>,
+  <span class="json-key">"senha"</span>: <span class="json-str">"Senha@123"</span>
+}</pre>
+              <table class="params-table" style="margin-top:10px">
+                <thead><tr><th>Campo</th><th>Tipo</th><th>Obrigatório</th><th>Descrição</th></tr></thead>
+                <tbody>
+                  <tr><td class="param-name">email</td><td class="param-type">string</td><td><span class="req-tag">Sim</span></td><td>E-mail cadastrado (primário)</td></tr>
+                  <tr><td class="param-name">senha</td><td class="param-type">string</td><td><span class="req-tag">Sim</span></td><td>Senha da conta</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <span class="ep-label">Resposta 200</span>
+            <div class="ep-value">
+<pre>{
+  <span class="json-key">"message"</span>: <span class="json-str">"Login realizado com sucesso."</span>,
+  <span class="json-key">"usuario"</span>: {
+    <span class="json-key">"id"</span>: <span class="json-num">101</span>,
+    <span class="json-key">"nome"</span>: <span class="json-str">"Carlos Sales"</span>,
+    <span class="json-key">"email"</span>: <span class="json-str">"carlos@email.com"</span>,
+    <span class="json-key">"role"</span>: <span class="json-str">"aluno"</span>  <span class="json-comment">// "aluno" | "coordenador" | "gestor" | "psicologo"</span>
+  }
+}
+<span class="json-comment">// Set-Cookie: session_id=&lt;token&gt;; HttpOnly; Path=/</span></pre>
+            </div>
+
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value">
+              <div class="status-list">
+                <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Autenticado — cookie de sessão definido</span></div>
+                <div class="status-row"><span class="status-code s40">400</span><span class="status-text">Campos obrigatórios ausentes ou formato inválido</span></div>
+                <div class="status-row"><span class="status-code s40">401</span><span class="status-text">Credenciais inválidas</span></div>
+                <div class="status-row"><span class="status-code s40">403</span><span class="status-text">Usuário inativo (RN001)</span></div>
+                <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+              </div>
+            </div>
+
+            <span class="ep-label">Vinculações</span>
+            <div class="ep-value"><span class="rf-link">RF004</span> <span class="rf-link">RN001</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POST /auth/logout -->
+      <div class="endpoint-card" id="post-logout">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge post">POST</span>
+          <span class="endpoint-path">/auth/logout</span>
+          <span class="endpoint-summary">Encerrar sessão</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">Invalida a sessão ativa do usuário no servidor e limpa o cookie <span class="inline-code">session_id</span> no cliente.</div>
+
+            <span class="ep-label">Headers</span>
+            <div class="ep-value"><div class="header-note">Cookie: session_id=&lt;token&gt;</div></div>
+
+            <span class="ep-label">Parâmetros</span>
+            <div class="ep-value"><em style="color:var(--text-muted)">Nenhum body necessário.</em></div>
+
+            <span class="ep-label">Resposta 200</span>
+            <div class="ep-value"><pre>{ <span class="json-key">"message"</span>: <span class="json-str">"Logout realizado com sucesso."</span> }</pre></div>
+
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value">
+              <div class="status-list">
+                <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Sessão encerrada</span></div>
+                <div class="status-row"><span class="status-code s40">401</span><span class="status-text">Sessão inexistente ou já expirada</span></div>
+                <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+              </div>
+            </div>
+
+            <span class="ep-label">Vinculações</span>
+            <div class="ep-value"><span class="rf-link">RF004</span> <span class="rf-link">RN001</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GET /auth/me -->
+      <div class="endpoint-card" id="get-auth-me">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge get">GET</span>
+          <span class="endpoint-path">/auth/me</span>
+          <span class="endpoint-summary">Dados da sessão atual</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">
+              Retorna os dados básicos do usuário autenticado na sessão corrente, incluindo seu <span class="inline-code">role</span>.
+              Usado pelo frontend para verificar autenticação e direcionar rotas protegidas.
+            </div>
+
+            <span class="ep-label">Headers</span>
+            <div class="ep-value"><div class="header-note">Cookie: session_id=&lt;token&gt;</div></div>
+
+            <span class="ep-label">Resposta 200</span>
+            <div class="ep-value">
+<pre>{
+  <span class="json-key">"id"</span>: <span class="json-num">101</span>,
+  <span class="json-key">"nome"</span>: <span class="json-str">"Carlos Sales"</span>,
+  <span class="json-key">"email"</span>: <span class="json-str">"carlos@email.com"</span>,
+  <span class="json-key">"role"</span>: <span class="json-str">"aluno"</span>
+}</pre>
+            </div>
+
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value">
+              <div class="status-list">
+                <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Dados da sessão retornados</span></div>
+                <div class="status-row"><span class="status-code s40">401</span><span class="status-text">Não autenticado — sessão ausente ou expirada</span></div>
+                <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+              </div>
+            </div>
+
+            <span class="ep-label">Vinculações</span>
+            <div class="ep-value"><span class="rf-link">RF004</span> <span class="rf-link">RN001</span> <span class="rf-link">RN010</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- RF001–005  ALUNOS                        -->
+    <!-- ════════════════════════════════════════ -->
     <div class="section-divider">Alunos · RF001–005</div>
 
     <div class="rf-section" id="rf001-005">
       <div class="rf-header">
-        <div class="rf-badge">RF001 / RF002 / RF005</div>
+        <div class="rf-badge">RF001 / RF002 / RF003 / RF005</div>
         <div>
-          <div class="rf-title">Perfil e dados do aluno</div>
-          <div class="rf-desc">Visualização e edição de dados cadastrais pelo próprio aluno</div>
+          <div class="rf-title">Perfil, cadastro e edição de alunos</div>
+          <div class="rf-desc">Visualização e edição de dados cadastrais (pelo aluno e pelo gestor/coord). Aluno edita apenas contatos; gestor/coord pode editar dados completos e alterar status (RN010, RN011).</div>
         </div>
       </div>
 
@@ -852,7 +976,7 @@
             </div>
 
             <span class="ep-label">Parâmetros</span>
-            <div class="ep-value" style="color:var(--text-muted); font-style: italic;">Nenhum.</div>
+            <div class="ep-value"><em style="color:var(--text-muted)">Nenhum.</em></div>
 
             <span class="ep-label">Resposta 200</span>
             <div class="ep-value">
@@ -881,7 +1005,7 @@
             </div>
 
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF001</span><span class="rf-link">RN001</span><span class="rf-link">RN010</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF001</span> <span class="rf-link">RN001</span> <span class="rf-link">RN010</span></div>
           </div>
         </div>
       </div>
@@ -891,13 +1015,13 @@
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge patch">PATCH</span>
           <span class="endpoint-path">/aluno</span>
-          <span class="endpoint-summary">Atualizar contatos do aluno</span>
+          <span class="endpoint-summary">Atualizar contatos do aluno (self)</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="endpoint-body">
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
-            <div class="ep-value">Permite ao aluno atualizar e-mails e telefones. Dados de jornada, frequência ou empregabilidade são bloqueados para edição pelo aluno (RN011).</div>
+            <div class="ep-value">Permite ao <strong>próprio aluno</strong> atualizar e-mails e telefones. Dados de jornada, frequência ou empregabilidade são bloqueados para edição pelo aluno (RN011).</div>
 
             <span class="ep-label">Headers</span>
             <div class="ep-value"><div class="header-note">Content-Type: application/json<br>Cookie: session_id=&lt;token&gt;</div></div>
@@ -914,9 +1038,9 @@
                 <thead><tr><th>Campo</th><th>Tipo</th><th>Obrigatório</th><th>Descrição</th></tr></thead>
                 <tbody>
                   <tr><td class="param-name">email_primario</td><td class="param-type">string</td><td><span class="req-tag">Sim</span></td><td>E-mail principal</td></tr>
-                  <tr><td class="param-name">email_secundario</td><td class="param-type">string</td><td>—</td><td>E-mail secundário</td></tr>
+                  <tr><td class="param-name">email_secundario</td><td class="param-type">string</td><td>Não</td><td>E-mail secundário</td></tr>
                   <tr><td class="param-name">tel_primario</td><td class="param-type">string</td><td><span class="req-tag">Sim</span></td><td>Telefone principal</td></tr>
-                  <tr><td class="param-name">tel_secundario</td><td class="param-type">string</td><td>—</td><td>Telefone secundário</td></tr>
+                  <tr><td class="param-name">tel_secundario</td><td class="param-type">string</td><td>Não</td><td>Telefone secundário</td></tr>
                 </tbody>
               </table>
             </div>
@@ -936,7 +1060,7 @@
             </div>
 
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF001</span><span class="rf-link">RF005</span><span class="rf-link">RN010</span><span class="rf-link">RN011</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF001</span> <span class="rf-link">RF005</span> <span class="rf-link">RN010</span> <span class="rf-link">RN011</span></div>
           </div>
         </div>
       </div>
@@ -995,7 +1119,7 @@
             </div>
 
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF002</span><span class="rf-link">RF003</span><span class="rf-link">RN001</span><span class="rf-link">RN004</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF002</span> <span class="rf-link">RF003</span> <span class="rf-link">RN001</span> <span class="rf-link">RN004</span></div>
           </div>
         </div>
       </div>
@@ -1045,7 +1169,7 @@
             </div>
 
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF002</span><span class="rf-link">RF003</span><span class="rf-link">RN001</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF002</span> <span class="rf-link">RF003</span> <span class="rf-link">RN001</span></div>
           </div>
         </div>
       </div>
@@ -1084,13 +1208,145 @@
             </div>
 
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF002</span><span class="rf-link">RF003</span><span class="rf-link">RN004</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF002</span> <span class="rf-link">RF003</span> <span class="rf-link">RN004</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATCH /gestao/alunos/:id  (NEW — RF005 pelo gestor/coord) -->
+      <div class="endpoint-card" id="patch-gestao-alunos-id">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge patch">PATCH</span>
+          <span class="endpoint-path">/gestao/alunos/:id</span>
+          <span class="endpoint-summary">Editar dados do aluno (gestor/coord) <span class="new-badge">NEW</span></span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">
+              Permite ao <strong>gestor ou coordenador</strong> editar dados cadastrais completos de um aluno (nome, e-mail, telefone, turma, gênero, data de nascimento).
+              Campos de jornada e prontuário psicológico não são editáveis por este endpoint (RN011).
+              Diferente do <span class="inline-code">PATCH /aluno</span>, este endpoint não é acessível pelo próprio aluno.
+            </div>
+
+            <span class="ep-label">Headers</span>
+            <div class="ep-value"><div class="header-note">Content-Type: application/json<br>Cookie: session_id=&lt;token&gt;</div></div>
+
+            <span class="ep-label">Path params</span>
+            <div class="ep-value">
+              <table class="params-table">
+                <thead><tr><th>Param</th><th>Tipo</th><th>Descrição</th></tr></thead>
+                <tbody><tr><td class="param-name">id</td><td class="param-type">integer</td><td>RA do aluno</td></tr></tbody>
+              </table>
+            </div>
+
+            <span class="ep-label">Body</span>
+            <div class="ep-value">
+<pre>{
+  <span class="json-key">"nome"</span>: <span class="json-str">"Carlos Sales Atualizado"</span>,        <span class="json-comment">// opcional</span>
+  <span class="json-key">"email_primario"</span>: <span class="json-str">"carlos.novo@email.com"</span>,  <span class="json-comment">// opcional</span>
+  <span class="json-key">"email_secundario"</span>: <span class="json-str">"carlos2@email.com"</span>,    <span class="json-comment">// opcional</span>
+  <span class="json-key">"tel_primario"</span>: <span class="json-str">"11999990001"</span>,            <span class="json-comment">// opcional</span>
+  <span class="json-key">"tel_secundario"</span>: <span class="json-str">"11988880001"</span>,           <span class="json-comment">// opcional</span>
+  <span class="json-key">"genero"</span>: <span class="json-str">"Masculino"</span>,                    <span class="json-comment">// opcional</span>
+  <span class="json-key">"data_nasc"</span>: <span class="json-str">"2003-05-10"</span>,               <span class="json-comment">// opcional</span>
+  <span class="json-key">"id_turma"</span>: <span class="json-num">2</span>                             <span class="json-comment">// opcional</span>
+}</pre>
+              <p style="margin-top:8px;font-size:12px;color:var(--text-muted)">Pelo menos um campo deve ser enviado. Campos omitidos não são alterados.</p>
+            </div>
+
+            <span class="ep-label">Resposta 200</span>
+            <div class="ep-value"><pre>{ <span class="json-key">"message"</span>: <span class="json-str">"Dados do aluno atualizados com sucesso."</span> }</pre></div>
+
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value">
+              <div class="status-list">
+                <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Aluno atualizado</span></div>
+                <div class="status-row"><span class="status-code s40">400</span><span class="status-text">Nenhum campo editável enviado</span></div>
+                <div class="status-row"><span class="status-code s40">401</span><span class="status-text">Não autenticado</span></div>
+                <div class="status-row"><span class="status-code s40">403</span><span class="status-text">Perfil sem permissão (somente gestor/coord)</span></div>
+                <div class="status-row"><span class="status-code s40">404</span><span class="status-text">Aluno não encontrado</span></div>
+                <div class="status-row"><span class="status-code s40">409</span><span class="status-text">E-mail já em uso por outro aluno</span></div>
+                <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+              </div>
+            </div>
+
+            <span class="ep-label">Vinculações</span>
+            <div class="ep-value"><span class="rf-link">RF002</span> <span class="rf-link">RF005</span> <span class="rf-link">RN001</span> <span class="rf-link">RN011</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PATCH /gestao/alunos/:id/status (NEW — RF003 ativar/desativar) -->
+      <div class="endpoint-card" id="patch-gestao-alunos-status">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge patch">PATCH</span>
+          <span class="endpoint-path">/gestao/alunos/:id/status</span>
+          <span class="endpoint-summary">Ativar / desativar aluno <span class="new-badge">NEW</span></span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">
+              Alterna o <span class="inline-code">status</span> de um aluno entre ativo (<span class="inline-code">true</span>) e inativo (<span class="inline-code">false</span>).
+              Ao desativar, o aluno perde acesso à plataforma (RN001). O registro histórico é preservado.
+              Ao marcar <span class="inline-code">ex_aluno = true</span>, o aluno é classificado como egresso.
+            </div>
+
+            <span class="ep-label">Headers</span>
+            <div class="ep-value"><div class="header-note">Content-Type: application/json<br>Cookie: session_id=&lt;token&gt;</div></div>
+
+            <span class="ep-label">Path params</span>
+            <div class="ep-value">
+              <table class="params-table">
+                <thead><tr><th>Param</th><th>Tipo</th><th>Descrição</th></tr></thead>
+                <tbody><tr><td class="param-name">id</td><td class="param-type">integer</td><td>RA do aluno</td></tr></tbody>
+              </table>
+            </div>
+
+            <span class="ep-label">Body</span>
+            <div class="ep-value">
+<pre>{
+  <span class="json-key">"status"</span>: <span class="json-bool">false</span>,      <span class="json-comment">// true = ativo, false = inativo</span>
+  <span class="json-key">"ex_aluno"</span>: <span class="json-bool">true</span>    <span class="json-comment">// opcional — marca como egresso</span>
+}</pre>
+              <table class="params-table" style="margin-top:10px">
+                <thead><tr><th>Campo</th><th>Tipo</th><th>Obrigatório</th><th>Descrição</th></tr></thead>
+                <tbody>
+                  <tr><td class="param-name">status</td><td class="param-type">boolean</td><td><span class="req-tag">Sim</span></td><td>Novo status do aluno</td></tr>
+                  <tr><td class="param-name">ex_aluno</td><td class="param-type">boolean</td><td>Não</td><td>Classifica como ex-aluno/egresso</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <span class="ep-label">Resposta 200</span>
+            <div class="ep-value"><pre>{ <span class="json-key">"message"</span>: <span class="json-str">"Status do aluno atualizado com sucesso."</span> }</pre></div>
+
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value">
+              <div class="status-list">
+                <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Status alterado</span></div>
+                <div class="status-row"><span class="status-code s40">400</span><span class="status-text">Campo status ausente</span></div>
+                <div class="status-row"><span class="status-code s40">401</span><span class="status-text">Não autenticado</span></div>
+                <div class="status-row"><span class="status-code s40">403</span><span class="status-text">Perfil sem permissão (somente gestor/coord)</span></div>
+                <div class="status-row"><span class="status-code s40">404</span><span class="status-text">Aluno não encontrado</span></div>
+                <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+              </div>
+            </div>
+
+            <span class="ep-label">Vinculações</span>
+            <div class="ep-value"><span class="rf-link">RF003</span> <span class="rf-link">RN001</span> <span class="rf-link">RN017</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ══ RF006 ══ -->
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- RF006  TURMAS                            -->
+    <!-- ════════════════════════════════════════ -->
     <div class="section-divider">Turmas · RF006</div>
 
     <div class="rf-section" id="rf006">
@@ -1102,7 +1358,6 @@
         </div>
       </div>
 
-      <!-- GET /gestao/turmas -->
       <div class="endpoint-card" id="get-turmas">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1114,7 +1369,6 @@
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
             <div class="ep-value">Lista todas as turmas cadastradas com informações resumidas e total de alunos vinculados.</div>
-
             <span class="ep-label">Query params</span>
             <div class="ep-value">
               <table class="params-table">
@@ -1125,7 +1379,6 @@
                 </tbody>
               </table>
             </div>
-
             <span class="ep-label">Resposta 200</span>
             <div class="ep-value">
 <pre>{
@@ -1142,7 +1395,6 @@
   <span class="json-key">"pagination"</span>: { <span class="json-key">"page"</span>: <span class="json-num">1</span>, <span class="json-key">"limit"</span>: <span class="json-num">20</span>, <span class="json-key">"total"</span>: <span class="json-num">4</span> }
 }</pre>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1150,14 +1402,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno ao buscar turmas</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF006</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF006</span></div>
           </div>
         </div>
       </div>
 
-      <!-- POST /gestao/turmas -->
       <div class="endpoint-card" id="post-turmas">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
@@ -1169,7 +1419,6 @@
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
             <div class="ep-value">Cadastra uma nova turma associada a um coordenador. A <span class="inline-code">data_fim</span> deve ser posterior à <span class="inline-code">data_inicio</span>.</div>
-
             <span class="ep-label">Body</span>
             <div class="ep-value">
 <pre>{
@@ -1179,10 +1428,8 @@
   <span class="json-key">"id_coordenador"</span>: <span class="json-num">3</span>
 }</pre>
             </div>
-
             <span class="ep-label">Resposta 201</span>
             <div class="ep-value"><pre>{ <span class="json-key">"message"</span>: <span class="json-str">"Turma cadastrada com sucesso."</span>, <span class="json-key">"id_turma"</span>: <span class="json-num">5</span> }</pre></div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1193,14 +1440,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF006</span><span class="rf-link">RN001</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF006</span> <span class="rf-link">RN001</span></div>
           </div>
         </div>
       </div>
 
-      <!-- GET /gestao/turmas/:id -->
       <div class="endpoint-card" id="get-turmas-id">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1212,7 +1457,6 @@
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
             <div class="ep-value">Detalhes completos de uma turma incluindo lista de alunos vinculados.</div>
-
             <span class="ep-label">Path params</span>
             <div class="ep-value">
               <table class="params-table">
@@ -1220,7 +1464,6 @@
                 <tbody><tr><td class="param-name">id</td><td class="param-type">integer</td><td>ID da turma</td></tr></tbody>
               </table>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1229,14 +1472,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF006</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF006</span></div>
           </div>
         </div>
       </div>
 
-      <!-- PUT /gestao/turmas/:id -->
       <div class="endpoint-card" id="put-turmas-id">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge put">PUT</span>
@@ -1248,7 +1489,6 @@
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
             <div class="ep-value">Substituição completa dos dados de uma turma existente.</div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1259,14 +1499,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF006</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF006</span></div>
           </div>
         </div>
       </div>
 
-      <!-- POST /gestao/turmas/:id/alunos -->
       <div class="endpoint-card" id="post-turmas-alunos">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
@@ -1278,7 +1516,6 @@
           <div class="ep-grid">
             <span class="ep-label">Body</span>
             <div class="ep-value"><pre>{ <span class="json-key">"ra"</span>: <span class="json-num">101</span> }</pre></div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1289,15 +1526,17 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF006</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF006</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ══ RF007 ══ -->
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- RF007  JORNADA                           -->
+    <!-- ════════════════════════════════════════ -->
     <div class="section-divider">Jornada do Aluno · RF007</div>
 
     <div class="rf-section" id="rf007">
@@ -1309,7 +1548,6 @@
         </div>
       </div>
 
-      <!-- GET /aluno/:ra/jornada -->
       <div class="endpoint-card" id="get-jornada">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1320,8 +1558,7 @@
         <div class="endpoint-body">
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
-            <div class="ep-value">Retorna turmas, aulas frequentadas, eventos participados, certificados e status de empregabilidade do aluno. Utilizado pelo portal do aluno para exibir a linha do tempo.</div>
-
+            <div class="ep-value">Retorna turmas, aulas frequentadas, eventos participados, certificados e status de empregabilidade do aluno.</div>
             <span class="ep-label">Path params</span>
             <div class="ep-value">
               <table class="params-table">
@@ -1329,7 +1566,6 @@
                 <tbody><tr><td class="param-name">ra</td><td class="param-type">integer</td><td>RA do aluno</td></tr></tbody>
               </table>
             </div>
-
             <span class="ep-label">Resposta 200</span>
             <div class="ep-value">
 <pre>{
@@ -1342,7 +1578,6 @@
   <span class="json-key">"empregabilidade"</span>: { <span class="json-key">"status"</span>: <span class="json-str">"Empregado"</span>, <span class="json-key">"empresa"</span>: <span class="json-str">"Tech Corp"</span> }
 }</pre>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1351,14 +1586,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF007</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF007</span></div>
           </div>
         </div>
       </div>
 
-      <!-- GET /aluno/:ra/certificados -->
       <div class="endpoint-card" id="get-certificados">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1370,7 +1603,6 @@
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
             <div class="ep-value">Lista todos os certificados conquistados pelo aluno.</div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1379,15 +1611,17 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF007</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF007</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ══ RF008 ══ -->
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- RF008  FREQUÊNCIA                        -->
+    <!-- ════════════════════════════════════════ -->
     <div class="section-divider">Frequência · RF008</div>
 
     <div class="rf-section" id="rf008">
@@ -1399,7 +1633,6 @@
         </div>
       </div>
 
-      <!-- POST frequencia/aulas -->
       <div class="endpoint-card" id="post-freq-aulas">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
@@ -1411,7 +1644,6 @@
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
             <div class="ep-value">Registra presença ou falta de um aluno em uma aula. Data não pode ser futura (RN006).</div>
-
             <span class="ep-label">Body</span>
             <div class="ep-value">
 <pre>{
@@ -1421,7 +1653,6 @@
   <span class="json-key">"id_coordenador"</span>: <span class="json-num">3</span>
 }</pre>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1433,14 +1664,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF008</span><span class="rf-link">RN006</span><span class="rf-link">RN012</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF008</span> <span class="rf-link">RN006</span> <span class="rf-link">RN012</span></div>
           </div>
         </div>
       </div>
 
-      <!-- GET frequencia/aulas -->
       <div class="endpoint-card" id="get-freq-aulas">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1461,7 +1690,6 @@
   <span class="json-key">"percentual_presenca"</span>: <span class="json-num">95.0</span>
 }</pre>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1470,14 +1698,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF008</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF008</span></div>
           </div>
         </div>
       </div>
 
-      <!-- POST frequencia/eventos -->
       <div class="endpoint-card" id="post-freq-eventos">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
@@ -1496,7 +1722,6 @@
   <span class="json-key">"id_coordenador"</span>: <span class="json-num">3</span>
 }</pre>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1508,14 +1733,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF008</span><span class="rf-link">RN006</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF008</span> <span class="rf-link">RN006</span></div>
           </div>
         </div>
       </div>
 
-      <!-- GET /gestao/turmas/:id/frequencia -->
       <div class="endpoint-card" id="get-freq-turma">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1527,7 +1750,6 @@
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
             <div class="ep-value">Retorna percentual de presença e flag de alerta de evasão para cada aluno da turma.</div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1536,15 +1758,17 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF008</span><span class="rf-link">RN012</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF008</span> <span class="rf-link">RN012</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ══ RF009 ══ -->
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- RF009  EMPREGABILIDADE                   -->
+    <!-- ════════════════════════════════════════ -->
     <div class="section-divider">Empregabilidade · RF009</div>
 
     <div class="rf-section" id="rf009">
@@ -1556,7 +1780,6 @@
         </div>
       </div>
 
-      <!-- POST /emprego -->
       <div class="endpoint-card" id="post-emprego">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
@@ -1567,8 +1790,7 @@
         <div class="endpoint-body">
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
-            <div class="ep-value">Registra novo vínculo empregatício. Bloqueia se já existir emprego ativo (RN007). Atualiza status do aluno para "Empregado". Marcos de retenção só são calculados se <span class="inline-code">data_inicio</span> estiver preenchida (RN019).</div>
-
+            <div class="ep-value">Registra novo vínculo empregatício. Bloqueia se já existir emprego ativo (RN007). Atualiza status do aluno para "Empregado".</div>
             <span class="ep-label">Body</span>
             <div class="ep-value">
 <pre>{
@@ -1578,10 +1800,8 @@
   <span class="json-key">"faixa_salarial"</span>: <span class="json-str">"3001-5000"</span>
 }</pre>
             </div>
-
             <span class="ep-label">Resposta 201</span>
             <div class="ep-value"><pre>{ <span class="json-key">"message"</span>: <span class="json-str">"Emprego registrado com sucesso."</span>, <span class="json-key">"id_emprego"</span>: <span class="json-num">7</span> }</pre></div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1592,14 +1812,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF009</span><span class="rf-link">RN007</span><span class="rf-link">RN008</span><span class="rf-link">RN019</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF009</span> <span class="rf-link">RN007</span> <span class="rf-link">RN008</span> <span class="rf-link">RN019</span></div>
           </div>
         </div>
       </div>
 
-      <!-- PATCH /emprego/:id_emprego -->
       <div class="endpoint-card" id="patch-emprego">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge patch">PATCH</span>
@@ -1611,10 +1829,8 @@
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
             <div class="ep-value">Encerra vínculo empregatício ativo. Registro mantido no banco como histórico (RN017).</div>
-
             <span class="ep-label">Body</span>
             <div class="ep-value"><pre>{ <span class="json-key">"data_encerramento"</span>: <span class="json-str">"2026-12-31"</span> }</pre></div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1625,14 +1841,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF009</span><span class="rf-link">RN007</span><span class="rf-link">RN017</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF009</span> <span class="rf-link">RN007</span> <span class="rf-link">RN017</span></div>
           </div>
         </div>
       </div>
 
-      <!-- GET /emprego -->
       <div class="endpoint-card" id="get-emprego">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1644,7 +1858,6 @@
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
             <div class="ep-value">Retorna histórico completo de empregos. Emprego ativo identificado por ausência de <span class="inline-code">data_encerramento</span>.</div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1653,15 +1866,17 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF009</span><span class="rf-link">RN009</span><span class="rf-link">RN017</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF009</span> <span class="rf-link">RN009</span> <span class="rf-link">RN017</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ══ RF010 ══ -->
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- RF010  DASHBOARD                         -->
+    <!-- ════════════════════════════════════════ -->
     <div class="section-divider">Dashboard · RF010</div>
 
     <div class="rf-section" id="rf010">
@@ -1673,7 +1888,6 @@
         </div>
       </div>
 
-      <!-- GET /dashboard -->
       <div class="endpoint-card" id="get-dashboard">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1684,20 +1898,18 @@
         <div class="endpoint-body">
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
-            <div class="ep-value">Indicadores consolidados para o dashboard principal. Registros históricos ignorados na contagem de empregados (RN009). Alunos evadidos excluídos dos indicadores de conclusão (RN018).</div>
-
+            <div class="ep-value">Indicadores consolidados para o dashboard principal.</div>
             <span class="ep-label">Query params</span>
             <div class="ep-value">
               <table class="params-table">
                 <thead><tr><th>Param</th><th>Tipo</th><th>Descrição</th></tr></thead>
                 <tbody>
-                  <tr><td class="param-name">periodo_inicio</td><td class="param-type">date</td><td>Filtrar concluintes a partir de (YYYY-MM-DD)</td></tr>
-                  <tr><td class="param-name">periodo_fim</td><td class="param-type">date</td><td>Filtrar concluintes até (YYYY-MM-DD)</td></tr>
-                  <tr><td class="param-name">id_turma</td><td class="param-type">integer</td><td>Filtrar por turma específica</td></tr>
+                  <tr><td class="param-name">periodo_inicio</td><td class="param-type">date</td><td>Filtrar a partir de (YYYY-MM-DD)</td></tr>
+                  <tr><td class="param-name">periodo_fim</td><td class="param-type">date</td><td>Filtrar até (YYYY-MM-DD)</td></tr>
+                  <tr><td class="param-name">id_turma</td><td class="param-type">integer</td><td>Filtrar por turma</td></tr>
                 </tbody>
               </table>
             </div>
-
             <span class="ep-label">Resposta 200</span>
             <div class="ep-value">
 <pre>{
@@ -1715,7 +1927,6 @@
   <span class="json-key">"concluintes_no_periodo"</span>: { <span class="json-key">"total_concluintes"</span>: <span class="json-num">42</span> }
 }</pre>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1725,14 +1936,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF010</span><span class="rf-link">RN009</span><span class="rf-link">RN018</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF010</span> <span class="rf-link">RN009</span> <span class="rf-link">RN018</span></div>
           </div>
         </div>
       </div>
 
-      <!-- GET /dashboard/frequencia -->
       <div class="endpoint-card" id="get-dashboard-freq">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1752,7 +1961,6 @@
                 </tbody>
               </table>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1760,14 +1968,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF010</span><span class="rf-link">RN012</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF010</span> <span class="rf-link">RN012</span></div>
           </div>
         </div>
       </div>
 
-      <!-- GET /dashboard/empregabilidade -->
       <div class="endpoint-card" id="get-dashboard-emp">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1778,8 +1984,7 @@
         <div class="endpoint-body">
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
-            <div class="ep-value">Retorna distribuição por faixa salarial e taxas de retenção (3, 6 e 12 meses). Marcos calculados apenas para empregos com <span class="inline-code">data_inicio</span> preenchida (RN019).</div>
-
+            <div class="ep-value">Retorna distribuição por faixa salarial e taxas de retenção (3, 6 e 12 meses).</div>
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1787,15 +1992,17 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF010</span><span class="rf-link">RN009</span><span class="rf-link">RN019</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF010</span> <span class="rf-link">RN009</span> <span class="rf-link">RN019</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ══ RF011–014 ══ -->
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- RF011–014  ALERTAS & SAÚDE MENTAL        -->
+    <!-- ════════════════════════════════════════ -->
     <div class="section-divider">Alertas &amp; Saúde Mental · RF011–014</div>
 
     <div class="rf-section" id="rf011-014">
@@ -1807,7 +2014,6 @@
         </div>
       </div>
 
-      <!-- GET /gestao/alertas -->
       <div class="endpoint-card" id="get-alertas">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1818,8 +2024,7 @@
         <div class="endpoint-body">
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
-            <div class="ep-value">Lista alertas de risco de evasão ativos. Gerados automaticamente pelo sistema quando aluno atinge critérios de falta ou não entrega de atividades (RN012, RN013, RN016).</div>
-
+            <div class="ep-value">Lista alertas de risco de evasão ativos. Gerados automaticamente pelo sistema (RN012, RN013, RN016).</div>
             <span class="ep-label">Query params</span>
             <div class="ep-value">
               <table class="params-table">
@@ -1830,7 +2035,6 @@
                 </tbody>
               </table>
             </div>
-
             <span class="ep-label">Resposta 200</span>
             <div class="ep-value">
 <pre>{
@@ -1847,7 +2051,6 @@
   ]
 }</pre>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1856,14 +2059,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF011</span><span class="rf-link">RN012</span><span class="rf-link">RN013</span><span class="rf-link">RN016</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF011</span> <span class="rf-link">RN012</span> <span class="rf-link">RN013</span> <span class="rf-link">RN016</span></div>
           </div>
         </div>
       </div>
 
-      <!-- POST /prontuario -->
       <div class="endpoint-card" id="post-prontuario">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
@@ -1874,8 +2075,7 @@
         <div class="endpoint-body">
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
-            <div class="ep-value">Insere nova entrada no prontuário. Acesso restrito ao psicólogo (RN003, RN005). Registros são imutáveis após criação — novas atualizações clínicas devem ser feitas como novas entradas (RN014, RN015).</div>
-
+            <div class="ep-value">Insere nova entrada no prontuário. Acesso restrito ao psicólogo (RN003, RN005). Registros são imutáveis após criação (RN014, RN015).</div>
             <span class="ep-label">Body</span>
             <div class="ep-value">
 <pre>{
@@ -1884,7 +2084,6 @@
   <span class="json-key">"data"</span>: <span class="json-str">"2026-04-12"</span>
 }</pre>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1895,14 +2094,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF013</span><span class="rf-link">RN003</span><span class="rf-link">RN005</span><span class="rf-link">RN014</span><span class="rf-link">RN015</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF013</span> <span class="rf-link">RN003</span> <span class="rf-link">RN005</span> <span class="rf-link">RN014</span> <span class="rf-link">RN015</span></div>
           </div>
         </div>
       </div>
 
-      <!-- GET /prontuario -->
       <div class="endpoint-card" id="get-prontuario">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1917,7 +2114,6 @@
               <p>Retorna o histórico completo de atendimentos psicológicos do aluno.</p>
               <p>Apenas psicólogos acessam o conteúdo integral. Gestores visualizam somente o campo <span class="inline-code">info_simplificada</span> (RN002).</p>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1927,15 +2123,17 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF013</span><span class="rf-link">RF014</span><span class="rf-link">RN002</span><span class="rf-link">RN003</span><span class="rf-link">RN005</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF013</span> <span class="rf-link">RF014</span> <span class="rf-link">RN002</span> <span class="rf-link">RN003</span> <span class="rf-link">RN005</span></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ══ RF015–017 ══ -->
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- RF015–017  FILTROS, COMUNICADOS, CSV     -->
+    <!-- ════════════════════════════════════════ -->
     <div class="section-divider">Filtros, Comunicados e Importação · RF015–017</div>
 
     <div class="rf-section" id="rf015-017">
@@ -1947,7 +2145,6 @@
         </div>
       </div>
 
-      <!-- GET filtros -->
       <div class="endpoint-card" id="get-filtros">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
@@ -1958,8 +2155,7 @@
         <div class="endpoint-body">
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
-            <div class="ep-value">Retorna alunos que correspondem a um ou mais critérios combinados. Retorna mensagem de lista vazia se nenhum aluno corresponder.</div>
-
+            <div class="ep-value">Retorna alunos que correspondem a um ou mais critérios combinados.</div>
             <span class="ep-label">Query params</span>
             <div class="ep-value">
               <table class="params-table">
@@ -1975,7 +2171,6 @@
                 </tbody>
               </table>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -1983,14 +2178,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF015</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF015</span></div>
           </div>
         </div>
       </div>
 
-      <!-- POST /gestao/comunicados -->
       <div class="endpoint-card" id="post-comunicados">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
@@ -2001,8 +2194,7 @@
         <div class="endpoint-body">
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
-            <div class="ep-value">Dispara e-mail para alunos ativos com e-mail cadastrado. Comunicado fica registrado no histórico do portal do aluno.</div>
-
+            <div class="ep-value">Dispara e-mail para alunos com e-mail cadastrado. Comunicado registrado no histórico do portal.</div>
             <span class="ep-label">Body</span>
             <div class="ep-value">
 <pre>{
@@ -2011,7 +2203,6 @@
   <span class="json-key">"destinatarios"</span>: <span class="json-str">"ativos"</span> <span class="json-comment">// "ativos" | "ex-alunos" | "todos"</span>
 }</pre>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -2021,14 +2212,12 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno ou falha no envio de e-mail</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF016</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF016</span></div>
           </div>
         </div>
       </div>
 
-      <!-- POST /gestao/importacao -->
       <div class="endpoint-card" id="post-importacao">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
@@ -2039,14 +2228,11 @@
         <div class="endpoint-body">
           <div class="ep-grid">
             <span class="ep-label">Descrição</span>
-            <div class="ep-value">Importa dados históricos via arquivo CSV seguindo modelo definido pela plataforma. Conflitos com registros existentes são sinalizados sem sobrescrever automaticamente. Apenas alterações confirmadas explicitamente pela coordenadora são salvas (RF017).</div>
-
+            <div class="ep-value">Importa dados históricos via arquivo CSV. Conflitos sinalizados sem sobrescrever. Apenas alterações confirmadas explicitamente são salvas (RF017).</div>
             <span class="ep-label">Headers</span>
             <div class="ep-value"><div class="header-note">Content-Type: multipart/form-data<br>Cookie: session_id=&lt;token&gt;</div></div>
-
             <span class="ep-label">Body</span>
             <div class="ep-value">Multipart form com campo <span class="inline-code">file</span> contendo o arquivo <span class="inline-code">.csv</span>.</div>
-
             <span class="ep-label">Resposta 200</span>
             <div class="ep-value">
 <pre>{
@@ -2057,7 +2243,6 @@
   <span class="json-key">"ignorados"</span>: <span class="json-num">1</span>
 }</pre>
             </div>
-
             <span class="ep-label">Status codes</span>
             <div class="ep-value">
               <div class="status-list">
@@ -2068,15 +2253,14 @@
                 <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno ao processar arquivo</span></div>
               </div>
             </div>
-
             <span class="ep-label">Vinculações</span>
-            <div class="ep-value"><div class="rf-links"><span class="rf-link">RF017</span></div></div>
+            <div class="ep-value"><span class="rf-link">RF017</span></div>
           </div>
         </div>
       </div>
     </div>
 
-  </div>
+  </div><!-- /content -->
 </main>
 
 <script>

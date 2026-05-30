@@ -370,6 +370,29 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF016 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
 | RF017 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
 
+### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
+
+
+| ID    | Descrição | Prioridade | Status |
+|-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------------|
+| RF001 | O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | Alto | Planejado |
+| RF002 | O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | Alto | Planejado |
+| RF003 | O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos | Alto | Planejado |
+| RF004 | O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos | Alto | Planejado |
+| RF005 | O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil | Alto | Planejado |
+| RF006 | O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e professores a cada turma e definindo o período de início e encerramento | Alto | Planejado |
+| RF007 | O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade registrada pela equipe | Alto | Planejado |
+| RF008 | O sistema deve permitir que coordenadores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade | Alto | Planejado |
+| RF009 | O sistema deve permitir que coordenadores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez | Alto | Planejado |
+| RF010 | O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período | Alto | Planejado |
+| RF011 | O sistema deve gerar um alerta para a equipe gestora quando um aluno atingir 1 falta no módulo em uma turma ou deixar de entregar duas ou mais atividades consecutivas, sinalizando risco de evasão | Média | Planejado |
+| RF012 | O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal | Média | Planejado |
+| RF013 | O sistema deve permitir que o psicólogo registre observações individuais sobre o aluno no prontuário de saúde mental, com data e identificação do profissional. | Média | Planejado |
+| RF014 | O sistema deve tornar o prontuário de saúde mental acessível apenas ao psicólogo, exibindo para os gestores somente a informação de dados gerais de condição de estabilidade emocional, sem acesso ao conteúdo das observações | Média | Planejado |
+| RF015 | O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero | Média | Planejado |
+| RF016 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
+| RF017 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
+
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
 | ID   | Descrição | RF associado |
@@ -434,7 +457,28 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
 
-*Posicione aqui o diagrama de arquitetura da solução, indicando as camadas principais (Controller, Service, Repository, Model) e suas responsabilidades. Atualize sempre que necessário.*
+A arquitetura da plataforma Pulse Mais foi desenvolvida seguindo o padrão de Arquitetura em Camadas (Layered Architecture), com separação entre as camadas de View, Controller e Model. Essa estrutura foi adotada para promover maior organização do sistema, facilitar sua manutenção e permitir a evolução da aplicação de forma escalável. A divisão em camadas garante que cada componente possua responsabilidades bem definidas, reduzindo o acoplamento entre os módulos e tornando o desenvolvimento mais estruturado.
+
+<div align="center">
+  <sub>Figura 10 — Diagrama de Arquitetura em Camadas</sub><br>
+  <img src="./assets/ArquiteturaEmCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 10 — Diagrama de Arquitetura em Camadas Detalhado</sub><br>
+  <img src="./assets/ArquiteturaEmCamadasDetalhado.png" width="70%" alt="Diagrama de Arquitetura em Camadas Detalhado"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+A camada View representa a interface da aplicação e é responsável pela interação entre os usuários e o sistema. Nela estão presentes as telas utilizadas pelos diferentes perfis da plataforma, como o Portal do Aluno, o Painel da Coordenadora, o Painel da Psicóloga, o Painel do Gestor e os dashboards de acompanhamento institucional. Essa camada tem como objetivo apresentar as informações de forma clara e intuitiva, além de capturar as ações realizadas pelos usuários durante a navegação. 
+
+As solicitações realizadas na interface são encaminhadas para a camada Controller, que atua como intermediária entre a visualização e os dados da aplicação. Os controladores recebem as requisições, realizam as validações necessárias e coordenam a execução das funcionalidades do sistema. Entre os principais controladores implementados estão o AlunoController, responsável pelo gerenciamento das informações dos alunos; o CoordenadorController, voltado ao acompanhamento pedagógico; o PsicologoController, responsável pelos registros psicológicos; o GestorController, destinado à visualização de indicadores estratégicos; além dos controladores de Turmas, Frequência, Dashboard, Empregabilidade e Jornada, que atendem funcionalidades específicas da plataforma.
+
+A camada Model é responsável por representar a estrutura dos dados utilizados pela aplicação. Nela estão definidas as entidades que compõem o domínio do sistema, incluindo Aluno, Coordenadora, Psicólogo e Gestor, além de modelos específicos utilizados para consolidação de informações, como AlunoCoordenadora, AlunoGestor e AlunoDetalhado. Também fazem parte dessa camada os modelos relacionados ao registro de frequência, eventos, observações psicológicas e informações de empregabilidade. Essas entidades servem como base para a organização e manipulação dos dados utilizados pelas funcionalidades da plataforma.
+
+Todas as informações processadas pelo sistema são armazenadas em um banco de dados PostgreSQL, responsável por garantir a persistência, integridade e consistência dos registros. A comunicação entre as camadas permite que os dados sejam recuperados, atualizados e apresentados aos usuários de maneira organizada, mantendo uma clara separação de responsabilidades. Dessa forma, a arquitetura adotada contribui para a manutenção do sistema, facilita a implementação de novas funcionalidades e assegura maior escalabilidade para futuras evoluções da plataforma.
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
@@ -443,6 +487,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
   <img src="./assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
 
 ### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
 
@@ -524,7 +569,31 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 
 ### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
 
-*Documente os design patterns utilizados (Repository, Strategy, Factory, DTO etc.) e quais princípios SOLID se aplicam. Justifique a adoção de cada padrão com base em uma necessidade real do projeto.*
+A arquitetura da plataforma foi organizada em camadas, seguindo a separação entre rotas, controllers, services, repositories e banco de dados. Este projeto prevê módulos com regras distintas para aluno, coordenador, gestor e psicólogo, a adoção dos padrões abaixo tem como objetivo evitar que regras de negócio, consultas SQL, validação de entrada e respostas HTTP fiquem concentradas nos mesmos arquivos.
+
+| Padrão | Onde se aplica no projeto | Necessidade real atendida | Princípios SOLID relacionados |
+|---|---|---|---|
+| **Arquitetura em camadas / MVC adaptado para API** | Separação entre routes, controllers, services, repositories, database e modelos/contratos de dados. | O sistema possui quatro perfis com permissões completamente diferentes (aluno, coordenadora, psicóloga e gestor), cada um com rotas, regras de negócio e restrições de acesso distintas. Sem a separação em camadas, uma mudança na lógica de autorização da psicóloga, por exemplo, poderia quebrar o fluxo de frequência da coordenadora.  | SRP, OCP |
+| **Repository Pattern** | Classes de repositório responsáveis por acesso ao PostgreSQL. | O WAD exige consultas complexas, como histórico da jornada do aluno e frequência consolidada por turma. O Repository isola SQL, JOINs e detalhes de persistência para que a regra de negócio não dependa diretamente do banco. Sua utilização contribui no isolamento da camada de acesso a dados (DAL) com a camada de negócio, mais conhecida como camada de domínio. | SRP, DIP |
+| **Service Layer Pattern** | Classes de serviço entre controller e repository. | Regras como: impedir frequência em data futura (RN006), bloquear mais de um emprego ativo (RN007). Pertencem à lógica de negócio, não ao controller. Esse padrão define um conjunto de serviços para lidar com a lógica de negócios e atuar como intermediário entre diferentes camadas de uma aplicação. | SRP, OCP |
+| **DTO (Data Transfer Object)** | Contratos de entrada e saída dos endpoints definidos na seção de API, por exemplo cadastro de emprego. | O sistema lida com dados sensíveis. Este padrão permite controlar quais campos entram e saem de cada rota. DTOs são usados principalmente para transferir dados entre o backend e o frontend sem expor diretamente as entidades do banco de dados. Isso melhora a segurança, a manutenção do código e a organização dos dados. | SRP, ISP |
+| **Strategy Pattern** | É aplicado na camada de services, especificamente no controle de autorização por perfil de usuário.  | O sistema possui quatro perfis com comportamentos radicalmente diferentes para uma mesma operação. Quando a rota GET /psicologo/alunos/:id/prontuario é acessada, o que o sistema deve retornar depende inteiramente de quem está fazendo a requisição. Sem o Strategy, isso seria resolvido com uma cadeia de if/else dentro do service, tornando o código frágil e difícil de manter. | OCP, DIP |
+| **Factory Pattern** | Criação centralizada de conexões, repositórios, estratégias e validadores. A configuração do Pool PostgreSQL em `src/database/connection.ts` e `src/config/databaseTeste.ts` já representa o início dessa centralização. | O projeto precisa alternar configurações entre ambiente local, teste e produção, além de instanciar componentes por módulo. A Factory reduz duplicação de configuração e evita criação manual espalhada pela aplicação. Sem a Factory, cada repositório precisaria verificar individualmente o ambiente e montar sua própria configuração de conexão, espalhando lógica de infraestrutura por toda a aplicação. Isso seria especialmente problemático nos testes dos endpoints documentados na RTM, onde o banco de teste precisa ser isolado do banco real para não comprometer dados dos alunos. | SRP, DIP |
+| **Singleton** |  Uma única instância é criada no momento do carregamento do módulo e reutilizada em todas as rotas que a importam. | Componentes sem estado de requisição, como services, repositories e conexão compartilhada, não precisam ser recriados a cada chamada. Isso simplifica o uso nas rotas e evita múltiplas inicializações desnecessárias. | SRP |
+| **Middleware** | Interceptação de requisições antes dos controllers. | Regras de autenticação, autorização por perfil e auditoria de acesso precisam ser aplicadas de forma consistente em rotas de aluno, gestor, coordenador e psicólogo, principalmente nos prontuários e dados de jornada. | SRP, ISP |
+
+
+#### Princípios SOLID aplicados
+
+| Princípio | Aplicação no projeto | Justificativa |
+|---|---|---|
+| **S — Single Responsibility Principle** | Controllers lidam com HTTP, services com regras de negócio, repositories com banco e middlewares com autenticação/autorização. | Evita arquivos com múltiplas responsabilidades e facilita manutenção dos módulos previstos no WAD. |
+| **O — Open/Closed Principle** | Novas estratégias de alerta, filtros e indicadores podem ser adicionadas sem alterar o fluxo principal dos services. | As regras da Pulse Mais podem mudar ao longo das sprints; o sistema precisa aceitar novos critérios com baixo impacto. |
+| **L — Liskov Substitution Principle** | Estratégias e repositórios devem seguir contratos comuns para poderem ser substituídos por implementações equivalentes. | Permite trocar uma estratégia de cálculo ou um repositório real por mock em testes sem quebrar o service que os utiliza. |
+| **I — Interface Segregation Principle** | Contratos devem ser pequenos e específicos, como interfaces separadas para leitura de aluno, escrita de frequência, cálculo de dashboard e acesso a prontuário. | Cada módulo usa apenas os métodos de que precisa, evitando dependência de interfaces grandes e genéricas. |
+| **D — Dependency Inversion Principle** | Services devem depender de abstrações de repositories e estratégias, não de detalhes concretos de PostgreSQL ou de uma regra fixa. | Reduz acoplamento com infraestrutura, facilita testes automatizados e permite alterar a forma de persistência ou cálculo com menor impacto. |
+
+Portanto, os padrões escolhidos não foram adotados apenas por formalidade. Eles respondem a necessidades concretas do projeto: centralizar dados antes dispersos em planilhas, proteger informações sensíveis, consolidar indicadores confiáveis, permitir regras de alerta ajustáveis e manter a API organizada para que novos endpoints sejam implementados sem comprometer módulos já existentes.
 
 ## 3.3. Wireframes (sprint 2)
 Nessa seção, desenvolvemos os wireframes de baixa fidelidade e wireflows da nossa aplicação web. Wireframes são representações visuais simplificadas de uma interface, que, no desenvolvimento do nosso projeto, foram utilizados para mapear e planejar o layout e a organização dos elementos presentes na nossa plataforma web ainda na fase inicial de desenvolvimento (Aela, 2023). Já os wireflows são diagramas que representam o fluxo de navegação entre as telas, mostrando por onde o usuário passa ao realizar determinadas ações, como cadastro, login, acesso a informações e submissão de dados.
@@ -796,51 +865,79 @@ Para utilizá-lo, o leitor deve consultar cada seção como uma referência a se
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-**Cores principais**
+# Cores principais
 
-A paleta de cores da aplicação foi definida com base na identidade visual da Pulse Mais, adotando o azul #003870 (Deep Navy Blue) como cor primária, conforme especificado no guia oficial da marca. Essa tonalidade foi aplicada nos elementos de maior destaque da interface, como a barra de navegação superior e os componentes estruturais da aplicação, com o objetivo de reforçar a representatividade institucional e fortalecer a identidade visual do produto.
+A paleta de cores da aplicação foi definida com base na identidade visual da Pulse Mais, adotando os tons de azul `#003870` (Deep Navy Blue) e `#0C253D` (Midnight Blue) como cores primárias, conforme especificado no guia visual da marca. Essas tonalidades foram aplicadas nos elementos de maior destaque da interface, como barra de navegação superior, componentes estruturais e áreas institucionais da aplicação, com o objetivo de reforçar a representatividade da marca e fortalecer a identidade visual do produto.
 
-A partir dessa base, foram derivadas quatro variações tonais dentro do mesmo escopo cromático, cada uma com papel definido na hierarquia visual da interface, preservando a coesão estética e garantindo variedade entre os componentes da aplicação.
+## `#003870` — Azul principal institucional (Deep Navy Blue)
 
-**#003870 — Azul principal institucional (Deep Navy Blue):** Cor primária da aplicação, aplicada na barra de navegação superior, nos componentes estruturais de maior destaque e nas áreas de forte representação da marca. Serve como base cromática de toda a interface, transmitindo confiança, estabilidade e alinhamento com a identidade visual da Pulse Mais.
+Cor primária da aplicação, aplicada na barra de navegação superior, nos componentes estruturais de maior destaque e nas áreas de forte representação da marca. Serve como base cromática de toda a interface, transmitindo confiança, estabilidade e alinhamento com a identidade visual da Pulse Mais.
 
-**#0C253D — Azul escuro de contraste (Midnight Blue):** Aplicado em menus laterais e áreas secundárias de grande dimensão. Cria profundidade visual e estabelece separação hierárquica entre as seções, evitando que o uso contínuo de uma única tonalidade torne a interface visualmente monótona.
+## `#0C253D` — Azul escuro de contraste (Midnight Blue)
 
-**#5696D6 — Azul interativo (Soft Blue):** Utilizado em botões, estados ativos e indicadores de interação. Seu papel é destacar as ações disponíveis ao usuário e facilitar a identificação de componentes clicáveis, mantendo coerência com a identidade visual sem comprometer a usabilidade.
+Aplicado em menus laterais, rodapés e áreas secundárias de grande dimensão. Cria profundidade visual e estabelece separação hierárquica entre as seções, evitando que o uso contínuo de uma única tonalidade torne a interface visualmente monótona.
 
-**#99CCFF — Azul claro auxiliar (Light Sky Blue):** Aplicado em bordas suaves, detalhes gráficos e fundos secundários. Suaviza a composição visual e auxilia na separação sutil entre elementos, conferindo leveza estética à interface.
+---
 
-**#CCE6FF — Azul claro de apoio (Ice Blue):** Utilizado em fundos passivos, estados neutros e áreas de menor destaque, reduzindo a predominância do branco puro e trazendo uma sensação visual mais moderna e agradável à interface. Proporciona organização e leveza visual, melhorando a legibilidade dos componentes e equilibrando as áreas de maior peso cromático da aplicação.
+# Cores secundárias
 
-**Cores neutras**
+As cores secundárias foram definidas para complementar a identidade visual principal da aplicação, auxiliando na criação de contraste, hierarquia visual e destaque para elementos interativos. Essas tonalidades mantêm coerência com a paleta principal, preservando a unidade estética da interface e proporcionando maior flexibilidade visual entre os componentes.
 
-As cores neutras atuam como elementos de equilíbrio visual na interface, auxiliando na organização dos componentes, na legibilidade das informações e na criação de contraste e separação hierárquica entre seções. Sua aplicação reduz o excesso de estímulos visuais das cores primárias, proporcionando uma experiência mais limpa e confortável ao usuário.
+## `#5696D6` — Azul interativo (Soft Blue)
 
-**#FFFFFF — Branco principal (White):** Responsável por permitir o contraste visual entre os elementos azuis e os demais componentes da solução. Foi utilizado em cards, campos de preenchimento, áreas de conteúdo e superfícies principais da interface. Sua aplicação proporciona uma experiência visual mais limpa e organizada, além de favorecer a leitura e destacar os elementos interativos do sistema.
+Utilizado em botões, estados ativos, links e indicadores de interação. Seu papel é destacar as ações disponíveis ao usuário e facilitar a identificação de componentes clicáveis, mantendo coerência com a identidade visual sem comprometer a usabilidade.
 
-**#F5F7FA — Cinza claro de fundo (Light Gray Blue):** Utilizado para reduzir a predominância do branco puro no fundo da aplicação, trazendo uma aparência mais moderna e confortável visualmente. Sua utilização ocorre principalmente em fundos gerais e superfícies secundárias, criando contraste equilibrado com os demais elementos da interface sem comprometer a identidade visual da solução.
+## `#99CCFF` — Azul claro auxiliar (Light Sky Blue)
 
-**#C7D2E0 — Cinza de borda (Cool Gray):** Utilizado em divisores, bordas e contornos suaves dos componentes. Sua função é auxiliar na separação visual entre elementos de maneira sutil e elegante, permitindo uma melhor organização estrutural da interface sem criar excesso de contraste visual.
+Aplicado em bordas suaves, detalhes gráficos, ícones secundários e fundos de apoio. Sua utilização suaviza a composição visual da interface e auxilia na separação sutil entre elementos, trazendo leveza estética e sensação de modernidade ao sistema.
 
-**#1F2937 — Texto principal (Dark Slate):** Escolhido para destacar as informações mais relevantes da aplicação, sendo utilizado em títulos, conteúdos principais e textos de maior importância visual. Sua tonalidade proporciona alto contraste e excelente legibilidade, facilitando a leitura e evitando o uso excessivo do preto puro, o que contribui para uma composição visual mais harmoniosa.
+---
 
-**#4B5563 — Texto secundário (Medium Gray):** Utilizado em labels, descrições, subtítulos e informações complementares. Sua aplicação auxilia na construção da hierarquia textual da interface, diferenciando conteúdos principais de secundários e proporcionando maior organização visual e coerência entre os elementos textuais da aplicação.
+# Cores neutras
 
-**Cores de interação e feedback**
+As cores neutras atuam como elementos de equilíbrio visual na interface, auxiliando na organização dos componentes, na legibilidade das informações e na criação de contraste e separação hierárquica entre seções. Sua aplicação reduz o excesso de estímulos visuais das cores primárias e secundárias, proporcionando uma experiência mais limpa e confortável ao usuário.
+
+## `#FFFFFF` — Branco principal (White)
+
+Responsável por permitir o contraste visual entre os elementos da interface e os componentes de destaque da solução. Foi utilizado em cards, campos de preenchimento, áreas de conteúdo e superfícies principais da interface. Sua aplicação proporciona uma experiência visual mais limpa e organizada, além de favorecer a leitura e destacar os elementos interativos do sistema.
+
+## `#F5F7FA` — Cinza claro de fundo (Light Gray Blue)
+
+Utilizado para reduzir a predominância do branco puro no fundo da aplicação, trazendo uma aparência mais moderna e confortável visualmente. Sua utilização ocorre principalmente em fundos gerais e superfícies secundárias, criando contraste equilibrado com os demais elementos da interface sem comprometer a identidade visual da solução.
+
+## `#DADCE4` — Cinza neutro auxiliar (Soft Neutral Gray)
+
+Utilizado em divisores, bordas e contornos suaves dos componentes. Sua função é auxiliar na separação visual entre elementos de maneira sutil e elegante, permitindo melhor organização estrutural da interface sem criar excesso de contraste visual.
+
+---
+
+# Cores de interação e feedback
 
 As cores de interação e feedback foram definidas para facilitar a comunicação visual entre o sistema e o usuário, permitindo a identificação rápida de estados, alertas, confirmações e erros. Além da função estética, essas tonalidades contribuem diretamente para a usabilidade e acessibilidade da interface.
 
-**#22C55E — Verde de sucesso (Modern Green):** Utilizado para representar ações concluídas corretamente, confirmações e estados positivos do sistema. Sua aplicação ocorre em mensagens de sucesso, indicadores de status e validações concluídas, transmitindo segurança e clareza visual ao usuário.
+## `#22C55E` — Verde de sucesso (Modern Green)
 
-**#DCFCE7 — Fundo de sucesso suave (Soft Green):** Utilizado como apoio visual em notificações e áreas relacionadas a estados positivos da aplicação. Sua tonalidade reduz a intensidade visual do verde principal, mantendo a comunicação do estado sem causar excesso de contraste.
+Utilizado para representar ações concluídas corretamente, confirmações e estados positivos do sistema. Sua aplicação ocorre em mensagens de sucesso, indicadores de status e validações concluídas, transmitindo segurança e clareza visual ao usuário.
 
-**#F4B400 — Amarelo de alerta (Warning Yellow):** Aplicado em avisos, notificações de atenção e estados intermediários que exigem observação do usuário. Sua função é destacar informações importantes sem representar erro crítico, auxiliando na comunicação visual de pendências e alertas preventivos.
+## `#DCFCE7` — Fundo de sucesso suave (Soft Green)
 
-**#FEF3C7 — Fundo de alerta suave (Soft Yellow):** Utilizado como base visual para notificações de atenção e avisos do sistema. Sua aplicação proporciona destaque moderado aos alertas, mantendo a interface visualmente equilibrada e confortável.
+Utilizado como apoio visual em notificações e áreas relacionadas a estados positivos da aplicação. Sua tonalidade reduz a intensidade visual do verde principal, mantendo a comunicação do estado sem causar excesso de contraste.
 
-**#EF4444 — Vermelho de erro (Modern Red):** Utilizado para representar falhas, erros de validação e ações críticas dentro da aplicação. Sua função é alertar visualmente o usuário sobre problemas que exigem correção ou atenção imediata, garantindo rápida identificação dos estados negativos do sistema.
+## `#F4B400` — Amarelo de alerta (Warning Yellow)
 
-**#FEE2E2 — Fundo de erro suave (Soft Red):** Utilizado como apoio visual em mensagens de erro e notificações críticas. Sua tonalidade suaviza o impacto visual do vermelho principal, permitindo destaque sem comprometer a harmonia estética da interface.
+Aplicado em avisos, notificações de atenção e estados intermediários que exigem observação do usuário. Sua função é destacar informações importantes sem representar erro crítico, auxiliando na comunicação visual de pendências e alertas preventivos.
+
+## `#FEF3C7` — Fundo de alerta suave (Soft Yellow)
+
+Utilizado como base visual para notificações de atenção e avisos do sistema. Sua aplicação proporciona destaque moderado aos alertas, mantendo a interface visualmente equilibrada e confortável.
+
+## `#EF4444` — Vermelho de erro (Modern Red)
+
+Utilizado para representar falhas, erros de validação e ações críticas dentro da aplicação. Sua função é alertar visualmente o usuário sobre problemas que exigem correção ou atenção imediata, garantindo rápida identificação dos estados negativos do sistema.
+
+## `#FEE2E2` — Fundo de erro suave (Soft Red)
+
+Utilizado como apoio visual em mensagens de erro e notificações críticas. Sua tonalidade suaviza o impacto visual do vermelho principal, permitindo destaque sem comprometer a harmonia estética da interface.
 
 ### 3.4.2 Tipografia
 
@@ -856,21 +953,82 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
 
 ### 3.4.3 Iconografia e imagens 
 
-*(esta subseção é opcional, caso não existam ícones e imagens, apague esta subseção)*
+A iconografia do projeto desempenha um papel essencial na construção da identidade visual da plataforma, tornando a navegação mais intuitiva, organizada e acessível. Para garantir consistência visual e compatibilidade com aplicações web, foi utilizada a biblioteca [Material Design Icons](https://www.figma.com/community/file/1014241558898418245) disponível no Figma, reconhecida por oferecer ícones modernos, padronizados e de fácil compreensão.
 
-*posicione aqui imagens e textos contendo exemplos padronizados de ícones e imagens, com seus respectivos atributos de aplicação, utilizadas na solução*
+<div align="center">
+  <sub>Figura 42 — Iconografia da plataforma </sub><br>
+  <img src="./assets/iconografia.png" alt="Iconografia da plataforma" width="1100"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+Os elementos visuais foram selecionados com base em critérios de simplicidade, clareza e coerência com as funcionalidades do sistema, representando áreas como perfil, dashboard, notificações, calendário, documentos e mensagens. Além disso, todos os ícones foram aplicados de forma uniforme em estilo, tamanho e cores, garantindo harmonia visual e uma experiência consistente em todas as telas da plataforma.
 
 ## 3.5 Protótipo de alta fidelidade (sprint 3)
 
-*posicione aqui algumas imagens demonstrativas de seu protótipo de alta fidelidade e o link para acesso ao protótipo completo (mantenha o link sempre público para visualização)*
+O protótipo de alta fidelidade para plataforma Pulse Mais foi desenvolvido utilizando a ferramenta Figma com o objetivo de representar visualmente a versão final do sistema de forma mais próxima da aplicação real. Durante o processo de prototipação, foram definidos elementos como identidade visual, tipografia, componentes interativos, organização das informações e fluxos de navegação, priorizando usabilidade, acessibilidade e experiência do usuário. As telas desenvolvidas contemplam os diferentes perfis da plataforma, permitindo uma navegação intuitiva e organizada, além de possibilitar a validação das funcionalidades antes da etapa de desenvolvimento. A seguir, são apresentadas algumas imagens demonstrativas do protótipo de alta fidelidade elaborado pela equipe, bem como o link público para acesso ao protótipo completo no Figma: https://www.figma.com/design/b8tL1GIVmP91w0cSl2tS6I/wireframes?node-id=0-1&m=dev&t=dlMHlEUuagufVuaA-1 .
 
 ### 3.5.1 Protótipo do gestor
+
+O protótipo do gestor foi desenvolvido com o objetivo de centralizar as principais funcionalidades administrativas e pedagógicas da plataforma Pulse Mais em uma interface intuitiva e organizada. As telas foram projetadas priorizando usabilidade, clareza visual e facilidade de navegação, permitindo que gestores e coordenadores acompanhem informações importantes sobre os alunos, turmas, comunicados e indicadores institucionais de maneira prática e eficiente.
+
+### 3.5.1.1  Tela de Dashboard do Gestor
+
+<div align="center">
+  <sub>Figura 42 — Protótipo inicial e dashboard do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/dashboard.png" alt="Protótipo inicial e dashboard do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Dashboard do Gestor foi desenvolvida para centralizar os principais indicadores da plataforma Pulse Mais em um único ambiente visual, permitindo que a equipe gestora visualize rapidamente informações como quantidade de alunos ativos, percentual de empregabilidade, taxa de conclusão da jornada e indicadores de risco de evasão. A interface utiliza cards informativos e gráficos visuais para facilitar a interpretação dos dados, enquanto o menu lateral possibilita acesso rápido aos módulos da plataforma. A identidade visual em tons de azul e verde transmite organização e clareza, tornando a navegação mais intuitiva. Esta tela está diretamente relacionada à US01, pois atende aos critérios de visualização dos indicadores gerais da instituição.
+
+
+### 3.5.1.2  Tela de turmas do Gestor
+<div align="center">
+  <sub>Figura 42 — Protótipo turmas do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/turmas.png" alt="Protótipo turmas do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Turmas do Gestor foi criada para organizar visualmente todas as turmas cadastradas na plataforma, permitindo que os gestores encontrem rapidamente grupos específicos de alunos. Cada turma é apresentada em formato de card contendo informações resumidas, como nome da turma, quantidade de alunos e módulos disponíveis, facilitando o gerenciamento pedagógico e a visualização da estrutura das turmas. O layout foi desenvolvido priorizando simplicidade, legibilidade e organização visual, enquanto as cores utilizadas ajudam na diferenciação entre os grupos e tornam a navegação mais intuitiva. Esta tela possui relação direta com a US06, pois auxilia na segmentação e organização dos alunos.
+
+
+### 3.5.1.3  Tela de turma específica do Gestor
+<div align="center">
+  <sub>Figura 42 — Protótipo turma específica do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/turma.png" alt="Protótipo turma específica do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Turma Específica apresenta detalhadamente os alunos pertencentes a uma turma selecionada, exibindo cada participante em formato de card individual com foto, nome completo, situação de empregabilidade e indicadores visuais de status. O principal objetivo da interface é permitir que gestores e coordenadores acompanhem rapidamente a situação dos alunos de maneira organizada e prática. Na parte superior da tela, foram adicionados filtros e campos de busca para facilitar a localização de alunos específicos, enquanto os indicadores coloridos ajudam na identificação rápida de situações importantes relacionadas ao acompanhamento dos jovens. Esta tela está relacionada às US06 e US07.
+
+
+### 3.5.1.4  Tela de Perfil Individual do Gestor
+<div align="center">
+  <sub>Figura 42 — Protótipo perfil individual do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/perfil.png" alt="Protótipo perfil individual do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Perfil Individual do Gestor centraliza todas as informações relacionadas a um aluno específico dentro da plataforma, apresentando dados pessoais, informações de contato, histórico da jornada, situação de empregabilidade e anotações realizadas pela equipe pedagógica. O objetivo da interface é oferecer uma visão completa da trajetória do aluno na instituição, permitindo acompanhamento individualizado e atualização constante das informações. Os dados foram organizados em blocos para facilitar a leitura e reduzir a poluição visual da tela, enquanto indicadores visuais representam o progresso do aluno ao longo da jornada institucional. Esta tela está associada às US02, US03 e US07.
+
+
+### 3.5.1.5  Tela de Comunicados do Gestor
+<div align="center">
+  <sub>Figura 42 — Protótipo comunicados do Gestor</sub><br>
+  <img src="./assets/prototiposGestor/comunicados.png" alt="Protótipo comunicados do Gestor" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Comunicados foi desenvolvida para centralizar o envio e gerenciamento das mensagens institucionais da Pulse Mais, permitindo que a equipe acompanhe o histórico de comunicados enviados aos alunos. Na parte superior da interface, os comunicados anteriores são exibidos em cards contendo título, categoria, descrição resumida e data de envio, facilitando a consulta das mensagens já publicadas. A parte inferior da tela apresenta um formulário para criação de novos comunicados com campos de título, destinatários, tipo de mensagem e editor de texto, tornando o processo de envio mais simples e organizado. Esta tela está diretamente relacionada à US08.
+
 
 ---
 
 ### 3.5.2 Protótipo do coordenador
 
 As seis telas apresentadas cobrem o fluxo completo de navegação da Coordenadora Pedagógica: visualização dos indicadores no dashboard, acompanhamento das turmas, listagem de alunos por grupo ou em visão consolidada, consulta detalhada do perfil individual e envio de comunicados.
+
+### 3.5.2.1 Tela Dashboard da Coordenadora Pedagógica
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Dashboard</sub><br>
@@ -880,6 +1038,8 @@ As seis telas apresentadas cobrem o fluxo completo de navegação da Coordenador
 
 O Dashboard de Impacto é a primeira tela que a Coordenadora Pedagógica vê após o login e concentra os indicadores que guiam o dia a dia da equipe da Pulse Mais. Quatro cards no topo resumem a operação com as métricas de Alunos Ativos, Empregabilidade, Frequência Média e Risco de Evasão, ajudando a identificar rapidamente situações que pedem atenção. Logo abaixo, o gráfico de Evolução da Jornada compara formados e empregados nos últimos doze meses e oferece a leitura histórica que sustenta o planejamento pedagógico e as conversas com financiadores; à esquerda, o botão de importação de CSV abre caminho para a migração das planilhas que a instituição ainda usa. A paleta em azul e verde organiza essa hierarquia, deixando claro o que é leitura rápida e o que exige análise. A tela atende às US01, US09 e US10, pois centraliza os indicadores, sinaliza risco de evasão e permite a importação de dados históricos.
 
+### 3.5.2.2 Tela de Turmas da Coordenadora Pedagógica
+
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas</sub><br>
   <img src="./assets/prototipoCoordenadoraTurmas.png" alt="Tipografia da plataforma" width="900"><br>
@@ -887,6 +1047,8 @@ O Dashboard de Impacto é a primeira tela que a Coordenadora Pedagógica vê ap�
 </div>
 
 A Tela de Turmas funciona como ponto de partida para o acompanhamento dos grupos ativos da Pulse Mais. No topo, um resumo informa quantas turmas estão em andamento e quantos alunos a Coordenadora acompanha no total; abaixo, a seção "Geral" abre o acesso à base completa de alunos, e os cards das turmas individuais trazem nome, número de alunos e responsável pedagógico. A separação entre visão geral e turmas específicas atende a dois movimentos distintos da Coordenadora, a consulta ampla e o acompanhamento por grupo, sem misturar os dois fluxos. As cores dos ícones diferenciam cada turma e mantêm a paleta institucional em azul e verde, que dá unidade visual ao restante do sistema.
+
+### 3.5.2.3 Tela Geral de Alunos
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Geral</sub><br>
@@ -896,8 +1058,7 @@ A Tela de Turmas funciona como ponto de partida para o acompanhamento dos grupos
 
 Acessada pela seção "Geral" na Tela de Turmas, essa visão reúne todos os alunos da Pulse Mais em uma única listagem, sem o recorte por turma. O layout repete o padrão da Tela de Alunos por Turma, com breadcrumb, busca, filtro e cards clicáveis que levam ao perfil completo, agora com a base inteira disponível para consulta. A visão consolidada serve para buscas pontuais e análises que cruzam grupos, mantendo a paleta em azul e verde para preservar a coerência com o restante do sistema. A tela atende às US01 e US06, pois consolida a base completa de alunos e oferece filtros para identificar perfis específicos.
 
-
-
+### 3.5.2.4 Tela de Turma Específica
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Específica</sub><br>
@@ -908,6 +1069,8 @@ Acessada pela seção "Geral" na Tela de Turmas, essa visão reúne todos os alu
 
 Ao selecionar uma turma específica, a Coordenadora chega à listagem dos alunos daquele grupo. O breadcrumb no topo deixa claro o caminho percorrido, e os campos de busca e filtro ajudam a localizar nomes ou recortar a turma por critérios específicos; cada aluno aparece em um card clicável que dá acesso ao perfil completo, com o indicador de situação ("Ativo" em verde, "Inativo" em vermelho) destacando o status para uma leitura rápida. O arranjo em grade e o uso pontual de cor priorizam a varredura visual em listas grandes, mantendo a coerência com a paleta institucional em azul e verde. A tela atende às US01 e US06, pois centraliza o acesso à turma e oferece filtros para identificar perfis específicos.
 
+### 3.5.2.5 Tela de Perfil Individual do Aluno
+
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Perfil do Aluno Individual</sub><br>
   <img src="./assets/prototipoCoordenadoraPerfilIndividual.png" alt="Tipografia da plataforma" width="900"><br>
@@ -916,6 +1079,8 @@ Ao selecionar uma turma específica, a Coordenadora chega à listagem dos alunos
 
 
 A Tela de Perfil Individual abre quando a Coordenadora seleciona um aluno na listagem e reúne, em um só lugar, a trajetória completa do jovem na Pulse Mais. À esquerda ficam os dados cadastrais e pessoais, editáveis pela equipe, e a seção de anotações que registra observações dos mentores ao longo do tempo; à direita, o progresso acadêmico em linha do tempo e o painel de empregabilidade e ensino superior. A divisão em colunas separa o que é registro do que é leitura analítica, deixando a Coordenadora alternar entre atualizar informações e avaliar a evolução sem perder o contexto, enquanto a paleta em azul e verde preserva a coerência com o restante do sistema. A tela atende às US01, US02 e US07, pois centraliza a jornada do aluno, permite a atualização dos dados cadastrais e o registro da situação de empregabilidade.
+
+### 3.5.2.6 Tela de Comunicados da Coordenadora Pedagógica
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Comunicados</sub><br>
@@ -927,11 +1092,34 @@ A Tela de Comunicados centraliza o envio e o histórico dos avisos que a equipe 
 
 ### 3.5.3 Protótipo do psicológo
 
----
+O protótipo de alta fidelidade desenvolvido para a psicóloga tem como objetivo centralizar o cadastro de alunos e seus respectivos relatórios em um ambiente de acesso exclusivo à profissional responsável pelo acompanhamento. Com isso, o processo se torna mais visual e intuitivo, otimizando o trabalho da coordenação e viabilizando um acompanhamento mais aprofundado de cada aluno, com dados relevantes, registros de prontuário e feedbacks pontuais direcionados diretamente à equipe envolvida.
+
+### 3.5.3.1 Tela de Listagem de Alunos da Psicóloga
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da piscóloga - lista geral de alunos </sub><br>
+  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa1.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Listagem de Alunos foi desenvolvida para fornecer à psicóloga uma visão geral dos estudantes acompanhados pela instituição. Nela são exibidas informações como matrícula e status de acompanhamento, classificados em categorias como estável, em acompanhamento ou requer atenção. A interface também permite filtrar alunos por situação e registrar novos atendimentos, facilitando o gerenciamento das atividades de acompanhamento psicológico. Esta tela está relacionada à US05 e aos requisitos RF004 e RF013.
+
+### 3.5.3.2 Tela de Acompanhamento Individual do Aluno
+
+<div align="center">
+  <sub>Figura 42 — Protótipo de Alta da piscóloga - Visualização específica de um aluno </sub><br>
+  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa2.png" alt="Tipografia da plataforma" width="900"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela de Acompanhamento Individual foi criada para centralizar as informações e registros psicológicos de cada estudante. Nela, a psicóloga pode consultar dados pessoais, visualizar a turma do aluno, registrar prontuários, documentar feedbacks e acompanhar observações relevantes sobre os atendimentos realizados. O objetivo da interface é oferecer suporte ao acompanhamento individualizado dos alunos, permitindo um registro organizado e seguro das informações. Esta tela está relacionada à US05 e aos requisitos RF004 e RF013.
+
 
 ### 3.5.4 Protótipo do aluno
 
-As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: visualização de dados, edição de perfil, acompanhamento da jornada e acesso a comunicados.
+O protótipo do aluno foi desenvolvido com o objetivo de oferecer uma experiência simples e intuitiva para o acompanhamento da trajetória dos participantes dentro da Pulse Mais. As telas foram projetadas para centralizar informações pessoais, permitir a atualização de dados cadastrais, acompanhar o progresso na jornada educacional e facilitar o acesso aos comunicados da instituição. Dessa forma, a plataforma proporciona maior autonomia aos alunos e fortalece a comunicação entre a equipe da Pulse Mais e seus participantes.
+
+### 3.5.4.1 Protótipo do Aluno
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta do Aluno - Meus Dados</sub><br>
@@ -939,9 +1127,9 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-**Descrição:** tela inicial do aluno após o login, exibindo status, RA, turma e data de ingresso. Organiza as informações em dois cards: "Informações de Contato", editável pelo aluno, e "Dados Pessoais", bloqueado para edição e gerenciado exclusivamente pela equipe.
+A Tela Meus Dados foi desenvolvida para centralizar as principais informações cadastrais do aluno em um único ambiente, permitindo a visualização de dados pessoais, informações de contato, turma e data de ingresso no programa. A interface foi organizada em blocos para facilitar a leitura e a navegação, garantindo que o aluno tenha acesso rápido às suas informações. Além disso, os dados de contato podem ser atualizados quando necessário, enquanto as demais informações permanecem sob responsabilidade da equipe gestora. Esta tela está relacionada às US03 e US04.
 
-<hr style="width: 50%; margin: auto;">
+### 3.5.4.2 Tela Alteração de Dados
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta do Aluno - Altera Dados</sub><br>
@@ -949,9 +1137,9 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-**Descrição:** ativada pelo botão "Editar", permite ao aluno atualizar e-mails e telefones primário e secundário. O botão "Salvar" persiste as alterações, enquanto "Voltar" cancela sem aplicar mudanças.
+A Tela Alteração de Dados permite que o aluno atualize suas informações de contato diretamente pela plataforma, incluindo e-mails e telefones primários e secundários. A interface foi projetada para ser simples e intuitiva, destacando os campos editáveis e disponibilizando opções claras para salvar ou cancelar as alterações realizadas. Essa funcionalidade contribui para manter os dados cadastrais atualizados e garantir uma comunicação eficiente entre a instituição e os alunos, estando diretamente associada à US04.
 
-<hr style="width: 50%; margin: auto;">
+### 3.5.4.3 Tela Jornada
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta do Aluno - Jornada</sub><br>
@@ -959,8 +1147,9 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-**Descrição:** apresenta o histórico acadêmico em linha do tempo vertical cronológica. Cada módulo exibe título, descrição e coloração de status: "Concluído" (verde), "Em andamento" (azul) ou "Em breve" (amarelo). Além de uma barra de busca e filtro por período no topo.
+A Tela Jornada foi criada para apresentar ao aluno seu histórico completo dentro da Pulse Mais por meio de uma linha do tempo organizada cronologicamente. Cada etapa da jornada exibe informações sobre módulos, atividades e status de conclusão, permitindo que o usuário acompanhe sua evolução de forma simples e visual. A utilização de cores e indicadores facilita a identificação das etapas concluídas, em andamento ou futuras, tornando o acompanhamento mais intuitivo. Esta tela está diretamente relacionada à US03.
 
+### 3.5.4.4 Tela Comunicados
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta do Aluno - Comunicados</sub><br>
@@ -968,7 +1157,53 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-**Descrição:** lista eventos e oportunidades da instituição em cards com imagem, prazo de inscrição, descrição e botões "Ler mais" e "Inscrever-se". Conta com busca por palavra-chave e filtro por mês.
+A Tela Comunicados centraliza os eventos, oportunidades e avisos enviados pela equipe da Pulse Mais, permitindo que os alunos acompanhem as informações mais recentes da instituição. Os comunicados são exibidos em formato de cards contendo imagem, título, descrição resumida e ações para obter mais detalhes ou realizar inscrições quando necessário. A interface também conta com mecanismos de busca e filtros para facilitar a localização do conteúdo desejado, estando diretamente relacionada à US08, responsável pelo acesso aos comunicados enviados pela organização.
+
+#### 3.5.5 Protótipo do Aluno (Mobile)
+
+O protótipo mobile do aluno foi desenvolvido para garantir acesso às principais funcionalidades da plataforma por meio de dispositivos móveis, oferecendo uma experiência adaptada para telas menores sem comprometer a usabilidade. As interfaces foram projetadas com foco em acessibilidade, praticidade e navegação intuitiva, permitindo que os alunos acompanhem sua jornada, consultem informações pessoais, atualizem dados cadastrais e visualizem comunicados da instituição de forma rápida e eficiente.
+
+### 3.5.5.1 Tela Meus Dados (Mobile)
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela Meus Dados (Mobile) foi desenvolvida para permitir que o aluno visualize suas principais informações cadastrais diretamente pelo celular. A interface apresenta dados como nome, RA, status no programa, informações de contato e dados pessoais organizados em uma estrutura vertical que facilita a navegação por toque e rolagem. Além disso, a tela disponibiliza acesso rápido às demais funcionalidades da plataforma por meio das abas de navegação, garantindo uma experiência intuitiva e acessível. Esta tela está relacionada às US03 e US04.
+
+### 3.5.5.2 Tela Editar Dados (Mobile)
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados Editar</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela Editar Dados (Mobile) permite que o aluno atualize suas informações de contato utilizando dispositivos móveis. Os campos de e-mail e telefone são apresentados de forma organizada e adaptada para interação por toque, facilitando o preenchimento e a edição dos dados. A interface mantém os elementos visuais da plataforma para preservar a consistência da navegação e disponibiliza opções para salvar ou cancelar as alterações realizadas. Esta tela está diretamente relacionada à US04.
+
+### 3.5.5.3 Tela Jornada (Mobile)
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno - Jornada</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+A Tela Jornada (Mobile) apresenta ao aluno sua trajetória dentro da Pulse Mais por meio de uma linha do tempo vertical adaptada ao formato de smartphones. Cada etapa da jornada exibe informações sobre os módulos cursados, descrição das atividades e indicadores visuais de status, permitindo que o usuário acompanhe facilmente sua evolução ao longo dos programas. A utilização de cores e elementos gráficos auxilia na identificação das etapas concluídas e em andamento, proporcionando uma visualização clara do progresso do aluno. Esta tela está relacionada à US03.
+
+### 3.5.5.4 Tela Comunicados (Mobile)
+
+<div align="center">
+  <sub>Figura 21 — Wireframe Portal do Aluno - Comunicados</sub><br>
+  <img src="./assets/prototipoMobile/prototipoMobileComunicados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Tela Comunicados (Mobile) centraliza os avisos, eventos e oportunidades compartilhados pela equipe da Pulse Mais, permitindo que os alunos acompanhem as informações institucionais diretamente pelo celular. Os comunicados são exibidos em formato de cards contendo categoria, título, descrição resumida e acesso aos detalhes completos, além de contar com um campo de busca para facilitar a localização de conteúdos específicos. O layout foi desenvolvido para garantir boa legibilidade em telas menores e proporcionar uma navegação simples e eficiente. Esta tela está diretamente relacionada à US08.
+
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
 Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. 
@@ -1311,11 +1546,24 @@ CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
 
 
 ### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
+## Introdução
+
+As consultas SQL são comandos usados para se comunicar com um banco de dados, permitindo buscar, atualizar ou remover informações armazenadas em tabelas. Toda vez que você faz login em um sistema, pesquisa um produto ou consulta um extrato, há consultas sendo executadas nos bastidores para encontrar exatamente o que você precisa.
+
+Para construir essas consultas, utilizamos **operadores lógicos** que funcionam como o raciocínio do dia a dia:
+
+- **AND (E)**: exige que todas as condições sejam verdadeiras.
+- **OR (OU)**: basta que uma das condições seja verdadeira.
+- **NOT (NÃO)**: inverte a condição, excluindo determinados registros.
+
+Esses operadores podem ser combinados com recursos como `JOIN` (que conecta tabelas diferentes), `LIKE` (que busca padrões de texto) e `IN` (que verifica se um valor pertence a uma lista), tornando as consultas mais precisas e poderosas.
+
+A importância dessas consultas está em apoiar a **tomada de decisão**: elas permitem identificar problemas, segmentar informações e manter os dados atualizados. Cada consulta apresentada a seguir vem acompanhada de sua **expressão lógica proposicional** e **tabela verdade**, mostrando a estrutura lógica formal por trás de cada comando SQL.
 
 #enzo
 
 Essa consulta SQL é utilizada para buscar informações dos alunos, relacionando dados das tabelas Aluno, Turma, participa e Evento através de múltiplos JOINs. A consulta retorna o nome do aluno, a turma em que ele está matriculado e o tema do evento em que participou. Além disso, aplica condições lógicas utilizando os operadores OR e NOT, selecionando alunos que pertencem à categoria “Risco” ou que participaram de eventos da categoria “Tecnologia”, excluindo aqueles que são ex-alunos. Dessa forma, a consulta permite identificar alunos ativos que possuem relevância para acompanhamento acadêmico e participação em atividades tecnológicas.
-| #107 | Consulta SELECT com múltiplos JOINs e OR + NOT |
+| #1 | Consulta SELECT com múltiplos JOINs e OR + NOT |
 | --- | --- |
 | **Expressão SQL** | SELECT a.nome, t.nome_turma, e.tema FROM Aluno a JOIN Turma t ON a.id_turma = t.id_turma JOIN participa p ON a.ra = p.id_aluno JOIN Evento e ON p.id_evento = e.id_evento WHERE (a.categoria = 'Risco' OR e.categoria = 'Tecnologia') AND NOT (a.ex_aluno = 1); |
 | **Proposições lógicas** | $A$: O aluno é da categoria 'Risco' (a.categoria = 'Risco') <br> $B$: O evento é da categoria 'Tecnologia' (e.categoria = 'Tecnologia') <br> $C$: O aluno é ex-aluno (a.ex_aluno = 1) |
@@ -1324,7 +1572,7 @@ Essa consulta SQL é utilizada para buscar informações dos alunos, relacionand
 
 
 Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O comando altera o valor do campo status para 1, indicando que o alerta foi ativado. A atualização ocorre apenas para os alunos cujos IDs estejam presentes na lista definida pela cláusula IN. Esse tipo de consulta é útil para realizar atualizações em grupo de forma rápida e eficiente, permitindo ativar alertas de múltiplos alunos ao mesmo tempo sem a necessidade de executar vários comandos separados.
-| #118 | UPDATE com condição IN |
+| #2 | UPDATE com condição IN |
 | --- | --- |
 | **Expressão SQL** | UPDATE Alerta SET status = 1 WHERE id_aluno IN (1, 2, 3); |
 | **Proposições lógicas** | $A$: O ID do aluno está na lista (id_aluno IN (1, 2, 3)) <br> $B$: O status do alerta será ativado (status = 1) |
@@ -1352,6 +1600,25 @@ Para realizar uma atualização na tabela Empregabilidade, alterando o status do
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$\neg B$</th>  <th>$A \land \neg B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> </tbody> </table> |
 
 #miguel
+
+Esta consulta tem como objetivo identificar alunos em risco de evasão que estão atualmente ativos no programa. A consulta busca alunos cujo status seja "ativo" E que possuam alertas ativos vinculados ao seu registro. É uma consulta crítica para a equipe pedagógica, pois permite o monitoramento proativo de alunos que precisam de intervenção imediata para evitar a desistência do curso.
+
+#5 |  SELECT com WHERE e AND
+--- | ---
+**Expressão SQL** | SELECT * FROM Aluno a, Alerta al WHERE (a.status = 'ativo' AND al.status = TRUE);
+**Proposições lógicas** | $A$: O status do aluno é 'ativo' (a.status = 'ativo') <br> $B$: O status do alerta é verdadeiro (al.status = TRUE)
+**Expressão lógica proposicional** | $A \land B$
+**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
+
+
+Esta consulta tem como objetivo buscar alunos cujo nome inicie com a letra "A" OU que possuam e-mail primário do domínio Gmail. É útil para campanhas de comunicação segmentada, permitindo localizar alunos por diferentes critérios de identificação de forma flexível, sem exigir que todas as condições sejam atendidas simultaneamente.
+
+#6 |  SELECT com LIKE e OR
+--- | ---
+**Expressão SQL** | SELECT * FROM Aluno WHERE (nome LIKE 'A%' OR email_primario LIKE '%@gmail.com');
+**Proposições lógicas** | $A$: O nome do aluno começa com 'A' (nome LIKE 'A%') <br> $B$: O e-mail primário pertence ao domínio Gmail (email_primario LIKE '%@gmail.com')
+**Expressão lógica proposicional** | $A \lor B$
+**Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
 
 
 
@@ -1505,7 +1772,6 @@ Authorization: Bearer <token>
 > **RF002:** O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos.
 
 ---
-
 ### `GET /gestor/:rm`
 
 **Descrição:** Retorna os dados cadastrais do gestor autenticado.
@@ -3311,7 +3577,124 @@ Content-Type: application/json
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
-*Descreva e ilustre aqui o desenvolvimento da primeira versão do sistema web. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos.*
+A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-end da aplicação. O time configurou o servidor em Node.js com TypeScript, modelou o banco PostgreSQL conforme a seção 3.6 e implementou 9 dos 10 requisitos funcionais definidos na seção 3.1.1. A arquitetura segue o padrão MVC em camadas (routes → controller → service → repository → model), usa Jest para os testes automatizados e Git para versionamento.
+
+### (a) O que foi implementado
+
+**Configuração do servidor e estrutura do projeto**
+
+A estrutura de pastas do projeto segue o padrão MVC, com diretórios dedicados a controllers, services, repositories, routes e models, mais middlewares, database e config. Essa divisão de responsabilidades facilitou a distribuição paralela das tarefas entre os integrantes do time ao longo da sprint. As variáveis sensíveis ficam isoladas em um arquivo .env ignorado pelo Git, acompanhado de um .env.example versionado que documenta as variáveis necessárias para reproduzir o ambiente.
+
+O servidor foi montado em Node.js com Express, tendo TypeScript como linguagem principal. Foram instaladas as dependências express, cors e dotenv, e os arquivos server.ts e app.ts definem o ponto de entrada da aplicação. Uma rota de health check em /health retorna status 200 com uma mensagem que identifica o servidor; essa rota é útil nos testes locais e na validação rápida durante o deploy.
+
+<div align="center">
+  <sub>Figura 1 — Estrutura de pastas do projeto seguindo o padrão MVC</sub><br>
+  <img src="./assets/secao4_1/estruturaPastas.png" width="35%" alt="Estrutura MVC"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 2 — Arquivo app.ts com as rotas registradas e health check</sub><br>
+  <img src="./assets/secao4_1/appTs.png" width="85%" alt="app.ts"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Camada de persistência**
+
+A conexão com o PostgreSQL usa o driver oficial pg, com um Pool configurado para até 10 conexões simultâneas, idle timeout de 30 segundos, connection timeout de 10 segundos e SSL habilitado em produção. A variável DATABASE_URL é validada na inicialização: se não estiver definida, a aplicação interrompe a execução em vez de falhar de forma silenciosa mais adiante. O time preferiu trabalhar diretamente com o pg em vez de adotar um ORM, tanto para ter mais controle sobre as queries quanto porque elas acompanham de perto as consultas SQL já definidas na seção 3.6.4.
+
+<div align="center">
+  <sub>Figura 3 — Configuração da conexão com o banco PostgreSQL</sub><br>
+  <img src="./assets/secao4_1/connectionDB.png" width="80%" alt="connection.ts"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A modelagem física foi escrita em um script de migração que cria as 14 tabelas previstas no modelo físico da seção 3.6.3: quatro entidades de usuário (aluno, gestor, coordenador, psicologo), sete entidades de domínio (turma, aula, evento, certificado, empregabilidade, relatorio, alerta) e três tabelas associativas, que representam os relacionamentos N:N do modelo (contem, para turma–aula; frequenta, para aluno–aula; e participa, para aluno–evento). As chaves primárias usam sequences auto-incrementais, e a integridade referencial fica garantida por FOREIGN KEYs e constraints CHECK aplicadas no próprio banco.
+
+
+<div align="center">
+  <sub>Figura 4 — Script de migração (parte 1): tabelas alerta, aluno, aula e certificado</sub><br>
+  <img src="./assets/secao4_1/migrationSQL1.png" width="80%" alt="migration parte 1"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 5 — Script de migração (parte 2): tabelas contem, coordenador, empregabilidade, evento, frequenta e gestor</sub><br>
+  <img src="./assets/secao4_1/migrationSQL2.png" width="80%" alt="migration parte 2"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 6 — Script de migração (parte 3): tabelas participa, psicologo, relatorio e turma</sub><br>
+  <img src="./assets/secao4_1/migrationSQL3.png" width="80%" alt="migration parte 3"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A conexão foi validada com um script de teste que roda uma consulta simples e retorna a hora atual do servidor PostgreSQL, confirmando que o pool está funcionando.
+
+<div align="center">
+  <sub>Figura 7 — Teste de conexão com o banco bem-sucedido</sub><br>
+  <img src="./assets/secao4_1/testConnection.png" width="80%" alt="Conexão OK"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Endpoints REST**
+
+Dos 10 requisitos funcionais previstos na seção 3.1.1, 9 foram entregues nesta sprint:
+
+| RF | Descrição | Status |
+|----|-----------|--------|
+| RF001 | Perfil do aluno — visualização e edição dos próprios dados cadastrais | Entregue |
+| RF002 | Perfil do gestor — busca por RM, listagem de alunos vinculados e busca de aluno específico | Entregue |
+| RF003 | Perfil da coordenadora — base para gestão acadêmica e registros qualitativos | Entregue |
+| RF004 | Perfil da psicóloga — base para registro e consulta de relatórios | Entregue |
+| RF005 | Registro de contatos do aluno (e-mail e telefone primário/secundário) | Entregue |
+| RF006 | Gestão de Turmas — 5 endpoints (GET com paginação e total_alunos, GET por ID, POST com validação de coordenador e datas, PUT preservando id_coordenador, e POST de associação aluno–turma) | Entregue |
+| RF007 | Jornada do Aluno — 2 endpoints (consolidação de turmas, aulas, eventos, certificados e emprego; listagem de certificados ordenada por data) | Entregue |
+| RF008 | Registro de Frequência — 4 endpoints cobrindo aulas, eventos e percentual de presença por turma, com sinalização do critério de alerta de evasão por aluno, conforme RN012 | Entregue |
+| RF009 | Registro de Empregabilidade — 3 endpoints (POST, PATCH e GET), respeitando RN007 (único emprego ativo por aluno) e RN017 (preservação do histórico de alunos evadidos) | Entregue |
+| RF010 | Dashboard de Indicadores | Repriorizado para a sprint 4 |
+
+Os endpoints retornam os status HTTP adequados a cada cenário (200 para sucesso, 400 para parâmetros inválidos, 404 para recurso inexistente, 409 para conflito de duplicata, 422 para violação de regra de negócio e 500 para erro interno), seguindo as convenções definidas na documentação da WebAPI na seção 3.7. A próxima imagem reúne os endpoints implementados na sprint.
+
+<div align="center">
+  <sub>Figura 8 — Endpoints REST implementados na sprint 3</sub><br>
+  <img src="./assets/secao4_1/endpoints.png" width="90%" alt="Tabela de endpoints"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Validação de dados**
+
+A validação de entrada segue o mesmo padrão em todos os endpoints. Os campos obrigatórios são verificados por desestruturação do body e checagem condicional, retornando 400 com mensagem descritiva quando faltam. A RN006, que proíbe registros com data futura, é checada antes da chamada ao service e retorna 422 quando violada. Duplicatas são detectadas por uma consulta de verificação antes de cada INSERT, o que cobre frequência em aulas, frequência em eventos e associação de aluno a turma, retornando 409 quando o registro já existe. No módulo de aluno, os campos editáveis seguem uma allowlist implementada como Set<string> no controller: qualquer campo fora dela é rejeitado com 400, e a resposta informa quais campos foram invalidados.
+
+**Testes automatizados**
+
+A suíte de testes foi montada com Jest e cobre as quatro camadas do back-end: controller, service, repository e a integração com as rotas. Até o fechamento da sprint, 26 testes distribuídos em 5 suítes passam com sucesso. Os cenários cobrem retornos de sucesso (200), recurso não encontrado (404), parâmetros inválidos (400), erro interno (500) e a comunicação entre as camadas. O time decidiu investir em testes já na primeira sprint de implementação para dar segurança às refatorações das próximas sprints, principalmente na integração com o front-end e na inclusão da camada de autenticação.
+
+<div align="center">
+  <sub>Figura 9 — Suíte de testes Jest executada com 26 testes aprovados</sub><br>
+  <img src="./assets/secao4_1/testesJest.png" width="80%" alt="26 testes passando"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+### (b) O que não foi concluído
+
+O único requisito funcional pendente é o RF010 — Dashboard de Indicadores, repriorizado de forma planejada para a sprint 4. Ele envolve agregações complexas de frequência, empregabilidade e taxa de retenção em diferentes janelas de tempo, e o time avaliou que valia mais a pena consolidar primeiro os endpoints transacionais (CRUD e registros simples) do que avançar cedo demais em um endpoint analítico, que só faz sentido validar visualmente com dados reais.
+
+A camada de autenticação (JWT e hashing de senhas com bcrypt) e o middleware de autorização por perfil de rota também não entraram nesta sprint, o que está de acordo com o planejamento original: a seção 3.8 do WAD prevê esses itens para a sprint 5. Por enquanto, os endpoints respondem sem proteção, e isso será resolvido na entrega final.
+
+### (c) Dificuldades técnicas enfrentadas e próximos passos
+
+**Dificuldades técnicas**
+
+A principal dificuldade da sprint foi a adaptação ao TypeScript. Parte do time vinha de outras linguagens, e lidar com tipagem estática, organização de imports e erros de compilação tomou boa parte do tempo no início do desenvolvimento. Mesmo assim, a tipagem valeu a pena: vários bugs apareceram já em tempo de compilação, antes de chegarem aos testes.
+
+Outra dificuldade, também resolvida durante a sprint, foi um bug no schema da tabela coordenador. A primeira versão da migration definia id_turma como chave primária, enquanto o repository correspondente fazia consultas com WHERE rm = $1. Esse desencontro entre o modelo físico e a camada de acesso a dados fazia o POST de turma retornar 404 mesmo com um RM válido. O time identificou o problema durante a integração entre as camadas e corrigiu ainda na sprint, separando a PK rm da FK id_turma e ajustando a migration.
+
+**Próximos passos (sprint 4)**
+
+A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard de Indicadores), com as agregações previstas na seção 3.1.4; iniciar a integração com o front-end, aplicando o Guia de Estilos da seção 3.4 e o Protótipo de Alta Fidelidade da seção 3.5; consolidar os testes de integração automatizados, conforme a seção 5.1; atualizar a documentação técnica (RTM, Matriz RF→RN→Endpoint e diagramas de sequência) para refletir o código que de fato foi implementado; e preparar a infraestrutura para a camada de autenticação prevista na sprint 5.
+
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 

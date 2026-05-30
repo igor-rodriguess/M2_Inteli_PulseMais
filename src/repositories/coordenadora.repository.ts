@@ -1,0 +1,139 @@
+import pool from '../config/databaseTeste';
+import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, } from '../database/models/coordenadora.model';
+
+export class CoordenadoraRepository {
+  async buscarPorRm(rm: number): Promise<Coordenadora | null> {
+    const result = await pool.query<Coordenadora>(
+      'SELECT rm, nome, cargo, setor, email FROM coordenadora WHERE rm = $1',
+      [rm],
+    );
+
+    return result.rows[0] ?? null;
+  }
+
+  async listarAlunos(rm: number): Promise<AlunoCoordenadora[]> {
+    const result = await pool.query<AlunoCoordenadora>(
+      `SELECT
+        aluno.ra,
+        aluno.nome,
+        aluno.status,
+        aluno.nivel_formacao,
+        aluno.id_turma,
+        COALESCE(frequenta.frequencia, false) AS frequencia
+       FROM aluno
+       LEFT JOIN frequenta ON frequenta.id_aluno = aluno.ra
+       WHERE EXISTS (
+        SELECT 1
+        FROM coordenadora
+        WHERE coordenadora.rm = $1
+       )
+       ORDER BY aluno.ra`,
+      [rm],
+    );
+
+    return result.rows;
+  }
+
+  async registrarFrequencia(
+    rm: number,
+    ra: number,
+    dados: RegistrarFrequencia,
+  ): Promise<void> {
+    await pool.query(
+      `INSERT INTO frequenta (
+        id_aluno,
+        id_aula,
+        data,
+        frequencia
+      ) VALUES ($1, $2, $3, $4)`,
+      [
+        ra,
+        dados.id_aula,
+        dados.data,
+        dados.frequencia,
+      ],
+    );
+  }
+
+  async atualizarFrequencia(
+    rm: number,
+    ra: number,
+    idAula: number,
+    dados: AtualizarFrequencia,
+  ): Promise<boolean> {
+    const result = await pool.query(
+      `UPDATE frequenta
+       SET frequencia = $1
+       WHERE id_aluno = $2
+       AND id_aula = $3
+       AND EXISTS (
+        SELECT 1
+        FROM coordenadora
+        WHERE coordenadora.rm = $4
+       )`,
+      [
+        dados.frequencia,
+        ra,
+        idAula,
+        rm,
+      ],
+    );
+
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  async registrarObservacao(
+    rm: number,
+    ra: number,
+    dados: RegistrarObservacao,
+  ): Promise<void> {
+    await pool.query(
+      `INSERT INTO observacao (
+      id_aluno,
+      info_simplificada,
+      observacoes,
+      data
+    )
+    SELECT $1, $2, $3, $4
+    WHERE EXISTS (
+      SELECT 1
+      FROM coordenadora
+      WHERE coordenadora.rm = $5
+    )`,
+      [
+        ra,
+        dados.info_simplificada,
+        dados.observacoes,
+        dados.data,
+        rm,
+      ],
+    );
+  }
+
+  async registrarEvento(
+    rm: number,
+    dados: RegistrarEvento,
+  ): Promise<void> {
+    await pool.query(
+      `INSERT INTO evento (
+      tema,
+      sede,
+      data,
+      categoria
+    )
+    SELECT $1, $2, $3, $4
+    WHERE EXISTS (
+      SELECT 1
+      FROM coordenadora
+      WHERE coordenadora.rm = $5
+    )`,
+      [
+        dados.tema,
+        dados.sede,
+        dados.data,
+        dados.categoria,
+        rm,
+      ],
+    );
+  }
+}

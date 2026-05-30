@@ -1,0 +1,325 @@
+import request from 'supertest';
+import pool from '../../config/databaseTeste';
+import app from '../../../app';
+import { AlunoCoordenadora, Coordenadora } from '../../database/models/coordenadora.model';
+
+jest.mock('../../config/databaseTeste', () => ({
+  __esModule: true,
+  default: {
+    query: jest.fn(),
+  },
+}));
+
+describe('CoordenadoraRoutes', () => {
+  const queryMock = pool.query as jest.Mock;
+
+  const coordenadora: Coordenadora = {
+    rm: 1011,
+    nome: 'Denise Soares',
+    cargo: 'Coordenadora Pedagogica',
+    setor: 'Gestao de pessoas',
+    email: 'denise.soarespulsemais@gmail.com',
+  };
+
+  const alunos: AlunoCoordenadora[] = [
+    {
+      ra: 1,
+      nome: 'Carlos Sales',
+      status: 'Capacitado',
+      nivel_formacao: 'Ensino Medio',
+      id_turma: 1,
+      frequencia: true,
+    },
+    {
+      ra: 2,
+      nome: 'Ana Lima',
+      status: 'Em andamento',
+      nivel_formacao: 'Ensino Medio',
+      id_turma: 1,
+      frequencia: false,
+    },
+  ];
+
+  beforeEach(() => {
+    queryMock.mockReset();
+  });
+
+  it('GET /coordenadora/:rm deve retornar coordenadora encontrada', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [coordenadora] });
+
+    const response = await request(app).get('/coordenadora/1011');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(coordenadora);
+    expect(queryMock).toHaveBeenCalledWith(
+      'SELECT rm, nome, cargo, setor, email FROM coordenadora WHERE rm = $1',
+      [1011],
+    );
+  });
+
+  it('GET /coordenadora/:rm deve retornar 404 quando coordenadora nao existir', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+
+    const response = await request(app).get('/coordenadora/9999');
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: 'Coordenadora não encontrado.' });
+  });
+
+  it('GET /coordenadora/:rm deve retornar 500 quando ocorrer erro inesperado', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app).get('/coordenadora/1011');
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao buscar Coodenadora.' });
+  });
+
+  it('GET /coordenadora/:rm/alunos deve retornar alunos vinculados a coordenadora', async () => {
+    queryMock.mockResolvedValueOnce({ rows: alunos });
+
+    const response = await request(app).get('/coordenadora/1011/alunos');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(alunos);
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE coordenadora.rm = $1'),
+      [1011],
+    );
+  });
+
+  it('GET /coordenadora/:rm/alunos deve retornar 404 quando nenhum aluno for encontrado', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+
+    const response = await request(app).get('/coordenadora/1011/alunos');
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: 'Nenhum aluno encontrado.' });
+  });
+
+  it('GET /coordenadora/:rm/alunos deve retornar 500 quando ocorrer erro inesperado', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app).get('/coordenadora/1011/alunos');
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao buscar alunos.' });
+  });
+
+  it('POST /coordenadora/:rm/eventos deve registrar evento com sucesso', async () => {
+    const body = {
+      tema: 'Workshop de Empregabilidade',
+      sede: 'Sede Central',
+      data: '2026-06-10',
+      categoria: 'Alto Planejado',
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .post('/coordenadora/1011/eventos')
+      .send(body);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual({ message: 'Evento registrado com sucesso.' });
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO evento'),
+      [
+        'Workshop de Empregabilidade',
+        'Sede Central',
+        '2026-06-10',
+        'Alto Planejado',
+        1011,
+      ],
+    );
+  });
+
+  it('POST /coordenadora/:rm/eventos deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
+    const response = await request(app)
+      .post('/coordenadora/1011/eventos')
+      .send({
+        tema: 'Workshop de Empregabilidade',
+        sede: 'Sede Central',
+        data: '2026-06-10',
+      });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'Campos obrigatórios ausentes.' });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /coordenadora/:rm/eventos deve retornar 500 quando ocorrer erro inesperado', async () => {
+    const body = {
+      tema: 'Workshop de Empregabilidade',
+      sede: 'Sede Central',
+      data: '2026-06-10',
+      categoria: 'Alto Planejado',
+    };
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .post('/coordenadora/1011/eventos')
+      .send(body);
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao registrar evento.' });
+  });
+
+  it('POST /coordenadora/:rm/alunos/:ra/frequencias deve registrar frequencia com sucesso', async () => {
+    const body = {
+      id_aula: 10,
+      data: '2026-05-25',
+      frequencia: true,
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .post('/coordenadora/1011/alunos/1/frequencias')
+      .send(body);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual({ message: 'Frequência registrada com sucesso.' });
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO frequenta'),
+      [
+        1,
+        10,
+        '2026-05-25',
+        true,
+      ],
+    );
+  });
+
+  it('POST /coordenadora/:rm/alunos/:ra/frequencias deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
+    const response = await request(app)
+      .post('/coordenadora/1011/alunos/1/frequencias')
+      .send({
+        data: '2026-05-25',
+        frequencia: true,
+      });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'Campos obrigatórios ausentes.' });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /coordenadora/:rm/alunos/:ra/frequencias deve retornar 500 quando ocorrer erro inesperado', async () => {
+    const body = {
+      id_aula: 10,
+      data: '2026-05-25',
+      frequencia: true,
+    };
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .post('/coordenadora/1011/alunos/1/frequencias')
+      .send(body);
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao registrar frequência.' });
+  });
+  it('POST /coordenadora/:rm/alunos/:ra/observações deve registrar observacao com sucesso', async () => {
+    const body = {
+      info_simplificada: 'Aluno demonstrou evolução significativa.',
+      observacoes: 'Participou ativamente das atividades em grupo.',
+      data: '2026-05-25',
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .post('/coordenadora/1011/alunos/1/observações')
+      .send(body);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual({ message: 'Observação registrada com sucesso.' });
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO observacao'),
+      [
+        1,
+        'Aluno demonstrou evolução significativa.',
+        'Participou ativamente das atividades em grupo.',
+        '2026-05-25',
+        1011,
+      ],
+    );
+  });
+
+  it('POST /coordenadora/:rm/alunos/:ra/observações deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
+    const response = await request(app)
+      .post('/coordenadora/1011/alunos/1/observações')
+      .send({
+        observacoes: 'Participou ativamente das atividades em grupo.',
+        data: '2026-05-25',
+      });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'Campos obrigatórios ausentes.' });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /coordenadora/:rm/alunos/:ra/observações deve retornar 500 quando ocorrer erro inesperado', async () => {
+    const body = {
+      info_simplificada: 'Aluno demonstrou evolução significativa.',
+      observacoes: 'Participou ativamente das atividades em grupo.',
+      data: '2026-05-25',
+    };
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .post('/coordenadora/1011/alunos/1/observações')
+      .send(body);
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao registrar observação.' });
+  });
+
+  it('PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula deve atualizar frequencia com sucesso', async () => {
+    const body = {
+      frequencia: false,
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .patch('/coordenadora/1011/alunos/1/frequencias/10')
+      .send(body);
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ message: 'Frequência atualizada com sucesso.' });
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE frequenta'),
+      [
+        false,
+        1,
+        10,
+        1011,
+      ],
+    );
+  });
+
+  it('PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula deve retornar 404 quando frequencia nao existir', async () => {
+    const body = {
+      frequencia: false,
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 0 });
+
+    const response = await request(app)
+      .patch('/coordenadora/1011/alunos/1/frequencias/10')
+      .send(body);
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: 'Frequência não encontrada.' });
+  });
+
+  it('PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula deve retornar 500 quando ocorrer erro inesperado', async () => {
+    const body = {
+      frequencia: false,
+    };
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .patch('/coordenadora/1011/alunos/1/frequencias/10')
+      .send(body);
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao atualizar frequência.' });
+  });
+});
