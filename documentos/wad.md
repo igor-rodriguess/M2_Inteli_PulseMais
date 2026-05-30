@@ -1028,6 +1028,8 @@ A Tela de Comunicados foi desenvolvida para centralizar o envio e gerenciamento 
 
 As seis telas apresentadas cobrem o fluxo completo de navegação da Coordenadora Pedagógica: visualização dos indicadores no dashboard, acompanhamento das turmas, listagem de alunos por grupo ou em visão consolidada, consulta detalhada do perfil individual e envio de comunicados.
 
+### 3.5.2.1 Tela Dashboard da Coordenadora Pedagógica
+
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Dashboard</sub><br>
   <img src="./assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="900"><br>
@@ -1035,6 +1037,8 @@ As seis telas apresentadas cobrem o fluxo completo de navegação da Coordenador
 </div>
 
 O Dashboard de Impacto é a primeira tela que a Coordenadora Pedagógica vê após o login e concentra os indicadores que guiam o dia a dia da equipe da Pulse Mais. Quatro cards no topo resumem a operação com as métricas de Alunos Ativos, Empregabilidade, Frequência Média e Risco de Evasão, ajudando a identificar rapidamente situações que pedem atenção. Logo abaixo, o gráfico de Evolução da Jornada compara formados e empregados nos últimos doze meses e oferece a leitura histórica que sustenta o planejamento pedagógico e as conversas com financiadores; à esquerda, o botão de importação de CSV abre caminho para a migração das planilhas que a instituição ainda usa. A paleta em azul e verde organiza essa hierarquia, deixando claro o que é leitura rápida e o que exige análise. A tela atende às US01, US09 e US10, pois centraliza os indicadores, sinaliza risco de evasão e permite a importação de dados históricos.
+
+### 3.5.2.2 Tela de Turmas da Coordenadora Pedagógica
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas</sub><br>
@@ -1044,6 +1048,8 @@ O Dashboard de Impacto é a primeira tela que a Coordenadora Pedagógica vê ap�
 
 A Tela de Turmas funciona como ponto de partida para o acompanhamento dos grupos ativos da Pulse Mais. No topo, um resumo informa quantas turmas estão em andamento e quantos alunos a Coordenadora acompanha no total; abaixo, a seção "Geral" abre o acesso à base completa de alunos, e os cards das turmas individuais trazem nome, número de alunos e responsável pedagógico. A separação entre visão geral e turmas específicas atende a dois movimentos distintos da Coordenadora, a consulta ampla e o acompanhamento por grupo, sem misturar os dois fluxos. As cores dos ícones diferenciam cada turma e mantêm a paleta institucional em azul e verde, que dá unidade visual ao restante do sistema.
 
+### 3.5.2.3 Tela Geral de Alunos
+
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Geral</sub><br>
   <img src="./assets/prototipoCoordenadoraTurmaGeral.png" alt="Tipografia da plataforma" width="900"><br>
@@ -1052,8 +1058,7 @@ A Tela de Turmas funciona como ponto de partida para o acompanhamento dos grupos
 
 Acessada pela seção "Geral" na Tela de Turmas, essa visão reúne todos os alunos da Pulse Mais em uma única listagem, sem o recorte por turma. O layout repete o padrão da Tela de Alunos por Turma, com breadcrumb, busca, filtro e cards clicáveis que levam ao perfil completo, agora com a base inteira disponível para consulta. A visão consolidada serve para buscas pontuais e análises que cruzam grupos, mantendo a paleta em azul e verde para preservar a coerência com o restante do sistema. A tela atende às US01 e US06, pois consolida a base completa de alunos e oferece filtros para identificar perfis específicos.
 
-
-
+### 3.5.2.4 Tela de Turma Específica
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Específica</sub><br>
@@ -1064,6 +1069,8 @@ Acessada pela seção "Geral" na Tela de Turmas, essa visão reúne todos os alu
 
 Ao selecionar uma turma específica, a Coordenadora chega à listagem dos alunos daquele grupo. O breadcrumb no topo deixa claro o caminho percorrido, e os campos de busca e filtro ajudam a localizar nomes ou recortar a turma por critérios específicos; cada aluno aparece em um card clicável que dá acesso ao perfil completo, com o indicador de situação ("Ativo" em verde, "Inativo" em vermelho) destacando o status para uma leitura rápida. O arranjo em grade e o uso pontual de cor priorizam a varredura visual em listas grandes, mantendo a coerência com a paleta institucional em azul e verde. A tela atende às US01 e US06, pois centraliza o acesso à turma e oferece filtros para identificar perfis específicos.
 
+### 3.5.2.5 Tela de Perfil Individual do Aluno
+
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Perfil do Aluno Individual</sub><br>
   <img src="./assets/prototipoCoordenadoraPerfilIndividual.png" alt="Tipografia da plataforma" width="900"><br>
@@ -1072,6 +1079,8 @@ Ao selecionar uma turma específica, a Coordenadora chega à listagem dos alunos
 
 
 A Tela de Perfil Individual abre quando a Coordenadora seleciona um aluno na listagem e reúne, em um só lugar, a trajetória completa do jovem na Pulse Mais. À esquerda ficam os dados cadastrais e pessoais, editáveis pela equipe, e a seção de anotações que registra observações dos mentores ao longo do tempo; à direita, o progresso acadêmico em linha do tempo e o painel de empregabilidade e ensino superior. A divisão em colunas separa o que é registro do que é leitura analítica, deixando a Coordenadora alternar entre atualizar informações e avaliar a evolução sem perder o contexto, enquanto a paleta em azul e verde preserva a coerência com o restante do sistema. A tela atende às US01, US02 e US07, pois centraliza a jornada do aluno, permite a atualização dos dados cadastrais e o registro da situação de empregabilidade.
+
+### 3.5.2.6 Tela de Comunicados da Coordenadora Pedagógica
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da Coordenadora Pedagógica - Comunicados</sub><br>
@@ -1085,10 +1094,7 @@ A Tela de Comunicados centraliza o envio e o histórico dos avisos que a equipe 
 
 O protótipo de alta fidelidade desenvolvido para a psicóloga tem como objetivo centralizar o cadastro de alunos e seus respectivos relatórios em um ambiente de acesso exclusivo à profissional responsável pelo acompanhamento. Com isso, o processo se torna mais visual e intuitivo, otimizando o trabalho da coordenação e viabilizando um acompanhamento mais aprofundado de cada aluno, com dados relevantes, registros de prontuário e feedbacks pontuais direcionados diretamente à equipe envolvida.
 
-As duas telas apresentadas cobrem o fluxo completo de navegação da psicóloga: a listagem geral de alunos e o acompanhamento individual, com acesso integrado a prontuários e histórico de feedbacks. O protótipo atende aos requisitos funcionais RF004 e RF013, bem como à User Story US05.
-
-
-Nesta tela, a psicóloga tem acesso à lista completa de alunos,  tanto os já atendidos quanto os com atendimentos futuros agendados. A interface oferece uma visão geral de cada estudante, exibindo número de matrícula e status atualizado, classificado em três categorias: requer atenção, estável ou em acompanhamento. A profissional também pode filtrar os alunos por categoria e registrar novos atendimentos diretamente pela plataforma.
+### 3.5.3.1 Tela de Listagem de Alunos da Psicóloga
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da piscóloga - lista geral de alunos </sub><br>
@@ -1096,9 +1102,9 @@ Nesta tela, a psicóloga tem acesso à lista completa de alunos,  tanto os já a
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
----
+A Tela de Listagem de Alunos foi desenvolvida para fornecer à psicóloga uma visão geral dos estudantes acompanhados pela instituição. Nela são exibidas informações como matrícula e status de acompanhamento, classificados em categorias como estável, em acompanhamento ou requer atenção. A interface também permite filtrar alunos por situação e registrar novos atendimentos, facilitando o gerenciamento das atividades de acompanhamento psicológico. Esta tela está relacionada à US05 e aos requisitos RF004 e RF013.
 
-Nesta tela, a psicóloga acessa informações mais detalhadas e pessoais de cada aluno, como endereço e turma. É neste espaço que ela registra o prontuário, anota os feedbacks mais relevantes do atendimento e documenta o retorno do próprio aluno sobre o processo. Trata-se da área central do sistema,  onde ocorre, de fato, o acompanhamento individualizado de cada estudante. 
+### 3.5.3.2 Tela de Acompanhamento Individual do Aluno
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta da piscóloga - Visualização específica de um aluno </sub><br>
@@ -1106,11 +1112,14 @@ Nesta tela, a psicóloga acessa informações mais detalhadas e pessoais de cada
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
----
+A Tela de Acompanhamento Individual foi criada para centralizar as informações e registros psicológicos de cada estudante. Nela, a psicóloga pode consultar dados pessoais, visualizar a turma do aluno, registrar prontuários, documentar feedbacks e acompanhar observações relevantes sobre os atendimentos realizados. O objetivo da interface é oferecer suporte ao acompanhamento individualizado dos alunos, permitindo um registro organizado e seguro das informações. Esta tela está relacionada à US05 e aos requisitos RF004 e RF013.
+
 
 ### 3.5.4 Protótipo do aluno
 
-As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: visualização de dados, edição de perfil, acompanhamento da jornada e acesso a comunicados.
+O protótipo do aluno foi desenvolvido com o objetivo de oferecer uma experiência simples e intuitiva para o acompanhamento da trajetória dos participantes dentro da Pulse Mais. As telas foram projetadas para centralizar informações pessoais, permitir a atualização de dados cadastrais, acompanhar o progresso na jornada educacional e facilitar o acesso aos comunicados da instituição. Dessa forma, a plataforma proporciona maior autonomia aos alunos e fortalece a comunicação entre a equipe da Pulse Mais e seus participantes.
+
+### 3.5.4.1 Protótipo do Aluno
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta do Aluno - Meus Dados</sub><br>
@@ -1118,9 +1127,9 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-**Descrição:** tela inicial do aluno após o login, exibindo status, RA, turma e data de ingresso. Organiza as informações em dois cards: "Informações de Contato", editável pelo aluno, e "Dados Pessoais", bloqueado para edição e gerenciado exclusivamente pela equipe.
+A Tela Meus Dados foi desenvolvida para centralizar as principais informações cadastrais do aluno em um único ambiente, permitindo a visualização de dados pessoais, informações de contato, turma e data de ingresso no programa. A interface foi organizada em blocos para facilitar a leitura e a navegação, garantindo que o aluno tenha acesso rápido às suas informações. Além disso, os dados de contato podem ser atualizados quando necessário, enquanto as demais informações permanecem sob responsabilidade da equipe gestora. Esta tela está relacionada às US03 e US04.
 
-<hr style="width: 50%; margin: auto;">
+### 3.5.4.2 Tela Alteração de Dados
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta do Aluno - Altera Dados</sub><br>
@@ -1128,9 +1137,9 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-**Descrição:** ativada pelo botão "Editar", permite ao aluno atualizar e-mails e telefones primário e secundário. O botão "Salvar" persiste as alterações, enquanto "Voltar" cancela sem aplicar mudanças.
+A Tela Alteração de Dados permite que o aluno atualize suas informações de contato diretamente pela plataforma, incluindo e-mails e telefones primários e secundários. A interface foi projetada para ser simples e intuitiva, destacando os campos editáveis e disponibilizando opções claras para salvar ou cancelar as alterações realizadas. Essa funcionalidade contribui para manter os dados cadastrais atualizados e garantir uma comunicação eficiente entre a instituição e os alunos, estando diretamente associada à US04.
 
-<hr style="width: 50%; margin: auto;">
+### 3.5.4.3 Tela Jornada
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta do Aluno - Jornada</sub><br>
@@ -1138,8 +1147,9 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-**Descrição:** apresenta o histórico acadêmico em linha do tempo vertical cronológica. Cada módulo exibe título, descrição e coloração de status: "Concluído" (verde), "Em andamento" (azul) ou "Em breve" (amarelo). Além de uma barra de busca e filtro por período no topo.
+A Tela Jornada foi criada para apresentar ao aluno seu histórico completo dentro da Pulse Mais por meio de uma linha do tempo organizada cronologicamente. Cada etapa da jornada exibe informações sobre módulos, atividades e status de conclusão, permitindo que o usuário acompanhe sua evolução de forma simples e visual. A utilização de cores e indicadores facilita a identificação das etapas concluídas, em andamento ou futuras, tornando o acompanhamento mais intuitivo. Esta tela está diretamente relacionada à US03.
 
+### 3.5.4.4 Tela Comunicados
 
 <div align="center">
   <sub>Figura 42 — Protótipo de Alta do Aluno - Comunicados</sub><br>
@@ -1147,9 +1157,13 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-**Descrição:** lista eventos e oportunidades da instituição em cards com imagem, prazo de inscrição, descrição e botões "Ler mais" e "Inscrever-se". Conta com busca por palavra-chave e filtro por mês.
+A Tela Comunicados centraliza os eventos, oportunidades e avisos enviados pela equipe da Pulse Mais, permitindo que os alunos acompanhem as informações mais recentes da instituição. Os comunicados são exibidos em formato de cards contendo imagem, título, descrição resumida e ações para obter mais detalhes ou realizar inscrições quando necessário. A interface também conta com mecanismos de busca e filtros para facilitar a localização do conteúdo desejado, estando diretamente relacionada à US08, responsável pelo acesso aos comunicados enviados pela organização.
 
-#### Aluno versão mobile
+#### 3.5.5 Protótipo do Aluno (Mobile)
+
+O protótipo mobile do aluno foi desenvolvido para garantir acesso às principais funcionalidades da plataforma por meio de dispositivos móveis, oferecendo uma experiência adaptada para telas menores sem comprometer a usabilidade. As interfaces foram projetadas com foco em acessibilidade, praticidade e navegação intuitiva, permitindo que os alunos acompanhem sua jornada, consultem informações pessoais, atualizem dados cadastrais e visualizem comunicados da instituição de forma rápida e eficiente.
+
+### 3.5.5.1 Tela Meus Dados (Mobile)
 
 <div align="center">
   <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
@@ -1157,7 +1171,9 @@ As quatro telas apresentadas cobrem o fluxo completo de navegação do aluno: vi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Tela de Meus Dados (Mobile) é a primeira tela que o aluno vê após o login na versão mobile, desenvolvida para garantir que alunos sem acesso a um computador possam consultar suas informações cadastrais pelo celular. O cabeçalho azul institucional concentra logo, ícones de notificação, identificação do aluno e menu hambúrguer, seguido pelas abas "Meus Dados", "Jornada" e "Comunicados", que substituem o menu lateral do desktop. O card principal exibe nome, RA e a badge "Capacitado" em verde, com o botão "Editar" no canto superior direito. As informações são organizadas em coluna única e agrupadas em "Informações de Contato" (e-mails e telefones primário e secundário) e "Dados Pessoais" (data de nascimento, gênero, turma, renda familiar, endereço e observações), priorizando a varredura por scroll natural ao polegar. A tela atende às US03 e US04, pois centraliza o acesso do aluno à sua jornada e aos seus dados de contato.
+A Tela Meus Dados (Mobile) foi desenvolvida para permitir que o aluno visualize suas principais informações cadastrais diretamente pelo celular. A interface apresenta dados como nome, RA, status no programa, informações de contato e dados pessoais organizados em uma estrutura vertical que facilita a navegação por toque e rolagem. Além disso, a tela disponibiliza acesso rápido às demais funcionalidades da plataforma por meio das abas de navegação, garantindo uma experiência intuitiva e acessível. Esta tela está relacionada às US03 e US04.
+
+### 3.5.5.2 Tela Editar Dados (Mobile)
 
 <div align="center">
   <sub>Figura 21 — Wireframe Portal do Aluno Mobile — Meus Dados Editar</sub><br>
@@ -1165,8 +1181,9 @@ A Tela de Meus Dados (Mobile) é a primeira tela que o aluno vê após o login n
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Tela de Edição de Perfil (Mobile) é ativada pelo botão "Editar" da tela "Meus Dados" e permite que o aluno atualize seus dados de contato pelo celular. O cabeçalho institucional e o card do aluno permanecem no topo para preservar o contexto, com o botão "Voltar" retornando à tela anterior sem aplicar alterações. Os campos editáveis, e-mails e telefones primário e secundário, são apresentados empilhados verticalmente, com espaçamento confortável para toque, enquanto os botões "Cancelar" e "Salvar" ficam alinhados à direita ao final do formulário, ao alcance do polegar. A ausência dos campos de dados pessoais reforça que o aluno só pode editar seus dados cadastrais básicos, deixando jornada e empregabilidade sob responsabilidade da equipe. A tela atende à US04, pois é por ela que o aluno registra e atualiza seus contatos primário e secundário.
+A Tela Editar Dados (Mobile) permite que o aluno atualize suas informações de contato utilizando dispositivos móveis. Os campos de e-mail e telefone são apresentados de forma organizada e adaptada para interação por toque, facilitando o preenchimento e a edição dos dados. A interface mantém os elementos visuais da plataforma para preservar a consistência da navegação e disponibiliza opções para salvar ou cancelar as alterações realizadas. Esta tela está diretamente relacionada à US04.
 
+### 3.5.5.3 Tela Jornada (Mobile)
 
 <div align="center">
   <sub>Figura 21 — Wireframe Portal do Aluno - Jornada</sub><br>
@@ -1175,7 +1192,9 @@ A Tela de Edição de Perfil (Mobile) é ativada pelo botão "Editar" da tela "M
 </div>
 
 
-A Tela de Jornada (Mobile) apresenta o histórico acadêmico do aluno em linha do tempo vertical adaptada ao formato reduzido da tela. O cabeçalho institucional e as abas permanecem no topo, com "Jornada" destacada, e os módulos cursados são exibidos em cards alinhados a uma linha do tempo lateral à esquerda, marcada por ícones circulares verdes para etapas concluídas e azul para a em andamento. Cada card apresenta título (Comunicação, Lógica, Desenvolvimento Web e Inserção Profissional), breve descrição, badge de status ("Concluído" ou "Em andamento") e o link "ver mais" para detalhes, reforçando a noção de continuidade da trajetória dentro da Pulse Mais. A tela atende à US03, pois devolve ao jovem a visibilidade da própria jornada, com nome, período e status de conclusão de cada programa cursado.
+A Tela Jornada (Mobile) apresenta ao aluno sua trajetória dentro da Pulse Mais por meio de uma linha do tempo vertical adaptada ao formato de smartphones. Cada etapa da jornada exibe informações sobre os módulos cursados, descrição das atividades e indicadores visuais de status, permitindo que o usuário acompanhe facilmente sua evolução ao longo dos programas. A utilização de cores e elementos gráficos auxilia na identificação das etapas concluídas e em andamento, proporcionando uma visualização clara do progresso do aluno. Esta tela está relacionada à US03.
+
+### 3.5.5.4 Tela Comunicados (Mobile)
 
 <div align="center">
   <sub>Figura 21 — Wireframe Portal do Aluno - Comunicados</sub><br>
@@ -1183,7 +1202,7 @@ A Tela de Jornada (Mobile) apresenta o histórico acadêmico do aluno em linha d
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Tela de Comunicados (Mobile) centraliza o histórico de avisos, eventos e oportunidades publicados pela equipe da Pulse Mais, permitindo que o aluno acompanhe as iniciativas da instituição pelo celular. O cabeçalho institucional é mantido no topo com a aba "Comunicados" destacada, seguido pela barra de busca que facilita a localização de mensagens por título ou conteúdo. Os comunicados aparecem em cards verticais empilhados, cada um com etiqueta de categoria ("Evento"), indicador temporal, título em destaque e botão "Ver detalhes" em azul institucional ocupando toda a largura; a faixa colorida superior diferencia os tipos (azul para hackathon, verde para carreira), criando hierarquia visual para identificação rápida. A tela atende à US08, pois é por ela que os comunicados sobre eventos e oportunidades da instituição chegam aos alunos.
+A Tela Comunicados (Mobile) centraliza os avisos, eventos e oportunidades compartilhados pela equipe da Pulse Mais, permitindo que os alunos acompanhem as informações institucionais diretamente pelo celular. Os comunicados são exibidos em formato de cards contendo categoria, título, descrição resumida e acesso aos detalhes completos, além de contar com um campo de busca para facilitar a localização de conteúdos específicos. O layout foi desenvolvido para garantir boa legibilidade em telas menores e proporcionar uma navegação simples e eficiente. Esta tela está diretamente relacionada à US08.
 
 
 ## 3.6. Modelagem do banco de dados (sprints 2 e 4)
