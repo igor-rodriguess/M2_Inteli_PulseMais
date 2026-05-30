@@ -475,6 +475,11 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 | **Composição** | Linha sólida com losango preenchido na ponta | Uma entidade depende completamente da outra para existir, se o "todo" for removido, a "parte" também deixa de existir | O Prontuário (Relatório) de saúde mental depende completamente do Aluno. Se o aluno for removido, o prontuário perde sua razão de existir |
 
 ### 3.2.3.1. Diagrama de Classes Arquitetural
+
+Um diagrama de classes arquitetural é uma representação visual da estrutura estática de um sistema de software, com foco em como as responsabilidades estão distribuídas entre as grandes camadas da aplicação. Diferente de um diagrama de classes de domínio, que descreve entidades do mundo real e seus atributos, o diagrama arquitetural mostra os componentes técnicos do código — controllers, services, repositories e models — e como eles se relacionam entre si para processar uma requisição.
+O diagrama está dividido entre Controller, Service, Repository e Model.
+Como um Diagrama contendo toda estrutura implementada ficaria muito extenso, foi criado 4 diagramas, um para cada usuário:
+
 #### Aluno
 <div align="center">
   <sub>Figura 11 — Diagrama de Classes Arquitetural Aluno</sub><br>
@@ -482,12 +487,16 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+Cobre as operações do aluno e da sua jornada na instituição. O AlunoController delega para o AlunoService, que acessa dados cadastrais completos do jovem — contatos, endereço, renda familiar, nível de formação. O JornadaController e JornadaService gerenciam a trajetória do aluno na Pulse Mais, com operações de busca, registro e atualização via JornadaRepository. O EmpregoController registra e encerra vínculos profissionais; o EmpregoRepository também expõe countAlivos() e calcularRetencao() para alimentar o dashboard. O FrequenciaRepository distingue frequência de aula de frequência de evento, e expõe consultas para o dashboard via findAllForDashboard. Na camada Model, AlunoModel e AlunoDetalhadoModel definem os campos do perfil, e RegistrarFrequencia define os campos mínimos para registrar uma presença.
+
 #### Coordenador
 <div align="center">
   <sub>Figura 11 — Diagrama de Classes Arquitetural Coordenador</sub><br>
-  <img src="./assets/diagramaDeClassesArquiteturalCoordenador.png" width="100%" alt="Diagrama de Classes Arquitetural Coordenador"><br>
+  <img src="./assets/diagramaDeClassesArquiteturalCoordenadora.png" width="100%" alt="Diagrama de Classes Arquitetural Coordenador"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+Cobre o perfil da coordenadora e os indicadores institucionais. O CoordenadorService é o de maior número de dependências do sistema: acessa CoordenadoraRepository, AlunoRepository, FrequenciaRepository, ObservacaoRepository e EventoRepository, refletindo o papel central da coordenadora no acompanhamento diário. O DashboardService agrega dados de quatro repositories — AlunoRepository, EmpregoRepository, FrequenciaRepository e TurmaRepository — para gerar os indicadores do período. Na camada Model, as classes Coordenadora, AlunoCoordenadora, RegistrarObservacao, RegistrarEvento e Turma definem as estruturas de dados específicas para esse perfil.
 
 #### Psicólogo
 <div align="center">
@@ -496,6 +505,9 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+O mais enxuto dos quatro e o mais restrito em termos de acesso. O PsicologoService depende de três repositories: PsicologaRepository para autenticação por RM, AlunoRepository para listar alunos e RelatorioRepository para criar, buscar e atualizar prontuários. O RelatorioRepository não é acessado por nenhum outro service do sistema — essa separação implementa no nível do código a restrição de privacidade dos dados de saúde mental. O Model apresenta apenas a classe Psicologo com ID, RM, nome, cargo e email.
+Vale ressaltar que ainda não foi implementado a funcionalidade dos relatórios, portanto não foi implementada no diagrama.
+
 #### Gestor
 <div align="center">
   <sub>Figura 11 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
@@ -503,31 +515,7 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-
-Um diagrama de classes arquitetural mostra como o código está organizado em camadas para implementar o sistema. 
-Cada classe está dividida entre Controller, Service, Repository e Model.
-
-#### Controller
-O Diagrama contém oito controllers, cada um responsável por um domínio do sistema: AlunoController, CoordenadorController, PsicologoController, GestorController, TurmaController, FrequenciaController, DashboardController e EmpregoController. Todos os métodos seguem o padrão +(nome)(req, res) : void, o que indica que eles apenas recebem a requisição e delegam para o Service — sem nenhuma lógica de negócio própria.
-
-#### Service
-É a coluna central. Cada Service declara seus repositórios como atributos privados e expõe os métodos de negócio publicamente. Um detalhe importante é que um Service pode depender de múltiplos Repositories. O DashboardService, por exemplo, agrega dados de quatro fontes diferentes: AlunoRepository, EmpregoRepository, FrequenciaRepository e TurmaRepository, porque gerar indicadores consolidados exige cruzar vários domínios ao mesmo tempo. Já o AlunoService depende apenas de AlunoRepository, CertificadoRepository e JornadaRepository, refletindo um escopo mais restrito.
-
-#### Repository
-É a coluna da direita. Cada Repository tem um único atributo (db: Database) e métodos que mapeiam diretamente operações no banco. A nomenclatura é consistente em todo o sistema: findByRa() busca por RA do aluno, findByRm() busca por RM do gestor ou coordenador, create() insere um registro, update() atualiza e findAll() lista todos. O EmpregoRepository é um bom exemplo de repository mais rico, pois além do CRUD básico expõe countAlivos() : integer e calcularRetencao() : RetencaoIndicadores, que são consultas analíticas ao banco.
-
-#### Model
-Fica no rodapé do diagrama e contém apenas interfaces. Todas seguem o mesmo contrato: um atributo schema: JoiSchema e um método validate(dados) : ValidationResult. Essa camada existe para isolar a validação de dados das outras camadas — os Services não precisam conhecer as regras de formato, apenas chamam validate() e recebem o resultado.
-
-#### Relacionamentos
-O diagrama usa dois tipos de seta. A seta sólida (———>) indica uma associação direta, usada principalmente entre Services/Repositories e seus Models correspondentes. A seta tracejada (- - ->) indica dependência mais fraca, usada entre Controllers e Services e entre Services e Repositories — o que está alinhado com injeção de dependência.
-
-#### Fluxo completo
-Uma requisição entra pelo Controller, que chama o Service. O Service valida os dados via Model, aplica a lógica de negócio e chama o Repository. O Repository executa a operação no banco e devolve o resultado, que sobe pela cadeia até a resposta HTTP ser enviada ao cliente.
-
-Para desenvolver esse diagrama, os requisitos funcionais foram fundamentais para a criação do diagrama, por exemplo, o RF007 explica por que o AlunoService injeta um JornadaRepository.
-
-
+Apresenta o perfil do gestor e é o diagrama mais abrangente. O GestorService depende do GestorRepository, que expõe findAllAlunos() e findAlunoByRa() retornando objetos do tipo AlunoGestor. Essa classe de dados é a mais completa do sistema: além dos campos de identidade, inclui frequência, empregabilidade, empresa, cargo e faixa salarial — tudo que o gestor precisa para analisar o impacto da instituição. Os relacionamentos pertence a e gerenciado por entre AlunoGestor, Turma e Gestor são explicitados na camada Model.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
