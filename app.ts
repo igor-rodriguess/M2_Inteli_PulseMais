@@ -5,13 +5,18 @@ import empregoRoutes from './src/routes/emprego.routes';
 import pool from './src/config/databaseTeste';
 import coordenadoraRoutes from './src/routes/coordenadora.routes';
 import gestorRoutes from './src/routes/gestor.routes';
-
-
+import turmasRoutes from './src/routes/turmasRoutes';
+import jornadaRoutes from './src/routes/jornadaRoutes';
+import frequenciaRoutes from './src/routes/frequenciaRoutes';
 
 const app = express();
 
 app.use(express.json());
 app.use('/', exemploRoutes);
+app.use('/', alunoRoutes);
+app.use('/', turmasRoutes);
+app.use('/', jornadaRoutes);
+app.use('/', frequenciaRoutes);
 app.use('/', alunoRoutes); 
 app.use('/', coordenadoraRoutes);
 app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
