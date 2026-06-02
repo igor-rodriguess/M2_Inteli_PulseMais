@@ -1,14 +1,13 @@
 import { Router } from 'express';
+import { DashboardController } from '../controllers/dashboard.controller';
 
 const router = Router();
+const controller = new DashboardController();
 
 // GET /dashboard - RF010
-router.get('/dashboard', (req, res) => {
+router.get('/dashboard', (req, res, next) => {
   console.log('[ROUTE] GET /dashboard - Requisicao recebida', { query: req.query });
-
-  return res.status(501).json({
-    error: 'Camada controller do dashboard ainda nao implementada.',
-  });
+  controller.obterDashboard(req, res).catch(next);
 });
 
 export default router;
