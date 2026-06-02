@@ -1,6 +1,9 @@
 import { Request, Response } from 'express';
+import { DashboardService } from '../services/dashboard.service';
 
 export class DashboardController {
+  constructor(private readonly dashboardService: DashboardService) {}
+
   async obterDashboard(req: Request, res: Response): Promise<Response> {
     try {
       const { periodo_inicio, periodo_fim, id_turma } = req.query;
@@ -17,10 +20,18 @@ export class DashboardController {
         });
       }
 
-      return res.status(501).json({
-        error: 'Camada service do dashboard ainda nao implementada.',
+      const dashboard = await this.dashboardService.obterDashboard({
+        periodo_inicio: this.obterTexto(periodo_inicio),
+        periodo_fim: this.obterTexto(periodo_fim),
+        id_turma: this.obterIdTurma(id_turma),
       });
-    } catch {
+
+      return res.status(200).json(dashboard);
+    } catch (error: any) {
+      if (error.status) {
+        return res.status(error.status).json({ error: error.message });
+      }
+
       return res.status(500).json({
         error: 'Erro interno ao gerar dados do dashboard.',
       });
@@ -57,5 +68,13 @@ export class DashboardController {
     const idTurma = Number(valor);
 
     return Number.isInteger(idTurma) && idTurma > 0;
+  }
+
+  private obterTexto(valor: unknown): string | undefined {
+    return typeof valor === 'string' ? valor : undefined;
+  }
+
+  private obterIdTurma(valor: unknown): number | undefined {
+    return typeof valor === 'string' ? Number(valor) : undefined;
   }
 }

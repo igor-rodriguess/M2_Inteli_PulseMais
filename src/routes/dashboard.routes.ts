@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import { DashboardController } from '../controllers/dashboard.controller';
+import { DashboardService } from '../services/dashboard.service';
 
 const router = Router();
-const controller = new DashboardController();
+const service = new DashboardService();
+const controller = new DashboardController(service);
 
 // GET /dashboard - RF010
 router.get('/dashboard', (req, res, next) => {
