@@ -3690,7 +3690,7 @@ file: historico_alunos.csv
 
 ---
 
-## Resumo dos endpoints RF006–RF010
+## Resumo dos endpoints
 
 | RF | Endpoint | Método | Descrição resumida |
 |---|---|---|---|
