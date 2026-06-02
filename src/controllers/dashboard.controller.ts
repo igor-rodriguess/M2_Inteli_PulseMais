@@ -38,6 +38,33 @@ export class DashboardController {
     }
   }
 
+  //retorna frequencias para o dashboard, com possibilidade de filtrar por turma e por alertas
+  async obterFrequenciasDashboard(req: Request, res: Response): Promise<Response> {
+    try {
+      const { id_turma, apenas_alertas } = req.query;
+
+      if (!this.idTurmaValido(id_turma)) {
+        return res.status(400).json({
+          error: 'id_turma invalido.',
+        });
+      }
+
+      if (!this.booleanoValido(apenas_alertas)) {
+        return res.status(400).json({
+          error: 'apenas_alertas invalido. Use true ou false.',
+        });
+      }
+
+      return res.status(501).json({
+        error: 'Camada service de frequencia do dashboard ainda nao implementada.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao buscar frequencias para o dashboard.',
+      });
+    }
+  }
+
   private dataValida(valor: unknown): boolean {
     if (valor === undefined) {
       return true;
@@ -76,5 +103,13 @@ export class DashboardController {
 
   private obterIdTurma(valor: unknown): number | undefined {
     return typeof valor === 'string' ? Number(valor) : undefined;
+  }
+
+  private booleanoValido(valor: unknown): boolean {
+    if (valor === undefined) {
+      return true;
+    }
+
+    return valor === 'true' || valor === 'false';
   }
 }

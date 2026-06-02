@@ -15,12 +15,9 @@ router.get('/dashboard', (req, res, next) => {
 });
 
 // GET /dashboard/frequencia - RF010
-router.get('/dashboard/frequencia', (req, res) => {
+router.get('/dashboard/frequencia', (req, res, next) => {
   console.log('[ROUTE] GET /dashboard/frequencia - Requisicao recebida', { query: req.query });
-
-  return res.status(501).json({
-    error: 'Camada controller de frequencia do dashboard ainda nao implementada.',
-  });
+  controller.obterFrequenciasDashboard(req, res).catch(next);
 });
 
 export default router;
