@@ -3768,13 +3768,17 @@ A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard 
 
 *Posicione aqui o relatório dos testes SUS realizados.*
 
-# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
+# <a name="c6"></a>
+
+## 6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
 ## 6.1 Resumo Executivo
 
-*Preencher com até 300 palavras, sem necessidade de fonte*
+O projeto Nexus foi realizado para atender a uma expressiva demanda de mercado por soluções de organização e integração de dados em ONGs e empresas no Brasil, em um contexto em que o país conta com mais de 800 mil organizações do terceiro setor (FECAP, 2024). Foi identificada uma crescente necessidade de integração dos dados e das métricas das organizações, visando maior eficiência na visualização, na tomada de decisão e na rastreabilidade das informações mapeadas, em linha com estudos que apontam a dificuldade das organizações brasileiras em tratar dados de forma adequada (Terra – Data Paradox, 2021). Diante desse cenário, foi desenvolvida uma aplicação web para a gestão e visualização dos principais dados dessas instituições.
 
-*Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos.*
+O diferencial competitivo da solução é a individualidade levada a cada cliente. Enquanto plataformas de gerenciamento de empresas, como a Monday, utilizam um mesmo software para diversos clientes, a solução é pensada e direcionada para cada organização, com uma modelagem completa do banco de dados relacional que permite maior integração e rastreabilidade das informações. A visibilidade também é outro diferencial: a solução conta com dashboards que permitem a visualização específica do que cada membro da equipe deseja acompanhar, modelando de forma clara o que precisa ser visto.
+
+Dessa forma, a solução viabiliza a coordenação da equipe de maneira simplificada e o registro centralizado de informações, garantindo controle rigoroso e mapeamento completo das atividades realizadas dentro da empresa. O objetivo estratégico da Nexus é se posicionar como uma ferramenta essencial para a análise e integração de dados de empresas, ONGs e demais organizações que dependem de registros estruturados. A estratégia de crescimento será focada em canais digitais, com um modelo de negócio baseado na venda de aplicações web personalizadas para cada empresa, visando à penetração no mercado e ao crescimento sustentável.
 
 ## 6.2 Análise de Mercado
 
