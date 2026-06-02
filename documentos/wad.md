@@ -1663,10 +1663,6 @@ Esta consulta tem como objetivo buscar alunos cujo nome inicie com a letra "A" O
 **Expressão lógica proposicional** | $A \lor B$
 **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
 
-
-
-
-
 #samuel
 ## 3.7 WebAPI e endpoints (sprints 3 e 4)
 
@@ -3540,27 +3536,99 @@ Content-Type: application/json
 
 ---
 
+## RF016 — Comunicados 
+
+> **RF016:** O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno.
+
+---
+
+### `POST /gestor/comunicados`
+
+**Descrição:** Dispara e-mail para alunos com e-mail cadastrado. Comunicado registrado no histórico do portal.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "titulo": "Hackathon Pulse Mais 2026",
+  "conteudo": "Confirme sua presença até 20/06.",
+  "destinatarios": "ativos"
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---------|---------|---------|---------|
+| `titulo` | string | ✅ | Título do comunicado (máx. 100 caracteres) |
+| `conteudo` | string | ✅ | Conteúdo da mensagem a ser enviada aos alunos |
+| `destinatarios` | string | ✅ | Público-alvo do comunicado: `"ativos"`, `"ex-alunos"` ou `"todos"` |
+
+**Valores permitidos para `destinatarios`:**
+
+| Valor | Descrição |
+|---------|---------|
+| `"ativos"` | Envia para alunos com vínculo ativo |
+| `"ex-alunos"` | Envia para alunos formados ou desligados |
+| `"todos"` | Envia para todos os alunos cadastrados |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "message": "Comunicado enviado e registrado com sucesso."
+}
+```
+
+`400 Bad Request`
+```json
+{
+  "error": "Campos obrigatórios ausentes: titulo, conteudo, destinatarios."
+}
+```
+
+`403 Forbidden`
+```json
+{
+  "error": "Perfil sem permissão para enviar comunicados."
+}
+```
+
+`500 Internal Server Error`
+```json
+{
+  "error": "Erro interno ao enviar ou registrar comunicado."
+}
+```
+
+---
+
+
 ## Resumo dos endpoints RF006–RF010
 
 | RF | Endpoint | Método | Descrição resumida |
 |---|---|---|---|
-| RF006 | `/gestao/turmas` | GET | Lista turmas |
-| RF006 | `/gestao/turmas` | POST | Cria turma |
-| RF006 | `/gestao/turmas/:id` | GET | Detalha turma |
-| RF006 | `/gestao/turmas/:id` | PUT | Atualiza turma |
-| RF006 | `/gestao/turmas/:id/alunos` | POST | Associa aluno à turma |
+| RF006 | `/gestor/turmas` | GET | Lista turmas |
+| RF006 | `/gestor/turmas` | POST | Cria turma |
+| RF006 | `/gestor/turmas/:id` | GET | Detalha turma |
+| RF006 | `/gestor/turmas/:id` | PUT | Atualiza turma |
+| RF006 | `/gestor/turmas/:id/alunos` | POST | Associa aluno à turma |
 | RF007 | `/aluno/:ra/jornada` | GET | Histórico completo da jornada |
 | RF007 | `/aluno/:ra/certificados` | GET | Certificados do aluno |
-| RF008 | `/gestao/alunos/:ra/frequencia/aulas` | POST | Registra frequência em aula |
-| RF008 | `/gestao/alunos/:ra/frequencia/aulas` | GET | Histórico de frequência |
-| RF008 | `/gestao/alunos/:ra/frequencia/eventos` | POST | Registra participação em evento |
-| RF008 | `/gestao/turmas/:id/frequencia` | GET | Frequência consolidada da turma |
-| RF009 | `/gestao/alunos/:ra/emprego` | POST | Registra emprego |
-| RF009 | `/gestao/alunos/:ra/emprego` | GET | Histórico de empregos |
-| RF009 | `/gestao/alunos/:ra/emprego/:id_emprego` | PATCH | Encerra emprego ativo |
+| RF008 | `/gestor/alunos/:ra/frequencia/aulas` | POST | Registra frequência em aula |
+| RF008 | `/gestor/alunos/:ra/frequencia/aulas` | GET | Histórico de frequência |
+| RF008 | `/gestor/alunos/:ra/frequencia/eventos` | POST | Registra participação em evento |
+| RF008 | `/gestor/turmas/:id/frequencia` | GET | Frequência consolidada da turma |
+| RF009 | `/gestor/alunos/:ra/emprego` | POST | Registra emprego |
+| RF009 | `/gestor/alunos/:ra/emprego` | GET | Histórico de empregos |
+| RF009 | `/gestor/alunos/:ra/emprego/:id_emprego` | PATCH | Encerra emprego ativo |
 | RF010 | `/dashboard` | GET | Indicadores gerais do dashboard |
 | RF010 | `/dashboard/frequencia` | GET | Detalhamento de frequência |
 | RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
+| RF016 | `/gestor/comunicados` | POST | Resgistra comunicados |
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
