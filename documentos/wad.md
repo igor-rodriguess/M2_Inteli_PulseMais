@@ -3606,6 +3606,12 @@ Content-Type: application/json
 
 ---
 
+## RF017 — Importação CSV  
+
+> **RF016:** O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente.
+
+---
+
 ### `POST /gestor/importacao`
 
 **Descrição:** Importa dados históricos por meio de um arquivo CSV. Registros com conflitos são sinalizados sem sobrescrever os dados existentes. Apenas alterações confirmadas explicitamente pelo gestor são persistidas no sistema (RF017).
@@ -3706,6 +3712,8 @@ file: historico_alunos.csv
 | RF010 | `/dashboard/frequencia` | GET | Detalhamento de frequência |
 | RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
 | RF016 | `/gestor/comunicados` | POST | Resgistra comunicados |
+| RF017 | `/gestor/importacao` | POST | Resgistra comunicados |
+
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
