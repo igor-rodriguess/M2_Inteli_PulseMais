@@ -21,12 +21,9 @@ router.get('/dashboard/frequencia', (req, res, next) => {
 });
 
 // GET /dashboard/empregabilidade - RF010
-router.get('/dashboard/empregabilidade', (req, res) => {
-  console.log('[ROUTE] GET /dashboard/empregabilidade - Requisicao recebida');
-
-  return res.status(501).json({
-    error: 'Camada controller de empregabilidade do dashboard ainda nao implementada.',
-  });
+router.get('/dashboard/empregabilidade', (req, res, next) => {
+  console.log('[ROUTE] GET /dashboard/empregabilidade - Requisicao recebida', { query: req.query });
+  controller.obterEmpregabilidadeDashboard(req, res).catch(next);
 });
 
 export default router;

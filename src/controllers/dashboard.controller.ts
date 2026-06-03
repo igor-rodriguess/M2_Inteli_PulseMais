@@ -72,6 +72,33 @@ export class DashboardController {
     }
   }
 
+  // retorna dados de empregabilidade para o endpoint 2
+  async obterEmpregabilidadeDashboard(req: Request, res: Response): Promise<Response> {
+    try {
+      const { id_turma } = req.query;
+
+      if (!this.idTurmaValido(id_turma)) {
+        return res.status(400).json({
+          error: 'id_turma invalido.',
+        });
+      }
+
+      const dashboard = await this.dashboardService.obterDashboard({
+        id_turma: this.obterIdTurma(id_turma),
+      });
+
+      return res.status(200).json(dashboard.empregabilidade);
+    } catch (error: any) {
+      if (error.status) {
+        return res.status(error.status).json({ error: error.message });
+      }
+
+      return res.status(500).json({
+        error: 'Erro interno ao buscar empregabilidade para o dashboard.',
+      });
+    }
+  }
+
   private dataValida(valor: unknown): boolean {
     if (valor === undefined) {
       return true;
