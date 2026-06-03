@@ -1,5 +1,6 @@
 import pool from '../config/databaseTeste';
 import {
+  DashboardAlertasFiltros,
   DashboardEmpregabilidadeFiltros,
   DashboardFiltros,
   DashboardFrequenciaFiltros,
@@ -57,6 +58,25 @@ export interface DashboardFrequenciaAluno {
 
 export interface DashboardFrequenciasDados {
   alunos: DashboardFrequenciaAluno[];
+}
+
+// dados para o endpoint do RF11 de alertas de evasão
+export interface DashboardAlertaEvasao {
+  id_alerta: number;
+  ra: number;
+  nome_aluno: string;
+  id_turma: number | null;
+  nome_turma: string | null;
+  motivo: string;
+  descricao: string | null;
+  total_faltas_modulo: number;
+  atividades_consecutivas_nao_entregues: number;
+  status: string;
+  data_alerta: string;
+}
+
+export interface DashboardAlertasEvasaoDados {
+  alertas: DashboardAlertaEvasao[];
 }
 
 type TotalRow = {
@@ -159,6 +179,55 @@ export class DashboardRepository {
     filtros: DashboardEmpregabilidadeFiltros,
   ): Promise<DashboardEmpregabilidade> {
     return this.obterEmpregabilidade(filtros);
+  }
+
+  // dados para o endpoint do RF11 de alertas de evasão
+  async obterAlertasEvasao(
+    filtros: DashboardAlertasFiltros,
+  ): Promise<DashboardAlertasEvasaoDados> {
+    const resultado = await pool.query<DashboardAlertaEvasao>(
+      `SELECT
+         al.id_alerta,
+         a.ra,
+         a.nome AS nome_aluno,
+         a.id_turma,
+         t.nome_turma,
+         CASE
+           WHEN LOWER(COALESCE(al.motivo, '')) LIKE '%ativ%' OR al.tipo = 2 THEN 'atividades'
+           ELSE 'frequencia'
+         END AS motivo,
+         al.motivo AS descricao,
+         0::int AS total_faltas_modulo,
+         0::int AS atividades_consecutivas_nao_entregues,
+         al.status,
+         al.data_inicio::text AS data_alerta
+       FROM alerta al
+       JOIN aluno a ON a.ra = al.id_aluno
+       LEFT JOIN turma t ON t.id_turma = a.id_turma
+       WHERE a.status = true
+         AND ($1::int IS NULL OR a.id_turma = $1)
+         AND ($2::text IS NULL OR $2 = 'todos' OR LOWER(al.status) = $2)
+         AND (
+           $3::text IS NULL
+           OR (
+             $3 = 'atividades'
+             AND (LOWER(COALESCE(al.motivo, '')) LIKE '%ativ%' OR al.tipo = 2)
+           )
+           OR (
+             $3 = 'frequencia'
+             AND LOWER(COALESCE(al.motivo, '')) NOT LIKE '%ativ%'
+             AND al.tipo <> 2
+           )
+         )
+       ORDER BY al.data_inicio DESC, al.id_alerta DESC`,
+      [
+        filtros.id_turma ?? null,
+        filtros.status ?? null,
+        filtros.motivo ?? null,
+      ],
+    );
+
+    return { alertas: resultado.rows };
   }
 
   private async obterIndicadoresGerais(
