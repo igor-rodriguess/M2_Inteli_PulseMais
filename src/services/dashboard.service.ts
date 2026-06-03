@@ -1,5 +1,6 @@
 import {
   DashboardDados,
+  DashboardEmpregabilidade,
   DashboardFrequenciasDados,
   DashboardRepository,
 } from '../repositories/dashboard.repository';
@@ -14,6 +15,11 @@ export interface DashboardFiltros {
 export interface DashboardFrequenciaFiltros {
   id_turma?: number;
   apenas_alertas?: boolean;
+}
+
+// filtro para o endpoint 2
+export interface DashboardEmpregabilidadeFiltros {
+  id_turma?: number;
 }
 
 export class DashboardService {
@@ -50,6 +56,27 @@ export class DashboardService {
     }
 
     return this.dashboardRepository.obterFrequenciasDashboard(filtros);
+  }
+
+  // função destinada para o endpoint 2 de empregabilidade
+  async obterEmpregabilidadeDashboard(
+    filtros: DashboardEmpregabilidadeFiltros,
+  ): Promise<DashboardEmpregabilidade> {
+    if (filtros.id_turma) {
+      const turmaExiste = await this.dashboardRepository.turmaExiste(filtros.id_turma);
+
+      if (!turmaExiste) {
+        const erro: any = new Error('Turma nao encontrada.');
+        erro.status = 404;
+        throw erro;
+      }
+    }
+
+    const dashboard = await this.dashboardRepository.obterDashboard({
+      id_turma: filtros.id_turma,
+    });
+
+    return dashboard.empregabilidade;
   }
 
   //valida periodo inicio e fim  de turma, impedindo periodos contraditórios
