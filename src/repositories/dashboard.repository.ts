@@ -1,5 +1,8 @@
 import pool from '../config/databaseTeste';
-import { DashboardFiltros } from '../services/dashboard.service';
+import {
+  DashboardFiltros,
+  DashboardFrequenciaFiltros,
+} from '../services/dashboard.service';
 
 // amostra de dados par ao dashboard a aparecerem
 export interface DashboardIndicadoresGerais {
@@ -32,12 +35,27 @@ export interface DashboardConcluintesNoPeriodo {
   total_concluintes: number;
 }
 
-
+// dados para o endpoint de frequência do dashboard
 export interface DashboardDados {
   indicadores_gerais: DashboardIndicadoresGerais;
   frequencia_por_turma: DashboardFrequenciaPorTurma[];
   empregabilidade: DashboardEmpregabilidade;
   concluintes_no_periodo: DashboardConcluintesNoPeriodo;
+}
+
+export interface DashboardFrequenciaAluno {
+  ra: number;
+  nome: string;
+  id_turma: number | null;
+  nome_turma: string | null;
+  total_aulas: number;
+  presencas: number;
+  percentual_presenca: number;
+  alerta_evasao: boolean;
+}
+
+export interface DashboardFrequenciasDados {
+  alunos: DashboardFrequenciaAluno[];
 }
 
 type TotalRow = {
@@ -84,6 +102,58 @@ export class DashboardRepository {
   }
 
   // --------------- A partir daqui são funções que utilizam linguagem para utilizar CRUD no banco de dados -----------
+  async obterFrequenciasDashboard(
+    filtros: DashboardFrequenciaFiltros,
+  ): Promise<DashboardFrequenciasDados> {
+    const resultado = await pool.query<DashboardFrequenciaAluno>(
+      `WITH frequencia_aluno AS (
+         SELECT
+           a.ra,
+           a.nome,
+           a.id_turma,
+           t.nome_turma,
+           COUNT(f.id_aula)::int AS total_aulas,
+           COUNT(CASE WHEN f.frequencia THEN 1 END)::int AS presencas
+         FROM aluno a
+         LEFT JOIN turma t ON t.id_turma = a.id_turma
+         LEFT JOIN frequenta f ON f.id_aluno = a.ra
+         WHERE a.status = true
+           AND a.ex_aluno = false
+           AND ($1::int IS NULL OR a.id_turma = $1)
+         GROUP BY a.ra, a.nome, a.id_turma, t.nome_turma
+       ),
+       frequencia_calculada AS (
+         SELECT
+           ra,
+           nome,
+           id_turma,
+           nome_turma,
+           total_aulas,
+           presencas,
+           CASE
+             WHEN total_aulas = 0 THEN 0
+             ELSE ROUND((presencas::numeric / total_aulas::numeric) * 100, 1)
+           END AS percentual_presenca
+         FROM frequencia_aluno
+       )
+       SELECT
+         ra,
+         nome,
+         id_turma,
+         nome_turma,
+         total_aulas,
+         presencas,
+         percentual_presenca::float AS percentual_presenca,
+         (percentual_presenca < 85) AS alerta_evasao
+       FROM frequencia_calculada
+       WHERE ($2::boolean = false OR percentual_presenca < 85)
+       ORDER BY nome`,
+      [filtros.id_turma ?? null, filtros.apenas_alertas ?? false],
+    );
+
+    return { alunos: resultado.rows };
+  }
+
   private async obterIndicadoresGerais(
     filtros: DashboardFiltros,
   ): Promise<DashboardIndicadoresGerais> {

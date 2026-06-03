@@ -1,5 +1,6 @@
 import {
   DashboardDados,
+  DashboardFrequenciasDados,
   DashboardRepository,
 } from '../repositories/dashboard.repository';
 
@@ -35,7 +36,9 @@ export class DashboardService {
   }
 
   // função para obter frequência do Dashboard para o endpoint de frequência
-  async obterFrequenciasDashboard(filtros: DashboardFrequenciaFiltros): Promise<never> {
+  async obterFrequenciasDashboard(
+    filtros: DashboardFrequenciaFiltros,
+  ): Promise<DashboardFrequenciasDados> {
     if (filtros.id_turma) {
       const turmaExiste = await this.dashboardRepository.turmaExiste(filtros.id_turma);
 
@@ -46,9 +49,7 @@ export class DashboardService {
       }
     }
 
-    const erro: any = new Error('Camada repository de frequencia do dashboard ainda nao implementada.');
-    erro.status = 501;
-    throw erro;
+    return this.dashboardRepository.obterFrequenciasDashboard(filtros);
   }
 
   //valida periodo inicio e fim  de turma, impedindo periodos contraditórios
