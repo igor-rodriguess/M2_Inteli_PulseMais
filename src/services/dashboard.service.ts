@@ -22,6 +22,12 @@ export interface DashboardEmpregabilidadeFiltros {
   id_turma?: number;
 }
 
+export interface DashboardAlertasFiltros {
+  id_turma?: number;
+  status?: string;
+  motivo?: string;
+}
+
 export class DashboardService {
   constructor(private readonly dashboardRepository: DashboardRepository) {}
 
@@ -77,6 +83,25 @@ export class DashboardService {
     });
 
     return dashboard.empregabilidade;
+  }
+
+  // função para endpoint do RF11 de alertas de evasão
+  async obterAlertasEvasao(filtros: DashboardAlertasFiltros): Promise<unknown> {
+    if (filtros.id_turma) {
+      const turmaExiste = await this.dashboardRepository.turmaExiste(filtros.id_turma);
+
+      if (!turmaExiste) {
+        const erro: any = new Error('Turma nao encontrada.');
+        erro.status = 404;
+        throw erro;
+      }
+    }
+
+    const repository = this.dashboardRepository as DashboardRepository & {
+      obterAlertasEvasao(filtros: DashboardAlertasFiltros): Promise<unknown>;
+    };
+
+    return repository.obterAlertasEvasao(filtros);
   }
 
   //valida periodo inicio e fim  de turma, impedindo periodos contraditórios
