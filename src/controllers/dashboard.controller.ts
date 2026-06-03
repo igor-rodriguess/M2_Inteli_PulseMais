@@ -99,6 +99,55 @@ export class DashboardController {
     }
   }
 
+  // implementação para o endpoint de alertas do RF11
+  async obterAlertasEvasao(req: Request, res: Response): Promise<Response> {
+    try {
+      const { id_turma, status, motivo } = req.query;
+
+      if (!this.idTurmaValido(id_turma)) {
+        return res.status(400).json({
+          error: 'id_turma invalido.',
+        });
+      }
+
+      if (!this.statusAlertaValido(status)) {
+        return res.status(400).json({
+          error: 'status invalido. Use ativo, resolvido ou todos.',
+        });
+      }
+
+      if (!this.motivoAlertaValido(motivo)) {
+        return res.status(400).json({
+          error: 'motivo invalido. Use frequencia ou atividades.',
+        });
+      }
+
+      const service = this.dashboardService as DashboardService & {
+        obterAlertasEvasao(filtros: {
+          id_turma?: number;
+          status?: string;
+          motivo?: string;
+        }): Promise<unknown>;
+      };
+
+      const alertas = await service.obterAlertasEvasao({
+        id_turma: this.obterIdTurma(id_turma),
+        status: this.obterTexto(status),
+        motivo: this.obterTexto(motivo),
+      });
+
+      return res.status(200).json(alertas);
+    } catch (error: any) {
+      if (error.status) {
+        return res.status(error.status).json({ error: error.message });
+      }
+
+      return res.status(500).json({
+        error: 'Erro interno ao buscar alertas de evasao.',
+      });
+    }
+  }
+
   private dataValida(valor: unknown): boolean {
     if (valor === undefined) {
       return true;
@@ -153,5 +202,21 @@ export class DashboardController {
     }
 
     return valor === 'true';
+  }
+
+  private statusAlertaValido(valor: unknown): boolean {
+    if (valor === undefined) {
+      return true;
+    }
+
+    return valor === 'ativo' || valor === 'resolvido' || valor === 'todos';
+  }
+
+  private motivoAlertaValido(valor: unknown): boolean {
+    if (valor === undefined) {
+      return true;
+    }
+
+    return valor === 'frequencia' || valor === 'atividades';
   }
 }
