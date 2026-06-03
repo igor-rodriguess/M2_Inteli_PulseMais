@@ -55,10 +55,17 @@ export class DashboardController {
         });
       }
 
-      return res.status(501).json({
-        error: 'Camada service de frequencia do dashboard ainda nao implementada.',
+      const frequencias = await this.dashboardService.obterFrequenciasDashboard({
+        id_turma: this.obterIdTurma(id_turma),
+        apenas_alertas: this.obterBooleano(apenas_alertas),
       });
-    } catch {
+
+      return res.status(200).json(frequencias);
+    } catch (error: any) {
+      if (error.status) {
+        return res.status(error.status).json({ error: error.message });
+      }
+
       return res.status(500).json({
         error: 'Erro interno ao buscar frequencias para o dashboard.',
       });
@@ -111,5 +118,13 @@ export class DashboardController {
     }
 
     return valor === 'true' || valor === 'false';
+  }
+
+  private obterBooleano(valor: unknown): boolean | undefined {
+    if (valor === undefined) {
+      return undefined;
+    }
+
+    return valor === 'true';
   }
 }

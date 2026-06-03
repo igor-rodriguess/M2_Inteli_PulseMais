@@ -9,6 +9,12 @@ export interface DashboardFiltros {
   id_turma?: number;
 }
 
+// Filtros para o endpoint de frequencia do dashboard
+export interface DashboardFrequenciaFiltros {
+  id_turma?: number;
+  apenas_alertas?: boolean;
+}
+
 export class DashboardService {
   constructor(private readonly dashboardRepository: DashboardRepository) {}
 
@@ -26,6 +32,23 @@ export class DashboardService {
     }
 
     return this.dashboardRepository.obterDashboard(filtros);
+  }
+
+  // função para obter frequência do Dashboard para o endpoint de frequência
+  async obterFrequenciasDashboard(filtros: DashboardFrequenciaFiltros): Promise<never> {
+    if (filtros.id_turma) {
+      const turmaExiste = await this.dashboardRepository.turmaExiste(filtros.id_turma);
+
+      if (!turmaExiste) {
+        const erro: any = new Error('Turma nao encontrada.');
+        erro.status = 404;
+        throw erro;
+      }
+    }
+
+    const erro: any = new Error('Camada repository de frequencia do dashboard ainda nao implementada.');
+    erro.status = 501;
+    throw erro;
   }
 
   //valida periodo inicio e fim  de turma, impedindo periodos contraditórios
