@@ -1676,7 +1676,7 @@ A Web API (Application Programming Interface) é um conjunto de regras e protoco
 
 Os endpoints são os pontos de acesso disponibilizados pela API, cada um representa uma URL específica que o sistema expõe para receber requisições e retornar respostas, mapeando as operações que o usuário pode realizar, como consultar, registrar ou atualizar dados (Richardson; Ruby, 2007).
 
-Neste primeiro momento, foram mapeados os endpoints referentes aos requisitos funcionais prioritários RF001 a RF011, que serão fundamentais para a arquitetura e o desenvolvimento da solução.
+Neste primeiro momento, foram mapeados os endpoints referentes aos requisitos funcionais prioritários RF001 a RF012, que serão fundamentais para a arquitetura e o desenvolvimento da solução.
 
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
@@ -3634,7 +3634,88 @@ Authorization: Bearer <token>
 
 ---
 
-## Resumo dos endpoints RF006–RF011
+## RF012 — Alertas de Frequência no Portal do Aluno
+
+> **RF012:** O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal.
+
+---
+
+### `GET /aluno/:ra/alertas`
+
+**Descrição:** Retorna os alertas de frequência do aluno para exibição no Portal do Aluno. O endpoint permite que a interface decida se deve exibir o banner de alerta quando a frequência estiver abaixo do limite definido para permanência no programa. Quando o aluno estiver dentro do limite esperado, o campo `exibir_banner` retorna `false` e a lista de alertas ativos pode ser vazia.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK` — aluno com alerta ativo de frequência
+```json
+{
+  "ra": 101,
+  "nome": "Carlos Sales",
+  "frequencia_percentual": 88.5,
+  "limite_frequencia_percentual": 95.0,
+  "exibir_banner": true,
+  "mensagem": "Sua frequência está abaixo do limite esperado. Procure a equipe pedagógica para regularizar sua situação.",
+  "alertas": [
+    {
+      "id_alerta": 12,
+      "tipo": "frequencia",
+      "status": "ativo",
+      "descricao": "Frequência abaixo do limite exigido.",
+      "data_alerta": "2026-05-20"
+    }
+  ]
+}
+```
+
+`200 OK` — aluno sem alerta ativo de frequência
+```json
+{
+  "ra": 102,
+  "nome": "Ana Lima",
+  "frequencia_percentual": 97.0,
+  "limite_frequencia_percentual": 95.0,
+  "exibir_banner": false,
+  "mensagem": null,
+  "alertas": []
+}
+```
+
+`400 Bad Request` — parâmetro `ra` em formato inválido
+```json
+{ "error": "ra invalido." }
+```
+
+`403 Forbidden` — aluno tentando consultar alertas de outro usuário
+```json
+{ "error": "Acesso nao autorizado para consultar alertas deste aluno." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno nao encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar alertas do aluno." }
+```
+
+---
+
+## Resumo dos endpoints RF006–RF012
 
 | RF | Endpoint | Método | Descrição resumida |
 |---|---|---|---|
@@ -3656,6 +3737,7 @@ Authorization: Bearer <token>
 | RF010 | `/dashboard/frequencia` | GET | Detalhamento de frequência |
 | RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
 | RF011 | `/gestao/alertas` | GET | Lista alertas de risco de evasão |
+| RF012 | `/aluno/:ra/alertas` | GET | Exibe alertas de frequência no portal do aluno |
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
