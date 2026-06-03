@@ -1,5 +1,6 @@
 import pool from '../config/databaseTeste';
 import {
+  DashboardEmpregabilidadeFiltros,
   DashboardFiltros,
   DashboardFrequenciaFiltros,
 } from '../services/dashboard.service';
@@ -152,6 +153,12 @@ export class DashboardRepository {
     );
 
     return { alunos: resultado.rows };
+  }
+
+  async obterEmpregabilidadeDashboard(
+    filtros: DashboardEmpregabilidadeFiltros,
+  ): Promise<DashboardEmpregabilidade> {
+    return this.obterEmpregabilidade(filtros);
   }
 
   private async obterIndicadoresGerais(
