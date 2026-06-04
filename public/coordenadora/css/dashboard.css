@@ -1,0 +1,90 @@
+/* ============================================================
+   DASHBOARD.CSS — Conteúdo do Dashboard (cards de indicadores)
+   ------------------------------------------------------------
+   Depende de tokens.css. Carregue na ordem:
+   tokens.css -> base.css -> layout.css -> dashboard.css
+   ============================================================ */
+
+/* Cabeçalho da página (título) */
+.pagina-cabecalho {
+  margin-bottom: var(--espaco-6);
+}
+
+/* ----------------------------------------------------------
+   GRADE DOS CARDS
+   ----------------------------------------------------------
+   "auto-fit + minmax" = cria quantas colunas couberem, cada
+   uma com no mínimo 220px. Em tela larga ficam 4 lado a lado;
+   em tela estreita quebram pra baixo automaticamente.
+*/
+.cards-indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--espaco-5);
+}
+
+/* ----------------------------------------------------------
+   O CARD (a caixa branca)
+   ---------------------------------------------------------- */
+.card {
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-sm);
+  padding: var(--espaco-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+/* Linha de cima do card: rótulo à esquerda, ícone à direita */
+.card-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-rotulo {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  color: var(--texto-secundario);
+}
+
+.card-valor {
+  font-size: var(--texto-xl);     /* o número grande (24px) */
+  font-weight: var(--peso-bold);
+  color: var(--texto-principal);
+}
+
+.card-subtexto {
+  font-size: var(--texto-xs);
+  color: var(--texto-secundario);
+}
+
+/* ----------------------------------------------------------
+   O "SELO" colorido atrás do ícone
+   ---------------------------------------------------------- */
+.card-icone {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--raio-sm);
+  display: grid;
+  place-items: center;            /* centraliza o ícone dentro do selo */
+}
+.card-icone .material-symbols-outlined {
+  font-size: 22px;
+}
+
+/* Variações de cor do selo conforme o tipo de métrica */
+.card-icone--info {
+  background-color: var(--cor-secundaria-clara);
+  color: var(--cor-primaria);
+}
+.card-icone--sucesso {
+  background-color: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+.card-icone--erro {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
