@@ -1,0 +1,93 @@
+/* ============================================================
+   LAYOUT.CSS — Estrutura da página (app shell) + barra lateral
+   ------------------------------------------------------------
+   Depende de tokens.css (puxa as cores e medidas de lá).
+   Carregue tokens.css e base.css ANTES deste arquivo.
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   O CONTAINER — coloca barra lateral e conteúdo lado a lado
+   ----------------------------------------------------------
+   "display: flex" liga o Flexbox: os filhos diretos do .app
+   (a .sidebar e o .conteudo) passam a ficar em LINHA, um do
+   lado do outro, em vez de empilhados.
+*/
+.app {
+  display: flex;
+  min-height: 100vh;   /* ocupa, no mínimo, a altura inteira da tela */
+}
+
+/* ----------------------------------------------------------
+   BARRA LATERAL
+   ---------------------------------------------------------- */
+.sidebar {
+  width: var(--largura-menu);   /* largura fixa (260px, definida no tokens) */
+  flex-shrink: 0;               /* impede a barra de encolher quando falta espaço */
+  background-color: var(--cor-primaria-escura);  /* azul escuro do guia de estilo */
+  color: var(--texto-sobre-azul);                /* texto branco */
+
+  /* Aqui o Flexbox de novo, mas na VERTICAL: empilha o logo e o menu */
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-6);         /* espaço entre o logo e o bloco de navegação */
+  padding: var(--espaco-5) var(--espaco-4);
+}
+
+.sidebar-logo {
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-semibold);
+  color: var(--branco);
+}
+
+/* ----------------------------------------------------------
+   MENU DE NAVEGAÇÃO (os links)
+   ---------------------------------------------------------- */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);         /* espaço entre um link e outro */
+}
+
+.nav-link {
+  display: flex;                /* coloca o ícone e o texto na mesma linha */
+  align-items: center;          /* alinha ícone e texto no centro vertical */
+  gap: var(--espaco-3);         /* espaço entre o ícone e o texto */
+  padding: var(--espaco-3) var(--espaco-4);
+  border-radius: var(--raio-sm);
+  color: var(--cor-secundaria-clara);   /* azul claro nos itens inativos */
+  font-weight: var(--peso-medio);
+  /* transição suave de cor ao passar o mouse */
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+/* Estado ao passar o mouse por cima */
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);  /* leve clareada */
+  color: var(--branco);
+}
+
+/* O link da página ATUAL — fundo azul preenchido, igual ao Figma */
+.nav-link.ativo {
+  background-color: var(--cor-primaria);
+  color: var(--branco);
+}
+
+/* ----------------------------------------------------------
+   ÍCONES — ajusta tamanho e garante que a fonte de ícones funcione
+   ---------------------------------------------------------- */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  font-size: 20px;
+}
+
+/* ----------------------------------------------------------
+   ÁREA DE CONTEÚDO
+   ---------------------------------------------------------- */
+.conteudo {
+  flex: 1;                      /* ocupa todo o espaço que sobra ao lado da barra */
+  padding: var(--espaco-6);
+  background-color: var(--cinza-fundo);
+}
