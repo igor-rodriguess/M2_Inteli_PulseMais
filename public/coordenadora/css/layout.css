@@ -1,69 +1,62 @@
 .app {
   display: flex;
-  min-height: 100vh;   /* ocupa, no mínimo, a altura inteira da tela */
+  min-height: 100vh;   
 }
  
-/* ----------------------------------------------------------
-   BARRA LATERAL
-   ---------------------------------------------------------- */
+
 .sidebar {
-  width: var(--largura-menu);   /* largura fixa (260px, definida no tokens) */
-  flex-shrink: 0;               /* impede a barra de encolher quando falta espaço */
-  height: 100vh;                /* ocupa a altura inteira da janela */
-  position: sticky;             /* gruda no topo ao rolar a página */
+  width: var(--largura-menu);  
+  flex-shrink: 0;              
+  height: 100vh;                
+  position: sticky;             
   top: 0;
-  background-color: var(--cor-primaria);  /* mesmo azul do fundo do logo (#003870) */
-  color: var(--texto-sobre-azul);                /* texto branco */
+  background-color: var(--cor-primaria);  
+  color: var(--texto-sobre-azul);                
  
-  /* Aqui o Flexbox de novo, mas na VERTICAL: empilha o logo e o menu */
+  
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-6);         /* espaço entre o logo e o bloco de navegação */
+  gap: var(--espaco-6);        
   padding: var(--espaco-5) var(--espaco-4);
 }
  
 .sidebar-logo {
-  width: 150px;          /* largura do logo — ajuste ao seu gosto */
-  height: auto;          /* mantém a proporção da imagem, não distorce */
-  align-self: center;    /* centraliza o logo na barra */
+  width: 150px;         
+  height: auto;          
+  align-self: center;
 }
  
-/* ----------------------------------------------------------
-   MENU DE NAVEGAÇÃO (os links)
-   ---------------------------------------------------------- */
+/*menu de navegação*/
 .nav {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-2);         /* espaço entre um link e outro */
+  gap: var(--espaco-2);        
 }
  
 .nav-link {
-  display: flex;                /* coloca o ícone e o texto na mesma linha */
-  align-items: center;          /* alinha ícone e texto no centro vertical */
-  gap: var(--espaco-3);         /* espaço entre o ícone e o texto */
+  display: flex;               
+  align-items: center;         
+  gap: var(--espaco-3);        
   padding: var(--espaco-3) var(--espaco-4);
   border-radius: var(--raio-sm);
-  color: var(--cor-secundaria-clara);   /* azul claro nos itens inativos */
+  color: var(--cor-secundaria-clara);  
   font-weight: var(--peso-medio);
-  /* transição suave de cor ao passar o mouse */
   transition: background-color var(--transicao), color var(--transicao);
 }
  
-/* Estado ao passar o mouse por cima */
+
 .nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.08);  /* leve clareada */
+  background-color: rgba(255, 255, 255, 0.08);  
   color: var(--branco);
 }
  
-/* O link da página ATUAL — fundo azul ESCURO (só o item selecionado fica escuro) */
+/*
 .nav-link.ativo {
   background-color: var(--cor-primaria-escura);
   color: var(--branco);
-}
+} */
  
-/* ----------------------------------------------------------
-   ÍCONES — ajusta tamanho e garante que a fonte de ícones funcione
-   ---------------------------------------------------------- */
+
 .material-symbols-outlined {
   font-family: 'Material Symbols Outlined';
   font-weight: normal;
@@ -72,11 +65,9 @@
   font-size: 20px;
 }
  
-/* ----------------------------------------------------------
-   ÁREA DE CONTEÚDO
-   ---------------------------------------------------------- */
+
 .conteudo {
-  flex: 1;                      /* ocupa todo o espaço que sobra ao lado da barra */
+  flex: 1;                     
   padding: var(--espaco-6);
   background-color: var(--cinza-fundo);
 }

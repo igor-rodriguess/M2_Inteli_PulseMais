@@ -19,6 +19,9 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/dashboard.css">
 </head>
+
+
+
 <body>
 
   <div class="app">
@@ -101,9 +104,54 @@
 
   </section>
 
+ <section class="grafico-secao">
+  <h2 class="grafico-titulo">Evolução da Jornada</h2>
+  <p class="grafico-subtitulo">Formados × empregados nos últimos 12 meses</p>
+  <div class="grafico-caixa">
+    <canvas id="grafico-jornada"></canvas>
+  </div>
+</section>
+
 </main>
 
   </div>
+
+<!-- Carrega a ferramenta Chart.js da internet (igual fizemos com a fonte) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Nosso código que monta o gráfico -->
+<script>
+  const ctx = document.getElementById('grafico-jornada');
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],
+      datasets: [
+        {
+          label: 'Formados',
+          data: [12, 15, 14, 18, 20, 22, 25, 24, 28, 30, 32, 35],
+          borderColor: '#003870',
+          backgroundColor: 'rgba(0, 56, 112, 0.08)',
+          tension: 0.3,
+          fill: true
+        },
+        {
+          label: 'Empregados',
+          data: [8, 10, 11, 13, 15, 17, 19, 20, 23, 25, 27, 30],
+          borderColor: '#5696D6',
+          backgroundColor: 'rgba(86, 150, 214, 0.08)',
+          tension: 0.3,
+          fill: true
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false
+    }
+  });
+</script>
 
 </body>
 </html>
