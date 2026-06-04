@@ -1,0 +1,75 @@
+:root {
+
+   /*cores - primarias*/
+  --cor-primaria:        #003870;
+  --cor-primaria-escura: #0C253D; 
+
+  /*cores - secundarias*/
+  --cor-secundaria:       #5696D6; 
+  --cor-secundaria-clara: #99CCFF; 
+
+  /*cores - neutras*/
+  --branco:       #FFFFFF; 
+  --cinza-fundo:  #F5F7FA; 
+  --cinza-borda:  #DADCE4; 
+
+  /*cores - feedback*/
+  --sucesso:        #22C55E; 
+  --sucesso-fundo:  #DCFCE7; 
+  --alerta:         #F4B400;
+  --alerta-fundo:   #FEF3C7; 
+
+  --erro:           #EF4444; 
+  --erro-fundo:     #FEE2E2;
+  
+  /*cores - texto*/
+  --texto-principal:  #0C253D; 
+  --texto-secundario: #5A6B7B; 
+  --texto-sobre-azul: #FFFFFF; 
+
+  /*tipografia*/
+  --fonte: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  /* Pesos disponíveis na família */
+  --peso-regular:  400;
+  --peso-medio:    500;
+  --peso-semibold: 600;
+  --peso-bold:     700;
+
+  /* Escala de tamanhos */
+  --texto-2xs:  0.5rem;  /* 8px*/
+  --texto-xs:   0.75rem;   /* 12px */
+  --texto-sm:   0.8125rem;  /* 13px */
+  --texto-base: 1rem;      /* 16px */
+  --texto-lg:   1.125rem;  /* 18px */
+  --texto-xl:   1.5rem;    /* 24px */
+  --texto-2xl:  2.5rem;     /* 40px */
+
+  --altura-linha: 1.5; 
+
+   /* espaçamento */
+  --espaco-1: 0.25rem; /* 4px  */
+  --espaco-2: 0.5rem;  /* 8px  */
+  --espaco-3: 0.75rem; /* 12px */
+  --espaco-4: 1rem;    /* 16px */
+  --espaco-5: 1.5rem;  /* 24px */
+  --espaco-6: 2rem;    /* 32px */
+  --espaco-7: 3rem;    /* 48px */
+
+   /* raio de borda */
+  --raio-sm:   6px;   
+  --raio-md:   12px;  
+  --raio-lg:   16px;  
+  --raio-full: 999px;
+
+   /* sombras */
+  --sombra-sm: 0 1px 2px rgba(12, 37, 61, 0.06);
+  --sombra-md: 0 4px 12px rgba(12, 37, 61, 0.08);
+  --sombra-lg: 0 8px 24px rgba(12, 37, 61, 0.10);
+
+   /* layout */
+  --largura-menu: 260px;  
+  --altura-topo:  64px;  
+
+  --transicao: 160ms ease;
+}
