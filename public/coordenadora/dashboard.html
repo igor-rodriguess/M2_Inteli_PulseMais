@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Coordenadora | Pulse Mais</title>
+
+  <!-- Fonte Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Biblioteca de ícones Material Symbols (igual a Poppins, mas pra símbolos) -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <!-- Nossos estilos: tokens -> base -> layout (sempre nessa ordem) -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+
+  <!-- .app é o container que coloca a barra lateral e o conteúdo LADO A LADO -->
+  <div class="app">
+
+    <!-- ============ BARRA LATERAL (menu) ============ -->
+    <!-- <aside> = conteúdo "ao lado" do principal. É a tag semântica certa pra um menu lateral. -->
+    <aside class="sidebar">
+
+      <div class="sidebar-logo">Pulse Mais</div>
+
+      <!-- <nav> = bloco de navegação (links que levam a outras telas) -->
+      <nav class="nav">
+        <!-- O link da página ATUAL recebe a classe "ativo" pra ficar destacado -->
+        <a href="dashboard.html" class="nav-link ativo">
+          <span class="material-symbols-outlined">dashboard</span>
+          Dashboard
+        </a>
+        <a href="turmas.html" class="nav-link">
+          <span class="material-symbols-outlined">groups</span>
+          Turmas
+        </a>
+        <a href="comunicados.html" class="nav-link">
+          <span class="material-symbols-outlined">campaign</span>
+          Comunicados
+        </a>
+      </nav>
+
+    </aside>
+
+    <!-- ============ ÁREA DE CONTEÚDO ============ -->
+    <!-- <main> = o conteúdo principal e único daquela página -->
+    <main class="conteudo">
+      <h1>Dashboard de Impacto</h1>
+      <p>Aqui vai entrar o conteúdo do dashboard nos próximos passos.</p>
+    </main>
+
+  </div>
+
+</body>
+</html>
