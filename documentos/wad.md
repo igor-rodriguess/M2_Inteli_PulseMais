@@ -3714,6 +3714,96 @@ Content-Type: application/json
 ```
 
 ---
+## RF013 — Registro de observações individuais
+
+> **RF013:** O sistema deve permitir que o psicólogo registre observações individuais sobre o aluno no prontuário de saúde mental, com data e identificação do profissional.
+
+---
+
+### `POST /prontuarios/:ra/observacoes`
+
+**Descrição:** Retorna permite que a psicóloga registre observações individuais sobre um aluno dentro do prontuário de saúde mental, vinculando o registro ao RA do aluno e ao profissional responsável.
+
+**Headers:**
+
+```text
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo    | Descrição                             |
+| ----- | ------- | ------------------------------------- |
+| `ra`  | integer | RA do aluno que receberá a observação |
+
+**Body:**
+
+| Campo        | Tipo   | Obrigatório | Descrição                            |
+| ------------ | ------ | ----------- | ------------------------------------ |
+| `observacao` | string | Sim         | Observação registrada pelo psicólogo |
+
+**Exemplo:**
+
+```json
+{
+  "observacao": "Aluno relatou dificuldades para organizar a rotina acadêmica e relatou sinais de ansiedade durante a execução das atividades."
+}
+```
+
+**Responses:**
+
+`201 Created`
+
+```json
+{
+  "mensagem": "Observacao registrada com sucesso.",
+  "observacao": {
+    "id_observacao": 45,
+    "ra": 101,
+    "observacao": "Aluno relatou dificuldades para organizar a rotina acadêmica e relatou sinais de ansiedade durante a execução das atividades.",
+    "data_registro": "2026-06-05T14:30:00Z",
+    "profissional": {
+      "rm": 7,
+      "nome": "Dra. Maria Silva"
+    }
+  }
+}
+```
+
+`400 Bad Request` — corpo da requisição inválido ou observação não informada
+
+```json
+{
+  "error": "Campo observacao e obrigatorio."
+}
+```
+
+`403 Forbidden` — usuário sem permissão para registrar observações
+
+```json
+{
+  "error": "Acesso nao autorizado para registrar observacoes."
+}
+```
+
+`404 Not Found`
+
+```json
+{
+  "error": "Aluno nao encontrado."
+}
+```
+
+`500 Internal Server Error`
+
+```json
+{
+  "error": "Erro interno ao registrar observacao."
+}
+```
+
+---
+
 
 ## Resumo dos endpoints RF006–RF012
 
