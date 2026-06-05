@@ -27,12 +27,9 @@ router.get('/dashboard/empregabilidade', (req, res, next) => {
 });
 
 // GET /gestao/alertas - RF011
-router.get('/gestao/alertas', (req, res) => {
+router.get('/gestao/alertas', (req, res, next) => {
   console.log('[ROUTE] GET /gestao/alertas - Requisicao recebida', { query: req.query });
-
-  return res.status(501).json({
-    error: 'Camada controller de alertas de evasao ainda nao implementada.',
-  });
+  controller.obterAlertasEvasao(req, res).catch(next);
 });
 
 export default router;
