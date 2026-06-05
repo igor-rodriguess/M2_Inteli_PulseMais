@@ -1,6 +1,19 @@
 import pool from '../config/databaseTeste';
 import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../database/models/gestor.model';
 
+type DestinatariosComunicado = 'ativos' | 'ex-alunos' | 'todos';
+
+interface ComunicadoGestor {
+  titulo: string;
+  conteudo: string;
+  destinatarios: DestinatariosComunicado;
+}
+
+interface AlunoComunicado {
+  ra: number;
+  email: string;
+}
+
 export class GestorRepository {
   async buscarPorRm(rm: number): Promise<Gestor | null> {
     const result = await pool.query<Gestor>(
@@ -79,5 +92,56 @@ export class GestorRepository {
     );
 
     return result.rows[0] ?? null;
+  }
+
+  async enviarComunicado(comunicado: ComunicadoGestor): Promise<void> {
+    const filtrosPorDestinatario: Record<DestinatariosComunicado, string> = {
+      ativos: 'a.status = true AND a.ex_aluno = false',
+      'ex-alunos': '(a.ex_aluno = true OR a.status = false)',
+      todos: 'true',
+    };
+
+    const result = await pool.query<AlunoComunicado>(
+      `SELECT
+        a.ra,
+        COALESCE(
+          NULLIF(TRIM(a.email_primario), ''),
+          NULLIF(TRIM(a.email_secundario), '')
+        ) AS email
+      FROM aluno a
+      WHERE ${filtrosPorDestinatario[comunicado.destinatarios]}
+        AND COALESCE(
+          NULLIF(TRIM(a.email_primario), ''),
+          NULLIF(TRIM(a.email_secundario), '')
+        ) IS NOT NULL`,
+    );
+
+    const alunos = result.rows;
+
+    if (alunos.length === 0) {
+      return;
+    }
+
+    await pool.query(
+      `INSERT INTO alerta (
+        tipo,
+        data_inicio,
+        motivo,
+        status,
+        id_aluno,
+        id_gestor
+      )
+      SELECT
+        1,
+        CURRENT_DATE,
+        $1,
+        'enviado',
+        unnest($2::int[]),
+        NULL`,
+      [
+        `${comunicado.titulo}\n\n${comunicado.conteudo}`,
+        alunos.map(aluno => aluno.ra),
+      ],
+    );
   }
 }
