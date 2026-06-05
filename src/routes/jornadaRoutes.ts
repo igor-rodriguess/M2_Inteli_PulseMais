@@ -10,10 +10,7 @@ router.get('/aluno/:ra/certificados', JornadaController.getCertificados.bind(Jor
 // RF012 - Alertas de Frequencia no Portal do Aluno
 router.get('/aluno/:ra/alertas', (req, res) => {
   console.log('[ROUTE] GET /aluno/:ra/alertas - Requisicao recebida', { ra: req.params.ra });
-
-  return res.status(501).json({
-    error: 'Camada controller de alertas do aluno ainda nao implementada.',
-  });
+  JornadaController.getAlertas(req, res);
 });
 
 export default router;

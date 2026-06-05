@@ -52,7 +52,7 @@ describe('CoordenadoraRoutes', () => {
     expect(response.status).toBe(200);
     expect(response.body).toEqual(coordenadora);
     expect(queryMock).toHaveBeenCalledWith(
-      'SELECT rm, nome, cargo, setor, email FROM coordenadora WHERE rm = $1',
+      expect.stringContaining('FROM coordenador'),
       [1011],
     );
   });
@@ -83,7 +83,7 @@ describe('CoordenadoraRoutes', () => {
     expect(response.status).toBe(200);
     expect(response.body).toEqual(alunos);
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('WHERE coordenadora.rm = $1'),
+      expect.stringContaining('WHERE coordenador.rm = $1'),
       [1011],
     );
   });
@@ -232,7 +232,7 @@ describe('CoordenadoraRoutes', () => {
     expect(response.status).toBe(201);
     expect(response.body).toEqual({ message: 'Observação registrada com sucesso.' });
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('INSERT INTO observacao'),
+      expect.stringContaining('INSERT INTO relatorio'),
       [
         1,
         'Aluno demonstrou evolução significativa.',

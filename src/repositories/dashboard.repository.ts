@@ -135,12 +135,12 @@ export class DashboardRepository {
            t.nome_turma,
            COUNT(f.id_aula)::int AS total_aulas,
            COUNT(CASE WHEN f.frequencia THEN 1 END)::int AS presencas
-         FROM aluno a
-         LEFT JOIN turma t ON t.id_turma = a.id_turma
-         LEFT JOIN frequenta f ON f.id_aluno = a.ra
-         WHERE a.status = true
-           AND a.ex_aluno = false
-           AND ($1::int IS NULL OR a.id_turma = $1)
+       FROM aluno a
+       LEFT JOIN turma t ON t.id_turma = a.id_turma
+       LEFT JOIN frequenta f ON f.id_aluno = a.ra
+       WHERE LOWER(a.status::text) = 'ativo'
+         AND a.ex_aluno = false
+         AND ($1::int IS NULL OR a.id_turma = $1)
          GROUP BY a.ra, a.nome, a.id_turma, t.nome_turma
        ),
        frequencia_calculada AS (
@@ -193,30 +193,34 @@ export class DashboardRepository {
          a.id_turma,
          t.nome_turma,
          CASE
-           WHEN LOWER(COALESCE(al.motivo, '')) LIKE '%ativ%' OR al.tipo = 2 THEN 'atividades'
-           ELSE 'frequencia'
+           WHEN al.tipo = 2 OR LOWER(COALESCE(al.motivo, '')) LIKE '%ativ%' THEN 'atividades'
+           WHEN al.tipo = 1 OR LOWER(COALESCE(al.motivo, '')) LIKE '%frequ%' THEN 'frequencia'
+           ELSE 'outros'
          END AS motivo,
          al.motivo AS descricao,
          0::int AS total_faltas_modulo,
          0::int AS atividades_consecutivas_nao_entregues,
-         al.status,
+         CASE WHEN al.status = true THEN 'ativo' ELSE 'resolvido' END AS status,
          al.data_inicio::text AS data_alerta
        FROM alerta al
        JOIN aluno a ON a.ra = al.id_aluno
        LEFT JOIN turma t ON t.id_turma = a.id_turma
-       WHERE a.status = true
+       WHERE LOWER(a.status::text) = 'ativo'
          AND ($1::int IS NULL OR a.id_turma = $1)
-         AND ($2::text IS NULL OR $2 = 'todos' OR LOWER(al.status) = $2)
+         AND (
+           $2::text IS NULL
+           OR $2 = 'todos'
+           OR CASE WHEN al.status = true THEN 'ativo' ELSE 'resolvido' END = $2
+         )
          AND (
            $3::text IS NULL
            OR (
              $3 = 'atividades'
-             AND (LOWER(COALESCE(al.motivo, '')) LIKE '%ativ%' OR al.tipo = 2)
+             AND (al.tipo = 2 OR LOWER(COALESCE(al.motivo, '')) LIKE '%ativ%')
            )
            OR (
              $3 = 'frequencia'
-             AND LOWER(COALESCE(al.motivo, '')) NOT LIKE '%ativ%'
-             AND al.tipo <> 2
+             AND (al.tipo = 1 OR LOWER(COALESCE(al.motivo, '')) LIKE '%frequ%')
            )
          )
        ORDER BY al.data_inicio DESC, al.id_alerta DESC`,
@@ -236,7 +240,7 @@ export class DashboardRepository {
     const totalAlunosAtivos = await pool.query<TotalRow>(
       `SELECT COUNT(*)::int AS total
        FROM aluno
-       WHERE status = true
+       WHERE LOWER(status::text) = 'ativo'
          AND ex_aluno = false
          AND ($1::int IS NULL OR id_turma = $1)`,
       [filtros.id_turma ?? null],
@@ -245,8 +249,7 @@ export class DashboardRepository {
     const totalAlunosFormados = await pool.query<TotalRow>(
       `SELECT COUNT(*)::int AS total
        FROM aluno
-       WHERE status = true
-         AND ex_aluno = true
+       WHERE (LOWER(status::text) = 'formado' OR ex_aluno = true)
          AND ($1::int IS NULL OR id_turma = $1)`,
       [filtros.id_turma ?? null],
     );
@@ -256,7 +259,7 @@ export class DashboardRepository {
        FROM empregabilidade e
        JOIN aluno a ON a.ra = e.id_aluno
        WHERE e.data_encerramento IS NULL
-         AND a.status = true
+         AND LOWER(a.status::text) IN ('ativo', 'formado')
          AND ($1::int IS NULL OR a.id_turma = $1)`,
       [filtros.id_turma ?? null],
     );
@@ -265,7 +268,7 @@ export class DashboardRepository {
       `SELECT COUNT(DISTINCT al.id_alerta)::int AS total
        FROM alerta al
        JOIN aluno a ON a.ra = al.id_aluno
-       WHERE a.status = true
+       WHERE LOWER(a.status::text) = 'ativo'
          AND LOWER(al.status::text) IN ('ativo', 'aberto', 'true', '1')
          AND ($1::int IS NULL OR a.id_turma = $1)`,
       [filtros.id_turma ?? null],
@@ -289,11 +292,11 @@ export class DashboardRepository {
            a.id_turma,
            COUNT(f.id_aula)::int AS total_aulas,
            COUNT(CASE WHEN f.frequencia THEN 1 END)::int AS presencas
-         FROM aluno a
-         LEFT JOIN frequenta f ON f.id_aluno = a.ra
-         WHERE a.status = true
-           AND a.ex_aluno = false
-           AND ($1::int IS NULL OR a.id_turma = $1)
+       FROM aluno a
+       LEFT JOIN frequenta f ON f.id_aluno = a.ra
+       WHERE LOWER(a.status::text) = 'ativo'
+         AND a.ex_aluno = false
+         AND ($1::int IS NULL OR a.id_turma = $1)
          GROUP BY a.ra, a.id_turma
        ),
        frequencia_calculada AS (
@@ -330,7 +333,7 @@ export class DashboardRepository {
        FROM empregabilidade e
        JOIN aluno a ON a.ra = e.id_aluno
        WHERE e.data_encerramento IS NULL
-         AND a.status = true
+         AND LOWER(a.status::text) IN ('ativo', 'formado')
          AND ($1::int IS NULL OR a.id_turma = $1)`,
       [filtros.id_turma ?? null],
     );
@@ -369,7 +372,7 @@ export class DashboardRepository {
          )::float AS taxa_retencao_12_meses
        FROM empregabilidade e
        JOIN aluno a ON a.ra = e.id_aluno
-       WHERE a.status = true
+       WHERE LOWER(a.status::text) IN ('ativo', 'formado')
          AND ($1::int IS NULL OR a.id_turma = $1)`,
       [filtros.id_turma ?? null],
     );
@@ -388,8 +391,7 @@ export class DashboardRepository {
     const resultado = await pool.query<TotalRow>(
       `SELECT COUNT(*)::int AS total
        FROM aluno
-       WHERE status = true
-         AND ex_aluno = true
+       WHERE (LOWER(status::text) = 'formado' OR ex_aluno = true)
          AND data_conclusao IS NOT NULL
          AND ($1::date IS NULL OR data_conclusao >= $1)
          AND ($2::date IS NULL OR data_conclusao <= $2)

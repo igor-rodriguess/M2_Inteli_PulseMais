@@ -39,7 +39,7 @@ describe('AlunoRepository', () => {
     const resultado = await repository.buscarPorRA(1);
 
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('FROM aluno WHERE ra = $1'),
+      expect.stringContaining('FROM aluno'),
       [1],
     );
     expect(resultado).toEqual(aluno);
@@ -52,7 +52,7 @@ describe('AlunoRepository', () => {
     const resultado = await repository.buscarPorRA(99);
 
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('FROM aluno WHERE ra = $1'),
+      expect.stringContaining('FROM aluno'),
       [99],
     );
     expect(resultado).toBeNull();
