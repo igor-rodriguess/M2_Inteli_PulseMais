@@ -3806,6 +3806,90 @@ Content-Type: application/json
 
 ---
 
+## RF017 — Importação CSV  
+
+> **RF016:** O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente.
+
+---
+
+### `POST /gestor/importacao`
+
+**Descrição:** Importa dados históricos por meio de um arquivo CSV. Registros com conflitos são sinalizados sem sobrescrever os dados existentes. Apenas alterações confirmadas explicitamente pelo gestor são persistidas no sistema (RF017).
+
+**Headers:**
+```http
+Content-Type: multipart/form-data
+Cookie: session_id=<token>
+```
+
+**Body:** Multipart form contendo o campo:
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---------|---------|---------|---------|
+| `file` | file (.csv) | ✅ | Arquivo CSV contendo os dados históricos a serem importados |
+
+**Exemplo de requisição:**
+```http
+POST /gestor/importacao
+Content-Type: multipart/form-data
+
+file: historico_alunos.csv
+```
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "importados": 45,
+  "conflitos": [
+    {
+      "ra": 101,
+      "motivo": "CPF já cadastrado"
+    }
+  ],
+  "ignorados": 1
+}
+```
+
+| Campo | Tipo | Descrição |
+|---------|---------|---------|
+| `importados` | integer | Quantidade de registros importados com sucesso |
+| `conflitos` | array | Lista de registros que apresentaram conflito durante a importação |
+| `conflitos[].ra` | integer | RA do registro em conflito |
+| `conflitos[].motivo` | string | Motivo do conflito identificado |
+| `ignorados` | integer | Quantidade de registros ignorados durante o processamento |
+
+`400 Bad Request`
+```json
+{
+  "error": "Arquivo ausente ou formato inválido."
+}
+```
+
+`403 Forbidden`
+```json
+{
+  "error": "Perfil sem permissão para realizar importações."
+}
+```
+
+`422 Unprocessable Entity`
+```json
+{
+  "error": "Estrutura do CSV não corresponde ao modelo esperado."
+}
+```
+
+`500 Internal Server Error`
+```json
+{
+  "error": "Erro interno ao processar o arquivo de importação."
+}
+```
+
+---
+
 
 ## Resumo dos endpoints RF006–RF012
 
