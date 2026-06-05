@@ -149,4 +149,85 @@ describe('GestorRoutes', () => {
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao buscar dados dos alunos.' });
   });
+
+  it('POST /gestor/comunicados deve enviar comunicado e registrar historico', async () => {
+    const body = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presenca ate 20/06.',
+      destinatarios: 'ativos',
+    };
+    queryMock
+      .mockResolvedValueOnce({ rows: [{ ra: 1, email: 'carlos@email.com' }] })
+      .mockResolvedValueOnce({ rows: [] });
+
+    const response = await request(app)
+      .post('/gestor/comunicados')
+      .set('perfil', 'gestor')
+      .send(body);
+
+    expect(response.status).toBe(201);
+    expect(response.body).toEqual({
+      message: 'Comunicado enviado e registrado com sucesso.',
+    });
+    expect(queryMock).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('FROM aluno a'),
+    );
+    expect(queryMock).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining('INSERT INTO alerta'),
+      ['Hackathon Pulse Mais 2026\n\nConfirme sua presenca ate 20/06.', [1]],
+    );
+  });
+
+  it('POST /gestor/comunicados deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
+    const response = await request(app)
+      .post('/gestor/comunicados')
+      .set('perfil', 'gestor')
+      .send({
+        titulo: 'Hackathon Pulse Mais 2026',
+        conteudo: 'Confirme sua presenca ate 20/06.',
+      });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({
+      error: 'Campos obrigatórios ausentes: titulo, conteudo, destinatarios.',
+    });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /gestor/comunicados deve retornar 403 quando perfil nao tiver permissao', async () => {
+    const response = await request(app)
+      .post('/gestor/comunicados')
+      .set('perfil', 'aluno')
+      .send({
+        titulo: 'Hackathon Pulse Mais 2026',
+        conteudo: 'Confirme sua presenca ate 20/06.',
+        destinatarios: 'ativos',
+      });
+
+    expect(response.status).toBe(403);
+    expect(response.body).toEqual({
+      error: 'Perfil sem permissão para enviar comunicados.',
+    });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /gestor/comunicados deve retornar 500 quando ocorrer erro ao enviar ou registrar', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .post('/gestor/comunicados')
+      .set('perfil', 'gestor')
+      .send({
+        titulo: 'Hackathon Pulse Mais 2026',
+        conteudo: 'Confirme sua presenca ate 20/06.',
+        destinatarios: 'ativos',
+      });
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({
+      error: 'Erro interno ao enviar ou registrar comunicado.',
+    });
+  });
 });

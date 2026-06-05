@@ -1,4 +1,4 @@
-import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../../database/models/gestor.model';
+import { AlunoDetalhadoGestor, AlunoGestor, ComunicadoGestor, Gestor } from '../../database/models/gestor.model';
 import { GestorRepository } from '../../repositories/gestor.repository';
 import { GestorService } from '../../services/gestor.service';
 
@@ -52,6 +52,7 @@ describe('GestorService', () => {
       buscarPorRm: jest.fn(),
       listarAlunos: jest.fn(),
       buscarAlunoPorRa: jest.fn(),
+      enviarComunicado: jest.fn(),
     } as unknown as jest.Mocked<GestorRepository>);
 
   it('deve buscar gestor por RM', async () => {
@@ -118,5 +119,66 @@ describe('GestorService', () => {
 
     expect(repository.buscarAlunoPorRa).toHaveBeenCalledWith(1010, 99);
     expect(resultado).toBeNull();
+  });
+
+  // POST /gestor/comunicados - RF016
+
+  it('deve enviar comunicado para alunos ativos', async () => {
+    const repository = makeRepository();
+    const comunicado: ComunicadoGestor = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presenca ate 20/06.',
+      destinatarios: 'ativos',
+    };
+    repository.enviarComunicado.mockResolvedValueOnce(undefined);
+    const service = new GestorService(repository);
+
+    await service.enviarComunicado(comunicado);
+
+    expect(repository.enviarComunicado).toHaveBeenCalledWith(comunicado);
+  });
+
+  it('deve enviar comunicado para ex-alunos', async () => {
+    const repository = makeRepository();
+    const comunicado: ComunicadoGestor = {
+      titulo: 'Convite para mentoria',
+      conteudo: 'Participe do encontro com a turma atual.',
+      destinatarios: 'ex-alunos',
+    };
+    repository.enviarComunicado.mockResolvedValueOnce(undefined);
+    const service = new GestorService(repository);
+
+    await service.enviarComunicado(comunicado);
+
+    expect(repository.enviarComunicado).toHaveBeenCalledWith(comunicado);
+  });
+
+  it('deve enviar comunicado para todos os alunos cadastrados', async () => {
+    const repository = makeRepository();
+    const comunicado: ComunicadoGestor = {
+      titulo: 'Evento Pulse Mais',
+      conteudo: 'Confira a programacao do evento institucional.',
+      destinatarios: 'todos',
+    };
+    repository.enviarComunicado.mockResolvedValueOnce(undefined);
+    const service = new GestorService(repository);
+
+    await service.enviarComunicado(comunicado);
+
+    expect(repository.enviarComunicado).toHaveBeenCalledWith(comunicado);
+  });
+
+  it('deve propagar erro quando falhar ao enviar ou registrar comunicado', async () => {
+    const repository = makeRepository();
+    const comunicado: ComunicadoGestor = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presenca ate 20/06.',
+      destinatarios: 'ativos',
+    };
+    repository.enviarComunicado.mockRejectedValueOnce(new Error('Erro no banco'));
+    const service = new GestorService(repository);
+
+    await expect(service.enviarComunicado(comunicado)).rejects.toThrow('Erro no banco');
+    expect(repository.enviarComunicado).toHaveBeenCalledWith(comunicado);
   });
 });

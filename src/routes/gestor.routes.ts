@@ -12,7 +12,7 @@ const router = Router();
 // POST /gestor/comunicados - RF016
 router.post('/gestor/comunicados', (req, res, next) => {
   console.log('[ROUTE] POST /gestor/comunicados - Requisicao recebida');
-  (controller as any).enviarComunicado(req, res).catch(next);
+  controller.enviarComunicado(req, res).catch(next);
 });
 
 // GET /gestor/:rm - RF002

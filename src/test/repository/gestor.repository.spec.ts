@@ -1,5 +1,5 @@
 import pool from '../../config/databaseTeste';
-import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../../database/models/gestor.model';
+import { AlunoDetalhadoGestor, AlunoGestor, ComunicadoGestor, Gestor } from '../../database/models/gestor.model';
 import { GestorRepository } from '../../repositories/gestor.repository';
 
 jest.mock('../../config/databaseTeste', () => ({
@@ -149,5 +149,99 @@ describe('GestorRepository', () => {
       [1010, 99],
     );
     expect(resultado).toBeNull();
+  });
+
+  // POST /gestor/comunicados - RF016
+
+  it('deve buscar alunos ativos com email e registrar comunicado no historico', async () => {
+    const comunicado: ComunicadoGestor = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presenca ate 20/06.',
+      destinatarios: 'ativos',
+    };
+    queryMock
+      .mockResolvedValueOnce({ rows: [{ ra: 1, email: 'carlos@email.com' }] })
+      .mockResolvedValueOnce({ rows: [] });
+    const repository = new GestorRepository();
+
+    await repository.enviarComunicado(comunicado);
+
+    expect(queryMock).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('a.status = true AND a.ex_aluno = false'),
+    );
+    expect(queryMock).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining('INSERT INTO alerta'),
+      ['Hackathon Pulse Mais 2026\n\nConfirme sua presenca ate 20/06.', [1]],
+    );
+  });
+
+  it('deve buscar ex-alunos com email e registrar comunicado no historico', async () => {
+    const comunicado: ComunicadoGestor = {
+      titulo: 'Convite para mentoria',
+      conteudo: 'Participe do encontro com a turma atual.',
+      destinatarios: 'ex-alunos',
+    };
+    queryMock
+      .mockResolvedValueOnce({
+        rows: [
+          { ra: 2, email: 'ana@email.com' },
+          { ra: 3, email: 'joao@email.com' },
+        ],
+      })
+      .mockResolvedValueOnce({ rows: [] });
+    const repository = new GestorRepository();
+
+    await repository.enviarComunicado(comunicado);
+
+    expect(queryMock).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('(a.ex_aluno = true OR a.status = false)'),
+    );
+    expect(queryMock).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining('INSERT INTO alerta'),
+      ['Convite para mentoria\n\nParticipe do encontro com a turma atual.', [2, 3]],
+    );
+  });
+
+  it('deve buscar todos os alunos com email quando destinatarios for todos', async () => {
+    const comunicado: ComunicadoGestor = {
+      titulo: 'Evento Pulse Mais',
+      conteudo: 'Confira a programacao do evento institucional.',
+      destinatarios: 'todos',
+    };
+    queryMock
+      .mockResolvedValueOnce({ rows: [{ ra: 4, email: 'maria@email.com' }] })
+      .mockResolvedValueOnce({ rows: [] });
+    const repository = new GestorRepository();
+
+    await repository.enviarComunicado(comunicado);
+
+    expect(queryMock).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('WHERE true'),
+    );
+    expect(queryMock).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining('INSERT INTO alerta'),
+      ['Evento Pulse Mais\n\nConfira a programacao do evento institucional.', [4]],
+    );
+  });
+
+  it('nao deve registrar historico quando nenhum aluno com email for encontrado', async () => {
+    const comunicado: ComunicadoGestor = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presenca ate 20/06.',
+      destinatarios: 'ativos',
+    };
+    queryMock.mockResolvedValueOnce({ rows: [] });
+    const repository = new GestorRepository();
+
+    await repository.enviarComunicado(comunicado);
+
+    expect(queryMock).toHaveBeenCalledTimes(1);
+    expect(queryMock).toHaveBeenCalledWith(expect.stringContaining('FROM aluno a'));
   });
 });

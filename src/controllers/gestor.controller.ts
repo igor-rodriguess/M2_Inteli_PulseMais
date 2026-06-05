@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { ComunicadoGestor } from '../database/models/gestor.model';
 import { GestorService } from '../services/gestor.service';
 
 export class GestorController {
@@ -66,6 +67,44 @@ export class GestorController {
       return res.status(200).json(aluno);
     } catch {
       return res.status(500).json({ error: 'Erro interno ao buscar dados dos alunos.' });
+    }
+  }
+
+  async enviarComunicado(req: Request, res: Response): Promise<Response> {
+    try {
+      const perfilHeader = req.headers.perfil;
+      const perfil = (req as any).user?.perfil
+        ?? (Array.isArray(perfilHeader) ? perfilHeader[0] : perfilHeader);
+
+      if (!['gestor', 'professor'].includes(perfil)) {
+        return res.status(403).json({
+          error: 'Perfil sem permissão para enviar comunicados.',
+        });
+      }
+
+      const { titulo, conteudo, destinatarios } = req.body ?? {};
+
+      if (!titulo || !conteudo || !destinatarios) {
+        return res.status(400).json({
+          error: 'Campos obrigatórios ausentes: titulo, conteudo, destinatarios.',
+        });
+      }
+
+      const comunicado: ComunicadoGestor = {
+        titulo,
+        conteudo,
+        destinatarios,
+      };
+
+      await this.gestorService.enviarComunicado(comunicado);
+
+      return res.status(201).json({
+        message: 'Comunicado enviado e registrado com sucesso.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao enviar ou registrar comunicado.',
+      });
     }
   }
 };
