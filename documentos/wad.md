@@ -3774,16 +3774,24 @@ A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard 
 
 ## 6.1 Resumo Executivo
 
-O projeto Nexus foi realizado para atender a uma expressiva demanda de mercado por soluções de organização e integração de dados em ONGs e empresas no Brasil, em um contexto em que o país conta com mais de 800 mil organizações do terceiro setor (FECAP, 2024). Foi identificada uma crescente necessidade de integração dos dados e das métricas das organizações, visando maior eficiência na visualização, na tomada de decisão e na rastreabilidade das informações mapeadas, em linha com estudos que apontam a dificuldade das organizações brasileiras em tratar dados de forma adequada (Terra – Data Paradox, 2021). Diante desse cenário, foi desenvolvida uma aplicação web para a gestão e visualização dos principais dados dessas instituições.
+O projeto Nexus foi realizado para atender a uma expressiva demanda de mercado por soluções de organização e integração de dados em ONGs e empresas no Brasil, em um contexto em que o país conta com cerca de 879 mil organizações da sociedade civil ativas, evidenciando a relevância econômica e social desse setor (Mapa das OSC, 2023; Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023). Foi identificada uma crescente necessidade de integração dos dados e das métricas das organizações, visando maior eficiência na visualização, na tomada de decisão e na rastreabilidade das informações mapeadas, em linha com estudos que apontam a dificuldade das organizações brasileiras em tratar dados de forma adequada (Bússola Social, 2025; IDIS, 2026). Diante desse cenário, foi desenvolvida uma aplicação web para a gestão e visualização dos principais dados dessas instituições.
 
-O diferencial competitivo da solução é a individualidade levada a cada cliente. Enquanto plataformas de gerenciamento de empresas, como a Monday, utilizam um mesmo software para diversos clientes, a solução é pensada e direcionada para cada organização, com uma modelagem completa do banco de dados relacional que permite maior integração e rastreabilidade das informações. A visibilidade também é outro diferencial: a solução conta com dashboards que permitem a visualização específica do que cada membro da equipe deseja acompanhar, modelando de forma clara o que precisa ser visto.
+O diferencial competitivo da solução é a individualidade levada a cada cliente. Enquanto plataformas de gerenciamento mais genéricas utilizam um mesmo software para diversos clientes, a solução é pensada e direcionada para cada organização, com uma modelagem completa do banco de dados relacional que permite maior integração e rastreabilidade das informações. A visibilidade também é outro diferencial: a solução conta com dashboards que permitem a visualização específica do que cada membro da equipe deseja acompanhar, modelando de forma clara o que precisa ser visto.
 
 Dessa forma, a solução viabiliza a coordenação da equipe de maneira simplificada e o registro centralizado de informações, garantindo controle rigoroso e mapeamento completo das atividades realizadas dentro da empresa. O objetivo estratégico da Nexus é se posicionar como uma ferramenta essencial para a análise e integração de dados de empresas, ONGs e demais organizações que dependem de registros estruturados. A estratégia de crescimento será focada em canais digitais, com um modelo de negócio baseado na venda de aplicações web personalizadas para cada empresa, visando à penetração no mercado e ao crescimento sustentável.
+
+
 
 ## 6.2 Análise de Mercado
 
 *a) Visão Geral do Setor (até 250 palavras)*
-*Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis.*
+
+A aplicação Nexus atua diretamente na Pulse Mais, organização que pertence ao terceiro setor e trabalha para inserir jovens periféricos no mercado de trabalho da área de tecnologia. O terceiro setor brasileiro reúne mais de 820 mil organizações e responde por cerca de 4% do PIB,  aproximadamente R$ 340 bilhões, gerando 2,9 milhões de empregos formais e evidenciando sua crescente relevância econômica (IBGE, 2021; Observatório do Terceiro Setor, 2023).
+
+Do ponto de vista tecnológico, muitas ONGs ainda dependem de processos manuais, planilhas, documentos dispersos ou informações perdidas em conversas do WhatsApp para organizar dados de beneficiários e projetos, reflexo do fato de que apenas 31% das organizações sem fins lucrativos no Brasil possuem departamento de TI (Cetic.br, 2022). Esse cenário dificulta a transparência, a análise de resultados e a demonstração de impacto. Em contrapartida, cresce a demanda por soluções web que centralizem informações e ofereçam dashboards customizados para a tomada de decisão.
+
+Em termos regulatórios, as organizações do terceiro setor são regidas pelo Marco Regulatório das Organizações da Sociedade Civil (Lei 13.019/2014), que estabelece regras para parcerias com o poder público e exige transparência, prestação de contas e governança (Brasil, 2014). Esse cenário torna ainda mais fundamental a existência de plataformas capazes de garantir integridade, rastreabilidade e organização dos dados, exatamente o que a Nexus se propõe a oferecer.
+
 
 *b) Tamanho e Crescimento do Mercado (até 250 palavras)*
 *Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis.*
