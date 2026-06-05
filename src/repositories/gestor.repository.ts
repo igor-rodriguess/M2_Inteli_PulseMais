@@ -1,6 +1,35 @@
 import pool from '../config/databaseTeste';
 import { AlunoComunicado, AlunoDetalhadoGestor, AlunoGestor, ComunicadoGestor, DestinatariosComunicado, Gestor } from '../database/models/gestor.model';
 
+interface RegistroCsvImportacao {
+  ra: number;
+  nome: string;
+  cpf: string;
+  email_primario: string;
+  tel_primario: string;
+  genero: string;
+  data_nasc: string;
+  data_ingresso: string;
+  status: boolean;
+  categoria: string;
+}
+
+interface ConflitoImportacao {
+  ra: number;
+  motivo: string;
+}
+
+interface ResultadoImportacaoCsv {
+  importados: number;
+  conflitos: ConflitoImportacao[];
+  ignorados: number;
+}
+
+interface AlunoConflitoImportacao {
+  ra: number;
+  cpf: string;
+}
+
 export class GestorRepository {
   async buscarPorRm(rm: number): Promise<Gestor | null> {
     const result = await pool.query<Gestor>(
@@ -130,5 +159,118 @@ export class GestorRepository {
         alunos.map(aluno => aluno.ra),
       ],
     );
+  }
+
+  async importarCsv(registros: RegistroCsvImportacao[]): Promise<ResultadoImportacaoCsv> {
+    const registrosValidos = registros.filter(registro =>
+      Number.isInteger(registro.ra)
+      && registro.ra > 0
+      && Boolean(registro.nome)
+      && Boolean(registro.cpf)
+      && Boolean(registro.email_primario)
+      && Boolean(registro.tel_primario)
+      && Boolean(registro.genero)
+      && Boolean(registro.data_nasc)
+      && Boolean(registro.data_ingresso)
+      && typeof registro.status === 'boolean'
+      && Boolean(registro.categoria),
+    );
+    const ignorados = registros.length - registrosValidos.length;
+
+    if (registrosValidos.length === 0) {
+      return {
+        importados: 0,
+        conflitos: [],
+        ignorados,
+      };
+    }
+
+    const ras = registrosValidos.map(registro => registro.ra);
+    const cpfs = registrosValidos.map(registro => registro.cpf);
+    const existentes = await pool.query<AlunoConflitoImportacao>(
+      `SELECT ra, cpf
+       FROM aluno
+       WHERE ra = ANY($1::int[])
+          OR cpf = ANY($2::text[])`,
+      [ras, cpfs],
+    );
+
+    const conflitos: ConflitoImportacao[] = [];
+    const registrosParaInserir = registrosValidos.filter(registro => {
+      const conflitoRa = existentes.rows.some(aluno => aluno.ra === registro.ra);
+      const conflitoCpf = existentes.rows.some(aluno => aluno.cpf === registro.cpf);
+
+      if (conflitoRa) {
+        conflitos.push({
+          ra: registro.ra,
+          motivo: 'RA já cadastrado',
+        });
+        return false;
+      }
+
+      if (conflitoCpf) {
+        conflitos.push({
+          ra: registro.ra,
+          motivo: 'CPF já cadastrado',
+        });
+        return false;
+      }
+
+      return true;
+    });
+
+    if (registrosParaInserir.length === 0) {
+      return {
+        importados: 0,
+        conflitos,
+        ignorados,
+      };
+    }
+
+    const valores = registrosParaInserir.flatMap(registro => [
+      registro.ra,
+      registro.nome,
+      registro.cpf,
+      registro.email_primario,
+      registro.tel_primario,
+      registro.genero,
+      registro.data_nasc,
+      registro.data_ingresso,
+      registro.status,
+      registro.categoria,
+    ]);
+    const colunasPorRegistro = 10;
+    const placeholders = registrosParaInserir
+      .map((_, registroIndex) => {
+        const inicio = registroIndex * colunasPorRegistro;
+
+        return `(${Array.from(
+          { length: colunasPorRegistro },
+          (_valor, colunaIndex) => `$${inicio + colunaIndex + 1}`,
+        ).join(', ')})`;
+      })
+      .join(', ');
+
+    const insercao = await pool.query(
+      `INSERT INTO aluno (
+        ra,
+        nome,
+        cpf,
+        email_primario,
+        tel_primario,
+        genero,
+        data_nasc,
+        data_ingresso,
+        status,
+        categoria
+      ) VALUES ${placeholders}`,
+      valores,
+    );
+
+    return {
+      importados: insercao.rowCount ?? registrosParaInserir.length,
+      conflitos,
+      ignorados,
+    };
   }
 }
