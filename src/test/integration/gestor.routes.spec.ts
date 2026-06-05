@@ -149,4 +149,123 @@ describe('GestorRoutes', () => {
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao buscar dados dos alunos.' });
   });
+
+  describe('POST /gestor/comunicados', () => {
+    const comunicado = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presenca ate 20/06.',
+      destinatarios: 'ativos',
+    };
+
+    const alunosComEmail = [
+      {
+        ra: 1,
+        nome: 'Carlos Sales',
+        email_primario: 'carlos.sales@gmail.com',
+      },
+      {
+        ra: 2,
+        nome: 'Ana Lima',
+        email_primario: 'ana.lima@gmail.com',
+      },
+    ];
+
+    it('POST /gestor/comunicados deve retornar 201 quando comunicado for enviado e registrado', async () => {
+      queryMock
+        .mockResolvedValueOnce({ rows: alunosComEmail })
+        .mockResolvedValueOnce({ rowCount: 1 });
+
+      const response = await request(app)
+        .post('/gestor/comunicados')
+        .set('Content-Type', 'application/json')
+        .set('x-perfil', 'gestor')
+        .send(comunicado);
+
+      expect(response.status).toBe(201);
+      expect(response.body).toEqual({
+        message: 'Comunicado enviado e registrado com sucesso.',
+      });
+      expect(queryMock).toHaveBeenCalled();
+    });
+
+    it('POST /gestor/comunicados deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
+      const response = await request(app)
+        .post('/gestor/comunicados')
+        .set('Content-Type', 'application/json')
+        .set('x-perfil', 'gestor')
+        .send({
+          titulo: 'Hackathon Pulse Mais 2026',
+          conteudo: 'Confirme sua presenca ate 20/06.',
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Campos obrigatórios ausentes: titulo, conteudo, destinatarios.',
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('POST /gestor/comunicados deve retornar 400 quando destinatarios tiver valor nao permitido', async () => {
+      const response = await request(app)
+        .post('/gestor/comunicados')
+        .set('Content-Type', 'application/json')
+        .set('x-perfil', 'gestor')
+        .send({
+          ...comunicado,
+          destinatarios: 'mentores',
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Destinatarios invalido. Valores permitidos: ativos, ex-alunos, todos.',
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('POST /gestor/comunicados deve retornar 400 quando titulo ultrapassar 100 caracteres', async () => {
+      const response = await request(app)
+        .post('/gestor/comunicados')
+        .set('Content-Type', 'application/json')
+        .set('x-perfil', 'gestor')
+        .send({
+          ...comunicado,
+          titulo: 'a'.repeat(101),
+        });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Titulo deve ter no maximo 100 caracteres.',
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('POST /gestor/comunicados deve retornar 403 quando perfil nao tiver permissao', async () => {
+      const response = await request(app)
+        .post('/gestor/comunicados')
+        .set('Content-Type', 'application/json')
+        .set('x-perfil', 'aluno')
+        .send(comunicado);
+
+      expect(response.status).toBe(403);
+      expect(response.body).toEqual({
+        error: 'Perfil sem permissão para enviar comunicados.',
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('POST /gestor/comunicados deve retornar 500 quando ocorrer erro inesperado', async () => {
+      queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const response = await request(app)
+        .post('/gestor/comunicados')
+        .set('Content-Type', 'application/json')
+        .set('x-perfil', 'gestor')
+        .send(comunicado);
+
+      expect(response.status).toBe(500);
+      expect(response.body).toEqual({
+        error: 'Erro interno ao enviar ou registrar comunicado.',
+      });
+    });
+  });
 });
