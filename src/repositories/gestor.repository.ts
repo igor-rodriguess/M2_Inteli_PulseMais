@@ -1,6 +1,20 @@
 import pool from '../config/databaseTeste';
 import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../database/models/gestor.model';
 
+type DestinatariosComunicado = 'ativos' | 'ex-alunos' | 'todos';
+
+interface ComunicadoGestor {
+  titulo: string;
+  conteudo: string;
+  destinatarios: DestinatariosComunicado;
+}
+
+interface AlunoDestinatarioComunicado {
+  ra: number;
+  nome: string;
+  email_primario: string;
+}
+
 export class GestorRepository {
   async buscarPorRm(rm: number): Promise<Gestor | null> {
     const result = await pool.query<Gestor>(
@@ -79,5 +93,45 @@ export class GestorRepository {
     );
 
     return result.rows[0] ?? null;
+  }
+
+  async enviarComunicado(comunicado: ComunicadoGestor): Promise<void> {
+    let filtroDestinatarios = '';
+
+    if (comunicado.destinatarios === 'ativos') {
+      filtroDestinatarios = 'AND a.status = true AND COALESCE(a.ex_aluno, false) = false';
+    }
+
+    if (comunicado.destinatarios === 'ex-alunos') {
+      filtroDestinatarios = 'AND COALESCE(a.ex_aluno, false) = true';
+    }
+
+    const destinatarios = await pool.query<AlunoDestinatarioComunicado>(
+      `SELECT
+        a.ra,
+        a.nome,
+        a.email_primario
+      FROM aluno a
+      WHERE a.email_primario IS NOT NULL
+        AND BTRIM(a.email_primario) <> ''
+        ${filtroDestinatarios}
+      ORDER BY a.nome ASC`,
+    );
+
+    await pool.query(
+      `INSERT INTO comunicado (
+        titulo,
+        conteudo,
+        destinatarios,
+        total_destinatarios,
+        data_envio
+      ) VALUES ($1, $2, $3, $4, NOW())`,
+      [
+        comunicado.titulo,
+        comunicado.conteudo,
+        comunicado.destinatarios,
+        destinatarios.rows.length,
+      ],
+    );
   }
 }
