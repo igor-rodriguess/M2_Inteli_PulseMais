@@ -3873,6 +3873,67 @@ Authorization: Bearer <token>
 ```
 
 ---
+### `GET /coordenadora/:rm/alunos/:ra/relatorios`
+
+**Descrição:** Retorna apenas informações gerais dos relatórios de saúde mental do aluno para consulta da coordenadora. O conteúdo detalhado das observações não deve ser exibido.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+
+```json
+{
+  "ra": 101,
+  "nome": "Carlos Sales",
+  "relatorios": [
+    {
+      "id_relatorio": 12,
+      "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+      "data": "2026-05-25"
+    }
+  ]
+}
+```
+
+`403 Forbidden`
+
+```json
+{
+  "error": "Acesso nao autorizado aos relatorios deste aluno."
+}
+```
+
+`404 Not Found`
+
+```json
+{
+  "error": "Aluno nao encontrado."
+}
+```
+
+`500 Internal Server Error`
+
+```json
+{
+  "error": "Erro interno ao buscar relatorios."
+}
+```
 
 ## Resumo dos endpoints RF006–RF012
 
