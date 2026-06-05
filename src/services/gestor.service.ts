@@ -1,15 +1,10 @@
 import { GestorRepository } from '../repositories/gestor.repository';
-import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../database/models/gestor.model';
-
-interface ComunicadoGestor {
-  titulo: string;
-  conteudo: string;
-  destinatarios: 'ativos' | 'ex-alunos' | 'todos';
-}
-
-interface GestorRepositoryComComunicado extends GestorRepository {
-  enviarComunicado(comunicado: ComunicadoGestor): Promise<void>;
-}
+import {
+  AlunoDetalhadoGestor,
+  AlunoGestor,
+  ComunicadoGestor,
+  Gestor,
+} from '../database/models/gestor.model';
 
 export class GestorService {
   constructor(private readonly gestorRepository: GestorRepository) {}
@@ -27,7 +22,6 @@ export class GestorService {
   }
 
   async enviarComunicado(comunicado: ComunicadoGestor): Promise<void> {
-    const repository = this.gestorRepository as GestorRepositoryComComunicado;
-    return repository.enviarComunicado(comunicado);
+    return this.gestorRepository.enviarComunicado(comunicado);
   }
 }; 

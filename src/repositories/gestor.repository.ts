@@ -1,19 +1,11 @@
 import pool from '../config/databaseTeste';
-import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../database/models/gestor.model';
-
-type DestinatariosComunicado = 'ativos' | 'ex-alunos' | 'todos';
-
-interface ComunicadoGestor {
-  titulo: string;
-  conteudo: string;
-  destinatarios: DestinatariosComunicado;
-}
-
-interface AlunoDestinatarioComunicado {
-  ra: number;
-  nome: string;
-  email_primario: string;
-}
+import {
+  AlunoDestinatarioComunicado,
+  AlunoDetalhadoGestor,
+  AlunoGestor,
+  ComunicadoGestor,
+  Gestor,
+} from '../database/models/gestor.model';
 
 export class GestorRepository {
   async buscarPorRm(rm: number): Promise<Gestor | null> {

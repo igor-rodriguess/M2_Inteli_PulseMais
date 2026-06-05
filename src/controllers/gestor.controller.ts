@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
+import { ComunicadoGestor, DestinatariosComunicado } from '../database/models/gestor.model';
 import { GestorService } from '../services/gestor.service';
-
-type DestinatariosComunicado = 'ativos' | 'ex-alunos' | 'todos';
 
 interface ComunicadoRequestBody {
   titulo?: unknown;
@@ -122,11 +121,13 @@ export class GestorController {
         });
       }
 
-      await (this.gestorService as any).enviarComunicado({
+      const comunicado: ComunicadoGestor = {
         titulo,
         conteudo,
-        destinatarios,
-      });
+        destinatarios: destinatarios as DestinatariosComunicado,
+      };
+
+      await this.gestorService.enviarComunicado(comunicado);
 
       return res.status(201).json({
         message: 'Comunicado enviado e registrado com sucesso.',
