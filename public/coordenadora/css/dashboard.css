@@ -166,3 +166,56 @@
 .btn-primario:hover { background-color: var(--cor-primaria); }
 .btn-secundario { background-color: var(--branco); color: var(--cor-secundaria); border: 1px solid var(--cor-secundaria); }
 .btn-secundario:hover { background-color: var(--cinza-fundo); }
+
+
+/* ---------- Alertas de risco de evasão ---------- */
+.alertas-secao { margin-top: var(--espaco-7); }
+
+.alertas-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
+}
+.alertas-titulo { font-size: var(--texto-xl); color: var(--texto-principal); }
+.alertas-contagem {
+  font-size: var(--texto-sm);
+  color: var(--texto-secundario);
+  background-color: var(--cinza-fundo);
+  padding: 2px var(--espaco-3);
+  border-radius: var(--raio-full);
+}
+
+/* Caixa branca em volta da tabela */
+.tabela-caixa {
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-sm);
+  overflow: hidden;            /* respeita os cantos arredondados */
+}
+.tabela { width: 100%; border-collapse: collapse; }
+.tabela th, .tabela td {
+  text-align: left;
+  padding: var(--espaco-4);
+  font-size: var(--texto-sm);
+}
+.tabela thead th {
+  color: var(--texto-secundario);
+  font-weight: var(--peso-medio);
+  border-bottom: 1px solid var(--cinza-borda);
+}
+.tabela tbody tr { border-bottom: 1px solid var(--cinza-borda); }
+.tabela tbody tr:last-child { border-bottom: none; }
+.tabela tbody tr:hover { background-color: var(--cinza-fundo); }
+
+/* Selos de status (pills) */
+.pill {
+  display: inline-block;
+  padding: 2px var(--espaco-3);
+  border-radius: var(--raio-full);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+}
+.pill-erro   { background-color: var(--erro-fundo);   color: var(--erro); }
+.pill-alerta { background-color: var(--alerta-fundo); color: #946800; }   /* amarelo escuro pra ler bem */
