@@ -9,6 +9,7 @@ describe('GestorController', () => {
       listarAlunos: jest.fn(),
       buscarAlunoPorRa: jest.fn(),
       enviarComunicado: jest.fn(),
+      importarHistoricoCsv: jest.fn(),
     } as unknown as jest.Mocked<GestorService>);
 
   const makeRes = () => {
@@ -22,6 +23,7 @@ describe('GestorController', () => {
     params: object = {},
     body: object = {},
     headers: Record<string, string> = {},
+    file?: object,
   ) => {
     const normalizedHeaders = Object.fromEntries(
       Object.entries(headers).map(([key, value]) => [key.toLowerCase(), value]),
@@ -31,6 +33,7 @@ describe('GestorController', () => {
       params,
       body,
       headers: normalizedHeaders,
+      file,
       get: jest.fn((name: string) => normalizedHeaders[name.toLowerCase()]),
       header: jest.fn((name: string) => normalizedHeaders[name.toLowerCase()]),
     } as unknown as Request;
@@ -373,6 +376,146 @@ describe('GestorController', () => {
       expect(res.status).toHaveBeenCalledWith(500);
       expect(res.json).toHaveBeenCalledWith({
         error: 'Erro interno ao enviar ou registrar comunicado.',
+      });
+    });
+  });
+
+  describe('POST /gestor/importacao', () => {
+    const resultadoImportacao = {
+      importados: 45,
+      conflitos: [
+        {
+          ra: 101,
+          motivo: 'CPF ja cadastrado',
+        },
+      ],
+      ignorados: 1,
+    };
+
+    const arquivoCsv = {
+      originalname: 'historico_alunos.csv',
+      mimetype: 'text/csv',
+      buffer: Buffer.from('ra,nome,cpf\n101,Carlos Sales,12345678900'),
+    };
+
+    const headersGestor = {
+      'content-type': 'multipart/form-data',
+      cookie: 'session_id=token-teste',
+      'x-perfil': 'gestor',
+    };
+
+    it('deve retornar 200 quando importar CSV com sucesso e sinalizar conflitos', async () => {
+      const service = makeService();
+      (service as any).importarHistoricoCsv.mockResolvedValueOnce(resultadoImportacao);
+
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).importarHistoricoCsv(
+        makeReq({}, {}, headersGestor, arquivoCsv),
+        res,
+      );
+
+      expect((service as any).importarHistoricoCsv).toHaveBeenCalledWith(arquivoCsv);
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith(resultadoImportacao);
+    });
+
+    it('deve retornar 400 quando arquivo estiver ausente', async () => {
+      const service = makeService();
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).importarHistoricoCsv(
+        makeReq({}, {}, headersGestor),
+        res,
+      );
+
+      expect((service as any).importarHistoricoCsv).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Arquivo ausente ou formato invalido.',
+      });
+    });
+
+    it('deve retornar 400 quando arquivo nao for CSV', async () => {
+      const service = makeService();
+      const controller = new GestorController(service);
+      const res = makeRes();
+      const arquivoTxt = {
+        ...arquivoCsv,
+        originalname: 'historico_alunos.txt',
+        mimetype: 'text/plain',
+      };
+
+      await (controller as any).importarHistoricoCsv(
+        makeReq({}, {}, headersGestor, arquivoTxt),
+        res,
+      );
+
+      expect((service as any).importarHistoricoCsv).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Arquivo ausente ou formato invalido.',
+      });
+    });
+
+    it('deve retornar 403 quando perfil nao tiver permissao para importar', async () => {
+      const service = makeService();
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).importarHistoricoCsv(
+        makeReq({}, {}, { ...headersGestor, 'x-perfil': 'aluno' }, arquivoCsv),
+        res,
+      );
+
+      expect((service as any).importarHistoricoCsv).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(403);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Perfil sem permissao para realizar importacoes.',
+      });
+    });
+
+    it('deve retornar 422 quando estrutura do CSV nao corresponder ao modelo esperado', async () => {
+      const service = makeService();
+      (service as any).importarHistoricoCsv.mockRejectedValueOnce(
+        Object.assign(new Error('Estrutura do CSV nao corresponde ao modelo esperado.'), {
+          statusCode: 422,
+        }),
+      );
+
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).importarHistoricoCsv(
+        makeReq({}, {}, headersGestor, arquivoCsv),
+        res,
+      );
+
+      expect((service as any).importarHistoricoCsv).toHaveBeenCalledWith(arquivoCsv);
+      expect(res.status).toHaveBeenCalledWith(422);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Estrutura do CSV nao corresponde ao modelo esperado.',
+      });
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado ao processar importacao', async () => {
+      const service = makeService();
+      (service as any).importarHistoricoCsv.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).importarHistoricoCsv(
+        makeReq({}, {}, headersGestor, arquivoCsv),
+        res,
+      );
+
+      expect((service as any).importarHistoricoCsv).toHaveBeenCalledWith(arquivoCsv);
+      expect(res.status).toHaveBeenCalledWith(500);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Erro interno ao processar o arquivo de importacao.',
       });
     });
   });
