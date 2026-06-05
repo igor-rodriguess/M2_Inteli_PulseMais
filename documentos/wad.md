@@ -3895,6 +3895,22 @@ file: historico_alunos.csv
 
 | RF | Endpoint | Método | Descrição resumida |
 |---|---|---|---|
+| RF001 | `/alunos/:ra` | GET | Retorna dados do aluno |
+| RF001 | `/alunos/:ra` | PATCH | Atualiza dados do aluno |
+| RF002 | `/gestor/:rm` | GET | Retorna dados do gestor |
+| RF002 | `/gestor/:rm/alunos` | GET | Retorna alunos para o gestor |
+| RF002 | `/gestor/:rm/alunos/:ra` | GET | Retorna dados de um aluno |
+| RF003 | `/coordenadora/:rm` | GET | Retorna dados da coordenadora |
+| RF003 | `/coordenadora/:rm/alunos/:ra/frequencias` | POST | Registra frequência do aluno |
+| RF003 | `/coordenadora/:rm/alunos/:ra/frequencias/:id_aula` | PATCH | Corrige frequência do aluno |
+| RF003 | `/coordenadora/:rm/alunos/:ra/observações` | POST | Registra observação |
+| RF003 | `/coordenadora/:rm/eventos` | POST | Registra um novo evento |
+| RF004 | `/psicologa/:rm` | GET | Retorna dados da psicóloga |
+| RF004 | `/psicologa/:rm/alunos` | GET | Lista alunos da psicóloga |
+| RF004 | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Registra novo prontuário |
+| RF004 | `/psicologa/:rm/alunos/:ra/relatorios` | GET | Lista todos os prontuários |
+| RF004 | `/psicologa/:rm/alunos/:ra/relatorios/:id_relatorio` | PATCH | Atualiza prontuário |
+| RF005 | `/alunos/:ra` | PATCH | Atualiza dados do aluno |
 | RF006 | `/gestao/turmas` | GET | Lista turmas |
 | RF006 | `/gestao/turmas` | POST | Cria turma |
 | RF006 | `/gestao/turmas/:id` | GET | Detalha turma |
@@ -3914,6 +3930,9 @@ file: historico_alunos.csv
 | RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
 | RF011 | `/gestao/alertas` | GET | Lista alertas de risco de evasão |
 | RF012 | `/aluno/:ra/alertas` | GET | Exibe alertas de frequência no portal do aluno |
+| RF015 | `/gestor/alunos?filtros` | GET | Retorna alunos de acordo com critério |
+| RF016 | `/gestor/comunicados` | POST | Resgistra comunicados |
+| RF017 | `/gestor/importacao` | POST | Importa CSV |
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
