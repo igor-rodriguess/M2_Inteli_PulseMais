@@ -103,7 +103,49 @@ export class GestorController {
       });
     } catch {
       return res.status(500).json({
-        error: 'Erro interno ao enviar ou registrar comunicado.',
+      error: 'Erro interno ao enviar ou registrar comunicado.',
+      });
+    }
+  }
+
+  async importarCsv(req: Request, res: Response): Promise<Response> {
+    try {
+      const perfilHeader = req.headers.perfil;
+      const perfil = (req as any).user?.perfil
+        ?? (Array.isArray(perfilHeader) ? perfilHeader[0] : perfilHeader);
+
+      if (perfil !== 'gestor') {
+        return res.status(403).json({
+          error: 'Perfil sem permissão para realizar importações.',
+        });
+      }
+
+      const file = (req as any).file;
+      const nomeArquivo = String(file?.originalname ?? '').toLowerCase();
+      const tipoArquivo = String(file?.mimetype ?? '').toLowerCase();
+      const arquivoCsv = nomeArquivo.endsWith('.csv') || tipoArquivo.includes('csv');
+
+      if (!file || !arquivoCsv) {
+        return res.status(400).json({
+          error: 'Arquivo ausente ou formato inválido.',
+        });
+      }
+
+      const resultado = await (this.gestorService as any).importarCsv(file);
+
+      return res.status(200).json(resultado);
+    } catch (error) {
+      if (
+        error instanceof Error
+        && error.message === 'Estrutura do CSV não corresponde ao modelo esperado.'
+      ) {
+        return res.status(422).json({
+          error: 'Estrutura do CSV não corresponde ao modelo esperado.',
+        });
+      }
+
+      return res.status(500).json({
+        error: 'Erro interno ao processar o arquivo de importação.',
       });
     }
   }
