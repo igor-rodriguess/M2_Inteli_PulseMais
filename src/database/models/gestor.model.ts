@@ -39,3 +39,16 @@ export interface AlunoDetalhadoGestor {
     nivel_formacao: string | null;
   } | null;
 }
+
+export type DestinatariosComunicado = 'ativos' | 'ex-alunos' | 'todos';
+
+export interface ComunicadoGestor {
+  titulo: string;
+  conteudo: string;
+  destinatarios: DestinatariosComunicado;
+}
+
+export interface AlunoComunicado {
+  ra: number;
+  email: string;
+}

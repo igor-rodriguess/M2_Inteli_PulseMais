@@ -1,13 +1,5 @@
 import { GestorRepository } from '../repositories/gestor.repository';
-import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../database/models/gestor.model';
-
-export type DestinatariosComunicado = 'ativos' | 'ex-alunos' | 'todos';
-
-export interface ComunicadoGestor {
-  titulo: string;
-  conteudo: string;
-  destinatarios: DestinatariosComunicado;
-}
+import { AlunoDetalhadoGestor, AlunoGestor, ComunicadoGestor, Gestor } from '../database/models/gestor.model';
 
 type GestorRepositoryComComunicado = GestorRepository & {
   enviarComunicado(comunicado: ComunicadoGestor): Promise<void>;
