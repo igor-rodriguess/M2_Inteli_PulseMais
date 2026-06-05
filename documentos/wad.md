@@ -3736,6 +3736,77 @@ Content-Type: application/json
 
 ---
 
+## RF016 — Comunicados 
+
+> **RF016:** O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno.
+
+---
+
+### `POST /gestor/comunicados`
+
+**Descrição:** Dispara e-mail para alunos com e-mail cadastrado. Comunicado registrado no histórico do portal.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "titulo": "Hackathon Pulse Mais 2026",
+  "conteudo": "Confirme sua presença até 20/06.",
+  "destinatarios": "ativos"
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---------|---------|---------|---------|
+| `titulo` | string | ✅ | Título do comunicado (máx. 100 caracteres) |
+| `conteudo` | string | ✅ | Conteúdo da mensagem a ser enviada aos alunos |
+| `destinatarios` | string | ✅ | Público-alvo do comunicado: `"ativos"`, `"ex-alunos"` ou `"todos"` |
+
+**Valores permitidos para `destinatarios`:**
+
+| Valor | Descrição |
+|---------|---------|
+| `"ativos"` | Envia para alunos com vínculo ativo |
+| `"ex-alunos"` | Envia para alunos formados ou desligados |
+| `"todos"` | Envia para todos os alunos cadastrados |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "message": "Comunicado enviado e registrado com sucesso."
+}
+```
+
+`400 Bad Request`
+```json
+{
+  "error": "Campos obrigatórios ausentes: titulo, conteudo, destinatarios."
+}
+```
+
+`403 Forbidden`
+```json
+{
+  "error": "Perfil sem permissão para enviar comunicados."
+}
+```
+
+`500 Internal Server Error`
+```json
+{
+  "error": "Erro interno ao enviar ou registrar comunicado."
+}
+```
+
+---
+
+
 ## Resumo dos endpoints RF006–RF012
 
 | RF | Endpoint | Método | Descrição resumida |
