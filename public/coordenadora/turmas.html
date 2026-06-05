@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turmas — Coordenadora | Pulse Mais</title>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/turmas.css">
+</head>
+
+
+
+<body>
+
+  <div class="app">
+
+    <aside class="sidebar">
+
+      <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo">
+
+      
+      <nav class="nav">
+        
+        <a href="dashboard.html" class="nav-link">
+          <span class="material-symbols-outlined">dashboard</span>
+          Dashboard
+        </a>
+        <a href="turmas.html" class="nav-link ativo">
+          <span class="material-symbols-outlined">groups</span>
+          Turmas
+        </a>
+        <a href="comunicados.html" class="nav-link">
+          <span class="material-symbols-outlined">campaign</span>
+          Comunicados
+        </a>
+      </nav>
+
+    </aside>
+
+    
+    <main class="conteudo">
+
+  <header class="pagina-cabecalho">
+    <h1>Turmas</h1>
+  </header>
+
+  <section class="visao-geral">
+    <div class="resumo">
+      <span class="resumo-valor">8</span>
+      <span class="resumo-rotulo">Turmas em andamento</span>
+    </div>
+    <div class="resumo">
+      <span class="resumo-valor">248</span>
+      <span class="resumo-rotulo">Total de alunos</span>
+    </div>
+  </section>
+
+  <h2 class="secao-titulo">Geral</h2>
+
+  <section class="turmas-grade">
+    <!-- DADOS DE EXEMPLO — TODO (back-end): gerar estes cards a partir da API -->
+    <a href="#" class="turma-card">
+      <h3 class="turma-nome">Turma 2024A</h3>
+      <p class="turma-info"><span class="material-symbols-outlined">groups</span> 32 alunos</p>
+      <p class="turma-info"><span class="material-symbols-outlined">person</span> Prof. João Silva</p>
+    </a>
+    <a href="#" class="turma-card">
+      <h3 class="turma-nome">Turma 2024B</h3>
+      <p class="turma-info"><span class="material-symbols-outlined">groups</span> 28 alunos</p>
+      <p class="turma-info"><span class="material-symbols-outlined">person</span> Profa. Maria Santos</p>
+    </a>
+    <a href="#" class="turma-card">
+      <h3 class="turma-nome">Turma 2023A</h3>
+      <p class="turma-info"><span class="material-symbols-outlined">groups</span> 25 alunos</p>
+      <p class="turma-info"><span class="material-symbols-outlined">person</span> Prof. Carlos Souza</p>
+    </a>
+  </section>
+
+</main>
+
+  </div>
+
+
+<script>
+  // ===== IMPORTAR / EXPORTAR CSV =====
+
+  // DADOS DE EXEMPLO — TODO (back-end): trocar pelos dados reais da API
+  const dadosExemplo = [
+    { nome: 'Ana Souza',  turma: '2024A', status: 'Ativo' },
+    { nome: 'Bruno Lima', turma: '2024B', status: 'Ativo' },
+    { nome: 'Carla Dias', turma: '2023A', status: 'Inativo' }
+  ];
+
+  // EXPORTAR: gera o CSV e baixa (funciona 100% no front)
+  document.getElementById('btn-exportar').addEventListener('click', function () {
+    const cabecalho = 'Nome,Turma,Status';
+    const linhas = dadosExemplo.map(a => `${a.nome},${a.turma},${a.status}`);
+    const csv = [cabecalho, ...linhas].join('\n');
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'alunos.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // IMPORTAR: por enquanto só abre o seletor de arquivo
+  const inputCsv = document.getElementById('input-csv');
+  document.getElementById('btn-importar').addEventListener('click', () => inputCsv.click());
+
+  inputCsv.addEventListener('change', function () {
+    const arquivo = inputCsv.files[0];
+    if (!arquivo) return;
+    // TODO (back-end): enviar o arquivo para a API processar. Ex.:
+    //   const formData = new FormData();
+    //   formData.append('csv', arquivo);
+    //   fetch('/dashboard/importar-csv', { method: 'POST', body: formData });
+    alert('Arquivo selecionado: ' + arquivo.name +
+          '\n(O envio ao back-end será implementado na integração.)');
+  });
+</script>
+
+
+
+</body>
+</html>
