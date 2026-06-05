@@ -75,3 +75,61 @@
 .turma-info .material-symbols-outlined {
   font-size: 18px;
 }
+
+/* ---------- Card "Geral" (leva à listagem completa de alunos) ---------- */
+.geral-card {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-5);
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-sm);
+  padding: var(--espaco-5);
+  color: var(--texto-principal);
+  margin-bottom: var(--espaco-6);
+  transition: box-shadow var(--transicao), transform var(--transicao);
+}
+.geral-card:hover {
+  box-shadow: var(--sombra-md);
+  transform: translateY(-2px);
+}
+.geral-icone {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--raio-md);
+  background-color: var(--cor-secundaria-clara);
+  color: var(--cor-primaria);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.geral-icone .material-symbols-outlined { font-size: 28px; }
+.geral-texto { flex: 1; }
+.geral-titulo {
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-semibold);
+}
+.geral-descricao {
+  font-size: var(--texto-sm);
+  color: var(--texto-secundario);
+}
+.geral-seta {
+  color: var(--texto-secundario);
+  font-size: 24px;
+}
+
+/* ---------- Ícones coloridos dos cards de turma ---------- */
+.turma-icone {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--raio-md);
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--espaco-2);
+}
+.turma-icone .material-symbols-outlined { font-size: 22px; }
+
+.turma-icone--azul       { background-color: var(--cor-secundaria-clara); color: var(--cor-primaria); }
+.turma-icone--verde      { background-color: var(--sucesso-fundo);        color: var(--sucesso); }
+.turma-icone--azul-claro { background-color: rgba(86, 150, 214, 0.15);    color: var(--cor-secundaria); }
