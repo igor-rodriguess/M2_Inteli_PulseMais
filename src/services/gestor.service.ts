@@ -2,28 +2,11 @@ import { GestorRepository } from '../repositories/gestor.repository';
 import {
   AlunoDetalhadoGestor,
   AlunoGestor,
+  ArquivoImportacaoCsv,
   ComunicadoGestor,
   Gestor,
+  ResultadoImportacaoCsv,
 } from '../database/models/gestor.model';
-
-interface ArquivoImportacaoCsv {
-  originalname: string;
-  mimetype?: string;
-  buffer: Buffer;
-}
-
-interface ResultadoImportacaoCsv {
-  importados: number;
-  conflitos: Array<{
-    ra: number;
-    motivo: string;
-  }>;
-  ignorados: number;
-}
-
-interface GestorRepositoryComImportacao extends GestorRepository {
-  importarHistoricoCsv(arquivo: ArquivoImportacaoCsv): Promise<ResultadoImportacaoCsv>;
-}
 
 export class GestorService {
   constructor(private readonly gestorRepository: GestorRepository) {}
@@ -45,7 +28,6 @@ export class GestorService {
   }
 
   async importarHistoricoCsv(arquivo: ArquivoImportacaoCsv): Promise<ResultadoImportacaoCsv> {
-    const repository = this.gestorRepository as GestorRepositoryComImportacao;
-    return repository.importarHistoricoCsv(arquivo);
+    return this.gestorRepository.importarHistoricoCsv(arquivo);
   }
 }; 

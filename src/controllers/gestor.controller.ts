@@ -1,17 +1,15 @@
 import { Request, Response } from 'express';
-import { ComunicadoGestor, DestinatariosComunicado } from '../database/models/gestor.model';
+import {
+  ArquivoImportacaoCsv,
+  ComunicadoGestor,
+  DestinatariosComunicado,
+} from '../database/models/gestor.model';
 import { GestorService } from '../services/gestor.service';
 
 interface ComunicadoRequestBody {
   titulo?: unknown;
   conteudo?: unknown;
   destinatarios?: unknown;
-}
-
-interface ArquivoImportacaoCsv {
-  originalname: string;
-  mimetype?: string;
-  buffer: Buffer;
 }
 
 interface RequisicaoComArquivo extends Request {
@@ -177,7 +175,7 @@ export class GestorController {
         });
       }
 
-      const resultado = await (this.gestorService as any).importarHistoricoCsv(arquivo);
+      const resultado = await this.gestorService.importarHistoricoCsv(arquivo);
 
       return res.status(200).json(resultado);
     } catch (error) {
