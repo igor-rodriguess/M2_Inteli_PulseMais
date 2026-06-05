@@ -6,6 +6,25 @@ import {
   Gestor,
 } from '../database/models/gestor.model';
 
+interface ArquivoImportacaoCsv {
+  originalname: string;
+  mimetype?: string;
+  buffer: Buffer;
+}
+
+interface ResultadoImportacaoCsv {
+  importados: number;
+  conflitos: Array<{
+    ra: number;
+    motivo: string;
+  }>;
+  ignorados: number;
+}
+
+interface GestorRepositoryComImportacao extends GestorRepository {
+  importarHistoricoCsv(arquivo: ArquivoImportacaoCsv): Promise<ResultadoImportacaoCsv>;
+}
+
 export class GestorService {
   constructor(private readonly gestorRepository: GestorRepository) {}
 
@@ -23,5 +42,10 @@ export class GestorService {
 
   async enviarComunicado(comunicado: ComunicadoGestor): Promise<void> {
     return this.gestorRepository.enviarComunicado(comunicado);
+  }
+
+  async importarHistoricoCsv(arquivo: ArquivoImportacaoCsv): Promise<ResultadoImportacaoCsv> {
+    const repository = this.gestorRepository as GestorRepositoryComImportacao;
+    return repository.importarHistoricoCsv(arquivo);
   }
 }; 
