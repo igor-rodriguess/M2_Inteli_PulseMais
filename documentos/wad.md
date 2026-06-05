@@ -3800,12 +3800,16 @@ O terceiro setor brasileiro vem ganhando uma dimensão cada vez mais expressiva.
 
 Em termos de fluxo de recursos, o campo também apresenta crescimento relevante. A 18ª edição da pesquisa BISC mostra que o investimento social corporativo chegou a R$ 6,2 bilhões em 2024, representando crescimento real de 19,4% em relação a 2023 e consolidando o investimento social em um patamar superior ao período pré‑pandemia (Comunitas, 2025). Já o Censo GIFE 2024–2025 registra um volume de R$ 5,8 bilhões em investimento social privado, segundo maior valor da série histórica, com aumento contínuo nos últimos anos (GIFE, 2025). Esses dados mostram um mercado que cresce e se profissionaliza, mas ainda é fortemente concentrado em grandes financiadores, o que mantém o desafio de construir estratégias mais sustentáveis e diversificadas de captação de recursos. Essa dependência reduz o poder de barganha das organizações e pode limitar o ritmo de expansão do setor, cenário em que soluções como a Nexus podem apoiar as OSCs a demonstrar resultados e fortalecer sua posição competitiva no terceiro setor.
 
-
- 
-
-
 *c) Tendências de Mercado (até 300 palavras)*
 *Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis.*
+
+O terceiro setor depende fortemente de investidores e pessoas que possam doar recursos para manter esse mercado ativo. Dentro desse cenário, uma das principais tendências é a tecnológica: organizações que antes trabalhavam com planilhas dispersas, documentos e processos manuais estão sendo pressionadas a adotar sistemas integrados, automação de rotinas e uma governança de dados mais séria (VYM, 2025; HYB, 2026). A tecnologia passa a ser vista como aliada direta da transparência e da captação de recursos, por meio de CRMs, dashboards e relatórios de impacto para demonstrar resultados (Bússola Social, 2024; Bússola Social, 2025). Projetos como o Nexus se encaixam nessa tendência ao centralizar informações, diminuir retrabalho e permitir uma leitura mais clara dos resultados que cada organização entrega. ONGs que demorarem a investir em tecnologia e gestão de dados tendem a perder eficiência e competitividade na disputa por editais e parcerias.
+
+
+Do ponto de vista comportamental, cresce a cobrança por transparência, profissionalização e evidências de impacto. Estudos recentes mostram que sustentabilidade financeira, mensuração de resultados e qualidade da gestão são hoje preocupações centrais das organizações do terceiro setor (Volunt.me, 2025; IDIS, 2026). Como resposta, muitas ONGs ampliam sua presença em mídias sociais e canais digitais, usando histórias reais e dados para explicar o valor do seu trabalho e se aproximar de doadores e parceiros.
+
+Em termos mercadológicos, a digitalização da captação de recursos é outra tendência forte. A doação online, as campanhas em redes sociais e os modelos de contribuição recorrente vêm ganhando espaço, impulsionados por plataformas digitais e automação (TIInside, 2017; Arredondar, 2023; Captadores, 2025; Trackmob, 2024; T4CH, 2025). Isso torna ainda mais importante que as organizações tenham estruturas tecnológicas e de comunicação bem montadas e abre espaço para soluções como a Nexus apoiarem o terceiro setor na organização de dados e na construção de indicadores que fortaleçam sua posição nesse mercado em transformação.
+
 
 ## 6.3 Análise da Concorrência
 
