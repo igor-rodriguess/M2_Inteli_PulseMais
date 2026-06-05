@@ -3736,10 +3736,181 @@ Content-Type: application/json
 
 ---
 
+## RF016 — Comunicados 
+
+> **RF016:** O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno.
+
+---
+
+### `POST /gestor/comunicados`
+
+**Descrição:** Dispara e-mail para alunos com e-mail cadastrado. Comunicado registrado no histórico do portal.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Body:**
+```json
+{
+  "titulo": "Hackathon Pulse Mais 2026",
+  "conteudo": "Confirme sua presença até 20/06.",
+  "destinatarios": "ativos"
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---------|---------|---------|---------|
+| `titulo` | string | ✅ | Título do comunicado (máx. 100 caracteres) |
+| `conteudo` | string | ✅ | Conteúdo da mensagem a ser enviada aos alunos |
+| `destinatarios` | string | ✅ | Público-alvo do comunicado: `"ativos"`, `"ex-alunos"` ou `"todos"` |
+
+**Valores permitidos para `destinatarios`:**
+
+| Valor | Descrição |
+|---------|---------|
+| `"ativos"` | Envia para alunos com vínculo ativo |
+| `"ex-alunos"` | Envia para alunos formados ou desligados |
+| `"todos"` | Envia para todos os alunos cadastrados |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "message": "Comunicado enviado e registrado com sucesso."
+}
+```
+
+`400 Bad Request`
+```json
+{
+  "error": "Campos obrigatórios ausentes: titulo, conteudo, destinatarios."
+}
+```
+
+`403 Forbidden`
+```json
+{
+  "error": "Perfil sem permissão para enviar comunicados."
+}
+```
+
+`500 Internal Server Error`
+```json
+{
+  "error": "Erro interno ao enviar ou registrar comunicado."
+}
+```
+
+---
+
+## RF017 — Importação CSV  
+
+> **RF016:** O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente.
+
+---
+
+### `POST /gestor/importacao`
+
+**Descrição:** Importa dados históricos por meio de um arquivo CSV. Registros com conflitos são sinalizados sem sobrescrever os dados existentes. Apenas alterações confirmadas explicitamente pelo gestor são persistidas no sistema (RF017).
+
+**Headers:**
+```http
+Content-Type: multipart/form-data
+Cookie: session_id=<token>
+```
+
+**Body:** Multipart form contendo o campo:
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---------|---------|---------|---------|
+| `file` | file (.csv) | ✅ | Arquivo CSV contendo os dados históricos a serem importados |
+
+**Exemplo de requisição:**
+```http
+POST /gestor/importacao
+Content-Type: multipart/form-data
+
+file: historico_alunos.csv
+```
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "importados": 45,
+  "conflitos": [
+    {
+      "ra": 101,
+      "motivo": "CPF já cadastrado"
+    }
+  ],
+  "ignorados": 1
+}
+```
+
+| Campo | Tipo | Descrição |
+|---------|---------|---------|
+| `importados` | integer | Quantidade de registros importados com sucesso |
+| `conflitos` | array | Lista de registros que apresentaram conflito durante a importação |
+| `conflitos[].ra` | integer | RA do registro em conflito |
+| `conflitos[].motivo` | string | Motivo do conflito identificado |
+| `ignorados` | integer | Quantidade de registros ignorados durante o processamento |
+
+`400 Bad Request`
+```json
+{
+  "error": "Arquivo ausente ou formato inválido."
+}
+```
+
+`403 Forbidden`
+```json
+{
+  "error": "Perfil sem permissão para realizar importações."
+}
+```
+
+`422 Unprocessable Entity`
+```json
+{
+  "error": "Estrutura do CSV não corresponde ao modelo esperado."
+}
+```
+
+`500 Internal Server Error`
+```json
+{
+  "error": "Erro interno ao processar o arquivo de importação."
+}
+```
+
+---
+
+
 ## Resumo dos endpoints RF006–RF012
 
 | RF | Endpoint | Método | Descrição resumida |
 |---|---|---|---|
+| RF001 | `/alunos/:ra` | GET | Retorna dados do aluno |
+| RF001 | `/alunos/:ra` | PATCH | Atualiza dados do aluno |
+| RF002 | `/gestor/:rm` | GET | Retorna dados do gestor |
+| RF002 | `/gestor/:rm/alunos` | GET | Retorna alunos para o gestor |
+| RF002 | `/gestor/:rm/alunos/:ra` | GET | Retorna dados de um aluno |
+| RF003 | `/coordenadora/:rm` | GET | Retorna dados da coordenadora |
+| RF003 | `/coordenadora/:rm/alunos/:ra/frequencias` | POST | Registra frequência do aluno |
+| RF003 | `/coordenadora/:rm/alunos/:ra/frequencias/:id_aula` | PATCH | Corrige frequência do aluno |
+| RF003 | `/coordenadora/:rm/alunos/:ra/observações` | POST | Registra observação |
+| RF003 | `/coordenadora/:rm/eventos` | POST | Registra um novo evento |
+| RF004 | `/psicologa/:rm` | GET | Retorna dados da psicóloga |
+| RF004 | `/psicologa/:rm/alunos` | GET | Lista alunos da psicóloga |
+| RF004 | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Registra novo prontuário |
+| RF004 | `/psicologa/:rm/alunos/:ra/relatorios` | GET | Lista todos os prontuários |
+| RF004 | `/psicologa/:rm/alunos/:ra/relatorios/:id_relatorio` | PATCH | Atualiza prontuário |
+| RF005 | `/alunos/:ra` | PATCH | Atualiza dados do aluno |
 | RF006 | `/gestao/turmas` | GET | Lista turmas |
 | RF006 | `/gestao/turmas` | POST | Cria turma |
 | RF006 | `/gestao/turmas/:id` | GET | Detalha turma |
@@ -3759,6 +3930,9 @@ Content-Type: application/json
 | RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
 | RF011 | `/gestao/alertas` | GET | Lista alertas de risco de evasão |
 | RF012 | `/aluno/:ra/alertas` | GET | Exibe alertas de frequência no portal do aluno |
+| RF015 | `/gestor/alunos?filtros` | GET | Retorna alunos de acordo com critério |
+| RF016 | `/gestor/comunicados` | POST | Resgistra comunicados |
+| RF017 | `/gestor/importacao` | POST | Importa CSV |
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
