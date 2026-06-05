@@ -53,6 +53,7 @@ describe('GestorService', () => {
       listarAlunos: jest.fn(),
       buscarAlunoPorRa: jest.fn(),
       enviarComunicado: jest.fn(),
+      importarHistoricoCsv: jest.fn(),
     } as unknown as jest.Mocked<GestorRepository>);
 
   it('deve buscar gestor por RM', async () => {
@@ -147,6 +148,49 @@ describe('GestorService', () => {
         'Erro no banco',
       );
       expect((repository as any).enviarComunicado).toHaveBeenCalledWith(comunicado);
+    });
+  });
+
+  describe('POST /gestor/importacao', () => {
+    const arquivoCsv = {
+      originalname: 'historico_alunos.csv',
+      mimetype: 'text/csv',
+      buffer: Buffer.from('ra,nome,cpf\n101,Carlos Sales,12345678900'),
+    };
+
+    const resultadoImportacao = {
+      importados: 45,
+      conflitos: [
+        {
+          ra: 101,
+          motivo: 'CPF ja cadastrado',
+        },
+      ],
+      ignorados: 1,
+    };
+
+    it('deve delegar a importacao do CSV ao repository', async () => {
+      const repository = makeRepository();
+      (repository as any).importarHistoricoCsv.mockResolvedValueOnce(resultadoImportacao);
+      const service = new GestorService(repository);
+
+      const resultado = await (service as any).importarHistoricoCsv(arquivoCsv);
+
+      expect((repository as any).importarHistoricoCsv).toHaveBeenCalledWith(arquivoCsv);
+      expect(resultado).toEqual(resultadoImportacao);
+    });
+
+    it('deve propagar erro quando repository falhar ao processar importacao', async () => {
+      const repository = makeRepository();
+      (repository as any).importarHistoricoCsv.mockRejectedValueOnce(
+        new Error('Erro no banco'),
+      );
+      const service = new GestorService(repository);
+
+      await expect((service as any).importarHistoricoCsv(arquivoCsv)).rejects.toThrow(
+        'Erro no banco',
+      );
+      expect((repository as any).importarHistoricoCsv).toHaveBeenCalledWith(arquivoCsv);
     });
   });
 });

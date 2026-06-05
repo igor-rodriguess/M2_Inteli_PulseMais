@@ -268,4 +268,130 @@ describe('GestorRoutes', () => {
       });
     });
   });
+
+  describe('POST /gestor/importacao', () => {
+    const cabecalhoCsv = [
+      'ra',
+      'nome',
+      'cpf',
+      'email_primario',
+      'tel_primario',
+      'genero',
+      'data_nasc',
+      'data_ingresso',
+      'categoria',
+      'status',
+    ].join(',');
+
+    const csvValido = [
+      cabecalhoCsv,
+      '101,Carlos Sales,12345678900,carlos.sales@gmail.com,11999999999,Masculino,2000-01-01,2024-02-01,Aluno,true',
+      '102,Ana Lima,98765432100,ana.lima@gmail.com,11988888888,Feminino,2001-02-02,2024-02-01,Aluno,true',
+    ].join('\n');
+
+    const anexarCsv = (perfil: string, conteudo: string = csvValido, filename = 'historico_alunos.csv') =>
+      request(app)
+        .post('/gestor/importacao')
+        .set('x-perfil', perfil)
+        .set('Cookie', ['session_id=token-teste'])
+        .attach('file', Buffer.from(conteudo), {
+          filename,
+          contentType: filename.endsWith('.csv') ? 'text/csv' : 'text/plain',
+        });
+
+    it('POST /gestor/importacao deve retornar 200 com resumo da importacao e conflitos', async () => {
+      queryMock
+        .mockResolvedValueOnce({
+          rows: [
+            {
+              ra: 999,
+              cpf: '12345678900',
+              email_primario: 'existente@gmail.com',
+            },
+          ],
+        })
+        .mockResolvedValueOnce({ rows: [] })
+        .mockResolvedValueOnce({ rowCount: 1 });
+
+      const response = await anexarCsv('gestor');
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual({
+        importados: 1,
+        conflitos: [
+          {
+            ra: 101,
+            motivo: 'CPF ja cadastrado',
+          },
+        ],
+        ignorados: 0,
+      });
+      expect(queryMock).toHaveBeenCalledWith(
+        expect.stringContaining('INSERT INTO aluno'),
+        expect.arrayContaining([
+          102,
+          'Ana Lima',
+          '98765432100',
+          'ana.lima@gmail.com',
+        ]),
+      );
+    });
+
+    it('POST /gestor/importacao deve retornar 400 quando arquivo estiver ausente', async () => {
+      const response = await request(app)
+        .post('/gestor/importacao')
+        .set('x-perfil', 'gestor')
+        .set('Cookie', ['session_id=token-teste']);
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Arquivo ausente ou formato invalido.',
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('POST /gestor/importacao deve retornar 400 quando arquivo nao for CSV', async () => {
+      const response = await anexarCsv('gestor', 'conteudo qualquer', 'historico_alunos.txt');
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Arquivo ausente ou formato invalido.',
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('POST /gestor/importacao deve retornar 403 quando perfil nao tiver permissao', async () => {
+      const response = await anexarCsv('aluno');
+
+      expect(response.status).toBe(403);
+      expect(response.body).toEqual({
+        error: 'Perfil sem permissao para realizar importacoes.',
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('POST /gestor/importacao deve retornar 422 quando estrutura do CSV for invalida', async () => {
+      const response = await anexarCsv(
+        'gestor',
+        'nome,email\nCarlos Sales,carlos.sales@gmail.com',
+      );
+
+      expect(response.status).toBe(422);
+      expect(response.body).toEqual({
+        error: 'Estrutura do CSV nao corresponde ao modelo esperado.',
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('POST /gestor/importacao deve retornar 500 quando ocorrer erro inesperado', async () => {
+      queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const response = await anexarCsv('gestor');
+
+      expect(response.status).toBe(500);
+      expect(response.body).toEqual({
+        error: 'Erro interno ao processar o arquivo de importacao.',
+      });
+    });
+  });
 });
