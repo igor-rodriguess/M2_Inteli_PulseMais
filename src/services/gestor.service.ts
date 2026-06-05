@@ -1,5 +1,12 @@
 import { GestorRepository } from '../repositories/gestor.repository';
-import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../database/models/gestor.model';
+import {
+  AlunoDetalhadoGestor,
+  AlunoGestor,
+  ArquivoImportacaoCsv,
+  ComunicadoGestor,
+  Gestor,
+  ResultadoImportacaoCsv,
+} from '../database/models/gestor.model';
 
 export class GestorService {
   constructor(private readonly gestorRepository: GestorRepository) {}
@@ -14,5 +21,13 @@ export class GestorService {
 
   async buscarAlunoPorRa(rm: number, ra: number): Promise<AlunoDetalhadoGestor | null> {
     return this.gestorRepository.buscarAlunoPorRa(rm, ra);
+  }
+
+  async enviarComunicado(comunicado: ComunicadoGestor): Promise<void> {
+    return this.gestorRepository.enviarComunicado(comunicado);
+  }
+
+  async importarHistoricoCsv(arquivo: ArquivoImportacaoCsv): Promise<ResultadoImportacaoCsv> {
+    return this.gestorRepository.importarHistoricoCsv(arquivo);
   }
 }; 

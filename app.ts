@@ -1,6 +1,7 @@
 import express, { Request, Response } from 'express';
 import exemploRoutes from './src/routes/exemploRoutes';
 import alunoRoutes from './src/routes/aluno.routes';
+import psicologoRoutes from './src/routes/psicologo.routes';
 import empregoRoutes from './src/routes/emprego.routes';
 import pool from './src/config/databaseTeste';
 import coordenadoraRoutes from './src/routes/coordenadora.routes';
@@ -19,6 +20,7 @@ app.use('/', turmasRoutes);
 app.use('/', jornadaRoutes);
 app.use('/', frequenciaRoutes);
 app.use('/', alunoRoutes); 
+app.use('/', psicologoRoutes);
 app.use('/', coordenadoraRoutes);
 app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
 app.use('/', dashboardRoutes); // GET /dashboard - RF010

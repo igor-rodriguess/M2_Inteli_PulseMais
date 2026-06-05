@@ -1,5 +1,19 @@
 import pool from '../config/databaseTeste';
-import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../database/models/gestor.model';
+import {
+  AlunoDestinatarioComunicado,
+  AlunoConflitoImportacao,
+  AlunoDetalhadoGestor,
+  AlunoGestor,
+  ArquivoImportacaoCsv,
+  ComunicadoGestor,
+  Gestor,
+  RegistroHistoricoCsv,
+  ResultadoImportacaoCsv,
+} from '../database/models/gestor.model';
+
+interface ErroCsv extends Error {
+  statusCode?: number;
+}
 
 export class GestorRepository {
   async buscarPorRm(rm: number): Promise<Gestor | null> {
@@ -79,5 +93,213 @@ export class GestorRepository {
     );
 
     return result.rows[0] ?? null;
+  }
+
+  async enviarComunicado(comunicado: ComunicadoGestor): Promise<void> {
+    let filtroDestinatarios = '';
+
+    if (comunicado.destinatarios === 'ativos') {
+      filtroDestinatarios = 'AND a.status = true AND COALESCE(a.ex_aluno, false) = false';
+    }
+
+    if (comunicado.destinatarios === 'ex-alunos') {
+      filtroDestinatarios = 'AND COALESCE(a.ex_aluno, false) = true';
+    }
+
+    const destinatarios = await pool.query<AlunoDestinatarioComunicado>(
+      `SELECT
+        a.ra,
+        a.nome,
+        a.email_primario
+      FROM aluno a
+      WHERE a.email_primario IS NOT NULL
+        AND BTRIM(a.email_primario) <> ''
+        ${filtroDestinatarios}
+      ORDER BY a.nome ASC`,
+    );
+
+    await pool.query(
+      `INSERT INTO comunicado (
+        titulo,
+        conteudo,
+        destinatarios,
+        total_destinatarios,
+        data_envio
+      ) VALUES ($1, $2, $3, $4, NOW())`,
+      [
+        comunicado.titulo,
+        comunicado.conteudo,
+        comunicado.destinatarios,
+        destinatarios.rows.length,
+      ],
+    );
+  }
+
+  async importarHistoricoCsv(arquivo: ArquivoImportacaoCsv): Promise<ResultadoImportacaoCsv> {
+    const registros = this.extrairRegistrosCsv(arquivo);
+    const resultado: ResultadoImportacaoCsv = {
+      importados: 0,
+      conflitos: [],
+      ignorados: 0,
+    };
+
+    for (const registro of registros) {
+      if (!registro) {
+        resultado.ignorados += 1;
+        continue;
+      }
+
+      const conflito = await pool.query<AlunoConflitoImportacao>(
+        `SELECT ra, cpf, email_primario
+         FROM aluno
+         WHERE ra = $1 OR cpf = $2 OR email_primario = $3`,
+        [registro.ra, registro.cpf, registro.email_primario],
+      );
+
+      if (conflito.rows.length > 0) {
+        resultado.conflitos.push({
+          ra: registro.ra,
+          motivo: this.identificarMotivoConflito(registro, conflito.rows),
+        });
+        continue;
+      }
+
+      await pool.query(
+        `INSERT INTO aluno (
+          ra,
+          nome,
+          cpf,
+          email_primario,
+          tel_primario,
+          genero,
+          data_nasc,
+          data_ingresso,
+          categoria,
+          status
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+        [
+          registro.ra,
+          registro.nome,
+          registro.cpf,
+          registro.email_primario,
+          registro.tel_primario,
+          registro.genero,
+          registro.data_nasc,
+          registro.data_ingresso,
+          registro.categoria,
+          registro.status,
+        ],
+      );
+
+      resultado.importados += 1;
+    }
+
+    return resultado;
+  }
+
+  private extrairRegistrosCsv(arquivo: ArquivoImportacaoCsv): Array<RegistroHistoricoCsv | null> {
+    const conteudo = arquivo.buffer.toString('utf-8').replace(/^\uFEFF/, '');
+    const linhas = conteudo
+      .split(/\r?\n/)
+      .map((linha) => linha.trim())
+      .filter((linha) => linha.length > 0);
+
+    const cabecalhoEsperado = [
+      'ra',
+      'nome',
+      'cpf',
+      'email_primario',
+      'tel_primario',
+      'genero',
+      'data_nasc',
+      'data_ingresso',
+      'categoria',
+      'status',
+    ];
+
+    const cabecalho = this.parseLinhaCsv(linhas[0] ?? '').map((campo) => campo.trim());
+
+    if (cabecalho.join(',') !== cabecalhoEsperado.join(',')) {
+      const erro = new Error(
+        'Estrutura do CSV nao corresponde ao modelo esperado.',
+      ) as ErroCsv;
+      erro.statusCode = 422;
+      throw erro;
+    }
+
+    return linhas.slice(1).map((linha) => {
+      const campos = this.parseLinhaCsv(linha).map((campo) => campo.trim());
+
+      if (campos.length < cabecalhoEsperado.length || campos.some((campo) => campo.length === 0)) {
+        return null;
+      }
+
+      const ra = Number(campos[0]);
+
+      if (!Number.isInteger(ra) || ra <= 0) {
+        return null;
+      }
+
+      return {
+        ra,
+        nome: campos[1],
+        cpf: campos[2],
+        email_primario: campos[3],
+        tel_primario: campos[4],
+        genero: campos[5],
+        data_nasc: campos[6],
+        data_ingresso: campos[7],
+        categoria: campos[8],
+        status: campos[9].toLowerCase() === 'true',
+      };
+    });
+  }
+
+  private parseLinhaCsv(linha: string): string[] {
+    const campos: string[] = [];
+    let campoAtual = '';
+    let dentroDeAspas = false;
+
+    for (let indice = 0; indice < linha.length; indice += 1) {
+      const caractere = linha[indice];
+      const proximoCaractere = linha[indice + 1];
+
+      if (caractere === '"' && dentroDeAspas && proximoCaractere === '"') {
+        campoAtual += '"';
+        indice += 1;
+        continue;
+      }
+
+      if (caractere === '"') {
+        dentroDeAspas = !dentroDeAspas;
+        continue;
+      }
+
+      if (caractere === ',' && !dentroDeAspas) {
+        campos.push(campoAtual);
+        campoAtual = '';
+        continue;
+      }
+
+      campoAtual += caractere;
+    }
+
+    campos.push(campoAtual);
+    return campos;
+  }
+
+  private identificarMotivoConflito(
+    registro: RegistroHistoricoCsv,
+    conflitos: AlunoConflitoImportacao[],
+  ): string {
+    if (conflitos.some((aluno) => aluno.ra === registro.ra)) {
+      return 'RA ja cadastrado';
+    }
+
+    if (conflitos.some((aluno) => aluno.cpf === registro.cpf)) {
+      return 'CPF ja cadastrado';
+    }
+
+    return 'E-mail ja cadastrado';
   }
 }

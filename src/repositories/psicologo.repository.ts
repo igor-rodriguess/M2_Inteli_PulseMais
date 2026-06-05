@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { Psicologo } from '../database/models/psicologo.model';
+import { AlunoAtendido, Psicologo, Prontuario, RegistrarProntuario, AtualizarProntuario } from '../database/models/psicologo.model';
 
 export class PsicologoRepository {
   async buscarRmPsi(rm: number): Promise<Psicologo | null> {
@@ -9,5 +9,77 @@ export class PsicologoRepository {
     );
 
     return result.rows[0] ?? null;
+  }
+
+  async buscarAlunosPorRm(rm: number): Promise<AlunoAtendido[]> {
+    const result = await pool.query<AlunoAtendido>(
+      `SELECT DISTINCT aluno.ra, aluno.nome, aluno.status, aluno.id_turma
+       FROM aluno
+       INNER JOIN relatorio ON relatorio.id_aluno = aluno.ra
+       WHERE relatorio.id_psicologo = $1
+       ORDER BY aluno.ra`,
+      [rm],
+    );
+
+    return result.rows;
+  }
+
+  async registrarProntuario(rm: number, ra: number, dados: RegistrarProntuario): Promise<void> {
+    await pool.query(
+      `INSERT INTO relatorio (
+        info_simplificada,
+        observacoes,
+        data,
+        id_aluno,
+        id_psicologo
+      ) VALUES ($1, $2, $3, $4, $5)`,
+      [
+        dados.info_simplificada,
+        dados.observacoes ?? '',
+        dados.data,
+        ra,
+        rm,
+      ],
+    )
+  }
+
+  async buscarProntuarios(rm: number, ra: number): Promise<Prontuario[]> {
+    const result = await pool.query<Prontuario>(
+      `SELECT id_relatorio, info_simplificada, observacoes, data
+       FROM relatorio
+       WHERE id_psicologo = $1 AND id_aluno = $2
+       ORDER BY data ASC, id_relatorio ASC`,
+      [rm, ra],
+    );
+
+    return result.rows;
+  }
+
+  async atualizarProntuario(
+    rm: number,
+    ra: number,
+    idRelatorio: number,
+    dados: AtualizarProntuario,
+  ): Promise<boolean> {
+    const campos = Object.keys(dados) as (keyof AtualizarProntuario)[];
+
+    if (campos.length === 0) {
+      return false;
+    }
+
+    const sets = campos.map((campo, index) => `${String(campo)} = $${index + 1}`).join(', ');
+    const valores = campos.map(campo => dados[campo]);
+
+    valores.push(rm as any, ra as any, idRelatorio as any);
+
+    const result = await pool.query(
+      `UPDATE relatorio SET ${sets}
+       WHERE id_psicologo = $${valores.length - 2}
+       AND id_aluno = $${valores.length - 1}
+       AND id_relatorio = $${valores.length}`,
+      valores,
+    );
+
+    return (result.rowCount ?? 0) > 0;
   }
 }

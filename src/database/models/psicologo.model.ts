@@ -4,3 +4,28 @@ export interface Psicologo {
   cargo?: string;
   email?: string;
 }
+
+export interface AlunoAtendido {
+  ra: number;
+  nome: string;
+  status: string;
+  id_turma: number;
+}
+
+export interface RegistrarProntuario {
+  info_simplificada: string;
+  observacoes?: string;
+  data: string;
+}
+
+export interface Prontuario {
+  id_relatorio: number;
+  info_simplificada: string;
+  observacoes: string;
+  data: string;
+}
+
+export interface AtualizarProntuario {
+  info_simplificada?: string;
+  observacoes?: string;
+}

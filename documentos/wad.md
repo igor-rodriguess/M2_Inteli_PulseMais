@@ -38,11 +38,13 @@
 
 # <a name="c1"></a>1. Introdução (sprints 1 a 5)
 
-No Brasil, o acesso desigual à educação de qualidade é um desafio estrutural, especialmente nas áreas tecnológicas, que demandam infraestrutura, equipamentos e materiais de difícil acesso para jovens de baixa renda. Esse cenário limita oportunidades de ascensão social e amplia a exclusão digital. Diante disso, foi fundada a Pulse Mais, organização sem fins lucrativos que capacita jovens em tecnologia, oferecendo aulas, materiais didáticos e bolsas de estudo, com o objetivo de promover inclusão e viabilizar o acesso ao mercado de trabalho.
+No Brasil, o acesso desigual à educação de qualidade representa um desafio estrutural, especialmente nas áreas tecnológicas, que exigem infraestrutura, equipamentos e materiais frequentemente inacessíveis para jovens de baixa renda. Esse cenário limita oportunidades de ascensão social, amplia a exclusão digital e reduz as possibilidades de inserção qualificada no mercado de trabalho. Nesse contexto, foi fundada a Pulse Mais, organização sem fins lucrativos que capacita jovens em tecnologia por meio de aulas, materiais didáticos e bolsas de estudo, promovendo inclusão social e formação profissional.
   
- Apesar do impacto social relevante, a organização enfrenta desafios críticos na gestão de seus dados internos. As informações dos alunos estão fragmentadas em múltiplas planilhas, segmentadas por projeto e ano, sem integração entre si. Isso gera dependência da memória individual dos colaboradores, aumenta o tempo despendido na busca por informações e inviabiliza a análise de indicadores de impacto a longo prazo, comprometendo a tomada de decisões estratégicas.
+ Apesar do impacto social gerado, a organização enfrenta desafios críticos na gestão de seus dados internos. As informações dos alunos encontram-se fragmentadas em múltiplas planilhas, organizadas por projeto e ano, sem integração entre si. Essa estrutura dificulta o acesso rápido às informações, aumenta a dependência do conhecimento individual dos colaboradores e compromete a análise histórica de indicadores de impacto, reduzindo a capacidade da instituição de tomar decisões estratégicas baseadas em dados confiáveis.
   
-Para solucionar esse problema, a equipe Nexus propõe o desenvolvimento de uma aplicação web que funcione como uma Single Source of Truth (SSOT) da instituição. A plataforma irá centralizar os dados de alunos e ex-alunos em um único ambiente, permitindo que docentes e gestores monitorem a trajetória de cada estudante, do ingresso à inserção no mercado de trabalho. Os principais elementos de criação de valor da solução incluem: facilidade na busca e consulta de informações, identificação antecipada de risco de evasão e suporte à tomada de decisões baseada em dados, contribuindo diretamente para a eficiência operacional e para o aumento do impacto social da organização.
+ Para solucionar esse problema, a equipe Nexus propõe o desenvolvimento de uma aplicação web que funcione como uma Single Source of Truth (SSOT) da instituição. A plataforma centralizará os dados de alunos e ex-alunos em um único ambiente, permitindo que docentes e gestores acompanhem a trajetória de cada estudante, desde o ingresso até sua inserção no mercado de trabalho.
+
+Além de otimizar a busca e consulta de informações, a solução também permitirá identificar precocemente riscos de evasão, gerar indicadores consolidados de impacto social e apoiar a elaboração de relatórios mais precisos para parceiros e potenciais doadores. Dessa forma, a plataforma visa contribuir para a eficiência operacional, a sustentabilidade da ONG e a ampliação do impacto social promovido pela Pulse Mais.
 
 # <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
 
@@ -123,25 +125,25 @@ O sucesso será medido pela entrega de uma plataforma centralizada que execute t
 
 #### A. Perfil do Cliente
 
-Público-alvo: Equipe interna da Pulse Mais (gestores de projetos, coordenação e diretoria), responsável pela gestão da jornada dos jovens atendidos pela ONG. Como público secundário, alunos e ex-alunos da rede.
+Público-alvo principal: Equipe interna da Pulse Mais (gestores, coordenação e diretoria), responsável pela gestão da jornada dos jovens atendidos pela ONG. Como público secundário, alunos e ex-alunos da rede, que interagem com a solução pelo Portal do Aluno.
 
 a) Tarefas do cliente
 
-A equipe da Pulse Mais precisa cadastrar e acompanhar dados de mais de 180 jovens, registrar frequência em aulas, participação em eventos e entregas de atividades. Também busca monitorar a empregabilidade dos formados, registrar mentorias e atendimentos, gerar relatórios de impacto para financiadores e identificar precocemente jovens em risco de evasão.
+A equipe da Pulse Mais precisa cadastrar e acompanhar dados de mais de 180 jovens, registrar frequência em aulas, participação em eventos e entregas de atividades. Também busca monitorar a empregabilidade dos formados, registrar mentorias e atendimentos, gerar relatórios de impacto para financiadores e identificar precocemente jovens em risco de evasão. Já o aluno precisa atualizar seu próprio cadastro, acompanhar sua trajetória formativa e, no caso dos ex-alunos, retornar à rede como mentor ou indicador de vagas.
 
 b) Dores
 
-Os dados dos jovens estão fragmentados em múltiplas planilhas separadas por projeto e ano, e informações importantes ficam dispersas em conversas de WhatsApp. Isso gera tempo excessivo na busca por histórico, retrabalho de cadastro e dependência da memória individual da equipe. Como consequência, decisões são tomadas sem base em dados, o atendimento ao aluno perde personalização e há dificuldade em mensurar o impacto social da ONG.
+Os dados dos jovens estão fragmentados em múltiplas planilhas separadas por projeto e ano, e informações importantes ficam dispersas em conversas de WhatsApp. Isso gera tempo excessivo na busca por histórico, retrabalho de cadastro e dependência da memória individual da equipe. Como consequência, decisões são tomadas sem base em dados, o atendimento ao aluno perde personalização e há dificuldade em mensurar o impacto social da ONG. Do lado do aluno, falta visibilidade da própria evolução, há retrabalho a cada novo contato com a equipe e o vínculo com a ONG tende a se perder após a formação, enfraquecendo o ciclo de give back.
 
 c) Ganhos
 
-A equipe valoriza ter uma fonte única de dados, dashboards visuais com indicadores automáticos e a possibilidade de identificar rapidamente jovens em risco. Também busca autonomia para criar novos campos sem depender de suporte técnico e maior capacidade de comprovar impacto para captação de recursos.
+A equipe valoriza ter uma fonte única de dados, dashboards visuais com indicadores automáticos e a possibilidade de identificar rapidamente jovens em risco. Também busca autonomia para criar novos campos sem depender de suporte técnico e maior capacidade de comprovar impacto para captação de recursos. Para o aluno, o ganho está em sentir-se acompanhado de forma personalizada, enxergar a própria jornada de forma clara e ter um canal ativo para voltar à rede como mentor.
 
 #### B. Mapa de Valor
 
 a) Produtos e Serviços
 
-A solução é uma aplicação web centralizada para gestão da jornada dos jovens atendidos pela Pulse Mais, desde a entrada na formação até o acompanhamento depois de formados. A plataforma funciona como uma fonte única de dados, permitindo registrar frequência, atividades, eventos, mentorias e indicadores de empregabilidade, além de oferecer visualizações consolidadas da trajetória individual e do impacto coletivo da ONG.
+A solução é uma aplicação web centralizada para gestão da jornada dos jovens atendidos pela Pulse Mais, desde a entrada na formação até o acompanhamento depois de formados. A plataforma funciona como uma fonte única de dados, permitindo registrar frequência, atividades, eventos, mentorias e indicadores de empregabilidade, e disponibiliza um Portal do Aluno no qual o próprio jovem visualiza sua trajetória, atualiza dados e mantém vínculo ativo com a ONG.
 
 b) Aliviadores de Dores
 
@@ -149,7 +151,7 @@ A plataforma substitui as múltiplas planilhas isoladas por um repositório cent
 
 c) Criadores de Ganho
 
-Com o histórico completo acessível em poucos cliques, o atendimento aos jovens se torna mais próximo e personalizado. Os dashboards facilitam a apresentação de resultados a financiadores e parceiros, fortalecendo a captação de recursos. Filtros de busca permitem identificar rapidamente ex-alunos com potencial para se tornarem mentores ou indicações para vagas, fortalecendo a rede da ONG. O portal do aluno, onde o próprio jovem atualiza seus dados, reduz a carga operacional da equipe e mantém a base sempre atualizada.
+Com o histórico completo acessível em poucos cliques, o atendimento aos jovens se torna mais próximo e personalizado. Os dashboards facilitam a apresentação de resultados a financiadores e parceiros, fortalecendo a captação de recursos. Filtros de busca permitem identificar rapidamente ex-alunos com potencial para se tornarem mentores ou indicações para vagas, operacionalizando tecnicamente a cultura de give back que sustenta o modelo Pulse Mais e transformando o ex-aluno em multiplicador da rede. Já o Portal do Aluno mantém o vínculo do jovem com a plataforma após a formação e devolve a ele visibilidade sobre a própria jornada, atuando como mitigação direta ao risco de baixa adesão mapeado na matriz de riscos, ao converter o usuário final em participante ativo do sistema.
 
 
 ### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
@@ -1668,6 +1670,25 @@ Esta consulta tem como objetivo buscar alunos cujo nome inicie com a letra "A" O
 
 
 #samuel
+
+Essa consulta SQL é utilizada para buscar os eventos cadastrados no sistema, filtrando os registros na tabela Evento. O filtro retorna todos os campos associados ao evento que atendam aos critérios especificados. Nesse caso, foi aplicado condições lógicas utilizando o operador OR, selecionando os eventos cuja sede seja a FIAP ou a Alest ou aqueles que estão na categoria Palestra. Dessa forma, a consulta permite identificar e concentrar em uma única listagem todas as atividades institucionais de interesse realizadas nessas localidades específicas ou que possuam esse formato de apresentação.
+
+| 7 | SELECT com WHERE e OR |
+| --- | --- |
+| **Expressão SQL** | SELECT * FROM Evento e WHERE e.sede = ‘FIAP’ OR e.sede = ‘Alest’ OR e.categoria = ‘Palestra’|
+| **Proposições lógicas** | $A$: A sede do evento é FIAP <br> $B$: A sede do evento é Alest <br> $C$: A categoria do evento é 'Palestra'|
+| **Expressão lógica proposicional** | $A \lor B \lor C$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$A \lor B \lor C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+
+Essa consulta SQL é utilizada para excluir os registros de notificações do sistema na tabela Alerta. Nesse caso, a operação remove as linhas que atendam simultaneamente aos critérios estipulados de tipagem e ciclo de vida do aviso. Além disso, aplica condições lógicas utilizando os operadores IN e AND, selecionando para exclusão apenas os alertas cujo tipo seja informativo ou lembrete, e que estejam com o status resolvido. Dessa forma, a consulta permite eliminar históricos de comunicações secundárias que já foram totalmente processadas e concluídas pelos usuários.
+
+| 8 | DELETE com condição IN + AND |
+| --- | --- |
+| **Expressão SQL** | DELETE FROM Alerta WHERE tipo IN (‘informativo’, ‘lembrete’) AND status = ‘resolvido’|
+| **Proposições lógicas** | $A$: O tipo do alerta é informativo ou lembrete)  <br> $B$: O status do alerta é resolvido <br> $C$: O alerta será excluído |
+| **Expressão lógica proposicional** | $(A \land B) \rightarrow C$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$(A \land B)$</th> <th>$(A \land B) \rightarrow C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+
 ## 3.7 WebAPI e endpoints (sprints 3 e 4)
 
 Nesta seção, apresentamos a documentação da Web API e dos endpoints que serão implementados no backend do sistema. O objetivo desta documentação é estabelecer um contrato claro entre o frontend e o backend, definindo as rotas, os dados esperados e as respostas de cada operação, servindo como guia tanto para o desenvolvimento quanto para futuras manutenções do sistema.
