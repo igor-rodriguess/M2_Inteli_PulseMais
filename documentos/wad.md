@@ -3796,6 +3796,14 @@ Em termos regulatórios, as organizações do terceiro setor são regidas pelo M
 *b) Tamanho e Crescimento do Mercado (até 250 palavras)*
 *Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis.*
 
+O terceiro setor brasileiro vem ganhando uma dimensão cada vez mais expressiva. A atualização do Mapa das OSC indica que o país conta com 879.326 organizações da sociedade civil ativas em 2023, um aumento de 7,8% em relação às 815.677 registradas em 2021, o que demonstra uma expansão consistente desse segmento (Mapa das OSC, 2023). Estudos recentes apontam que as atividades do terceiro setor contribuem com 4,27% do PIB brasileiro, o que corresponde a aproximadamente R$ 423 bilhões em 2022, além de gerar cerca de 6 milhões de postos de trabalho, reforçando o peso econômico desse mercado (Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023).
+
+Em termos de fluxo de recursos, o campo também apresenta crescimento relevante. A 18ª edição da pesquisa BISC mostra que o investimento social corporativo chegou a R$ 6,2 bilhões em 2024, representando crescimento real de 19,4% em relação a 2023 e consolidando o investimento social em um patamar superior ao período pré‑pandemia (Comunitas, 2025). Já o Censo GIFE 2024–2025 registra um volume de R$ 5,8 bilhões em investimento social privado, segundo maior valor da série histórica, com aumento contínuo nos últimos anos (GIFE, 2025). Esses dados mostram um mercado que cresce e se profissionaliza, mas ainda é fortemente concentrado em grandes financiadores, o que mantém o desafio de construir estratégias mais sustentáveis e diversificadas de captação de recursos. Essa dependência reduz o poder de barganha das organizações e pode limitar o ritmo de expansão do setor, cenário em que soluções como a Nexus podem apoiar as OSCs a demonstrar resultados e fortalecer sua posição competitiva no terceiro setor.
+
+
+ 
+
+
 *c) Tendências de Mercado (até 300 palavras)*
 *Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis.*
 
