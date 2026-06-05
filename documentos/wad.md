@@ -4016,6 +4016,84 @@ Authorization: Bearer <token>
   "error": "Erro interno ao filtrar alunos."
 }
 ```
+---
+
+## `GET /coordenadora/:rm/alunos/filtros`
+ 
+**Descrição:** Retorna a listagem de alunos vinculados à coordenadora, permitindo aplicar filtros por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+ 
+**Query Params:**
+ 
+| Param | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `idade_min` | integer | Não | Idade mínima do aluno (calculada a partir de `data_nasc`) |
+| `idade_max` | integer | Não | Idade máxima do aluno (calculada a partir de `data_nasc`) |
+| `empregabilidade` | string | Não | Situação de empregabilidade do aluno |
+| `id_turma` | integer | Não | Identificador da turma |
+| `localizacao` | string | Não | Localização residencial do aluno |
+| `eventos_min` | integer | Não | Quantidade mínima de eventos participados |
+| `eventos_max` | integer | Não | Quantidade máxima de eventos participados |
+| `genero` | string | Não | Gênero do aluno |
+ 
+**Body:** Não se aplica.
+ 
+**Responses:**
+ 
+`200 OK`
+```json
+{
+  "alunos": [
+    {
+      "ra": 101,
+      "nome": "Carlos Sales",
+      "data_nasc": "2005-03-15",
+      "genero": "M",
+      "localizacao": "Paraisopolis",
+      "id_turma": 2,
+      "nome_turma": "Turma A",
+      "empregabilidade": {
+        "empresa": "Empresa X",
+        "cargo": "Estagiário"
+      },
+      "quantidade_eventos": 3
+    }
+  ]
+}
+```
+ 
+`400 Bad Request`
+```json
+{
+  "error": "Parametros de filtro invalidos."
+}
+```
+ 
+`403 Forbidden`
+```json
+{
+  "error": "Acesso nao autorizado para filtrar alunos."
+}
+```
+ 
+`500 Internal Server Error`
+```json
+{
+  "error": "Erro interno ao filtrar alunos."
+}
+```
  
 ---
 
