@@ -250,6 +250,8 @@ describe('GestorController', () => {
     expect(res.json).toHaveBeenCalledWith({ error: 'RA invalido.' });
   });
 
+  // POST /gestor/comunicados - RF016
+
   it('deve retornar 201 quando gestor enviar comunicado com sucesso', async () => {
     const service = makeService();
     const body = {
