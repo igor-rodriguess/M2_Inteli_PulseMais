@@ -8,7 +8,10 @@ describe('GestorController', () => {
       buscarPorRm: jest.fn(),
       listarAlunos: jest.fn(),
       buscarAlunoPorRa: jest.fn(),
-    } as unknown as jest.Mocked<GestorService>);
+      enviarComunicado: jest.fn(),
+    } as unknown as jest.Mocked<GestorService> & {
+      enviarComunicado: jest.Mock;
+    });
 
   const makeRes = () => {
     const res = {} as Response;
@@ -17,8 +20,13 @@ describe('GestorController', () => {
     return res;
   };
 
-  const makeReq = (params: object) =>
-    ({ params } as unknown as Request);
+  const makeReq = (params: object, body: object = {}, perfil?: string) =>
+    ({
+      params,
+      body,
+      headers: perfil ? { perfil } : {},
+      user: perfil ? { perfil } : undefined,
+    } as unknown as Request);
 
   it('deve retornar 200 com os dados do gestor', async () => {
     const service = makeService();
@@ -240,5 +248,107 @@ describe('GestorController', () => {
     expect(service.buscarAlunoPorRa).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
     expect(res.json).toHaveBeenCalledWith({ error: 'RA invalido.' });
+  });
+
+  it('deve retornar 201 quando gestor enviar comunicado com sucesso', async () => {
+    const service = makeService();
+    const body = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presença até 20/06.',
+      destinatarios: 'ativos',
+    };
+    service.enviarComunicado.mockResolvedValueOnce(undefined);
+
+    const controller = new GestorController(service);
+    const res = makeRes();
+
+    await (controller as any).enviarComunicado(makeReq({}, body, 'gestor'), res);
+
+    expect(service.enviarComunicado).toHaveBeenCalledWith(body);
+    expect(res.status).toHaveBeenCalledWith(201);
+    expect(res.json).toHaveBeenCalledWith({
+      message: 'Comunicado enviado e registrado com sucesso.',
+    });
+  });
+
+  it('deve retornar 201 quando professor enviar comunicado com sucesso', async () => {
+    const service = makeService();
+    const body = {
+      titulo: 'Encontro de Carreiras',
+      conteudo: 'Participe do evento de empregabilidade.',
+      destinatarios: 'todos',
+    };
+    service.enviarComunicado.mockResolvedValueOnce(undefined);
+
+    const controller = new GestorController(service);
+    const res = makeRes();
+
+    await (controller as any).enviarComunicado(makeReq({}, body, 'professor'), res);
+
+    expect(service.enviarComunicado).toHaveBeenCalledWith(body);
+    expect(res.status).toHaveBeenCalledWith(201);
+    expect(res.json).toHaveBeenCalledWith({
+      message: 'Comunicado enviado e registrado com sucesso.',
+    });
+  });
+
+  it('deve retornar 400 quando campos obrigatorios do comunicado estiverem ausentes', async () => {
+    const service = makeService();
+    const body = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presença até 20/06.',
+    };
+
+    const controller = new GestorController(service);
+    const res = makeRes();
+
+    await (controller as any).enviarComunicado(makeReq({}, body, 'gestor'), res);
+
+    expect(service.enviarComunicado).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({
+      error: 'Campos obrigatórios ausentes: titulo, conteudo, destinatarios.',
+    });
+  });
+
+  it('deve retornar 403 quando perfil nao tiver permissao para enviar comunicado', async () => {
+    const service = makeService();
+    const body = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presença até 20/06.',
+      destinatarios: 'ativos',
+    };
+
+    const controller = new GestorController(service);
+    const res = makeRes();
+
+    await (controller as any).enviarComunicado(makeReq({}, body, 'aluno'), res);
+
+    expect(service.enviarComunicado).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(403);
+    expect(res.json).toHaveBeenCalledWith({
+      error: 'Perfil sem permissão para enviar comunicados.',
+    });
+  });
+
+  it('deve retornar 500 quando ocorrer erro inesperado ao enviar comunicado', async () => {
+    const service = makeService();
+    const body = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presença até 20/06.',
+      destinatarios: 'ativos',
+    };
+    service.enviarComunicado.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const controller = new GestorController(service);
+    const res = makeRes();
+
+    await (controller as any).enviarComunicado(makeReq({}, body, 'gestor'), res);
+
+    expect(service.enviarComunicado).toHaveBeenCalledWith(body);
+    expect(res.status).toHaveBeenCalledWith(500);
+    expect(res.json).toHaveBeenCalledWith({
+      error: 'Erro interno ao enviar ou registrar comunicado.',
+    });
   });
 });
