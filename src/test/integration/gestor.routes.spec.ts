@@ -230,4 +230,122 @@ describe('GestorRoutes', () => {
       error: 'Erro interno ao enviar ou registrar comunicado.',
     });
   });
+
+  it('POST /gestor/importacao deve importar CSV e retornar resumo do processamento', async () => {
+    const csv = [
+      'ra,nome,cpf,email_primario,tel_primario,genero,data_nasc,data_ingresso,status,categoria',
+      '101,Ana Silva,12345678900,ana@email.com,11999999999,Feminino,2000-01-01,2021-02-01,true,migrado',
+      '102,Carlos Souza,98765432100,carlos@email.com,11888888888,Masculino,1999-05-10,2020-03-01,false,migrado',
+    ].join('\n');
+    queryMock
+      .mockResolvedValueOnce({ rows: [{ ra: 999, cpf: '12345678900' }] })
+      .mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .post('/gestor/importacao')
+      .set('perfil', 'gestor')
+      .set('Cookie', 'session_id=token')
+      .attach('file', Buffer.from(csv), {
+        filename: 'historico_alunos.csv',
+        contentType: 'text/csv',
+      });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({
+      importados: 1,
+      conflitos: [{ ra: 101, motivo: 'CPF já cadastrado' }],
+      ignorados: 0,
+    });
+  });
+
+  it('POST /gestor/importacao deve retornar 400 quando arquivo estiver ausente', async () => {
+    const response = await request(app)
+      .post('/gestor/importacao')
+      .set('perfil', 'gestor')
+      .set('Cookie', 'session_id=token');
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({
+      error: 'Arquivo ausente ou formato inválido.',
+    });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /gestor/importacao deve retornar 400 quando arquivo nao for CSV', async () => {
+    const response = await request(app)
+      .post('/gestor/importacao')
+      .set('perfil', 'gestor')
+      .set('Cookie', 'session_id=token')
+      .attach('file', Buffer.from('conteudo invalido'), {
+        filename: 'historico_alunos.txt',
+        contentType: 'text/plain',
+      });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({
+      error: 'Arquivo ausente ou formato inválido.',
+    });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /gestor/importacao deve retornar 403 quando perfil nao tiver permissao', async () => {
+    const csv = [
+      'ra,nome,cpf,email_primario,tel_primario,genero,data_nasc,data_ingresso,status,categoria',
+      '101,Ana Silva,12345678900,ana@email.com,11999999999,Feminino,2000-01-01,2021-02-01,true,migrado',
+    ].join('\n');
+
+    const response = await request(app)
+      .post('/gestor/importacao')
+      .set('perfil', 'aluno')
+      .set('Cookie', 'session_id=token')
+      .attach('file', Buffer.from(csv), {
+        filename: 'historico_alunos.csv',
+        contentType: 'text/csv',
+      });
+
+    expect(response.status).toBe(403);
+    expect(response.body).toEqual({
+      error: 'Perfil sem permissão para realizar importações.',
+    });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /gestor/importacao deve retornar 422 quando estrutura do CSV for invalida', async () => {
+    const response = await request(app)
+      .post('/gestor/importacao')
+      .set('perfil', 'gestor')
+      .set('Cookie', 'session_id=token')
+      .attach('file', Buffer.from('nome,email\nAna Silva,ana@email.com'), {
+        filename: 'historico_alunos.csv',
+        contentType: 'text/csv',
+      });
+
+    expect(response.status).toBe(422);
+    expect(response.body).toEqual({
+      error: 'Estrutura do CSV não corresponde ao modelo esperado.',
+    });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('POST /gestor/importacao deve retornar 500 quando ocorrer erro interno no processamento', async () => {
+    const csv = [
+      'ra,nome,cpf,email_primario,tel_primario,genero,data_nasc,data_ingresso,status,categoria',
+      '101,Ana Silva,12345678900,ana@email.com,11999999999,Feminino,2000-01-01,2021-02-01,true,migrado',
+    ].join('\n');
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app)
+      .post('/gestor/importacao')
+      .set('perfil', 'gestor')
+      .set('Cookie', 'session_id=token')
+      .attach('file', Buffer.from(csv), {
+        filename: 'historico_alunos.csv',
+        contentType: 'text/csv',
+      });
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({
+      error: 'Erro interno ao processar o arquivo de importação.',
+    });
+  });
 });

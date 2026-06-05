@@ -53,7 +53,10 @@ describe('GestorService', () => {
       listarAlunos: jest.fn(),
       buscarAlunoPorRa: jest.fn(),
       enviarComunicado: jest.fn(),
-    } as unknown as jest.Mocked<GestorRepository>);
+      importarCsv: jest.fn(),
+    } as unknown as jest.Mocked<GestorRepository> & {
+      importarCsv: jest.Mock;
+    });
 
   it('deve buscar gestor por RM', async () => {
     const repository = makeRepository();
@@ -180,5 +183,93 @@ describe('GestorService', () => {
 
     await expect(service.enviarComunicado(comunicado)).rejects.toThrow('Erro no banco');
     expect(repository.enviarComunicado).toHaveBeenCalledWith(comunicado);
+  });
+
+  // POST /gestor/importacao - RF017
+
+  it('deve processar CSV valido e delegar registros para o repository', async () => {
+    const repository = makeRepository();
+    const file = {
+      originalname: 'historico_alunos.csv',
+      mimetype: 'text/csv',
+      buffer: Buffer.from(
+        [
+          'ra,nome,cpf,email_primario,tel_primario,genero,data_nasc,data_ingresso,status,categoria',
+          '101,Ana Silva,12345678900,ana@email.com,11999999999,Feminino,2000-01-01,2021-02-01,true,migrado',
+          '102,Carlos Souza,98765432100,carlos@email.com,11888888888,Masculino,1999-05-10,2020-03-01,false,migrado',
+        ].join('\n'),
+      ),
+    };
+    const resultado = {
+      importados: 1,
+      conflitos: [{ ra: 101, motivo: 'CPF já cadastrado' }],
+      ignorados: 0,
+    };
+    repository.importarCsv.mockResolvedValueOnce(resultado);
+    const service = new GestorService(repository);
+
+    const resposta = await (service as any).importarCsv(file);
+
+    expect(repository.importarCsv).toHaveBeenCalledWith([
+      {
+        ra: 101,
+        nome: 'Ana Silva',
+        cpf: '12345678900',
+        email_primario: 'ana@email.com',
+        tel_primario: '11999999999',
+        genero: 'Feminino',
+        data_nasc: '2000-01-01',
+        data_ingresso: '2021-02-01',
+        status: true,
+        categoria: 'migrado',
+      },
+      {
+        ra: 102,
+        nome: 'Carlos Souza',
+        cpf: '98765432100',
+        email_primario: 'carlos@email.com',
+        tel_primario: '11888888888',
+        genero: 'Masculino',
+        data_nasc: '1999-05-10',
+        data_ingresso: '2020-03-01',
+        status: false,
+        categoria: 'migrado',
+      },
+    ]);
+    expect(resposta).toEqual(resultado);
+  });
+
+  it('deve rejeitar CSV com estrutura diferente do modelo esperado', async () => {
+    const repository = makeRepository();
+    const file = {
+      originalname: 'historico_alunos.csv',
+      mimetype: 'text/csv',
+      buffer: Buffer.from('nome,email\nAna Silva,ana@email.com'),
+    };
+    const service = new GestorService(repository);
+
+    await expect((service as any).importarCsv(file)).rejects.toThrow(
+      'Estrutura do CSV não corresponde ao modelo esperado.',
+    );
+    expect(repository.importarCsv).not.toHaveBeenCalled();
+  });
+
+  it('deve propagar erro quando repository falhar ao importar CSV', async () => {
+    const repository = makeRepository();
+    const file = {
+      originalname: 'historico_alunos.csv',
+      mimetype: 'text/csv',
+      buffer: Buffer.from(
+        [
+          'ra,nome,cpf,email_primario,tel_primario,genero,data_nasc,data_ingresso,status,categoria',
+          '101,Ana Silva,12345678900,ana@email.com,11999999999,Feminino,2000-01-01,2021-02-01,true,migrado',
+        ].join('\n'),
+      ),
+    };
+    repository.importarCsv.mockRejectedValueOnce(new Error('Erro no banco'));
+    const service = new GestorService(repository);
+
+    await expect((service as any).importarCsv(file)).rejects.toThrow('Erro no banco');
+    expect(repository.importarCsv).toHaveBeenCalled();
   });
 });

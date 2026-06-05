@@ -244,4 +244,112 @@ describe('GestorRepository', () => {
     expect(queryMock).toHaveBeenCalledTimes(1);
     expect(queryMock).toHaveBeenCalledWith(expect.stringContaining('FROM aluno a'));
   });
+
+  // POST /gestor/importacao - RF017
+
+  it('deve importar registros novos e sinalizar conflitos por CPF sem sobrescrever', async () => {
+    const registros = [
+      {
+        ra: 101,
+        nome: 'Ana Silva',
+        cpf: '12345678900',
+        email_primario: 'ana@email.com',
+        tel_primario: '11999999999',
+        genero: 'Feminino',
+        data_nasc: '2000-01-01',
+        data_ingresso: '2021-02-01',
+        status: true,
+        categoria: 'migrado',
+      },
+      {
+        ra: 102,
+        nome: 'Carlos Souza',
+        cpf: '98765432100',
+        email_primario: 'carlos@email.com',
+        tel_primario: '11888888888',
+        genero: 'Masculino',
+        data_nasc: '1999-05-10',
+        data_ingresso: '2020-03-01',
+        status: false,
+        categoria: 'migrado',
+      },
+    ];
+    queryMock
+      .mockResolvedValueOnce({ rows: [{ ra: 999, cpf: '12345678900' }] })
+      .mockResolvedValueOnce({ rowCount: 1 });
+    const repository = new GestorRepository();
+
+    const resultado = await (repository as any).importarCsv(registros);
+
+    expect(queryMock).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('FROM aluno'),
+      [[101, 102], ['12345678900', '98765432100']],
+    );
+    expect(queryMock).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining('INSERT INTO aluno'),
+      expect.any(Array),
+    );
+    expect(resultado).toEqual({
+      importados: 1,
+      conflitos: [{ ra: 101, motivo: 'CPF já cadastrado' }],
+      ignorados: 0,
+    });
+  });
+
+  it('deve sinalizar conflitos por RA sem inserir o registro conflitante', async () => {
+    const registros = [
+      {
+        ra: 101,
+        nome: 'Ana Silva',
+        cpf: '12345678900',
+        email_primario: 'ana@email.com',
+        tel_primario: '11999999999',
+        genero: 'Feminino',
+        data_nasc: '2000-01-01',
+        data_ingresso: '2021-02-01',
+        status: true,
+        categoria: 'migrado',
+      },
+    ];
+    queryMock.mockResolvedValueOnce({ rows: [{ ra: 101, cpf: '00000000000' }] });
+    const repository = new GestorRepository();
+
+    const resultado = await (repository as any).importarCsv(registros);
+
+    expect(queryMock).toHaveBeenCalledTimes(1);
+    expect(resultado).toEqual({
+      importados: 0,
+      conflitos: [{ ra: 101, motivo: 'RA já cadastrado' }],
+      ignorados: 0,
+    });
+  });
+
+  it('deve contabilizar registros ignorados quando dados minimos estiverem ausentes', async () => {
+    const registros = [
+      {
+        ra: 0,
+        nome: '',
+        cpf: '',
+        email_primario: '',
+        tel_primario: '',
+        genero: '',
+        data_nasc: '',
+        data_ingresso: '',
+        status: true,
+        categoria: 'migrado',
+      },
+    ];
+    const repository = new GestorRepository();
+
+    const resultado = await (repository as any).importarCsv(registros);
+
+    expect(queryMock).not.toHaveBeenCalled();
+    expect(resultado).toEqual({
+      importados: 0,
+      conflitos: [],
+      ignorados: 1,
+    });
+  });
 });
