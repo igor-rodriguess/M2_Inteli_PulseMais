@@ -1,34 +1,5 @@
 import pool from '../config/databaseTeste';
-import { AlunoComunicado, AlunoDetalhadoGestor, AlunoGestor, ComunicadoGestor, DestinatariosComunicado, Gestor } from '../database/models/gestor.model';
-
-interface RegistroCsvImportacao {
-  ra: number;
-  nome: string;
-  cpf: string;
-  email_primario: string;
-  tel_primario: string;
-  genero: string;
-  data_nasc: string;
-  data_ingresso: string;
-  status: boolean;
-  categoria: string;
-}
-
-interface ConflitoImportacao {
-  ra: number;
-  motivo: string;
-}
-
-interface ResultadoImportacaoCsv {
-  importados: number;
-  conflitos: ConflitoImportacao[];
-  ignorados: number;
-}
-
-interface AlunoConflitoImportacao {
-  ra: number;
-  cpf: string;
-}
+import { AlunoComunicado, AlunoConflitoImportacao, AlunoDetalhadoGestor, AlunoGestor, ComunicadoGestor, ConflitoImportacao, DestinatariosComunicado, Gestor, RegistroCsvImportacao, ResultadoImportacaoCsv } from '../database/models/gestor.model';
 
 export class GestorRepository {
   async buscarPorRm(rm: number): Promise<Gestor | null> {

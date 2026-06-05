@@ -1,35 +1,9 @@
 import { GestorRepository } from '../repositories/gestor.repository';
-import { AlunoDetalhadoGestor, AlunoGestor, ComunicadoGestor, Gestor } from '../database/models/gestor.model';
+import { AlunoDetalhadoGestor, AlunoGestor, ArquivoCsvImportacao, ComunicadoGestor, RegistroCsvImportacao, ResultadoImportacaoCsv, Gestor } from '../database/models/gestor.model';
 
 type GestorRepositoryComComunicado = GestorRepository & {
   enviarComunicado(comunicado: ComunicadoGestor): Promise<void>;
 };
-
-interface ArquivoCsvImportacao {
-  buffer: Buffer;
-}
-
-interface RegistroCsvImportacao {
-  ra: number;
-  nome: string;
-  cpf: string;
-  email_primario: string;
-  tel_primario: string;
-  genero: string;
-  data_nasc: string;
-  data_ingresso: string;
-  status: boolean;
-  categoria: string;
-}
-
-interface ResultadoImportacaoCsv {
-  importados: number;
-  conflitos: Array<{
-    ra: number;
-    motivo: string;
-  }>;
-  ignorados: number;
-}
 
 type GestorRepositoryComImportacao = GestorRepository & {
   importarCsv(registros: RegistroCsvImportacao[]): Promise<ResultadoImportacaoCsv>;
