@@ -52,6 +52,7 @@ describe('GestorService', () => {
       buscarPorRm: jest.fn(),
       listarAlunos: jest.fn(),
       buscarAlunoPorRa: jest.fn(),
+      enviarComunicado: jest.fn(),
     } as unknown as jest.Mocked<GestorRepository>);
 
   it('deve buscar gestor por RM', async () => {
@@ -118,5 +119,34 @@ describe('GestorService', () => {
 
     expect(repository.buscarAlunoPorRa).toHaveBeenCalledWith(1010, 99);
     expect(resultado).toBeNull();
+  });
+
+  describe('POST /gestor/comunicados', () => {
+    const comunicado = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presenca ate 20/06.',
+      destinatarios: 'ativos',
+    };
+
+    it('deve delegar o envio e registro do comunicado ao repository', async () => {
+      const repository = makeRepository();
+      (repository as any).enviarComunicado.mockResolvedValueOnce(undefined);
+      const service = new GestorService(repository);
+
+      await (service as any).enviarComunicado(comunicado);
+
+      expect((repository as any).enviarComunicado).toHaveBeenCalledWith(comunicado);
+    });
+
+    it('deve propagar erro quando repository falhar ao enviar ou registrar comunicado', async () => {
+      const repository = makeRepository();
+      (repository as any).enviarComunicado.mockRejectedValueOnce(new Error('Erro no banco'));
+      const service = new GestorService(repository);
+
+      await expect((service as any).enviarComunicado(comunicado)).rejects.toThrow(
+        'Erro no banco',
+      );
+      expect((repository as any).enviarComunicado).toHaveBeenCalledWith(comunicado);
+    });
   });
 });

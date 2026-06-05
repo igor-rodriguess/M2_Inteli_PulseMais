@@ -150,4 +150,111 @@ describe('GestorRepository', () => {
     );
     expect(resultado).toBeNull();
   });
+
+  describe('POST /gestor/comunicados', () => {
+    const comunicado = {
+      titulo: 'Hackathon Pulse Mais 2026',
+      conteudo: 'Confirme sua presenca ate 20/06.',
+      destinatarios: 'ativos',
+    };
+
+    const alunosComEmail = [
+      {
+        ra: 1,
+        nome: 'Carlos Sales',
+        email_primario: 'carlos.sales@gmail.com',
+      },
+      {
+        ra: 2,
+        nome: 'Ana Lima',
+        email_primario: 'ana.lima@gmail.com',
+      },
+    ];
+
+    it('deve buscar alunos ativos com email cadastrado e registrar comunicado no historico', async () => {
+      queryMock
+        .mockResolvedValueOnce({ rows: alunosComEmail })
+        .mockResolvedValueOnce({ rowCount: 1 });
+      const repository = new GestorRepository();
+
+      await (repository as any).enviarComunicado(comunicado);
+
+      expect(queryMock).toHaveBeenCalledTimes(2);
+
+      const sqlBuscaDestinatarios = queryMock.mock.calls[0][0] as string;
+      expect(sqlBuscaDestinatarios).toEqual(expect.stringContaining('FROM aluno'));
+      expect(sqlBuscaDestinatarios).toEqual(expect.stringContaining('email_primario'));
+      expect(sqlBuscaDestinatarios).toEqual(expect.stringContaining('status'));
+
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringMatching(/INSERT INTO comunicad/i),
+        expect.arrayContaining([
+          'Hackathon Pulse Mais 2026',
+          'Confirme sua presenca ate 20/06.',
+          'ativos',
+        ]),
+      );
+    });
+
+    it('deve filtrar ex-alunos quando destinatarios for ex-alunos', async () => {
+      queryMock
+        .mockResolvedValueOnce({ rows: alunosComEmail })
+        .mockResolvedValueOnce({ rowCount: 1 });
+      const repository = new GestorRepository();
+
+      await (repository as any).enviarComunicado({
+        ...comunicado,
+        destinatarios: 'ex-alunos',
+      });
+
+      const sqlBuscaDestinatarios = queryMock.mock.calls[0][0] as string;
+      expect(sqlBuscaDestinatarios).toEqual(expect.stringContaining('FROM aluno'));
+      expect(sqlBuscaDestinatarios).toEqual(expect.stringContaining('email_primario'));
+      expect(sqlBuscaDestinatarios).toEqual(expect.stringContaining('ex_aluno'));
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringMatching(/INSERT INTO comunicad/i),
+        expect.arrayContaining([
+          'Hackathon Pulse Mais 2026',
+          'Confirme sua presenca ate 20/06.',
+          'ex-alunos',
+        ]),
+      );
+    });
+
+    it('deve buscar todos os alunos com email quando destinatarios for todos', async () => {
+      queryMock
+        .mockResolvedValueOnce({ rows: alunosComEmail })
+        .mockResolvedValueOnce({ rowCount: 1 });
+      const repository = new GestorRepository();
+
+      await (repository as any).enviarComunicado({
+        ...comunicado,
+        destinatarios: 'todos',
+      });
+
+      const sqlBuscaDestinatarios = queryMock.mock.calls[0][0] as string;
+      expect(sqlBuscaDestinatarios).toEqual(expect.stringContaining('FROM aluno'));
+      expect(sqlBuscaDestinatarios).toEqual(expect.stringContaining('email_primario'));
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringMatching(/INSERT INTO comunicad/i),
+        expect.arrayContaining([
+          'Hackathon Pulse Mais 2026',
+          'Confirme sua presenca ate 20/06.',
+          'todos',
+        ]),
+      );
+    });
+
+    it('deve propagar erro quando falhar ao buscar destinatarios ou registrar comunicado', async () => {
+      queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+      const repository = new GestorRepository();
+
+      await expect((repository as any).enviarComunicado(comunicado)).rejects.toThrow(
+        'Erro no banco',
+      );
+    });
+  });
 });
