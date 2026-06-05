@@ -1697,7 +1697,7 @@ A Web API (Application Programming Interface) é um conjunto de regras e protoco
 
 Os endpoints são os pontos de acesso disponibilizados pela API, cada um representa uma URL específica que o sistema expõe para receber requisições e retornar respostas, mapeando as operações que o usuário pode realizar, como consultar, registrar ou atualizar dados (Richardson; Ruby, 2007).
 
-Neste primeiro momento, foram mapeados os endpoints referentes aos requisitos funcionais prioritários RF001 a RF010, que serão fundamentais para a arquitetura e o desenvolvimento da solução.
+Neste primeiro momento, foram mapeados os endpoints referentes aos requisitos funcionais prioritários RF001 a RF012, que serão fundamentais para a arquitetura e o desenvolvimento da solução.
 
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
@@ -3561,7 +3561,182 @@ Content-Type: application/json
 
 ---
 
-## Resumo dos endpoints RF006–RF010
+## RF011 — Alertas de Risco de Evasão
+
+> **RF011:** O sistema deve gerar um alerta para a equipe gestora quando um aluno atingir 1 falta no módulo em uma turma ou deixar de entregar duas ou mais atividades consecutivas, sinalizando risco de evasão.
+
+---
+
+### `GET /gestao/alertas`
+
+**Descrição:** Lista os alertas de risco de evasão disponíveis para a equipe gestora e coordenadora. O endpoint consolida alertas gerados a partir dos critérios de frequência e engajamento: aluno com falta no módulo da turma (RN012) ou aluno com duas ou mais atividades consecutivas não entregues (RN013). Alertas ativos devem ser usados pela equipe para acompanhamento preventivo do aluno (RN016).
+
+**Headers:**
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Query Params (opcionais):**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id_turma` | integer | Filtrar alertas por turma específica |
+| `status` | string | Filtrar por status do alerta. Valores esperados: `ativo`, `resolvido` ou `todos` |
+| `motivo` | string | Filtrar pelo motivo do alerta. Valores esperados: `frequencia` ou `atividades` |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "alertas": [
+    {
+      "id_alerta": 12,
+      "ra": 101,
+      "nome_aluno": "Carlos Sales",
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "motivo": "frequencia",
+      "descricao": "Aluno atingiu 1 falta no módulo.",
+      "total_faltas_modulo": 1,
+      "atividades_consecutivas_nao_entregues": 0,
+      "status": "ativo",
+      "data_alerta": "2026-05-20"
+    },
+    {
+      "id_alerta": 13,
+      "ra": 102,
+      "nome_aluno": "Ana Lima",
+      "id_turma": 1,
+      "nome_turma": "Turma 1 - 2026",
+      "motivo": "atividades",
+      "descricao": "Aluno deixou de entregar duas atividades consecutivas.",
+      "total_faltas_modulo": 0,
+      "atividades_consecutivas_nao_entregues": 2,
+      "status": "ativo",
+      "data_alerta": "2026-05-22"
+    }
+  ]
+}
+```
+
+`400 Bad Request` — parâmetro `id_turma` em formato inválido
+```json
+{ "error": "id_turma invalido." }
+```
+
+`400 Bad Request` — parâmetro `status` inválido
+```json
+{ "error": "status invalido. Use ativo, resolvido ou todos." }
+```
+
+`400 Bad Request` — parâmetro `motivo` inválido
+```json
+{ "error": "motivo invalido. Use frequencia ou atividades." }
+```
+
+`403 Forbidden` — usuário sem permissão para consultar alertas de gestão
+```json
+{ "error": "Acesso nao autorizado para consultar alertas." }
+```
+
+`404 Not Found` — quando filtro de turma não existe
+```json
+{ "error": "Turma nao encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar alertas de evasao." }
+```
+
+---
+
+## RF012 — Alertas de Frequência no Portal do Aluno
+
+> **RF012:** O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal.
+
+---
+
+### `GET /aluno/:ra/alertas`
+
+**Descrição:** Retorna os alertas de frequência do aluno para exibição no Portal do Aluno. O endpoint permite que a interface decida se deve exibir o banner de alerta quando a frequência estiver abaixo do limite definido para permanência no programa. Quando o aluno estiver dentro do limite esperado, o campo `exibir_banner` retorna `false` e a lista de alertas ativos pode ser vazia.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK` — aluno com alerta ativo de frequência
+```json
+{
+  "ra": 101,
+  "nome": "Carlos Sales",
+  "frequencia_percentual": 88.5,
+  "limite_frequencia_percentual": 95.0,
+  "exibir_banner": true,
+  "mensagem": "Sua frequência está abaixo do limite esperado. Procure a equipe pedagógica para regularizar sua situação.",
+  "alertas": [
+    {
+      "id_alerta": 12,
+      "tipo": "frequencia",
+      "status": "ativo",
+      "descricao": "Frequência abaixo do limite exigido.",
+      "data_alerta": "2026-05-20"
+    }
+  ]
+}
+```
+
+`200 OK` — aluno sem alerta ativo de frequência
+```json
+{
+  "ra": 102,
+  "nome": "Ana Lima",
+  "frequencia_percentual": 97.0,
+  "limite_frequencia_percentual": 95.0,
+  "exibir_banner": false,
+  "mensagem": null,
+  "alertas": []
+}
+```
+
+`400 Bad Request` — parâmetro `ra` em formato inválido
+```json
+{ "error": "ra invalido." }
+```
+
+`403 Forbidden` — aluno tentando consultar alertas de outro usuário
+```json
+{ "error": "Acesso nao autorizado para consultar alertas deste aluno." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno nao encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar alertas do aluno." }
+```
+
+---
+
+## Resumo dos endpoints RF006–RF012
 
 | RF | Endpoint | Método | Descrição resumida |
 |---|---|---|---|
@@ -3582,6 +3757,8 @@ Content-Type: application/json
 | RF010 | `/dashboard` | GET | Indicadores gerais do dashboard |
 | RF010 | `/dashboard/frequencia` | GET | Detalhamento de frequência |
 | RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
+| RF011 | `/gestao/alertas` | GET | Lista alertas de risco de evasão |
+| RF012 | `/aluno/:ra/alertas` | GET | Exibe alertas de frequência no portal do aluno |
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 

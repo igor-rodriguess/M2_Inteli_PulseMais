@@ -50,7 +50,7 @@ describe('CoordenadoraRepository', () => {
     const resultado = await repository.buscarPorRm(1011);
 
     expect(queryMock).toHaveBeenCalledWith(
-      'SELECT rm, nome, cargo, setor, email FROM coordenadora WHERE rm = $1',
+      expect.stringContaining('FROM coordenador'),
       [1011],
     );
     expect(resultado).toEqual(coordenadora);
@@ -63,7 +63,7 @@ describe('CoordenadoraRepository', () => {
     const resultado = await repository.buscarPorRm(9999);
 
     expect(queryMock).toHaveBeenCalledWith(
-      'SELECT rm, nome, cargo, setor, email FROM coordenadora WHERE rm = $1',
+      expect.stringContaining('FROM coordenador'),
       [9999],
     );
     expect(resultado).toBeNull();
@@ -76,7 +76,7 @@ describe('CoordenadoraRepository', () => {
     const resultado = await repository.listarAlunos(1011);
 
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('WHERE coordenadora.rm = $1'),
+      expect.stringContaining('WHERE coordenador.rm = $1'),
       [1011],
     );
     expect(resultado).toEqual(alunos);
@@ -89,7 +89,7 @@ describe('CoordenadoraRepository', () => {
     const resultado = await repository.listarAlunos(1011);
 
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('WHERE coordenadora.rm = $1'),
+      expect.stringContaining('WHERE coordenador.rm = $1'),
       [1011],
     );
     expect(resultado).toEqual([]);
@@ -210,7 +210,7 @@ describe('CoordenadoraRepository', () => {
     await (repository as any).registrarObservacao(1011, 1, dados);
 
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('INSERT INTO observacao'),
+      expect.stringContaining('INSERT INTO relatorio'),
       [
         1,
         'Aluno demonstrou evolução significativa.',

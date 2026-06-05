@@ -55,9 +55,9 @@ export class GestorRepository {
         a.email_secundario,
         a.tel_primario,
         a.tel_secundario,
-        a.cep,
-        a.endereco,
-        a.renda_familiar,
+        NULL::text AS cep,
+        NULL::text AS endereco,
+        NULL::text AS renda_familiar,
         CASE
           WHEN e.id_emprego IS NULL THEN NULL
           ELSE json_build_object(

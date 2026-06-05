@@ -67,6 +67,44 @@ class JornadaRepository {
     );
     return result.rows;
   }
+
+  async findAlertas(ra: number) {
+    const frequenciaRes = await pool.query(
+      `SELECT
+         COUNT(id_aula)::int AS total_aulas,
+         COUNT(CASE WHEN frequencia THEN 1 END)::int AS presencas
+       FROM frequenta
+       WHERE id_aluno = $1`,
+      [ra]
+    );
+
+    const { total_aulas, presencas } = frequenciaRes.rows[0];
+    const frequenciaPercentual = total_aulas > 0
+      ? parseFloat(((presencas / total_aulas) * 100).toFixed(1))
+      : 0;
+
+    const alertasRes = await pool.query(
+      `SELECT
+         id_alerta,
+         'frequencia' AS tipo,
+         CASE WHEN status = true THEN 'ativo' ELSE 'resolvido' END AS status,
+         COALESCE(motivo, 'Frequencia abaixo do limite exigido.') AS descricao,
+         data_inicio::text AS data_alerta
+       FROM alerta
+       WHERE id_aluno = $1
+         AND (
+           tipo = 1
+           OR LOWER(COALESCE(motivo, '')) LIKE '%frequ%'
+         )
+       ORDER BY data_inicio DESC, id_alerta DESC`,
+      [ra]
+    );
+
+    return {
+      frequencia_percentual: frequenciaPercentual,
+      alertas: alertasRes.rows,
+    };
+  }
 }
 
 export default new JornadaRepository();
