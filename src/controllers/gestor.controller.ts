@@ -1,6 +1,14 @@
 import { Request, Response } from 'express';
 import { GestorService } from '../services/gestor.service';
 
+type DestinatariosComunicado = 'ativos' | 'ex-alunos' | 'todos';
+
+interface ComunicadoRequestBody {
+  titulo?: unknown;
+  conteudo?: unknown;
+  destinatarios?: unknown;
+}
+
 export class GestorController {
   constructor(private readonly gestorService: GestorService) {}
 
@@ -66,6 +74,67 @@ export class GestorController {
       return res.status(200).json(aluno);
     } catch {
       return res.status(500).json({ error: 'Erro interno ao buscar dados dos alunos.' });
+    }
+  }
+
+  async enviarComunicado(req: Request, res: Response): Promise<Response> {
+    try {
+      const perfil = String(req.get('x-perfil') ?? '').toLowerCase();
+      const perfisPermitidos = ['gestor', 'coordenador', 'coordenadora'];
+
+      if (!perfisPermitidos.includes(perfil)) {
+        return res.status(403).json({
+          error: 'Perfil sem permissão para enviar comunicados.',
+        });
+      }
+
+      const { titulo, conteudo, destinatarios } = (req.body ?? {}) as ComunicadoRequestBody;
+
+      const camposObrigatoriosAusentes =
+        typeof titulo !== 'string' ||
+        titulo.trim().length === 0 ||
+        typeof conteudo !== 'string' ||
+        conteudo.trim().length === 0 ||
+        typeof destinatarios !== 'string' ||
+        destinatarios.trim().length === 0;
+
+      if (camposObrigatoriosAusentes) {
+        return res.status(400).json({
+          error: 'Campos obrigatórios ausentes: titulo, conteudo, destinatarios.',
+        });
+      }
+
+      if (titulo.length > 100) {
+        return res.status(400).json({
+          error: 'Titulo deve ter no maximo 100 caracteres.',
+        });
+      }
+
+      const destinatariosPermitidos: DestinatariosComunicado[] = [
+        'ativos',
+        'ex-alunos',
+        'todos',
+      ];
+
+      if (!destinatariosPermitidos.includes(destinatarios as DestinatariosComunicado)) {
+        return res.status(400).json({
+          error: 'Destinatarios invalido. Valores permitidos: ativos, ex-alunos, todos.',
+        });
+      }
+
+      await (this.gestorService as any).enviarComunicado({
+        titulo,
+        conteudo,
+        destinatarios,
+      });
+
+      return res.status(201).json({
+        message: 'Comunicado enviado e registrado com sucesso.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao enviar ou registrar comunicado.',
+      });
     }
   }
 };
