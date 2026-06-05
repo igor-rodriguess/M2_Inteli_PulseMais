@@ -53,3 +53,39 @@ export interface AlunoDestinatarioComunicado {
   nome: string;
   email_primario: string;
 }
+
+export interface ArquivoImportacaoCsv {
+  originalname: string;
+  mimetype?: string;
+  buffer: Buffer;
+}
+
+export interface ConflitoImportacao {
+  ra: number;
+  motivo: string;
+}
+
+export interface ResultadoImportacaoCsv {
+  importados: number;
+  conflitos: ConflitoImportacao[];
+  ignorados: number;
+}
+
+export interface RegistroHistoricoCsv {
+  ra: number;
+  nome: string;
+  cpf: string;
+  email_primario: string;
+  tel_primario: string;
+  genero: string;
+  data_nasc: string;
+  data_ingresso: string;
+  categoria: string;
+  status: boolean;
+}
+
+export interface AlunoConflitoImportacao {
+  ra: number;
+  cpf: string;
+  email_primario: string;
+}

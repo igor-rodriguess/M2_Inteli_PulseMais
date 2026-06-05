@@ -1,45 +1,15 @@
 import pool from '../config/databaseTeste';
 import {
   AlunoDestinatarioComunicado,
+  AlunoConflitoImportacao,
   AlunoDetalhadoGestor,
   AlunoGestor,
+  ArquivoImportacaoCsv,
   ComunicadoGestor,
   Gestor,
+  RegistroHistoricoCsv,
+  ResultadoImportacaoCsv,
 } from '../database/models/gestor.model';
-
-interface ArquivoImportacaoCsv {
-  originalname: string;
-  mimetype?: string;
-  buffer: Buffer;
-}
-
-interface ResultadoImportacaoCsv {
-  importados: number;
-  conflitos: Array<{
-    ra: number;
-    motivo: string;
-  }>;
-  ignorados: number;
-}
-
-interface RegistroHistoricoCsv {
-  ra: number;
-  nome: string;
-  cpf: string;
-  email_primario: string;
-  tel_primario: string;
-  genero: string;
-  data_nasc: string;
-  data_ingresso: string;
-  categoria: string;
-  status: boolean;
-}
-
-interface AlunoConflitoImportacao {
-  ra: number;
-  cpf: string;
-  email_primario: string;
-}
 
 interface ErroCsv extends Error {
   statusCode?: number;
