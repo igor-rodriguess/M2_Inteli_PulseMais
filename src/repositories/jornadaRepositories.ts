@@ -87,14 +87,14 @@ class JornadaRepository {
       `SELECT
          id_alerta,
          'frequencia' AS tipo,
-         LOWER(status) AS status,
+         CASE WHEN status = true THEN 'ativo' ELSE 'resolvido' END AS status,
          COALESCE(motivo, 'Frequencia abaixo do limite exigido.') AS descricao,
          data_inicio::text AS data_alerta
        FROM alerta
        WHERE id_aluno = $1
          AND (
-           LOWER(COALESCE(motivo, '')) NOT LIKE '%ativ%'
-           AND tipo <> 2
+           tipo = 1
+           OR LOWER(COALESCE(motivo, '')) LIKE '%frequ%'
          )
        ORDER BY data_inicio DESC, id_alerta DESC`,
       [ra]

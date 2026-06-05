@@ -4,7 +4,14 @@ import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, 
 export class CoordenadoraRepository {
   async buscarPorRm(rm: number): Promise<Coordenadora | null> {
     const result = await pool.query<Coordenadora>(
-      'SELECT rm, nome, cargo, setor, email FROM coordenadora WHERE rm = $1',
+      `SELECT
+        rm,
+        nome,
+        NULL::text AS cargo,
+        NULL::text AS setor,
+        email
+       FROM coordenador
+       WHERE rm = $1`,
       [rm],
     );
 
@@ -24,8 +31,8 @@ export class CoordenadoraRepository {
        LEFT JOIN frequenta ON frequenta.id_aluno = aluno.ra
        WHERE EXISTS (
         SELECT 1
-        FROM coordenadora
-        WHERE coordenadora.rm = $1
+        FROM coordenador
+        WHERE coordenador.rm = $1
        )
        ORDER BY aluno.ra`,
       [rm],
@@ -68,8 +75,8 @@ export class CoordenadoraRepository {
        AND id_aula = $3
        AND EXISTS (
         SELECT 1
-        FROM coordenadora
-        WHERE coordenadora.rm = $4
+        FROM coordenador
+        WHERE coordenador.rm = $4
        )`,
       [
         dados.frequencia,
@@ -88,17 +95,18 @@ export class CoordenadoraRepository {
     dados: RegistrarObservacao,
   ): Promise<void> {
     await pool.query(
-      `INSERT INTO observacao (
+      `INSERT INTO relatorio (
       id_aluno,
       info_simplificada,
       observacoes,
-      data
+      data,
+      id_psicologo
     )
-    SELECT $1, $2, $3, $4
+    SELECT $1, $2, COALESCE($3, ''), $4, NULL
     WHERE EXISTS (
       SELECT 1
-      FROM coordenadora
-      WHERE coordenadora.rm = $5
+      FROM coordenador
+      WHERE coordenador.rm = $5
     )`,
       [
         ra,
@@ -124,8 +132,8 @@ export class CoordenadoraRepository {
     SELECT $1, $2, $3, $4
     WHERE EXISTS (
       SELECT 1
-      FROM coordenadora
-      WHERE coordenadora.rm = $5
+      FROM coordenador
+      WHERE coordenador.rm = $5
     )`,
       [
         dados.tema,
