@@ -208,7 +208,7 @@ describe('GestorService', () => {
     repository.importarCsv.mockResolvedValueOnce(resultado);
     const service = new GestorService(repository);
 
-    const resposta = await (service as any).importarCsv(file);
+    const resposta = await service.importarCsv(file);
 
     expect(repository.importarCsv).toHaveBeenCalledWith([
       {
@@ -248,7 +248,7 @@ describe('GestorService', () => {
     };
     const service = new GestorService(repository);
 
-    await expect((service as any).importarCsv(file)).rejects.toThrow(
+    await expect(service.importarCsv(file)).rejects.toThrow(
       'Estrutura do CSV não corresponde ao modelo esperado.',
     );
     expect(repository.importarCsv).not.toHaveBeenCalled();
@@ -269,7 +269,7 @@ describe('GestorService', () => {
     repository.importarCsv.mockRejectedValueOnce(new Error('Erro no banco'));
     const service = new GestorService(repository);
 
-    await expect((service as any).importarCsv(file)).rejects.toThrow('Erro no banco');
+    await expect(service.importarCsv(file)).rejects.toThrow('Erro no banco');
     expect(repository.importarCsv).toHaveBeenCalled();
   });
 });

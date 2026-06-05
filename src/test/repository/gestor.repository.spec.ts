@@ -279,7 +279,7 @@ describe('GestorRepository', () => {
       .mockResolvedValueOnce({ rowCount: 1 });
     const repository = new GestorRepository();
 
-    const resultado = await (repository as any).importarCsv(registros);
+    const resultado = await repository.importarCsv(registros);
 
     expect(queryMock).toHaveBeenNthCalledWith(
       1,
@@ -316,7 +316,7 @@ describe('GestorRepository', () => {
     queryMock.mockResolvedValueOnce({ rows: [{ ra: 101, cpf: '00000000000' }] });
     const repository = new GestorRepository();
 
-    const resultado = await (repository as any).importarCsv(registros);
+    const resultado = await repository.importarCsv(registros);
 
     expect(queryMock).toHaveBeenCalledTimes(1);
     expect(resultado).toEqual({
@@ -343,7 +343,7 @@ describe('GestorRepository', () => {
     ];
     const repository = new GestorRepository();
 
-    const resultado = await (repository as any).importarCsv(registros);
+    const resultado = await repository.importarCsv(registros);
 
     expect(queryMock).not.toHaveBeenCalled();
     expect(resultado).toEqual({

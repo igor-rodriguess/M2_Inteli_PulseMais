@@ -267,7 +267,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).enviarComunicado(makeReq({}, body, 'gestor'), res);
+    await controller.enviarComunicado(makeReq({}, body, 'gestor'), res);
 
     expect(service.enviarComunicado).toHaveBeenCalledWith(body);
     expect(res.status).toHaveBeenCalledWith(201);
@@ -288,7 +288,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).enviarComunicado(makeReq({}, body, 'professor'), res);
+    await controller.enviarComunicado(makeReq({}, body, 'professor'), res);
 
     expect(service.enviarComunicado).toHaveBeenCalledWith(body);
     expect(res.status).toHaveBeenCalledWith(201);
@@ -307,7 +307,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).enviarComunicado(makeReq({}, body, 'gestor'), res);
+    await controller.enviarComunicado(makeReq({}, body, 'gestor'), res);
 
     expect(service.enviarComunicado).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
@@ -327,7 +327,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).enviarComunicado(makeReq({}, body, 'aluno'), res);
+    await controller.enviarComunicado(makeReq({}, body, 'aluno'), res);
 
     expect(service.enviarComunicado).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(403);
@@ -348,7 +348,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).enviarComunicado(makeReq({}, body, 'gestor'), res);
+    await controller.enviarComunicado(makeReq({}, body, 'gestor'), res);
 
     expect(service.enviarComunicado).toHaveBeenCalledWith(body);
     expect(res.status).toHaveBeenCalledWith(500);
@@ -381,7 +381,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).importarCsv(makeReq({}, {}, 'gestor', file), res);
+    await controller.importarCsv(makeReq({}, {}, 'gestor', file), res);
 
     expect(service.importarCsv).toHaveBeenCalledWith(file);
     expect(res.status).toHaveBeenCalledWith(200);
@@ -393,7 +393,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).importarCsv(makeReq({}, {}, 'gestor'), res);
+    await controller.importarCsv(makeReq({}, {}, 'gestor'), res);
 
     expect(service.importarCsv).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
@@ -412,7 +412,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).importarCsv(makeReq({}, {}, 'gestor', file), res);
+    await controller.importarCsv(makeReq({}, {}, 'gestor', file), res);
 
     expect(service.importarCsv).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(400);
@@ -431,7 +431,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).importarCsv(makeReq({}, {}, 'aluno', file), res);
+    await controller.importarCsv(makeReq({}, {}, 'aluno', file), res);
 
     expect(service.importarCsv).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(403);
@@ -454,7 +454,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).importarCsv(makeReq({}, {}, 'gestor', file), res);
+    await controller.importarCsv(makeReq({}, {}, 'gestor', file), res);
 
     expect(service.importarCsv).toHaveBeenCalledWith(file);
     expect(res.status).toHaveBeenCalledWith(422);
@@ -475,7 +475,7 @@ describe('GestorController', () => {
     const controller = new GestorController(service);
     const res = makeRes();
 
-    await (controller as any).importarCsv(makeReq({}, {}, 'gestor', file), res);
+    await controller.importarCsv(makeReq({}, {}, 'gestor', file), res);
 
     expect(service.importarCsv).toHaveBeenCalledWith(file);
     expect(res.status).toHaveBeenCalledWith(500);
