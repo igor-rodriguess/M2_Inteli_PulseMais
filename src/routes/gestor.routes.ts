@@ -9,6 +9,12 @@ const controller = new GestorController(service);
 
 const router = Router();
 
+// POST /gestor/comunicados - RF016
+router.post('/gestor/comunicados', (req, res, next) => {
+  console.log('[ROUTE] POST /gestor/comunicados - Requisicao recebida');
+  controller.enviarComunicado(req, res).catch(next);
+});
+
 // GET /gestor/:rm - RF002
 router.get('/gestor/:rm', (req, res, next) => {
   console.log('[ROUTE] GET /gestor/:rm - Requisicao recebida', { rm: req.params.rm });
