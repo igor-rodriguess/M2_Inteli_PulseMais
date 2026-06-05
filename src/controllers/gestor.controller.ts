@@ -8,6 +8,20 @@ interface ComunicadoRequestBody {
   destinatarios?: unknown;
 }
 
+interface ArquivoImportacaoCsv {
+  originalname: string;
+  mimetype?: string;
+  buffer: Buffer;
+}
+
+interface RequisicaoComArquivo extends Request {
+  file?: ArquivoImportacaoCsv;
+}
+
+interface ErroComStatus extends Error {
+  statusCode?: number;
+}
+
 export class GestorController {
   constructor(private readonly gestorService: GestorService) {}
 
@@ -135,6 +149,48 @@ export class GestorController {
     } catch {
       return res.status(500).json({
         error: 'Erro interno ao enviar ou registrar comunicado.',
+      });
+    }
+  }
+
+  async importarHistoricoCsv(req: Request, res: Response): Promise<Response> {
+    try {
+      const perfil = String(req.get('x-perfil') ?? '').toLowerCase();
+      const perfisPermitidos = ['gestor', 'coordenador', 'coordenadora'];
+
+      if (!perfisPermitidos.includes(perfil)) {
+        return res.status(403).json({
+          error: 'Perfil sem permissao para realizar importacoes.',
+        });
+      }
+
+      const arquivo = (req as RequisicaoComArquivo).file;
+      const nomeArquivo = arquivo?.originalname?.toLowerCase() ?? '';
+      const mimetype = arquivo?.mimetype?.toLowerCase() ?? '';
+      const arquivoCsv =
+        nomeArquivo.endsWith('.csv') &&
+        (mimetype === 'text/csv' || mimetype === 'application/vnd.ms-excel');
+
+      if (!arquivo || !arquivoCsv) {
+        return res.status(400).json({
+          error: 'Arquivo ausente ou formato invalido.',
+        });
+      }
+
+      const resultado = await (this.gestorService as any).importarHistoricoCsv(arquivo);
+
+      return res.status(200).json(resultado);
+    } catch (error) {
+      const erro = error as ErroComStatus;
+
+      if (erro.statusCode === 422) {
+        return res.status(422).json({
+          error: 'Estrutura do CSV nao corresponde ao modelo esperado.',
+        });
+      }
+
+      return res.status(500).json({
+        error: 'Erro interno ao processar o arquivo de importacao.',
       });
     }
   }
