@@ -4,66 +4,105 @@
    Depende de tokens.css. Ordem: tokens -> base -> layout -> turmas
    ============================================================ */
 
-/* ---------- Visão geral (resumo) ---------- */
-.visao-geral {
+/* ---------- Cabeçalho da página ---------- */
+.pagina-cabecalho { margin-bottom: var(--espaco-5); }
+.pagina-subtitulo {
+  font-size: var(--texto-sm);
+  color: var(--texto-secundario);
+  margin-top: var(--espaco-1);
+}
+
+/* ---------- Busca e filtros (#318) ---------- */
+.filtros {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espaco-5);
-  margin-bottom: var(--espaco-6);
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-5);
 }
-.resumo {
+.busca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: 0 var(--espaco-3);
+  flex: 1;
+  min-width: 220px;
+}
+.busca:focus-within { border-color: var(--cor-secundaria); }
+.busca .material-symbols-outlined {
+  color: var(--texto-secundario);
+  font-size: 20px;
+}
+.busca-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  padding: var(--espaco-3) 0;
+  font-size: var(--texto-sm);
+}
+.filtro-select {
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-4);
+  font-size: var(--texto-sm);
+  color: var(--texto-principal);
+  cursor: pointer;
+}
+
+/* ---------- Lista de turmas (linhas horizontais) ---------- */
+.lista-turmas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+}
+
+.turma-linha {
+  display: flex;
+  align-items: stretch;          /* deixa a marca preencher a altura toda */
   background-color: var(--branco);
   border: 1px solid var(--cinza-borda);
   border-radius: var(--raio-md);
   box-shadow: var(--sombra-sm);
-  padding: var(--espaco-5);
+  overflow: hidden;              /* respeita os cantos arredondados na ponta da marca */
+  color: var(--texto-principal);
+  transition: box-shadow var(--transicao), transform var(--transicao);
+}
+.turma-linha:hover {
+  box-shadow: var(--sombra-md);
+  transform: translateY(-1px);
+}
+
+/* A marca colorida — retângulo VERTICAL que preenche a altura da linha */
+.turma-marca {
+  width: 72px;
+  display: grid;
+  place-items: center;
+  font-weight: var(--peso-bold);
+  font-size: var(--texto-lg);
+  color: var(--branco);
+  flex-shrink: 0;
+}
+.turma-marca--azul-escuro { background-color: var(--cor-primaria-escura); }
+.turma-marca--azul        { background-color: var(--cor-primaria); }
+.turma-marca--verde       { background-color: var(--sucesso); }
+.turma-marca--amarelo     { background-color: var(--alerta); }
+
+/* O conteúdo (título + info) — agora com a sua própria área interna */
+.turma-detalhes {
+  padding: var(--espaco-4) var(--espaco-5);
   display: flex;
   flex-direction: column;
   gap: var(--espaco-1);
-  min-width: 180px;
-}
-.resumo-valor {
-  font-size: var(--texto-xl);
-  font-weight: var(--peso-bold);
-  color: var(--texto-principal);
-}
-.resumo-rotulo {
-  font-size: var(--texto-sm);
-  color: var(--texto-secundario);
-}
-
-/* ---------- Título de seção ---------- */
-.secao-titulo {
-  font-size: var(--texto-lg);
-  color: var(--texto-principal);
-  margin-bottom: var(--espaco-4);
-}
-
-/* ---------- Grade de turmas ---------- */
-.turmas-grade {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--espaco-5);
-}
-.turma-card {
-  background-color: var(--branco);
-  border: 1px solid var(--cinza-borda);
-  border-radius: var(--raio-md);
-  box-shadow: var(--sombra-sm);
-  padding: var(--espaco-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-2);
-  color: var(--texto-principal);   /* sobrescreve o azul de link do base.css */
-  transition: box-shadow var(--transicao), transform var(--transicao);
-}
-.turma-card:hover {
-  box-shadow: var(--sombra-md);
-  transform: translateY(-2px);     /* leve "levantada" ao passar o mouse */
+  flex: 1;
 }
 .turma-nome {
-  font-size: var(--texto-lg);
+  font-size: var(--texto-base);
   font-weight: var(--peso-semibold);
+  letter-spacing: 0.02em;
 }
 .turma-info {
   display: flex;
@@ -71,65 +110,9 @@
   gap: var(--espaco-2);
   font-size: var(--texto-sm);
   color: var(--texto-secundario);
+  flex-wrap: wrap;
+  margin: 0;
 }
-.turma-info .material-symbols-outlined {
-  font-size: 18px;
-}
-
-/* ---------- Card "Geral" (leva à listagem completa de alunos) ---------- */
-.geral-card {
-  display: flex;
-  align-items: center;
-  gap: var(--espaco-5);
-  background-color: var(--branco);
-  border: 1px solid var(--cinza-borda);
-  border-radius: var(--raio-md);
-  box-shadow: var(--sombra-sm);
-  padding: var(--espaco-5);
-  color: var(--texto-principal);
-  margin-bottom: var(--espaco-6);
-  transition: box-shadow var(--transicao), transform var(--transicao);
-}
-.geral-card:hover {
-  box-shadow: var(--sombra-md);
-  transform: translateY(-2px);
-}
-.geral-icone {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--raio-md);
-  background-color: var(--cor-secundaria-clara);
-  color: var(--cor-primaria);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.geral-icone .material-symbols-outlined { font-size: 28px; }
-.geral-texto { flex: 1; }
-.geral-titulo {
-  font-size: var(--texto-lg);
-  font-weight: var(--peso-semibold);
-}
-.geral-descricao {
-  font-size: var(--texto-sm);
-  color: var(--texto-secundario);
-}
-.geral-seta {
-  color: var(--texto-secundario);
-  font-size: 24px;
-}
-
-/* ---------- Ícones coloridos dos cards de turma ---------- */
-.turma-icone {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--raio-md);
-  display: grid;
-  place-items: center;
-  margin-bottom: var(--espaco-2);
-}
-.turma-icone .material-symbols-outlined { font-size: 22px; }
-
-.turma-icone--azul       { background-color: var(--cor-secundaria-clara); color: var(--cor-primaria); }
-.turma-icone--verde      { background-color: var(--sucesso-fundo);        color: var(--sucesso); }
-.turma-icone--azul-claro { background-color: rgba(86, 150, 214, 0.15);    color: var(--cor-secundaria); }
+.turma-info > span { display: flex; align-items: center; gap: 4px; }
+.turma-info .material-symbols-outlined { font-size: 16px; }
+.turma-info-separador { opacity: 0.5; }
