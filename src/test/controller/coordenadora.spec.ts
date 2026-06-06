@@ -11,8 +11,8 @@ describe('CoordenadoraController', () => {
     atualizarFrequencia: jest.fn(),
     registrarObservacao: jest.fn(),
     registrarEvento: jest.fn(),
-
-  } as unknown as jest.Mocked<CoordenadoraService>);
+    listarRelatorios:jest.fn()
+} as unknown as jest.Mocked<CoordenadoraService>);
 
   const makeRes = () => {
     const res = {} as Response;
@@ -442,4 +442,83 @@ describe('CoordenadoraController', () => {
       error: 'Erro interno ao registrar observação.',
     });
   });
+
+  // GET /coordenadora/:rm/alunos/:ra/relatorios
+
+it('deve retornar 200 com os relatorios do aluno', async () => {
+  const service = makeService();
+  const relatorios = [
+    {
+      id_relatorio: 1,
+      info_simplificada: 'Aluno demonstrou evolução significativa.',
+      observacoes: 'Participou ativamente das atividades em grupo.',
+      data: '2026-05-25',
+      id_aluno: 101,
+      rm: 2,
+    },
+  ];
+  (service as any).listarRelatorios.mockResolvedValueOnce(relatorios);
+
+  const controller = new CoordenadoraController(service);
+  const res = makeRes();
+
+  await (controller as any).listarRelatorios(
+    makeReq({ rm: '1011', ra: '101' }),
+    res,
+  );
+
+  expect((service as any).listarRelatorios).toHaveBeenCalledWith(1011, 101);
+  expect(res.status).toHaveBeenCalledWith(200);
+  expect(res.json).toHaveBeenCalledWith(relatorios);
+});
+
+it('deve retornar 404 quando nenhum relatorio for encontrado para o aluno', async () => {
+  const service = makeService();
+  (service as any).listarRelatorios.mockResolvedValueOnce([]);
+
+  const controller = new CoordenadoraController(service);
+  const res = makeRes();
+
+  await (controller as any).listarRelatorios(
+    makeReq({ rm: '1011', ra: '101' }),
+    res,
+  );
+
+  expect((service as any).listarRelatorios).toHaveBeenCalledWith(1011, 101);
+  expect(res.status).toHaveBeenCalledWith(404);
+  expect(res.json).toHaveBeenCalledWith({ error: 'Nenhum relatório encontrado.' });
+});
+
+it('deve retornar 400 quando rm ou ra forem invalidos', async () => {
+  const service = makeService();
+
+  const controller = new CoordenadoraController(service);
+  const res = makeRes();
+
+  await (controller as any).listarRelatorios(
+    makeReq({ rm: 'abc', ra: 'xyz' }),
+    res,
+  );
+
+  expect((service as any).listarRelatorios).not.toHaveBeenCalled();
+  expect(res.status).toHaveBeenCalledWith(400);
+  expect(res.json).toHaveBeenCalledWith({ error: 'Parâmetros inválidos.' });
+});
+
+it('deve retornar 500 quando ocorrer erro inesperado ao listar relatorios', async () => {
+  const service = makeService();
+  (service as any).listarRelatorios.mockRejectedValueOnce(new Error('Erro no banco'));
+
+  const controller = new CoordenadoraController(service);
+  const res = makeRes();
+
+  await (controller as any).listarRelatorios(
+    makeReq({ rm: '1011', ra: '101' }),
+    res,
+  );
+
+  expect((service as any).listarRelatorios).toHaveBeenCalledWith(1011, 101);
+  expect(res.status).toHaveBeenCalledWith(500);
+  expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao listar relatórios.' });
+});
 });
