@@ -91,7 +91,17 @@
   place-items: center;
 }
 .sidebar-user-avatar .lucide { width: 22px; height: 22px; }
+/* nome + cargo empilhados em duas linhas */
+.sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
 .sidebar-user-nome {
   font-size: var(--texto-sm);
-  font-weight: var(--peso-medio);
+  font-weight: var(--peso-semibold);
+}
+.sidebar-user-cargo {
+  font-size: var(--texto-xs);
+  color: rgba(255, 255, 255, 0.7);
 }
