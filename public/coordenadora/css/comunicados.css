@@ -1,0 +1,128 @@
+/* ============================================================
+   COMUNICADOS.CSS — Tela de Comunicados
+   ------------------------------------------------------------
+   Depende de tokens.css. Ordem: tokens -> base -> layout -> comunicados
+   ============================================================ */
+
+/* ---------- Topo: título + busca + filtro ---------- */
+.com-topo {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: var(--espaco-5); flex-wrap: wrap; margin-bottom: var(--espaco-6);
+}
+.com-titulo { font-size: var(--texto-xl); font-weight: var(--peso-bold); color: var(--texto-principal); }
+.com-subtitulo { font-size: var(--texto-sm); color: var(--texto-secundario); margin-top: 2px; }
+.com-topo-acoes { display: flex; align-items: center; gap: var(--espaco-3); flex-wrap: wrap; }
+
+/* Busca (reaproveita o visual das outras telas) */
+.busca {
+  display: flex; align-items: center; gap: var(--espaco-2);
+  background-color: var(--branco); border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm); padding: 0 var(--espaco-4); min-width: 260px;
+}
+.busca:focus-within { border-color: var(--cor-secundaria); }
+.busca-input {
+  border: none; outline: none; background: transparent; width: 100%;
+  padding: var(--espaco-3) 0; font-size: var(--texto-sm); font-family: var(--fonte);
+}
+.busca .material-symbols-outlined { color: var(--texto-secundario); font-size: 20px; }
+.filtro-select {
+  background-color: var(--branco); border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm); padding: var(--espaco-3) var(--espaco-4);
+  font-size: var(--texto-sm); font-family: var(--fonte); color: var(--texto-principal);
+  cursor: pointer; min-width: 160px;
+}
+
+/* ---------- Seções ---------- */
+.com-secao { margin-bottom: var(--espaco-6); }
+.com-secao-titulo {
+  display: flex; align-items: center; gap: var(--espaco-2);
+  font-size: var(--texto-lg); font-weight: var(--peso-semibold);
+  color: var(--texto-principal); margin-bottom: var(--espaco-4);
+}
+.com-secao-titulo .material-symbols-outlined { font-size: 22px; color: var(--cor-secundaria); }
+
+/* ---------- Histórico: cards ---------- */
+.com-historico {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--espaco-5);
+}
+.com-card {
+  background-color: var(--branco); border: 1.5px solid var(--cinza-borda);
+  border-radius: var(--raio-md); box-shadow: var(--sombra-sm);
+  padding: var(--espaco-5); display: flex; flex-direction: column; gap: var(--espaco-3);
+}
+.com-card-topo { display: flex; align-items: center; justify-content: space-between; }
+.com-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  border-radius: var(--raio-full); padding: 2px var(--espaco-3);
+  font-size: var(--texto-xs); font-weight: var(--peso-semibold);
+}
+.com-tag .material-symbols-outlined { font-size: 14px; }
+.com-data { font-size: var(--texto-xs); color: var(--texto-secundario); }
+.com-card-titulo { font-size: var(--texto-base); font-weight: var(--peso-semibold); color: var(--texto-principal); }
+.com-card-texto { font-size: var(--texto-sm); color: var(--texto-secundario); line-height: 1.5; }
+.com-card-rodape {
+  display: flex; align-items: center; gap: 6px;
+  font-size: var(--texto-xs); color: var(--texto-secundario); margin-top: auto;
+}
+.com-card-rodape .material-symbols-outlined { font-size: 16px; }
+
+/* tipos (borda do card + cor da tag) */
+.com-card--evento { border-color: var(--sucesso); }
+.com-card--evento .com-tag { background-color: var(--sucesso-fundo); color: var(--sucesso); }
+.com-card--info { border-color: var(--cor-secundaria); }
+/* azul claro de apoio (mesmo tom usado no perfil) — TODO: virar token --info-fundo */
+.com-card--info .com-tag { background-color: #E8F1FB; color: var(--cor-secundaria); }
+.com-card--aviso { border-color: var(--alerta); }
+/* âmbar escuro só para o texto ter contraste sobre o fundo claro */
+.com-card--aviso .com-tag { background-color: var(--alerta-fundo); color: #8A6D0B; }
+
+/* ---------- Novo comunicado: formulário ---------- */
+.com-form {
+  background-color: var(--branco); border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-md); box-shadow: var(--sombra-sm);
+  padding: var(--espaco-6); display: flex; flex-direction: column; gap: var(--espaco-4);
+}
+.com-form-linha { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--espaco-4); }
+
+.form-campo { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: var(--texto-xs); color: var(--texto-secundario); text-transform: uppercase; letter-spacing: 0.03em; }
+.form-campo input,
+.form-campo select {
+  border: 1px solid var(--cinza-borda); border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-4); font-size: var(--texto-sm);
+  font-family: var(--fonte); color: var(--texto-principal); background-color: var(--branco); width: 100%;
+}
+.form-campo input:focus, .form-campo select:focus { outline: none; border-color: var(--cor-secundaria); }
+
+/* editor (barra de formatação + área de texto) */
+.com-editor { border: 1px solid var(--cinza-borda); border-radius: var(--raio-sm); overflow: hidden; }
+.com-toolbar {
+  display: flex; align-items: center; gap: var(--espaco-1); flex-wrap: wrap;
+  padding: var(--espaco-2) var(--espaco-3);
+  background-color: var(--cinza-fundo); border-bottom: 1px solid var(--cinza-borda);
+}
+.com-toolbar button {
+  background: none; border: none; cursor: pointer; color: var(--texto-secundario);
+  padding: 6px; border-radius: var(--raio-sm); display: grid; place-items: center; min-width: 30px;
+}
+.com-toolbar button:hover { background-color: var(--cinza-borda); }
+.com-toolbar .material-symbols-outlined { font-size: 18px; }
+.com-editor textarea {
+  border: none; width: 100%; padding: var(--espaco-4);
+  font-family: var(--fonte); font-size: var(--texto-sm); color: var(--texto-principal);
+  resize: vertical; min-height: 200px; outline: none;
+}
+
+.com-form-acoes { display: flex; justify-content: flex-end; }
+.btn-publicar {
+  border: none; border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-6);
+  background-color: var(--cor-secundaria); color: var(--branco);
+  font-size: var(--texto-sm); font-weight: var(--peso-medio); font-family: var(--fonte);
+  cursor: pointer; transition: background-color var(--transicao);
+}
+.btn-publicar:hover { background-color: var(--cor-primaria); }
+
+@media (max-width: 760px) {
+  .com-form-linha { grid-template-columns: 1fr; }
+}
