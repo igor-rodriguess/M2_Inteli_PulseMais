@@ -1,10 +1,6 @@
-/* ============================================================
-   ALUNOS.CSS — Tela de Lista de Alunos (Geral e por turma)
-   ------------------------------------------------------------
-   Depende de tokens.css. Ordem: tokens -> base -> layout -> alunos
-   ============================================================ */
+/* Lista de alunos (geral e por turma) */
 
-/* ---------- Barra superior: breadcrumb + busca + filtro ---------- */
+/* ===== Barra superior: breadcrumb + busca + filtro ===== */
 .alunos-topo {
   display: flex;
   align-items: center;
@@ -13,7 +9,7 @@
   margin-bottom: var(--espaco-6);
 }
 
-/* Breadcrumb (a "trilha" do caminho, em formato de pílula) */
+
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -33,7 +29,7 @@
 .breadcrumb-sep { color: var(--texto-secundario); }
 .breadcrumb-atual { color: var(--texto-principal); }
 
-/* Busca (lupa à direita do campo, como no protótipo) */
+
 .busca {
   display: flex;
   align-items: center;
@@ -60,7 +56,7 @@
   height: 20px;
 }
 
-/* Filtro (dropdown) */
+
 .filtro-select {
   background-color: var(--branco);
   border: 1px solid var(--cinza-borda);
@@ -72,7 +68,8 @@
   min-width: 160px;
 }
 
-/* ---------- Grade de cards de alunos ---------- */
+
+/* ===== Grade de cards de aluno ===== */
 .alunos-grade {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -98,7 +95,7 @@
   transform: translateY(-2px);
 }
 
-/* Avatar (ícone de pessoa em círculo, cinza neutro) */
+
 .aluno-avatar {
   width: 44px;
   height: 44px;
@@ -114,7 +111,8 @@
   color: var(--texto-secundario);
 }
 
-/* ---------- Selos de situação ---------- */
+
+/* Selos de situação */
 .pill {
   display: inline-block;
   margin-top: var(--espaco-2);

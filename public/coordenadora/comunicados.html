@@ -18,7 +18,7 @@
 
   <div class="app">
 
-    <!-- ============ BARRA LATERAL ============ -->
+    <!-- Barra lateral -->
     <aside class="sidebar">
       <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo">
       <div class="sidebar-user">
@@ -35,10 +35,9 @@
       </nav>
     </aside>
 
-    <!-- ============ CONTEÚDO ============ -->
     <main class="conteudo">
 
-      <!-- Topo -->
+      <!-- Topo: título + busca + filtro -->
       <div class="com-topo">
         <div>
           <h1 class="com-titulo">Comunicados</h1>
@@ -62,16 +61,15 @@
       <section class="com-secao">
         <h2 class="com-secao-titulo"><i data-lucide="history"></i> Histórico</h2>
 
-        <!-- DADOS DE EXEMPLO — TODO (back-end): carregar os comunicados da API -->
         <div class="com-historico" id="com-historico">
-
+          <!-- DADOS DE EXEMPLO — TODO (back-end): carregar os comunicados da API -->
           <article class="com-card com-card--evento"
                    data-tipo="evento" data-tag="Eventos" data-data="14/05/2026"
                    data-titulo="Mentoria com Executivos da TechCo" data-dest="Turma 1"
                    data-local="Auditório Principal — Sede Pulse Mais, Av. Paulista, 1000"
                    data-evento-data="20/05/2026, das 19h às 21h"
                    data-conteudo="Confirmem presença na próxima sessão de mentoria com líderes da TechCo. O encontro acontecerá no auditório principal e contará com profissionais das áreas de produto, engenharia e dados. Tragam dúvidas sobre carreira e processos seletivos. Haverá um momento de networking ao final, com lanche servido para todos os participantes.">
-            <!-- menu de opções do card -->
+            
             <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
             <div class="com-card-menu">
               <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
@@ -89,7 +87,7 @@
                    data-tipo="info" data-tag="Informativo" data-data="10/05/2026"
                    data-titulo="Início do Módulo 4 — Desenvolvimento Web" data-dest="Todas as turmas"
                    data-conteudo="A partir da próxima segunda-feira começamos o módulo de Desenvolvimento Web. Tragam o notebook carregado e com o ambiente de desenvolvimento instalado (Node.js e um editor de código). O módulo terá duração de seis semanas, com entregas semanais e um projeto final em grupo. As aulas seguem no mesmo horário de sempre.">
-            <!-- menu de opções do card -->
+            
             <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
             <div class="com-card-menu">
               <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
@@ -107,7 +105,7 @@
                    data-tipo="aviso" data-tag="Aviso" data-data="14/05/2026"
                    data-titulo="Atualização do Auxílio Transporte" data-dest="Todas as turmas"
                    data-conteudo="Atenção: os valores do auxílio transporte serão depositados até o dia 10 deste mês. Mantenham seus dados bancários atualizados no portal do aluno para evitar atrasos no recebimento. Em caso de divergência nos valores, procurem a coordenação até o dia 8 para regularização.">
-            <!-- menu de opções do card -->
+            
             <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
             <div class="com-card-menu">
               <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
@@ -154,7 +152,7 @@
           </div>
 
           <div class="com-editor">
-            <!-- Barra de formatação: visual por enquanto (um editor de texto rico é fora do escopo) -->
+            <!-- Barra de formatação: visual por enquanto (editor rico fica fora do escopo) -->
             <div class="com-toolbar">
               <button type="button" aria-label="Negrito"><i data-lucide="bold"></i></button>
               <button type="button" aria-label="Itálico"><i data-lucide="italic"></i></button>
@@ -177,7 +175,8 @@
     </main>
   </div>
 
-  <!-- ============ MODAL: comunicado completo ============ -->
+
+  <!-- Modal: comunicado completo -->
   <div class="modal" id="com-modal" hidden>
     <div class="modal-overlay" data-fechar></div>
     <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="com-modal-titulo">
@@ -192,7 +191,7 @@
 
       <div class="modal-dest"><i data-lucide="users"></i> <span id="com-modal-dest"></span></div>
 
-      <!-- Detalhes de evento (só aparece quando há local/data) -->
+      <!-- Detalhes de evento (só aparecem quando há local/data) -->
       <div class="modal-evento" id="com-modal-evento" hidden>
         <div class="modal-evento-item" id="com-modal-local-item"><i data-lucide="map-pin"></i> <span id="com-modal-local"></span></div>
         <div class="modal-evento-item" id="com-modal-quando-item"><i data-lucide="calendar"></i> <span id="com-modal-quando"></span></div>
@@ -202,18 +201,16 @@
     </div>
   </div>
 
-  <!-- Biblioteca de ícones Lucide (carrega antes do nosso script) -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- ============ SCRIPT: publicar comunicado ============ -->
+  <!-- Publicar comunicado, menu dos cards e modal -->
   <script>
-    // Renderiza os ícones Lucide iniciais (troca cada <i data-lucide> por um <svg>)
     lucide.createIcons();
 
     const formCom = document.getElementById('form-comunicado');
     const historico = document.getElementById('com-historico');
 
-    // mapeia o "tipo" escolhido para a classe de cor do card e da tag
+    // Mapeia o tipo escolhido para a classe de cor do card e da tag
     const classePorTipo = { 'Informativo': 'info', 'Eventos': 'evento', 'Aviso': 'aviso' };
 
     formCom.addEventListener('submit', (e) => {
@@ -246,47 +243,41 @@
         '<p class="com-card-texto"></p>' +
         '<div class="com-card-rodape"><i data-lucide="users"></i> <span class="com-dest"></span></div>';
 
-      // textContent = seguro contra HTML colado pelo usuário
+      // textContent é seguro contra HTML colado pelo usuário
       card.querySelector('.com-tag').textContent = tipo;
       card.querySelector('.com-data').textContent = hoje;
       card.querySelector('.com-card-titulo').textContent = titulo;
       card.querySelector('.com-card-texto').textContent = conteudo;
       card.querySelector('.com-dest').textContent = dest;
 
-      // guarda o conteúdo completo nos data-* (o modal lê daqui)
+      // Guarda o conteúdo completo nos data-* (o modal lê daqui)
       card.dataset.tipo = classe;
       card.dataset.tag = tipo;
       card.dataset.data = hoje;
       card.dataset.titulo = titulo;
       card.dataset.dest = dest;
       card.dataset.conteudo = conteudo;
-      // (sem detalhes de evento: o formulário não tem local/data-hora)
 
       historico.prepend(card);
 
-      // Renderiza os ícones Lucide do card recém-criado (senão eles não aparecem)
-      lucide.createIcons();
-
-      // TODO (back-end): enviar o comunicado para a API (ex.: POST /comunicados)
-      // em vez de só exibir na tela.
+      lucide.createIcons();   // renderiza os ícones do card recém-criado
+      // TODO (back-end): enviar o comunicado para a API (ex.: POST /comunicados) em vez de só exibir na tela
       formCom.reset();
     });
 
-    // ---------- Menu de opções dos cards (três pontinhos) ----------
-    // fecha todos os menus abertos do histórico
+    // ===== Menu de opções dos cards (três pontinhos) =====
     function fecharMenusCom() {
       historico.querySelectorAll('.com-card-menu.aberto')
         .forEach((menu) => menu.classList.remove('aberto'));
     }
 
-    // delegação: vale para os cards de exemplo E para os criados ao publicar
+    // Delegação: vale para os cards de exemplo e para os criados ao publicar
     historico.addEventListener('click', (e) => {
       const btnMenu = e.target.closest('.com-card-menu-btn');
       const btnExcluir = e.target.closest('.com-card-menu-item--excluir');
       const dentroMenu = e.target.closest('.com-card-menu');
 
-      // clicou no "três pontinhos": alterna o menu daquele card (só um aberto por vez)
-      // stopPropagation + return: NÃO deixa abrir o modal do comunicado
+      // Três pontinhos: alterna o menu daquele card (só um aberto por vez); não abre o modal
       if (btnMenu) {
         e.stopPropagation();
         const menu = btnMenu.parentElement.querySelector('.com-card-menu');
@@ -296,31 +287,30 @@
         return;
       }
 
-      // clicou em "Excluir": remove o card do histórico (também não abre o modal)
       if (btnExcluir) {
         e.stopPropagation();
         const card = btnExcluir.closest('.com-card');
-        // TODO (back-end): ao excluir, chamar a API (ex.: DELETE /comunicados/:id) alem de remover da tela.
+        // TODO (back-end): ao excluir, chamar a API (ex.: DELETE /comunicados/:id) além de remover da tela
         card.remove();
         return;
       }
 
-      // clicou em qualquer outra parte do menu aberto: ignora (não abre o modal)
+      // Clique em outra parte do menu aberto: ignora
       if (dentroMenu) return;
 
-      // clicou no corpo do card: abre o modal com o comunicado completo
+      // Clique no corpo do card: abre o modal com o comunicado completo
       const card = e.target.closest('.com-card');
       if (card) abrirModalComunicado(card);
     });
 
-    // clicar fora de qualquer menu fecha tudo
+    // Clicar fora de qualquer menu fecha tudo
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.com-card-menu-btn') && !e.target.closest('.com-card-menu')) {
         fecharMenusCom();
       }
     });
 
-    // ---------- Modal: comunicado completo ----------
+    // ===== Modal: comunicado completo =====
     const modal          = document.getElementById('com-modal');
     const modalTag       = document.getElementById('com-modal-tag');
     const modalData      = document.getElementById('com-modal-data');
@@ -334,7 +324,7 @@
     const modalQuando    = document.getElementById('com-modal-quando');
 
     function abrirModalComunicado(card) {
-      // TODO (back-end): buscar o comunicado completo na API pelo id (card.dataset.id) ao abrir.
+      // TODO (back-end): buscar o comunicado completo na API pelo id (card.dataset.id) ao abrir
       const tipo = card.dataset.tipo || 'info';
       modalTag.textContent = card.dataset.tag || '';
       modalTag.className = 'com-tag com-tag--' + tipo;   // cor da tag conforme o tipo
@@ -343,7 +333,7 @@
       modalDest.textContent = card.dataset.dest || '';
       modalConteudo.textContent = card.dataset.conteudo || '';
 
-      // detalhes de evento (local / data-hora), se houver
+      // Detalhes de evento (local / data-hora), se houver
       const local  = card.dataset.local;
       const quando = card.dataset.eventoData;
       modalLocal.textContent = local || '';
@@ -360,11 +350,11 @@
       modal.hidden = true;
     }
 
-    // fecha no X e ao clicar fora (overlay) — ambos marcados com data-fechar
+    // Fecha no X e ao clicar no overlay (ambos com data-fechar)
     modal.addEventListener('click', (e) => {
       if (e.target.closest('[data-fechar]')) fecharModalComunicado();
     });
-    // fecha no Esc
+    // Fecha no Esc
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !modal.hidden) fecharModalComunicado();
     });

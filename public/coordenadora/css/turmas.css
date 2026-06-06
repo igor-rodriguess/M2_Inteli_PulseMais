@@ -1,10 +1,5 @@
-/* ============================================================
-   TURMAS.CSS — Conteúdo da tela de Turmas
-   ------------------------------------------------------------
-   Depende de tokens.css. Ordem: tokens -> base -> layout -> turmas
-   ============================================================ */
+/* Lista de turmas */
 
-/* ---------- Cabeçalho da página ---------- */
 .pagina-cabecalho { margin-bottom: var(--espaco-5); }
 .pagina-subtitulo {
   font-size: var(--texto-sm);
@@ -12,7 +7,8 @@
   margin-top: var(--espaco-1);
 }
 
-/* ---------- Busca e filtros (#318) ---------- */
+
+/* ===== Busca e filtros ===== */
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -54,7 +50,8 @@
   cursor: pointer;
 }
 
-/* ---------- Lista de turmas (linhas horizontais) ---------- */
+
+/* ===== Lista de turmas (linhas horizontais) ===== */
 .lista-turmas {
   display: flex;
   flex-direction: column;
@@ -63,12 +60,12 @@
 
 .turma-linha {
   display: flex;
-  align-items: stretch;          /* deixa a marca preencher a altura toda */
+  align-items: stretch;
   background-color: var(--branco);
   border: 1px solid var(--cinza-borda);
   border-radius: var(--raio-md);
   box-shadow: var(--sombra-sm);
-  overflow: hidden;              /* respeita os cantos arredondados na ponta da marca */
+  overflow: hidden;            /* respeita os cantos arredondados na ponta da marca */
   color: var(--texto-principal);
   transition: box-shadow var(--transicao), transform var(--transicao);
 }
@@ -77,7 +74,8 @@
   transform: translateY(-2px);
 }
 
-/* A marca colorida — retângulo VERTICAL que preenche a altura da linha */
+
+/* Marca colorida: retângulo vertical que preenche a altura da linha */
 .turma-marca {
   width: 72px;
   display: grid;
@@ -92,7 +90,7 @@
 .turma-marca--verde       { background-color: var(--sucesso); }
 .turma-marca--amarelo     { background-color: var(--alerta); }
 
-/* O conteúdo (título + info) — agora com a sua própria área interna */
+
 .turma-detalhes {
   padding: var(--espaco-4) var(--espaco-5);
   display: flex;

@@ -1,88 +1,90 @@
+/* Estrutura: barra lateral fixa + área de conteúdo */
+
 .app {
   display: flex;
   min-height: 100vh;
-  background-color: var(--cinza-fundo);  /* preenche as laterais quando o conteúdo é centralizado */
+  background-color: var(--cinza-fundo);
 }
- 
 
+
+/* ===== Barra lateral ===== */
 .sidebar {
-  width: var(--largura-menu);  
-  flex-shrink: 0;              
-  height: 100vh;                
-  position: sticky;             
+  width: var(--largura-menu);
+  flex-shrink: 0;
+  height: 100vh;
+  position: sticky;
   top: 0;
-  background-color: var(--cor-primaria);  /* azul da logo */
+  background-color: var(--cor-primaria);
   color: var(--texto-sobre-azul);
- 
-  
+
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-6);        
+  gap: var(--espaco-6);
   padding: var(--espaco-5) var(--espaco-4);
 }
- 
+
 .sidebar-logo {
-  width: 150px;         
-  height: auto;          
+  width: 150px;
+  height: auto;
   align-self: center;
 }
- 
-/*menu de navegação*/
+
+
+/* ===== Navegação ===== */
 .nav {
   display: flex;
   flex-direction: column;
-  gap: var(--espaco-2);        
+  gap: var(--espaco-2);
 }
- 
+
 .nav-link {
-  display: flex;               
-  align-items: center;         
-  gap: var(--espaco-3);        
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
   padding: var(--espaco-3) var(--espaco-4);
   border-radius: var(--raio-sm);
-  color: var(--cor-secundaria-clara);  
+  color: var(--cor-secundaria-clara);
   font-weight: var(--peso-medio);
   transition: background-color var(--transicao), color var(--transicao);
 }
- 
 
 .nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.08);  
+  background-color: rgba(255, 255, 255, 0.08);
   color: var(--branco);
 }
- 
-.nav-link.ativo {
-  background-color: var(--cor-secundaria);  /* item ativo no azul mais claro sobre a barra azul media */
-  color: var(--branco);
-}
- 
 
-/* Ícones Lucide (SVG): tamanho padrão + alinhamento inline.
-   O traço segue o "color" do elemento pai (currentColor). */
+.nav-link.ativo {
+  background-color: var(--cor-secundaria);
+  color: var(--branco);
+}
+
+
+/* Ícones Lucide: o traço segue o color do pai (currentColor) */
 .lucide {
   width: 20px;
   height: 20px;
   vertical-align: middle;
   flex-shrink: 0;
 }
- 
+
 
 .conteudo {
   flex: 1;
   width: 100%;
   max-width: 1280px;   /* não esticar demais em telas largas */
-  margin: 0 auto;      /* centraliza o conteúdo quando sobra espaço */
+  margin: 0 auto;
   padding: var(--espaco-6);
   background-color: var(--cinza-fundo);
 }
 
-/* card de usuario na barra lateral */
+
+/* ===== Card do usuário (rodapé da barra) ===== */
 .sidebar-user {
   display: flex;
   align-items: center;
   gap: var(--espaco-3);
-  background-color: var(--cor-primaria-escura);   /* navy escuro, como o protótipo de alta */
-  border: 1px solid rgba(86, 150, 214, 0.4);      /* contorno azulado (tom da --cor-secundaria) */
+  background-color: var(--cor-primaria-escura);
+  border: 1px solid rgba(86, 150, 214, 0.4);
   border-radius: var(--raio-md);
   padding: var(--espaco-3);
   color: var(--branco);
@@ -96,7 +98,7 @@
   place-items: center;
 }
 .sidebar-user-avatar .lucide { width: 22px; height: 22px; }
-/* nome + cargo empilhados em duas linhas */
+
 .sidebar-user-info {
   display: flex;
   flex-direction: column;

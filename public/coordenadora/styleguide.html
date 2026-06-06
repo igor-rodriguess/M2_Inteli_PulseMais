@@ -10,10 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Ordem importa: tokens PRIMEIRO, base DEPOIS -->
+  <!-- Ordem importa: tokens antes de base -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
 
+  <!-- Estilos só desta página de demonstração -->
   <style>
     .pagina { max-width: 980px; margin: 0 auto; padding: var(--espaco-7) var(--espaco-5); }
 
@@ -104,7 +105,7 @@
       <p>Base visual da plataforma · Painel da Coordenadora Pedagógica</p>
     </header>
 
-    <!---cores-->>
+    <!-- Cores -->
     <section>
       <h2>Cores</h2>
       <p class="legenda">Sempre use a variável (ex.: <code>var(--cor-primaria)</code>), nunca o hex direto.</p>
@@ -136,7 +137,7 @@
       </div>
     </section>
 
-    <!--tipografia-->
+    <!-- Tipografia -->
     <section>
       <h2>Tipografia — Poppins</h2>
       <p class="legenda">Família única, vários pesos. A escala de tamanhos é ajustável ao Figma.</p>
@@ -147,7 +148,7 @@
       <div class="tipo-amostra"><div style="font-size:var(--texto-sm); color:var(--texto-secundario)">Texto de apoio e legendas.</div><small>--texto-sm · 14px</small></div>
     </section>
 
-    <!--componenetes de exemplo-->
+    <!-- Componentes de exemplo -->
     <section>
       <h2>Amostras de componentes</h2>
       <p class="legenda">Pequenas peças montadas só com os tokens, pra provar que a base funciona.</p>

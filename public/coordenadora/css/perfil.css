@@ -1,14 +1,6 @@
-/* ============================================================
-   PERFIL.CSS — Tela de Perfil Individual do Aluno
-   ------------------------------------------------------------
-   Depende de tokens.css. Ordem: tokens -> base -> layout -> perfil
-   ============================================================ */
+/* Perfil individual do aluno */
 
-/* =====================================================
-   #423 — LAYOUT BASE (cabeçalho + grade de 2 colunas)
-   ===================================================== */
-
-/* ---------- Cabeçalho (banner azul do topo) ---------- */
+/* ===== Cabeçalho (banner azul do topo) ===== */
 .perfil-cabecalho {
   background-color: var(--cor-primaria);
   color: var(--branco);
@@ -55,12 +47,14 @@
   font-size: var(--texto-sm);
 }
 
-/* ---------- Grade de 2 colunas ---------- */
+
+/* ===== Grade de 2 colunas ===== */
 .perfil-grade { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-6); align-items: start; }
 .perfil-coluna { display: flex; flex-direction: column; gap: var(--espaco-6); }
 @media (max-width: 900px) { .perfil-grade { grid-template-columns: 1fr; } }
 
-/* ---------- Card genérico do perfil ---------- */
+
+/* ===== Card genérico do perfil ===== */
 .perfil-card { background-color: var(--branco); border-radius: var(--raio-lg); box-shadow: var(--sombra-sm); padding: var(--espaco-6); }
 .perfil-card-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--espaco-5); }
 .perfil-card-titulo {
@@ -78,7 +72,8 @@
   text-transform: uppercase; letter-spacing: 0.03em;
 }
 
-/* ---------- Campo (label + valor numa caixinha cinza) ---------- */
+
+/* Campo: label + valor numa caixinha cinza */
 .campos { display: flex; flex-direction: column; gap: var(--espaco-3); }
 .campos-linha { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-3); }
 .campo { background-color: var(--cinza-fundo); border-radius: var(--raio-sm); padding: var(--espaco-3) var(--espaco-4); min-height: 52px; }
@@ -88,9 +83,8 @@
 }
 .campo-valor { font-size: var(--texto-sm); color: var(--texto-principal); }
 
-/* =====================================================
-   Anotações da Equipe
-   ===================================================== */
+
+/* ===== Anotações da equipe ===== */
 .anotacoes { display: flex; flex-direction: column; gap: var(--espaco-3); margin-bottom: var(--espaco-4); }
 .anotacao {
   background-color: var(--alerta-fundo);
@@ -113,9 +107,8 @@
 }
 .btn-anotacao:hover { background-color: var(--cinza-borda); }
 
-/* =====================================================
-   Jornada Acadêmica (trilha de módulos)
-   ===================================================== */
+
+/* ===== Jornada acadêmica (trilha de módulos) ===== */
 .trilha { list-style: none; display: flex; flex-direction: column; gap: var(--espaco-4); }
 .trilha-item { display: flex; gap: var(--espaco-4); align-items: stretch; }
 .trilha-rail { position: relative; display: flex; justify-content: center; align-items: center; width: 40px; flex-shrink: 0; }
@@ -125,7 +118,8 @@
   display: grid; place-items: center; z-index: 1;
 }
 .trilha-check .lucide { width: 16px; height: 16px; }
-/* linha verde ligando os checks (do centro de um ao centro do próximo) */
+
+/* Linha verde ligando os checks (centro de um ao centro do próximo) */
 .trilha-item:not(:last-child) .trilha-rail::after {
   content: ""; position: absolute; top: 50%; left: 50%; transform: translateX(-50%);
   width: 2px; height: calc(100% + var(--espaco-4));
@@ -148,8 +142,8 @@
   color: var(--cor-secundaria); font-size: var(--texto-sm); font-weight: var(--peso-medio);
 }
 
-/* ---------- Jornada Acadêmica: modo de edição ---------- */
-/* Botão de remover módulo (vermelho). Escondido fora do modo de edição. */
+
+/* Controles do modo de edição da trilha (escondidos por padrão) */
 .trilha-remover {
   display: none;
   background: none; border: none; cursor: pointer; padding: 2px;
@@ -160,7 +154,7 @@
 .trilha-remover .lucide { width: 18px; height: 18px; }
 .trilha-remover:hover { background-color: var(--erro-fundo); }
 
-/* Botão "+ Adicionar módulo". Escondido fora do modo de edição. */
+
 .trilha-adicionar {
   display: none;
   margin-top: var(--espaco-4);
@@ -181,9 +175,8 @@
 .trilha.editando .trilha-remover { display: inline-flex; }
 .trilha.editando + .trilha-adicionar { display: inline-flex; }
 
-/* =====================================================
-   Empregabilidade & Ensino Superior (4 quadros coloridos)
-   ===================================================== */
+
+/* ===== Empregabilidade e ensino superior (4 quadros coloridos) ===== */
 .emp-grade { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); }
 .emp-box {
   border-radius: var(--raio-md); padding: var(--espaco-5); border: 1px solid;
@@ -193,8 +186,8 @@
 .emp-label { font-size: var(--texto-xs); text-transform: uppercase; letter-spacing: 0.03em; color: var(--texto-secundario); }
 .emp-valor { font-size: var(--texto-base); font-weight: var(--peso-bold); color: var(--texto-principal); }
 
-/* Azul: o design system ainda não tem um "fundo azul claro";
-   uso um tom pálido aqui. TODO: virar token (--info-fundo) se virar padrão. */
+
+/* Azul claro de apoio; TODO: virar token --info-fundo */
 .emp-box--azul    { background-color: #E8F1FB; border-color: var(--cor-secundaria); }
 .emp-box--azul    .lucide { color: var(--cor-secundaria); }
 .emp-box--verde   { background-color: var(--sucesso-fundo); border-color: var(--sucesso); }
@@ -204,9 +197,8 @@
 .emp-box--rosa    { background-color: var(--erro-fundo); border-color: var(--erro); }
 .emp-box--rosa    .lucide { color: var(--erro); }
 
-/* =====================================================
-   #320 — Modal de edição (Editar Dados Pessoais)
-   ===================================================== */
+
+/* ===== Modal de edição (dados pessoais) ===== */
 .modal-overlay {
   position: fixed; inset: 0;
   background-color: rgba(12, 37, 61, 0.45);

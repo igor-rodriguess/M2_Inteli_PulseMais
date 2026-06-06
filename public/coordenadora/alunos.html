@@ -18,7 +18,7 @@
 
   <div class="app">
 
-    <!-- ============ BARRA LATERAL (igual às outras telas) ============ -->
+    <!-- Barra lateral (igual nas outras telas) -->
     <aside class="sidebar">
       <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo">
 
@@ -48,7 +48,6 @@
       </nav>
     </aside>
 
-    <!-- ============ CONTEÚDO ============ -->
     <main class="conteudo">
 
       <!-- Barra superior: breadcrumb + busca + filtro -->
@@ -73,9 +72,7 @@
 
       <!-- Grade de alunos -->
       <section class="alunos-grade">
-        <!-- DADOS DE EXEMPLO — TODO (back-end): gerar os cards a partir da API.
-             Cada card leva ao perfil do aluno (href="#" por enquanto). -->
-
+        <!-- DADOS DE EXEMPLO — TODO (back-end): gerar os cards a partir da API -->
         <a href="#" class="aluno-card">
           <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Davi Alencar</h3>
@@ -151,15 +148,13 @@
     </main>
   </div>
 
-  <!-- Biblioteca de ícones Lucide (carrega antes dos nossos scripts) -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
-    // Renderiza os ícones Lucide (troca cada <i data-lucide> por um <svg>)
     lucide.createIcons();
   </script>
 
-  <!-- Lê o parâmetro "turma" da URL e ajusta o breadcrumb (mantém "Geral" se não houver) -->
+  <!-- Lê o "turma" da URL e ajusta o breadcrumb (mantém "Geral" se não houver) -->
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const params = new URLSearchParams(window.location.search);
@@ -170,8 +165,8 @@
       // TODO (back-end): usar o "turma" da URL pra carregar só os alunos dessa turma
     });
 
-    // Liga cada card de aluno ao seu perfil, passando nome e matrícula na URL
-    // TODO (back-end): se houver um id real do aluno, usar ele no lugar da matrícula.
+    // Liga cada card ao perfil do aluno, passando nome e matrícula na URL
+    // TODO (back-end): se houver um id real do aluno, usar ele no lugar da matrícula
     document.querySelectorAll('.aluno-card').forEach((card) => {
       const nome = card.querySelector('.aluno-nome').textContent.trim();
       const matricula = card.querySelector('.aluno-matricula').textContent.replace('Matrícula:', '').trim();

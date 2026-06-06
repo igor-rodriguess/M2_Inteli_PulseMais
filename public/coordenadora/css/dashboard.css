@@ -3,6 +3,7 @@
 }
 
 
+/* ===== Cards de indicadores (KPIs) ===== */
 .cards-indicadores {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -21,7 +22,8 @@
   gap: var(--espaco-2);
 }
 
-/* Borda colorida por KPI (tom do tema) */
+
+/* Borda colorida por tipo de KPI */
 .card--info     { border-color: var(--cor-secundaria); }
 .card--sucesso  { border-color: var(--sucesso); }
 .card--alerta   { border-color: var(--alerta); }
@@ -41,7 +43,7 @@
 }
 
 .card-valor {
-  font-size: 1.75rem;   /* ~28px — número de destaque do KPI */
+  font-size: 1.75rem;
   font-weight: var(--peso-bold);
   color: var(--texto-principal);
 }
@@ -57,7 +59,7 @@
   height: 40px;
   border-radius: var(--raio-sm);
   display: grid;
-  place-items: center;           
+  place-items: center;
 }
 .card-icone .lucide {
   width: 22px;
@@ -82,7 +84,8 @@
   color: var(--erro);
 }
 
-/* Selo de variação no canto superior direito do KPI */
+
+/* Selo de variação no canto do KPI */
 .card-selo {
   font-size: var(--texto-xs);
   font-weight: var(--peso-semibold);
@@ -94,6 +97,7 @@
 .card-selo--negativo { background-color: var(--erro-fundo);    color: var(--erro); }
 
 
+/* ===== Gráfico ===== */
 .grafico-secao {
   margin-top: var(--espaco-7);
 }
@@ -112,12 +116,14 @@
   border-radius: var(--raio-md);
   box-shadow: var(--sombra-sm);
   padding: var(--espaco-5);
-  height: 360px;   
+  height: 360px;
 }
 
+
+/* ===== Filtros e busca ===== */
 .filtros {
   display: flex;
-  flex-wrap: wrap;            
+  flex-wrap: wrap;
   gap: var(--espaco-3);
   margin-bottom: var(--espaco-6);
 }
@@ -131,11 +137,11 @@
   border: 1px solid var(--cinza-borda);
   border-radius: var(--raio-sm);
   padding: 0 var(--espaco-3);
-  flex: 1;                    
+  flex: 1;
   min-width: 220px;
 }
 .busca:focus-within {
-  border-color: var(--cor-secundaria);  
+  border-color: var(--cor-secundaria);
 }
 .busca .lucide {
   color: var(--texto-secundario);
@@ -162,7 +168,8 @@
   cursor: pointer;
 }
 
-/* ---------- Cabeçalho com ações ---------- */
+
+/* ===== Cabeçalho com ações ===== */
 .pagina-cabecalho {
   display: flex;
   align-items: center;
@@ -172,7 +179,8 @@
 }
 .acoes-csv { display: flex; gap: var(--espaco-3); }
 
-/* ---------- Botões ---------- */
+
+/* ===== Botões ===== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -191,7 +199,7 @@
 .btn-secundario:hover { background-color: var(--cinza-fundo); }
 
 
-/* ---------- Alertas de risco de evasão ---------- */
+/* ===== Alertas de risco de evasão ===== */
 .alertas-secao { margin-top: var(--espaco-7); }
 
 .alertas-cabecalho {
@@ -209,13 +217,13 @@
   border-radius: var(--raio-full);
 }
 
-/* Caixa branca em volta da tabela */
+
 .tabela-caixa {
   background-color: var(--branco);
   border: 1px solid var(--cinza-borda);
   border-radius: var(--raio-md);
   box-shadow: var(--sombra-sm);
-  overflow: hidden;            /* respeita os cantos arredondados */
+  overflow: hidden;           /* respeita os cantos arredondados */
 }
 .tabela { width: 100%; border-collapse: collapse; }
 .tabela th, .tabela td {
@@ -232,7 +240,8 @@
 .tabela tbody tr:last-child { border-bottom: none; }
 .tabela tbody tr:hover { background-color: var(--cinza-fundo); }
 
-/* Selos de status (pills) */
+
+/* Pills de status */
 .pill {
   display: inline-block;
   padding: 2px var(--espaco-3);
@@ -241,4 +250,4 @@
   font-weight: var(--peso-medio);
 }
 .pill-erro   { background-color: var(--erro-fundo);   color: var(--erro); }
-.pill-alerta { background-color: var(--alerta-fundo); color: #946800; }   /* amarelo escuro pra ler bem */
+.pill-alerta { background-color: var(--alerta-fundo); color: #946800; }

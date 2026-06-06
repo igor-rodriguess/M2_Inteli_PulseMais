@@ -18,7 +18,7 @@
 
   <div class="app">
 
-    <!-- ============ BARRA LATERAL ============ -->
+    <!-- Barra lateral -->
     <aside class="sidebar">
       <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo">
       <div class="sidebar-user">
@@ -35,7 +35,6 @@
       </nav>
     </aside>
 
-    <!-- ============ CONTEÚDO ============ -->
     <main class="conteudo">
 
       <!-- DADOS DE EXEMPLO — TODO (back-end): preencher com os dados do aluno -->
@@ -58,7 +57,7 @@
 
       <div class="perfil-grade">
 
-        <!-- ====== COLUNA DA ESQUERDA ====== -->
+        <!-- Coluna da esquerda -->
         <div class="perfil-coluna">
 
           <section class="perfil-card">
@@ -75,7 +74,7 @@
             </div>
           </section>
 
-          <!-- Dados Pessoais — o botão Editar abre o modal (#320) -->
+          <!-- Dados Pessoais — o botão Editar abre o modal -->
           <section class="perfil-card">
             <div class="perfil-card-topo">
               <h2 class="perfil-card-titulo"><i data-lucide="user"></i> Dados Pessoais</h2>
@@ -109,7 +108,7 @@
 
         </div>
 
-        <!-- ====== COLUNA DA DIREITA ====== -->
+        <!-- Coluna da direita -->
         <div class="perfil-coluna">
 
           <section class="perfil-card">
@@ -146,7 +145,8 @@
     </main>
   </div>
 
-  <!-- ============ MODAL: Editar Dados Pessoais (#320) ============ -->
+
+  <!-- Modal: editar dados pessoais -->
   <div class="modal-overlay" id="modal-editar" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
       <div class="modal-topo">
@@ -191,7 +191,7 @@
     </div>
   </div>
 
-  <!-- ============ MODAL: Registrar conquista de emprego ============ -->
+  <!-- Modal: registrar conquista de emprego -->
   <div class="modal-overlay" id="modal-conquista" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-conquista-titulo">
       <div class="modal-topo">
@@ -232,17 +232,15 @@
     </div>
   </div>
 
-  <!-- Biblioteca de ícones Lucide (carrega antes do nosso script) -->
+
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- ============ SCRIPT do modal de edição (#320) ============ -->
+  <!-- Modais de edição, jornada e conquista -->
   <script>
+    lucide.createIcons();
 
-   // Renderiza os ícones Lucide iniciais (troca cada <i data-lucide> por um <svg>)
-   lucide.createIcons();
-
-   // Lê nome e RA da URL (vindos da lista de alunos) e ajusta o cabeçalho do perfil
-   // TODO (back-end): com o RA/id, buscar TODOS os dados do aluno na API e preencher a página.
+    // Lê nome e RA da URL (vindos da lista de alunos) e ajusta o cabeçalho
+    // TODO (back-end): com o RA/id, buscar todos os dados do aluno na API e preencher a página
     const paramsPerfil = new URLSearchParams(window.location.search);
     const nomeAluno = paramsPerfil.get('nome');
     const raAluno = paramsPerfil.get('ra');
@@ -255,7 +253,7 @@
     const btnCancel = document.getElementById('modal-cancelar');
     const form      = document.getElementById('form-dados');
 
-    // Abre o modal e preenche o formulário com o que já está na tela
+    // Abre o modal preenchendo o formulário com o que já está na tela
     function abrirModal(e) {
       if (e) e.preventDefault();
       form.turma.value    = document.getElementById('dp-turma').textContent.trim();
@@ -277,6 +275,7 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) fecharModal(); });
 
     // Salvar: por enquanto só atualiza a tela
+    // TODO (back-end): enviar os dados para a API (ex.: PUT /alunos/:id) — os "name" dos campos já batem
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       document.getElementById('dp-turma').textContent    = form.turma.value;
@@ -285,12 +284,10 @@
       document.getElementById('dp-endereco').textContent = form.endereco.value;
       document.getElementById('dp-obs').textContent      = form.obs.value.trim() || '—';
 
-      // TODO (back-end): enviar os dados para a API (ex.: PUT /alunos/:id)
-      // em vez de só atualizar a tela. Os "name" dos campos já batem com os dados.
       fecharModal();
     });
 
-    /* ============ Jornada Acadêmica — modo de edição ============ */
+    // ===== Jornada acadêmica (editar trilha de módulos) =====
     const btnEditarJornada = document.getElementById('btn-editar-jornada');
     const trilha           = document.getElementById('trilha-jornada');
     const btnAddModulo      = document.getElementById('btn-add-modulo');
@@ -309,26 +306,22 @@
       return li;
     }
 
-    // Alterna entre entrar/sair do modo de edição
+    // Alterna entrar/sair do modo de edição
     btnEditarJornada.addEventListener('click', (e) => {
       e.preventDefault();
       const editando = trilha.classList.toggle('editando');
       btnEditarJornada.innerHTML = editando
         ? '<i data-lucide="check"></i> Concluir'
         : '<i data-lucide="square-pen"></i> Editar';
-      // re-renderiza o ícone trocado no botão
       lucide.createIcons();
-
-      // TODO (back-end): ao Concluir, enviar a lista de modulos atualizada para a API
+      // TODO (back-end): ao Concluir, enviar a lista de módulos atualizada para a API
     });
 
-    // Adiciona um novo módulo ao final da lista
     btnAddModulo.addEventListener('click', () => {
       const nome = window.prompt('Nome do módulo:');
       if (nome && nome.trim()) {
         trilha.appendChild(criarModulo(nome.trim()));
-        // renderiza os ícones (check / x) do módulo recém-criado
-        lucide.createIcons();
+        lucide.createIcons();   // renderiza os ícones do módulo recém-criado
       }
     });
 
@@ -338,7 +331,7 @@
       if (botao) botao.closest('.trilha-item').remove();
     });
 
-    /* ============ Registrar conquista de emprego (modal próprio) ============ */
+    // ===== Modal: registrar conquista de emprego =====
     const modalConquista     = document.getElementById('modal-conquista');
     const btnConquista       = document.getElementById('btn-registrar-conquista');
     const btnConquistaFechar = document.getElementById('modal-conquista-fechar');
@@ -348,7 +341,7 @@
 
     function abrirConquista(e) {
       if (e) e.preventDefault();
-      // começa o select já no status que está na tela
+      // Começa o select já no status que está na tela
       formConquista.status.value = empStatus.textContent.trim();
       modalConquista.hidden = false;
     }
@@ -357,17 +350,17 @@
     btnConquista.addEventListener('click', abrirConquista);
     btnConquistaFechar.addEventListener('click', fecharConquista);
     btnConquistaCancel.addEventListener('click', fecharConquista);
-    // clicar no fundo escuro fecha
+    
     modalConquista.addEventListener('click', (e) => { if (e.target === modalConquista) fecharConquista(); });
     // tecla ESC fecha
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modalConquista.hidden) fecharConquista(); });
 
-    // Salvar: atualiza SOMENTE o valor da caixa "Status profissional"
+    // Salvar: atualiza só a caixa "Status profissional"
+    // TODO (back-end): enviar empresa, cargo, data e status para a API (ex.: POST /alunos/:id/emprego)
     formConquista.addEventListener('submit', (e) => {
       e.preventDefault();
       empStatus.textContent = formConquista.status.value;
 
-      // TODO (back-end): enviar empresa, cargo, data e status para a API (ex.: POST /alunos/:id/emprego)
       fecharConquista();
     });
   </script>

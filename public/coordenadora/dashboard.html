@@ -172,8 +172,7 @@
         </tr>
       </thead>
       <tbody id="lista-alertas">
-        <!-- DADOS DE EXEMPLO — TODO (back-end): preencher estas linhas
-             com os alunos em risco vindos da API -->
+        <!-- DADOS DE EXEMPLO — TODO (back-end): preencher com os alunos em risco vindos da API -->
         <tr>
           <td>Ana Souza</td>
           <td>2024A</td>
@@ -203,17 +202,15 @@
 
   </div>
 
-<!-- Biblioteca de ícones Lucide (carrega antes dos nossos scripts) -->
-<script src="https://unpkg.com/lucide@latest"></script>
 
-<!-- Carrega a ferramenta Chart.js da internet (igual fizemos com a fonte) -->
+<!-- Bibliotecas via CDN: ícones (Lucide) e gráficos (Chart.js) -->
+<script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<!-- Nosso código que monta o gráfico -->
 <script>
-  // Renderiza os ícones Lucide (troca cada <i data-lucide> por um <svg>)
   lucide.createIcons();
 
+  // Gráfico de linha: formados x empregados (dados de exemplo)
   const ctx = document.getElementById('grafico-jornada');
 
   new Chart(ctx, {
@@ -247,7 +244,7 @@
 </script>
 
 <script>
-  // ===== IMPORTAR / EXPORTAR CSV =====
+  // ===== Importar / exportar CSV =====
 
   // DADOS DE EXEMPLO — TODO (back-end): trocar pelos dados reais da API
   const dadosExemplo = [
@@ -256,7 +253,7 @@
     { nome: 'Carla Dias', turma: '2023A', status: 'Inativo' }
   ];
 
-  // EXPORTAR: gera o CSV e baixa (funciona 100% no front)
+  // Exportar: gera o CSV e baixa direto no front
   document.getElementById('btn-exportar').addEventListener('click', function () {
     const cabecalho = 'Nome,Turma,Status';
     const linhas = dadosExemplo.map(a => `${a.nome},${a.turma},${a.status}`);
@@ -271,17 +268,14 @@
     URL.revokeObjectURL(url);
   });
 
-  // IMPORTAR: por enquanto só abre o seletor de arquivo
+  // Importar: por enquanto só abre o seletor de arquivo
   const inputCsv = document.getElementById('input-csv');
   document.getElementById('btn-importar').addEventListener('click', () => inputCsv.click());
 
   inputCsv.addEventListener('change', function () {
     const arquivo = inputCsv.files[0];
     if (!arquivo) return;
-    // TODO (back-end): enviar o arquivo para a API processar. Ex.:
-    //   const formData = new FormData();
-    //   formData.append('csv', arquivo);
-    //   fetch('/dashboard/importar-csv', { method: 'POST', body: formData });
+    // TODO (back-end): enviar o arquivo para a API processar (ex.: POST /dashboard/importar-csv com FormData)
     alert('Arquivo selecionado: ' + arquivo.name +
           '\n(O envio ao back-end será implementado na integração.)');
   });

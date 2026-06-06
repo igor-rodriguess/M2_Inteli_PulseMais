@@ -1,3 +1,4 @@
+/* Reset e estilos base dos elementos */
 
 *,
 *::before,
@@ -44,7 +45,6 @@ ol {
   list-style: none;
 }
 
- /* estilo base dos elementos */
 
 body {
   font-family: var(--fonte);
@@ -53,7 +53,7 @@ body {
   line-height: var(--altura-linha);
   color: var(--texto-principal);
   background-color: var(--cinza-fundo);
-  -webkit-font-smoothing: antialiased; 
+  -webkit-font-smoothing: antialiased;
 }
 
 
@@ -82,7 +82,8 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* Foco dos campos: borda no azul secundário + anel suave, sem outline padrão */
+
+/* Foco dos campos: borda azul + anel suave, sem o outline padrão */
 input:focus,
 select:focus,
 textarea:focus {
@@ -91,8 +92,8 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(86, 150, 214, 0.18);
 }
 
-/* a busca já mostra o foco na "caixa" (border do contêiner via :focus-within),
-   então o input interno sem borda não recebe o anel */
+
+/* A busca já mostra o foco no contêiner (:focus-within), então o input interno não leva o anel */
 .busca-input:focus {
   box-shadow: none;
 }
