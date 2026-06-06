@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor | Perfil do Aluno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+  <link rel="stylesheet" href="./perfil-aluno.css">
+</head>
+<body>
+  <!-- Layout principal da pagina Perfil do Aluno -->
+  <div class="layout-gestor app-shell">
+    <!-- A Sidebar sera implementada em uma tarefa separada -->
+    <aside class="sidebar"></aside>
+
+    <main class="pagina-perfil-aluno">
+      <!-- Cabecalho do perfil do aluno -->
+      <header class="cabecalho-perfil">
+        <div class="cabecalho-perfil__identidade">
+          <span class="material-symbols-rounded cabecalho-perfil__avatar" aria-hidden="true">account_circle</span>
+
+          <div>
+            <h1 class="cabecalho-perfil__nome">Sofia Farias</h1>
+            <div class="cabecalho-perfil__marcadores">
+              <span>
+                <span class="material-symbols-rounded" aria-hidden="true">badge</span>
+                Turma 2
+              </span>
+              <span>
+                <span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>
+                Ingresso: 2024
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cabecalho-perfil__situacao">
+          <span class="cabecalho-perfil__status">
+            <span aria-hidden="true"></span>
+            Capacitado
+          </span>
+          <span class="cabecalho-perfil__registro">RA: 2400412</span>
+        </div>
+      </header>
+
+      <!-- Estrutura dos paineis do perfil -->
+      <div class="conteudo-perfil">
+        <div class="coluna-perfil coluna-perfil--esquerda">
+          <section class="painel-perfil painel-contato" aria-label="Informa&ccedil;&otilde;es de contato"></section>
+          <section class="painel-perfil painel-dados-pessoais" aria-label="Dados pessoais"></section>
+          <section class="painel-perfil painel-anotacoes" aria-label="Anota&ccedil;&otilde;es da equipe"></section>
+        </div>
+
+        <div class="coluna-perfil coluna-perfil--direita">
+          <section class="painel-perfil painel-jornada" aria-label="Jornada do aluno"></section>
+          <section class="painel-perfil painel-empregabilidade" aria-label="Empregabilidade e ensino superior"></section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

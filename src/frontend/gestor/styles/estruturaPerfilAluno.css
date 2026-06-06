@@ -1,0 +1,67 @@
+.app-shell {
+  grid-template-columns: 265px minmax(0, 1fr);
+}
+
+.sidebar {
+  min-height: 100vh;
+  background: var(--blue-primary);
+}
+
+.pagina-perfil-aluno {
+  min-width: 0;
+  min-height: 100vh;
+  padding: 26px 14px 28px 18px;
+  background: #e1e4ea;
+}
+
+.conteudo-perfil {
+  display: grid;
+  grid-template-columns: 1fr 0.98fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.coluna-perfil {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.painel-perfil {
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.painel-contato {
+  min-height: 208px;
+}
+
+.painel-dados-pessoais {
+  min-height: 242px;
+}
+
+.painel-anotacoes {
+  min-height: 176px;
+}
+
+.painel-jornada {
+  min-height: 394px;
+}
+
+.painel-empregabilidade {
+  min-height: 336px;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: 90px;
+  }
+
+  .conteudo-perfil {
+    grid-template-columns: 1fr;
+  }
+}
