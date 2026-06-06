@@ -46,10 +46,42 @@
   display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--espaco-5);
 }
 .com-card {
+  position: relative;
   background-color: var(--branco); border: 1.5px solid var(--cinza-borda);
   border-radius: var(--raio-md); box-shadow: var(--sombra-sm);
   padding: var(--espaco-5); display: flex; flex-direction: column; gap: var(--espaco-3);
 }
+
+/* ---------- Menu de opções do card (três pontinhos + dropdown) ---------- */
+.com-card-menu-btn {
+  position: absolute; top: var(--espaco-3); right: var(--espaco-3);
+  background: none; border: none; cursor: pointer;
+  color: var(--texto-secundario); padding: 4px;
+  border-radius: var(--raio-sm); display: grid; place-items: center;
+  transition: background-color var(--transicao);
+}
+.com-card-menu-btn:hover { background-color: var(--cinza-fundo); }
+.com-card-menu-btn .material-symbols-outlined { font-size: 20px; }
+
+.com-card-menu {
+  position: absolute; top: calc(var(--espaco-3) + 28px); right: var(--espaco-3);
+  background-color: var(--branco); border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm); box-shadow: var(--sombra-md);
+  padding: var(--espaco-1); min-width: 140px; z-index: 10;
+  display: none;
+}
+.com-card-menu.aberto { display: block; }
+
+.com-card-menu-item {
+  display: flex; align-items: center; gap: var(--espaco-2); width: 100%;
+  background: none; border: none; cursor: pointer; text-align: left;
+  padding: var(--espaco-2) var(--espaco-3); border-radius: var(--raio-sm);
+  font-size: var(--texto-sm); font-family: var(--fonte); color: var(--texto-principal);
+  transition: background-color var(--transicao);
+}
+.com-card-menu-item .material-symbols-outlined { font-size: 18px; }
+.com-card-menu-item--excluir { color: var(--erro); }
+.com-card-menu-item--excluir:hover { background-color: var(--erro-fundo); }
 .com-card-topo { display: flex; align-items: center; justify-content: space-between; }
 .com-tag {
   display: inline-flex; align-items: center; gap: 4px;

@@ -69,6 +69,11 @@
         <div class="com-historico" id="com-historico">
 
           <article class="com-card com-card--evento">
+            <!-- menu de opções do card -->
+            <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><span class="material-symbols-outlined">more_vert</span></button>
+            <div class="com-card-menu">
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><span class="material-symbols-outlined">delete</span> Excluir</button>
+            </div>
             <div class="com-card-topo">
               <span class="com-tag">Eventos</span>
               <span class="com-data">14/05/2026</span>
@@ -79,6 +84,11 @@
           </article>
 
           <article class="com-card com-card--info">
+            <!-- menu de opções do card -->
+            <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><span class="material-symbols-outlined">more_vert</span></button>
+            <div class="com-card-menu">
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><span class="material-symbols-outlined">delete</span> Excluir</button>
+            </div>
             <div class="com-card-topo">
               <span class="com-tag">Informativo</span>
               <span class="com-data">10/05/2026</span>
@@ -89,6 +99,11 @@
           </article>
 
           <article class="com-card com-card--aviso">
+            <!-- menu de opções do card -->
+            <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><span class="material-symbols-outlined">more_vert</span></button>
+            <div class="com-card-menu">
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><span class="material-symbols-outlined">delete</span> Excluir</button>
+            </div>
             <div class="com-card-topo">
               <span class="com-tag"><span class="material-symbols-outlined">warning</span> Aviso</span>
               <span class="com-data">14/05/2026</span>
@@ -180,6 +195,10 @@
       const card = document.createElement('article');
       card.className = 'com-card com-card--' + classe;
       card.innerHTML =
+        '<button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><span class="material-symbols-outlined">more_vert</span></button>' +
+        '<div class="com-card-menu">' +
+          '<button type="button" class="com-card-menu-item com-card-menu-item--excluir"><span class="material-symbols-outlined">delete</span> Excluir</button>' +
+        '</div>' +
         '<div class="com-card-topo">' +
           '<span class="com-tag"></span>' +
           '<span class="com-data"></span>' +
@@ -200,6 +219,42 @@
       // TODO (back-end): enviar o comunicado para a API (ex.: POST /comunicados)
       // em vez de só exibir na tela.
       formCom.reset();
+    });
+
+    // ---------- Menu de opções dos cards (três pontinhos) ----------
+    // fecha todos os menus abertos do histórico
+    function fecharMenusCom() {
+      historico.querySelectorAll('.com-card-menu.aberto')
+        .forEach((menu) => menu.classList.remove('aberto'));
+    }
+
+    // delegação: vale para os cards de exemplo E para os criados ao publicar
+    historico.addEventListener('click', (e) => {
+      const btnMenu = e.target.closest('.com-card-menu-btn');
+      const btnExcluir = e.target.closest('.com-card-menu-item--excluir');
+
+      // clicou no "três pontinhos": alterna o menu daquele card (só um aberto por vez)
+      if (btnMenu) {
+        const menu = btnMenu.parentElement.querySelector('.com-card-menu');
+        const jaAberto = menu.classList.contains('aberto');
+        fecharMenusCom();
+        if (!jaAberto) menu.classList.add('aberto');
+        return;
+      }
+
+      // clicou em "Excluir": remove o card do histórico
+      if (btnExcluir) {
+        const card = btnExcluir.closest('.com-card');
+        // TODO (back-end): ao excluir, chamar a API (ex.: DELETE /comunicados/:id) alem de remover da tela.
+        card.remove();
+      }
+    });
+
+    // clicar fora de qualquer menu fecha tudo
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.com-card-menu-btn') && !e.target.closest('.com-card-menu')) {
+        fecharMenusCom();
+      }
     });
   </script>
 
