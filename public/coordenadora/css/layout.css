@@ -81,7 +81,8 @@
   display: flex;
   align-items: center;
   gap: var(--espaco-3);
-  background-color: var(--cor-secundaria);
+  background-color: var(--cor-primaria-escura);   /* navy escuro, como o protótipo de alta */
+  border: 1px solid rgba(86, 150, 214, 0.4);      /* contorno azulado (tom da --cor-secundaria) */
   border-radius: var(--raio-md);
   padding: var(--espaco-3);
   color: var(--branco);

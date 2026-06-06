@@ -21,6 +21,12 @@
   gap: var(--espaco-2);
 }
 
+/* Borda colorida por KPI (tom do tema) */
+.card--info     { border-color: var(--cor-secundaria); }
+.card--sucesso  { border-color: var(--sucesso); }
+.card--alerta   { border-color: var(--alerta); }
+.card--erro     { border-color: var(--erro); }
+
 
 .card-topo {
   display: flex;
@@ -67,10 +73,25 @@
   background-color: var(--sucesso-fundo);
   color: var(--sucesso);
 }
+.card-icone--alerta {
+  background-color: var(--alerta-fundo);
+  color: var(--alerta);
+}
 .card-icone--erro {
   background-color: var(--erro-fundo);
   color: var(--erro);
 }
+
+/* Selo de variação no canto superior direito do KPI */
+.card-selo {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-semibold);
+  padding: 2px var(--espaco-2);
+  border-radius: var(--raio-full);
+  line-height: 1.4;
+}
+.card-selo--positivo { background-color: var(--sucesso-fundo); color: var(--sucesso); }
+.card-selo--negativo { background-color: var(--erro-fundo);    color: var(--erro); }
 
 
 .grafico-secao {

@@ -74,7 +74,7 @@
 }
 .turma-linha:hover {
   box-shadow: var(--sombra-md);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 /* A marca colorida — retângulo VERTICAL que preenche a altura da linha */

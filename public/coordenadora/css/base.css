@@ -81,3 +81,18 @@ a:hover {
   outline: 2px solid var(--cor-secundaria);
   outline-offset: 2px;
 }
+
+/* Foco dos campos: borda no azul secundário + anel suave, sem outline padrão */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--cor-secundaria);
+  box-shadow: 0 0 0 3px rgba(86, 150, 214, 0.18);
+}
+
+/* a busca já mostra o foco na "caixa" (border do contêiner via :focus-within),
+   então o input interno sem borda não recebe o anel */
+.busca-input:focus {
+  box-shadow: none;
+}
