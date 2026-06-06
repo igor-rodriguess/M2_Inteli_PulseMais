@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, } from '../database/models/coordenadora.model';
+import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, Relatorio } from '../database/models/coordenadora.model';
 
 export class CoordenadoraRepository {
   async buscarPorRm(rm: number): Promise<Coordenadora | null> {
@@ -143,5 +143,29 @@ export class CoordenadoraRepository {
         rm,
       ],
     );
+  }
+
+  async listarRelatorios(rm: number, ra: number): Promise<Relatorio[]> {
+    const result = await pool.query<Relatorio>(
+      `SELECT
+        relatorio.id_relatorio,
+        relatorio.info_simplificada,
+        relatorio.observacoes,
+        relatorio.data,
+        relatorio.id_aluno,
+        relatorio.id_psicologo
+       FROM relatorio
+       JOIN aluno ON aluno.ra = relatorio.id_aluno
+       WHERE aluno.ra = $2
+       AND EXISTS (
+         SELECT 1
+         FROM coordenador
+         WHERE coordenador.rm = $1
+       )
+       ORDER BY relatorio.data DESC`,
+      [rm, ra],
+    );
+
+    return result.rows;
   }
 }
