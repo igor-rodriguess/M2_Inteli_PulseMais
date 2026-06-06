@@ -43,11 +43,89 @@
 
     <!-- Estrutura vazia da pagina Comunicados -->
     <main class="pagina-comunicados">
-      <!-- O cabecalho sera implementado em uma tarefa separada -->
-      <header class="cabecalho-comunicados"></header>
+      <!-- Cabecalho com filtros -->
+      <header class="cabecalho-comunicados">
+        <div>
+          <h1>Comunicados</h1>
+          <p>Envie avisos para alunos, mentores e equipe</p>
+        </div>
 
-      <!-- O historico sera implementado em uma tarefa separada -->
-      <section class="historico-comunicados" aria-label="Hist&oacute;rico de comunicados"></section>
+        <form class="filtros-comunicados" aria-label="Busca e filtro de comunicados">
+          <label class="busca-comunicados">
+            <span class="sr-only">Buscar comunicado</span>
+            <input type="search" placeholder="Buscar comunicado...">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+          </label>
+
+          <label class="tipo-comunicado-filtro">
+            <span class="sr-only">Filtrar por tipo</span>
+            <select>
+              <option>Todos os tipos</option>
+              <option>Informativo</option>
+              <option>Aviso</option>
+            </select>
+            <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+          </label>
+        </form>
+      </header>
+
+      <!-- Historico com dados mockados -->
+      <section class="historico-comunicados" aria-labelledby="titulo-historico">
+        <h2 id="titulo-historico">
+          <span class="material-symbols-rounded" aria-hidden="true">schedule</span>
+          Hist&oacute;rico
+        </h2>
+
+        <div class="lista-comunicados">
+          <article class="card-comunicado">
+            <header class="card-comunicado__cabecalho">
+              <span class="card-comunicado__tipo">
+                <span class="material-symbols-rounded" aria-hidden="true">article</span>
+                Informativo
+              </span>
+              <time datetime="2026-05-27">27/05/2026</time>
+            </header>
+            <h3>Libera&ccedil;&atilde;o das Grava&ccedil;&otilde;es e C&oacute;digos das Aulas</h3>
+            <div class="card-comunicado__espaco"></div>
+            <footer>
+              <span class="material-symbols-rounded" aria-hidden="true">group</span>
+              Todas as turmas
+            </footer>
+          </article>
+
+          <article class="card-comunicado">
+            <header class="card-comunicado__cabecalho">
+              <span class="card-comunicado__tipo">
+                <span class="material-symbols-rounded" aria-hidden="true">article</span>
+                Informativo
+              </span>
+              <time datetime="2026-05-26">26/05/2026</time>
+            </header>
+            <h3>Nova Agenda de Plant&atilde;o de D&uacute;vidas Aberta</h3>
+            <p>A grade de hor&aacute;rios com os nossos monitores para a pr&oacute;xima semana j&aacute; est&aacute; dispon&iacute;vel.</p>
+            <footer>
+              <span class="material-symbols-rounded" aria-hidden="true">group</span>
+              Todas as turmas
+            </footer>
+          </article>
+
+          <article class="card-comunicado card-comunicado--aviso">
+            <header class="card-comunicado__cabecalho">
+              <span class="card-comunicado__tipo">
+                <span class="material-symbols-rounded" aria-hidden="true">warning</span>
+                Aviso
+              </span>
+              <time datetime="2026-05-25">25/05/2026</time>
+            </header>
+            <h3>Manuten&ccedil;&atilde;o Programada na Plataforma</h3>
+            <p>Aten&ccedil;&atilde;o! No pr&oacute;ximo domingo, o nosso ambiente virtual de aprendizagem passar&aacute; por uma atualiza&ccedil;&atilde;o de infraestrutura e ficar&aacute; fora do ar das 02h &agrave;s 06h.</p>
+            <footer>
+              <span class="material-symbols-rounded" aria-hidden="true">group</span>
+              Todas as turmas
+            </footer>
+          </article>
+        </div>
+      </section>
 
       <!-- O formulario sera implementado em uma tarefa separada -->
       <section class="novo-comunicado" aria-label="Novo comunicado"></section>
