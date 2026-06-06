@@ -1,0 +1,172 @@
+/* ============================================================
+   PERFIL.CSS — Tela de Perfil Individual do Aluno
+   ------------------------------------------------------------
+   Depende de tokens.css. Ordem: tokens -> base -> layout -> perfil
+   ============================================================ */
+
+/* =====================================================
+   #423 — LAYOUT BASE (cabeçalho + grade de 2 colunas)
+   ===================================================== */
+
+/* ---------- Cabeçalho (banner azul do topo) ---------- */
+.perfil-cabecalho {
+  background-color: var(--cor-primaria);
+  color: var(--branco);
+  border-radius: var(--raio-lg);
+  padding: var(--espaco-6) var(--espaco-7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-5);
+  flex-wrap: wrap;
+  margin-bottom: var(--espaco-6);
+}
+.perfil-cabecalho-info { display: flex; align-items: center; gap: var(--espaco-5); }
+.perfil-avatar {
+  width: 84px; height: 84px; border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.perfil-avatar .material-symbols-outlined { font-size: 64px; color: var(--cor-secundaria-clara); }
+.perfil-nome { font-size: var(--texto-xl); font-weight: var(--peso-bold); margin-bottom: var(--espaco-2); }
+.perfil-tags { display: flex; gap: var(--espaco-2); flex-wrap: wrap; }
+.perfil-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--raio-full);
+  padding: 4px var(--espaco-3);
+  font-size: var(--texto-sm);
+}
+.perfil-tag .material-symbols-outlined { font-size: 16px; }
+.perfil-cabecalho-status { display: flex; flex-direction: column; align-items: flex-end; gap: var(--espaco-2); }
+.perfil-status {
+  display: inline-flex; align-items: center; gap: var(--espaco-2);
+  background-color: var(--sucesso-fundo); color: var(--sucesso);
+  border-radius: var(--raio-full);
+  padding: var(--espaco-2) var(--espaco-4);
+  font-size: var(--texto-sm); font-weight: var(--peso-medio);
+}
+.perfil-status .ponto { width: 8px; height: 8px; border-radius: 50%; background-color: var(--sucesso); }
+.perfil-ra {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--raio-full);
+  padding: var(--espaco-2) var(--espaco-4);
+  font-size: var(--texto-sm);
+}
+
+/* ---------- Grade de 2 colunas ---------- */
+.perfil-grade { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-6); align-items: start; }
+.perfil-coluna { display: flex; flex-direction: column; gap: var(--espaco-6); }
+@media (max-width: 900px) { .perfil-grade { grid-template-columns: 1fr; } }
+
+/* ---------- Card genérico do perfil ---------- */
+.perfil-card { background-color: var(--branco); border-radius: var(--raio-lg); box-shadow: var(--sombra-sm); padding: var(--espaco-6); }
+.perfil-card-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--espaco-5); }
+.perfil-card-titulo {
+  display: flex; align-items: center; gap: var(--espaco-2);
+  font-size: var(--texto-lg); font-weight: var(--peso-semibold); color: var(--texto-principal);
+}
+.perfil-card-titulo .material-symbols-outlined { font-size: 22px; }
+.perfil-acao {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: var(--texto-sm); color: var(--cor-secundaria); font-weight: var(--peso-medio);
+}
+.perfil-acao .material-symbols-outlined { font-size: 18px; }
+.perfil-card-contagem {
+  font-size: var(--texto-xs); color: var(--texto-secundario);
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+
+/* ---------- Campo (label + valor numa caixinha cinza) ---------- */
+.campos { display: flex; flex-direction: column; gap: var(--espaco-3); }
+.campos-linha { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-3); }
+.campo { background-color: var(--cinza-fundo); border-radius: var(--raio-sm); padding: var(--espaco-3) var(--espaco-4); min-height: 52px; }
+.campo-label {
+  display: block; font-size: var(--texto-xs); color: var(--texto-secundario);
+  text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px;
+}
+.campo-valor { font-size: var(--texto-sm); color: var(--texto-principal); }
+
+/* =====================================================
+   Anotações da Equipe
+   ===================================================== */
+.anotacoes { display: flex; flex-direction: column; gap: var(--espaco-3); margin-bottom: var(--espaco-4); }
+.anotacao {
+  background-color: var(--alerta-fundo);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-4);
+  font-size: var(--texto-sm); color: var(--texto-principal);
+  display: flex; align-items: flex-start; gap: var(--espaco-2);
+  min-height: 64px;
+}
+.anotacao-bolinha { width: 8px; height: 8px; border-radius: 50%; background-color: var(--alerta); flex-shrink: 0; margin-top: 5px; }
+.btn-anotacao {
+  width: 100%;
+  background-color: var(--cinza-fundo);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-4);
+  font-size: var(--texto-sm); color: var(--texto-secundario);
+  font-weight: var(--peso-medio); text-transform: uppercase; letter-spacing: 0.03em;
+  cursor: pointer; transition: background-color var(--transicao);
+}
+.btn-anotacao:hover { background-color: var(--cinza-borda); }
+
+/* =====================================================
+   Jornada Acadêmica (trilha de módulos)
+   ===================================================== */
+.trilha { list-style: none; display: flex; flex-direction: column; gap: var(--espaco-4); }
+.trilha-item { display: flex; gap: var(--espaco-4); align-items: stretch; }
+.trilha-rail { position: relative; display: flex; justify-content: center; align-items: center; width: 40px; flex-shrink: 0; }
+.trilha-check {
+  width: 40px; height: 40px; border-radius: 50%;
+  background-color: var(--sucesso); color: var(--branco);
+  display: grid; place-items: center; z-index: 1;
+}
+.trilha-check .material-symbols-outlined { font-size: 24px; }
+/* linha verde ligando os checks (do centro de um ao centro do próximo) */
+.trilha-item:not(:last-child) .trilha-rail::after {
+  content: ""; position: absolute; top: 50%; left: 50%; transform: translateX(-50%);
+  width: 2px; height: calc(100% + var(--espaco-4));
+  background-color: var(--sucesso); z-index: 0;
+}
+.trilha-modulo {
+  flex: 1; background-color: var(--cinza-fundo); border-radius: var(--raio-sm);
+  padding: var(--espaco-4) var(--espaco-5);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3);
+}
+.trilha-modulo-nome { font-size: var(--texto-sm); font-weight: var(--peso-medio); color: var(--texto-secundario); }
+.pill-status {
+  background-color: var(--sucesso-fundo); color: var(--sucesso);
+  border-radius: var(--raio-full); padding: 2px var(--espaco-3);
+  font-size: var(--texto-xs); font-weight: var(--peso-semibold);
+  text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap;
+}
+.trilha-link {
+  display: inline-block; margin-top: var(--espaco-5);
+  color: var(--cor-secundaria); font-size: var(--texto-sm); font-weight: var(--peso-medio);
+}
+
+/* =====================================================
+   Empregabilidade & Ensino Superior (4 quadros coloridos)
+   ===================================================== */
+.emp-grade { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); }
+.emp-box {
+  border-radius: var(--raio-md); padding: var(--espaco-5); border: 1px solid;
+  display: flex; flex-direction: column; gap: var(--espaco-2);
+}
+.emp-box .material-symbols-outlined { font-size: 28px; margin-bottom: var(--espaco-2); }
+.emp-label { font-size: var(--texto-xs); text-transform: uppercase; letter-spacing: 0.03em; color: var(--texto-secundario); }
+.emp-valor { font-size: var(--texto-base); font-weight: var(--peso-bold); color: var(--texto-principal); }
+
+/* Azul: o design system ainda não tem um "fundo azul claro";
+   uso um tom pálido aqui. TODO: virar token (--info-fundo) se virar padrão. */
+.emp-box--azul    { background-color: #E8F1FB; border-color: var(--cor-secundaria); }
+.emp-box--azul    .material-symbols-outlined { color: var(--cor-secundaria); }
+.emp-box--verde   { background-color: var(--sucesso-fundo); border-color: var(--sucesso); }
+.emp-box--verde   .material-symbols-outlined { color: var(--sucesso); }
+.emp-box--amarelo { background-color: var(--alerta-fundo); border-color: var(--alerta); }
+.emp-box--amarelo .material-symbols-outlined { color: var(--alerta); }
+.emp-box--rosa    { background-color: var(--erro-fundo); border-color: var(--erro); }
+.emp-box--rosa    .material-symbols-outlined { color: var(--erro); }

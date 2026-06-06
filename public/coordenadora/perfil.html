@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil do Aluno — Coordenadora | Pulse Mais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ============ BARRA LATERAL ============ -->
+    <aside class="sidebar">
+      <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo">
+
+      <div class="sidebar-user">
+        <span class="sidebar-user-avatar"><span class="material-symbols-outlined">person</span></span>
+        <span class="sidebar-user-nome">Olá, Denise</span>
+      </div>
+
+      <nav class="nav">
+        <a href="dashboard.html" class="nav-link">
+          <span class="material-symbols-outlined">dashboard</span> Dashboard
+        </a>
+        <a href="turmas.html" class="nav-link ativo">
+          <span class="material-symbols-outlined">groups</span> Turmas
+        </a>
+        <a href="comunicados.html" class="nav-link">
+          <span class="material-symbols-outlined">campaign</span> Comunicados
+        </a>
+      </nav>
+
+      <div class="sidebar-acoes">
+        <button class="btn-sidebar btn-sidebar--ghost" id="btn-importar">
+          <span class="material-symbols-outlined">upload</span> Importar CSV
+        </button>
+        <button class="btn-sidebar btn-sidebar--primario" id="btn-exportar">
+          <span class="material-symbols-outlined">download</span> Exportar CSV
+        </button>
+        <input type="file" id="input-csv" accept=".csv" hidden>
+      </div>
+    </aside>
+
+    <!-- ============ CONTEÚDO ============ -->
+    <main class="conteudo">
+
+      <!-- ===== Cabeçalho do perfil ===== -->
+      <!-- DADOS DE EXEMPLO — TODO (back-end): preencher com os dados do aluno -->
+      <header class="perfil-cabecalho">
+        <div class="perfil-cabecalho-info">
+          <span class="perfil-avatar"><span class="material-symbols-outlined">account_circle</span></span>
+          <div>
+            <h1 class="perfil-nome">Sofia Farias</h1>
+            <div class="perfil-tags">
+              <span class="perfil-tag"><span class="material-symbols-outlined">groups</span> Turma 2</span>
+              <span class="perfil-tag"><span class="material-symbols-outlined">calendar_month</span> Ingresso: 2024</span>
+            </div>
+          </div>
+        </div>
+        <div class="perfil-cabecalho-status">
+          <span class="perfil-status"><span class="ponto"></span> Capacitado</span>
+          <span class="perfil-ra">RA: 2400412</span>
+        </div>
+      </header>
+
+      <!-- ===== Grade de 2 colunas ===== -->
+      <div class="perfil-grade">
+
+        <!-- ====== COLUNA DA ESQUERDA ====== -->
+        <div class="perfil-coluna">
+
+          <!-- Informações de Contato -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo">
+                <span class="material-symbols-outlined">contact_mail</span> Informações de Contato
+              </h2>
+            </div>
+            <div class="campos">
+              <div class="campo">
+                <span class="campo-label">E-mail primário*</span>
+                <span class="campo-valor">sofia.farias@email.com</span>
+              </div>
+              <div class="campo">
+                <span class="campo-label">E-mail secundário</span>
+                <span class="campo-valor">sofiafarias26@email.com</span>
+              </div>
+              <div class="campos-linha">
+                <div class="campo">
+                  <span class="campo-label">Telefone primário*</span>
+                  <span class="campo-valor">(11) 99143-5127</span>
+                </div>
+                <div class="campo">
+                  <span class="campo-label">Telefone secundário</span>
+                  <span class="campo-valor">(11) 9875-3000</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dados Pessoais (botão Editar -> funcionalidade no card #320) -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo">
+                <span class="material-symbols-outlined">person</span> Dados Pessoais
+              </h2>
+              <a href="#" class="perfil-acao"><span class="material-symbols-outlined">edit</span> Editar</a>
+            </div>
+            <div class="campos">
+              <div class="campo">
+                <span class="campo-label">Turma - Jornada</span>
+                <span class="campo-valor">02</span>
+              </div>
+              <div class="campos-linha">
+                <div class="campo">
+                  <span class="campo-label">Gênero</span>
+                  <span class="campo-valor">Feminino</span>
+                </div>
+                <div class="campo">
+                  <span class="campo-label">Obs</span>
+                  <span class="campo-valor">—</span>
+                </div>
+              </div>
+              <div class="campos-linha">
+                <div class="campo">
+                  <span class="campo-label">Renda familiar</span>
+                  <span class="campo-valor">R$ 3.000,00</span>
+                </div>
+                <div class="campo"><span class="campo-label">&nbsp;</span></div>
+              </div>
+              <div class="campo">
+                <span class="campo-label">Endereço</span>
+                <span class="campo-valor">Rua torres, 73 - São Paulo, SP</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Anotações da Equipe -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo">
+                <span class="material-symbols-outlined">edit_note</span> Anotações da Equipe
+              </h2>
+              <span class="perfil-card-contagem">2 registros</span>
+            </div>
+            <div class="anotacoes">
+              <div class="anotacao"><span class="anotacao-bolinha"></span> Gabriela Ferreira - Psicóloga</div>
+              <div class="anotacao"><span class="anotacao-bolinha"></span> Rafael Santana - Mentor</div>
+            </div>
+            <!-- Adicionar anotação: comportamento a ligar depois -->
+            <button class="btn-anotacao">+ Adicionar nova anotação</button>
+          </section>
+
+        </div>
+
+        <!-- ====== COLUNA DA DIREITA ====== -->
+        <div class="perfil-coluna">
+
+          <!-- Jornada Acadêmica (no protótipo o título aparece repetido como
+               "Informações de Contato" — parece engano; deixei "Jornada Acadêmica") -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo">
+                <span class="material-symbols-outlined" style="color: var(--sucesso)">fact_check</span> Jornada Acadêmica
+              </h2>
+              <a href="#" class="perfil-acao"><span class="material-symbols-outlined">edit</span> Editar</a>
+            </div>
+
+            <ul class="trilha">
+              <li class="trilha-item">
+                <span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span>
+                <div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 1</span><span class="pill-status">Concluído</span></div>
+              </li>
+              <li class="trilha-item">
+                <span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span>
+                <div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 2</span><span class="pill-status">Concluído</span></div>
+              </li>
+              <li class="trilha-item">
+                <span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span>
+                <div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 3</span><span class="pill-status">Concluído</span></div>
+              </li>
+              <li class="trilha-item">
+                <span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span>
+                <div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 4</span><span class="pill-status">Concluído</span></div>
+              </li>
+            </ul>
+
+            <a href="#" class="trilha-link">Ver histórico completo ›</a>
+          </section>
+
+          <!-- Empregabilidade & Ensino Superior (registrar conquista -> card #321) -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo">
+                <span class="material-symbols-outlined" style="color: var(--erro)">work</span> Empregabilidade &amp; Ensino Superior
+              </h2>
+            </div>
+            <div class="emp-grade">
+              <div class="emp-box emp-box--azul">
+                <span class="material-symbols-outlined">business_center</span>
+                <span class="emp-label">Status profissional</span>
+                <span class="emp-valor">Empregado</span>
+              </div>
+              <div class="emp-box emp-box--verde">
+                <span class="material-symbols-outlined">check_circle</span>
+                <span class="emp-label">Programas concluídos</span>
+                <span class="emp-valor">Finalizado</span>
+              </div>
+              <div class="emp-box emp-box--amarelo">
+                <span class="material-symbols-outlined">subject</span>
+                <span class="emp-label">Ensino superior</span>
+                <span class="emp-valor">Engenharia de Software</span>
+              </div>
+              <div class="emp-box emp-box--rosa">
+                <span class="material-symbols-outlined">monitoring</span>
+                <span class="emp-label">Engajamento</span>
+                <span class="emp-valor">75%</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>
