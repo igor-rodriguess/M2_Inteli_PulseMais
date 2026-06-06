@@ -1,7 +1,7 @@
 .lista-turmas {
   display: grid;
   gap: 18px;
-  padding: 24px 28px;
+  padding: 0;
 }
 
 .card-turma {
@@ -13,7 +13,7 @@
   min-height: 102px;
   padding: 11px 12px;
   border: 1px solid var(--card-turma-color);
-  border-radius: 16px;
+  border-radius: 17px;
   background: var(--white);
 }
 
@@ -25,7 +25,7 @@
   border-radius: 12px;
   color: var(--white);
   background: var(--card-turma-color);
-  font-size: 46px;
+  font-size: 45px;
   font-weight: 600;
   line-height: 1;
 }
@@ -38,6 +38,7 @@
   margin: 0;
   font-size: 16px;
   font-weight: 400;
+  line-height: 1.25;
   text-transform: uppercase;
 }
 
@@ -48,6 +49,7 @@
   gap: 8px;
   margin: 0;
   font-size: 13px;
+  line-height: 1.35;
 }
 
 .card-turma__detalhe {
@@ -62,7 +64,7 @@
 }
 
 .card-turma--geral {
-  --card-turma-color: #16528b;
+  --card-turma-color: #15528c;
 }
 
 .card-turma--verde {
@@ -78,10 +80,6 @@
 }
 
 @media (max-width: 760px) {
-  .lista-turmas {
-    padding: 18px;
-  }
-
   .card-turma__identificador {
     flex-basis: 76px;
     height: 70px;
