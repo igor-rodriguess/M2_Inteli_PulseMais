@@ -1,8 +1,8 @@
-.painel-empregabilidade .painel-perfil__titulo {
+﻿.painel-empregabilidade .painel-perfil__titulo {
   margin-bottom: 16px;
 }
 
-.painel-empregabilidade .painel-perfil__titulo .material-symbols-rounded {
+.painel-empregabilidade .painel-perfil__titulo .material-icons {
   color: var(--red);
 }
 
@@ -68,3 +68,4 @@
     padding: 0;
   }
 }
+

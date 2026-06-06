@@ -1,4 +1,4 @@
-.lista-turmas {
+﻿.lista-turmas {
   display: grid;
   gap: 18px;
   padding: 0;
@@ -69,7 +69,7 @@ a.card-turma:focus-visible {
   gap: 3px;
 }
 
-.card-turma__detalhe .material-symbols-rounded {
+.card-turma__detalhe .material-icons {
   color: var(--blue-primary);
   font-size: 16px;
 }
@@ -97,3 +97,4 @@ a.card-turma:focus-visible {
     font-size: 36px;
   }
 }
+

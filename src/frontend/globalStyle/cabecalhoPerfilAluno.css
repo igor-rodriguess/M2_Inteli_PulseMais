@@ -1,4 +1,4 @@
-.cabecalho-perfil {
+﻿.cabecalho-perfil {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -46,7 +46,7 @@
   line-height: 1.2;
 }
 
-.cabecalho-perfil__marcadores .material-symbols-rounded {
+.cabecalho-perfil__marcadores .material-icons {
   font-size: 11px;
 }
 
@@ -101,3 +101,4 @@
     font-size: 60px;
   }
 }
+

@@ -1,4 +1,4 @@
-.painel-anotacoes {
+﻿.painel-anotacoes {
   position: relative;
 }
 
@@ -6,7 +6,7 @@
   margin-bottom: 12px;
 }
 
-.painel-anotacoes .painel-perfil__titulo .material-symbols-rounded {
+.painel-anotacoes .painel-perfil__titulo .material-icons {
   color: var(--yellow);
 }
 
@@ -73,3 +73,4 @@
   border-color: var(--blue-soft);
   color: var(--blue-primary);
 }
+

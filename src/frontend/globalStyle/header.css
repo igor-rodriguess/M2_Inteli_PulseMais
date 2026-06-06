@@ -1,4 +1,4 @@
-.page-header {
+﻿.page-header {
   display: grid;
   grid-template-columns: minmax(260px, 1fr) minmax(520px, 1.48fr);
   gap: 28px;
@@ -48,14 +48,15 @@
   appearance: none;
 }
 
-.search-field .material-symbols-rounded,
-.filter-field .material-symbols-rounded {
+.search-field .material-icons,
+.filter-field .material-icons {
   position: absolute;
   right: 14px;
   color: var(--blue-primary);
   pointer-events: none;
 }
 
-.filter-field .material-symbols-rounded {
+.filter-field .material-icons {
   color: var(--text);
 }
+

@@ -1,8 +1,8 @@
-.painel-jornada {
+﻿.painel-jornada {
   position: relative;
 }
 
-.painel-jornada .painel-perfil__titulo .material-symbols-rounded {
+.painel-jornada .painel-perfil__titulo .material-icons {
   color: #4fbd77;
 }
 
@@ -21,7 +21,7 @@
   text-decoration: none;
 }
 
-.jornada-editar .material-symbols-rounded {
+.jornada-editar .material-icons {
   font-size: 13px;
 }
 
@@ -62,7 +62,7 @@
   background: #27c466;
 }
 
-.etapa-jornada__marcador .material-symbols-rounded {
+.etapa-jornada__marcador .material-icons {
   font-size: 28px;
 }
 
@@ -141,3 +141,4 @@
   font-size: 9px;
   text-decoration: none;
 }
+

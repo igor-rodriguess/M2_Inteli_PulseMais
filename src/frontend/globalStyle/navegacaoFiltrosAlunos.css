@@ -1,4 +1,4 @@
-.pagina-alunos-turma {
+﻿.pagina-alunos-turma {
   min-width: 0;
   min-height: 100vh;
   padding: 28px 74px 28px 27px;
@@ -64,14 +64,14 @@
   appearance: none;
 }
 
-.campo-pesquisa .material-symbols-rounded,
-.filtro-alunos .material-symbols-rounded {
+.campo-pesquisa .material-icons,
+.filtro-alunos .material-icons {
   position: absolute;
   right: 14px;
   pointer-events: none;
 }
 
-.campo-pesquisa .material-symbols-rounded {
+.campo-pesquisa .material-icons {
   color: var(--blue-primary);
 }
 
@@ -108,3 +108,4 @@
     gap: 14px;
   }
 }
+

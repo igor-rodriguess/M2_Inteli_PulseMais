@@ -1,4 +1,4 @@
-.novo-comunicado {
+﻿.novo-comunicado {
   min-height: 580px;
   margin-top: 18px;
   padding: 24px;
@@ -15,7 +15,7 @@
   font-weight: 500;
 }
 
-.novo-comunicado h2 .material-symbols-rounded {
+.novo-comunicado h2 .material-icons {
   color: var(--green);
   font-size: 30px;
 }
@@ -81,7 +81,7 @@
   font-size: 16px;
 }
 
-.editor-comunicado__barra button .material-symbols-rounded {
+.editor-comunicado__barra button .material-icons {
   font-size: 20px;
 }
 
@@ -126,3 +126,4 @@
     padding: 0 10px;
   }
 }
+

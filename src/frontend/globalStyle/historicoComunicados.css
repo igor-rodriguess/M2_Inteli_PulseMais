@@ -1,4 +1,4 @@
-.historico-comunicados {
+﻿.historico-comunicados {
   padding: 18px 24px 24px;
   border-radius: 28px;
   background: var(--white);
@@ -13,7 +13,7 @@
   font-weight: 500;
 }
 
-.historico-comunicados h2 .material-symbols-rounded {
+.historico-comunicados h2 .material-icons {
   color: #4d91df;
   font-size: 28px;
 }
@@ -62,7 +62,7 @@
   font-size: 14px;
 }
 
-.card-comunicado__tipo .material-symbols-rounded {
+.card-comunicado__tipo .material-icons {
   font-size: 14px;
 }
 
@@ -94,7 +94,7 @@
   font-size: 11px;
 }
 
-.card-comunicado footer .material-symbols-rounded {
+.card-comunicado footer .material-icons {
   font-size: 17px;
 }
 
@@ -103,3 +103,4 @@
     grid-template-columns: 1fr;
   }
 }
+
