@@ -201,6 +201,15 @@
       }
       // TODO (back-end): usar o "turma" da URL pra carregar só os alunos dessa turma
     });
+
+    // Liga cada card de aluno ao seu perfil, passando nome e matrícula na URL
+    // TODO (back-end): se houver um id real do aluno, usar ele no lugar da matrícula.
+    document.querySelectorAll('.aluno-card').forEach((card) => {
+      const nome = card.querySelector('.aluno-nome').textContent.trim();
+      const matricula = card.querySelector('.aluno-matricula').textContent.replace('Matrícula:', '').trim();
+        card.href = 'perfil.html?nome=' + encodeURIComponent(nome) + '&ra=' + encodeURIComponent(matricula);
+    });
+
   </script>
 
 </body>

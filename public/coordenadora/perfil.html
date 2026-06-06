@@ -195,6 +195,15 @@
 
   <!-- ============ SCRIPT do modal de edição (#320) ============ -->
   <script>
+
+   // Lê nome e RA da URL (vindos da lista de alunos) e ajusta o cabeçalho do perfil
+   // TODO (back-end): com o RA/id, buscar TODOS os dados do aluno na API e preencher a página.
+    const paramsPerfil = new URLSearchParams(window.location.search);
+    const nomeAluno = paramsPerfil.get('nome');
+    const raAluno = paramsPerfil.get('ra');
+      if (nomeAluno) document.querySelector('.perfil-nome').textContent = nomeAluno;
+      if (raAluno) document.querySelector('.perfil-ra').textContent = 'RA: ' + raAluno;
+
     const modal     = document.getElementById('modal-editar');
     const btnAbrir  = document.getElementById('btn-editar-dados');
     const btnFechar = document.getElementById('modal-fechar');
