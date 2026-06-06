@@ -1,6 +1,6 @@
 .lista-alunos {
   display: grid;
-  grid-template-columns: repeat(5, minmax(150px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 28px 32px;
   margin-top: 40px;
 }
@@ -9,7 +9,7 @@
   display: grid;
   justify-items: center;
   align-content: start;
-  min-height: 248px;
+  height: 248px;
   padding: 26px 14px 18px;
   border: 1px solid var(--blue-soft);
   border-radius: 10px;
@@ -19,12 +19,12 @@
 
 .card-aluno__avatar {
   color: #7c7c7c;
-  font-size: 82px;
+  font-size: 80px;
   line-height: 1;
 }
 
 .card-aluno__nome {
-  margin: 8px 0 0;
+  margin: 7px 0 0;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.25;
@@ -46,7 +46,7 @@
   border-radius: 999px;
   font-size: 10px;
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
@@ -80,7 +80,7 @@
   }
 
   .card-aluno {
-    min-height: 220px;
+    height: 220px;
     padding: 20px 8px 14px;
   }
 
