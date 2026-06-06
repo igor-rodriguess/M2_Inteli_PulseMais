@@ -161,6 +161,7 @@ export class CoordenadoraRepository {
          SELECT 1
          FROM coordenador
          WHERE coordenador.rm = $1
+         AND coordenador.id_turma = aluno.id_turma
        )
        ORDER BY relatorio.data DESC`,
       [rm, ra],
