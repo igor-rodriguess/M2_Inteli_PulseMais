@@ -49,13 +49,154 @@
       <!-- Estrutura dos paineis do perfil -->
       <div class="conteudo-perfil">
         <div class="coluna-perfil coluna-perfil--esquerda">
-          <section class="painel-perfil painel-contato" aria-label="Informa&ccedil;&otilde;es de contato"></section>
-          <section class="painel-perfil painel-dados-pessoais" aria-label="Dados pessoais"></section>
+          <section class="painel-perfil painel-contato" aria-labelledby="titulo-contato">
+            <h2 class="painel-perfil__titulo" id="titulo-contato">
+              <span class="material-symbols-rounded" aria-hidden="true">contact_page</span>
+              Informa&ccedil;&otilde;es de Contato
+            </h2>
+
+            <div class="campos-perfil campos-perfil--duas-colunas">
+              <div class="campo-perfil campo-perfil--completo">
+                <p class="campo-perfil__rotulo">
+                  <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+                  E-mail prim&aacute;rio*
+                </p>
+                <p class="campo-perfil__valor">sofia.farias@email.com</p>
+              </div>
+
+              <div class="campo-perfil campo-perfil--completo">
+                <p class="campo-perfil__rotulo">
+                  <span class="material-symbols-rounded" aria-hidden="true">mail</span>
+                  E-mail secund&aacute;rio
+                </p>
+                <p class="campo-perfil__valor">sofiafarias26@email.com</p>
+              </div>
+
+              <div class="campo-perfil">
+                <p class="campo-perfil__rotulo">
+                  <span class="material-symbols-rounded" aria-hidden="true">call</span>
+                  Telefone prim&aacute;rio*
+                </p>
+                <p class="campo-perfil__valor">(11) 99143-5127</p>
+              </div>
+
+              <div class="campo-perfil">
+                <p class="campo-perfil__rotulo">
+                  <span class="material-symbols-rounded" aria-hidden="true">call</span>
+                  Telefone secund&aacute;rio
+                </p>
+                <p class="campo-perfil__valor">(11) 9875-3000</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="painel-perfil painel-dados-pessoais" aria-labelledby="titulo-dados-pessoais">
+            <h2 class="painel-perfil__titulo" id="titulo-dados-pessoais">
+              <span class="material-symbols-rounded" aria-hidden="true">person</span>
+              Dados Pessoais
+            </h2>
+
+            <div class="campos-perfil campos-perfil--duas-colunas">
+              <div class="campo-perfil campo-perfil--completo">
+                <p class="campo-perfil__rotulo">Turma - Jornada</p>
+                <p class="campo-perfil__valor">02</p>
+              </div>
+
+              <div class="campo-perfil">
+                <p class="campo-perfil__rotulo">G&ecirc;nero</p>
+                <p class="campo-perfil__valor">Feminino</p>
+              </div>
+
+              <div class="campo-perfil">
+                <p class="campo-perfil__rotulo">OBS</p>
+                <p class="campo-perfil__valor">&nbsp;</p>
+              </div>
+
+              <div class="campo-perfil">
+                <p class="campo-perfil__rotulo">Renda familiar</p>
+                <p class="campo-perfil__valor">R$ 3.000,00</p>
+              </div>
+
+              <div class="campo-perfil">
+                <p class="campo-perfil__rotulo">&nbsp;</p>
+                <p class="campo-perfil__valor">&nbsp;</p>
+              </div>
+
+              <div class="campo-perfil campo-perfil--completo">
+                <p class="campo-perfil__rotulo">Endere&ccedil;o</p>
+                <p class="campo-perfil__valor">Rua torres, 73 - S&atilde;o Paulo, SP</p>
+              </div>
+            </div>
+          </section>
+
           <section class="painel-perfil painel-anotacoes" aria-label="Anota&ccedil;&otilde;es da equipe"></section>
         </div>
 
         <div class="coluna-perfil coluna-perfil--direita">
-          <section class="painel-perfil painel-jornada" aria-label="Jornada do aluno"></section>
+          <section class="painel-perfil painel-jornada" aria-labelledby="titulo-jornada">
+            <h2 class="painel-perfil__titulo" id="titulo-jornada">
+              <span class="material-symbols-rounded" aria-hidden="true">description</span>
+              Jornada
+            </h2>
+
+            <a class="jornada-editar" href="#">
+              <span class="material-symbols-rounded" aria-hidden="true">edit_square</span>
+              Editar
+            </a>
+
+            <div class="linha-tempo">
+              <article class="etapa-jornada">
+                <span class="etapa-jornada__marcador">
+                  <span class="material-symbols-rounded" aria-hidden="true">check</span>
+                </span>
+                <div class="etapa-jornada__conteudo">
+                  <h3>M&Oacute;DULO 1 - Fortalecimento Emocional</h3>
+                  <p>07 de Fevereiro de 2026</p>
+                  <span class="etapa-jornada__status">Conclu&iacute;do</span>
+                </div>
+              </article>
+
+              <article class="etapa-jornada">
+                <span class="etapa-jornada__marcador">
+                  <span class="material-symbols-rounded" aria-hidden="true">check</span>
+                </span>
+                <div class="etapa-jornada__conteudo">
+                  <h3>M&Oacute;DULO 2 - Lideran&ccedil;a Resiliente</h3>
+                  <p>09 de Mar&ccedil;o de 2026</p>
+                  <span class="etapa-jornada__status">Conclu&iacute;do</span>
+                </div>
+              </article>
+
+              <article class="etapa-jornada">
+                <span class="etapa-jornada__marcador">
+                  <span class="material-symbols-rounded" aria-hidden="true">check</span>
+                </span>
+                <div class="etapa-jornada__conteudo">
+                  <h3>M&Oacute;DULO 3 - Introdu&ccedil;&atilde;o a Intelig&ecirc;ncia Artificial</h3>
+                  <p>02 de Abril de 2026</p>
+                  <span class="etapa-jornada__status">Conclu&iacute;do</span>
+                </div>
+              </article>
+
+              <article class="etapa-jornada etapa-jornada--andamento">
+                <span class="etapa-jornada__marcador">
+                  <span class="material-symbols-rounded" aria-hidden="true">check</span>
+                </span>
+                <div class="etapa-jornada__conteudo">
+                  <h3>M&Oacute;DULO 4 - Introdu&ccedil;&atilde;o a programa&ccedil;&atilde;o (Python, Estruturas B&aacute;sicas)</h3>
+                  <p>18 de Abril de 2026</p>
+                  <div class="etapa-jornada__progresso" aria-label="Progresso do m&oacute;dulo: 76 por cento">
+                    <span></span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <footer class="jornada-rodape">
+              <a href="#">Ver hist&oacute;rico completo &gt;</a>
+            </footer>
+          </section>
+
           <section class="painel-perfil painel-empregabilidade" aria-label="Empregabilidade e ensino superior"></section>
         </div>
       </div>
