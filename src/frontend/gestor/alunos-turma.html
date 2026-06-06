@@ -4,24 +4,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gestor | Alunos da Turma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+  <link rel="stylesheet" href="./alunos-turma.css">
 </head>
 <body>
   <!-- Layout principal da pagina Alunos da Turma -->
-  <div class="layout-gestor">
-    <!-- A Sidebar sera implementada em uma tarefa separada -->
-    <aside class="sidebar"></aside>
+  <div class="layout-gestor app-shell">
+    <!-- Sidebar: Logo, CardPerfil, Menu -->
+    <aside class="sidebar" aria-label="Menu do gestor">
+      <a class="brand" href="./index.html" aria-label="Pulse Mais">
+        <span class="brand-mark">P</span>
+        <span class="brand-name">Pulse Mais</span>
+      </a>
+
+      <section class="manager-card" aria-label="Usu&aacute;rio logado">
+        <span class="material-symbols-rounded manager-icon" aria-hidden="true">account_circle</span>
+        <p>Ol&aacute;, Gestor<br>Rafael</p>
+      </section>
+
+      <nav class="sidebar-nav" aria-label="Navega&ccedil;&atilde;o principal">
+        <a class="nav-item" href="./index.html">
+          <span class="material-symbols-rounded" aria-hidden="true">insert_chart</span>
+          Dashboard
+        </a>
+        <a class="nav-item active" href="./turmas.html" aria-current="page">
+          <span class="material-symbols-rounded" aria-hidden="true">groups</span>
+          Turmas
+        </a>
+        <a class="nav-item" href="#">
+          <span class="material-symbols-rounded" aria-hidden="true">bookmark</span>
+          Comunicados
+        </a>
+      </nav>
+    </aside>
 
     <main class="pagina-alunos-turma">
-      <!-- O cabecalho sera implementado em uma tarefa separada -->
+      <!-- Navegacao e filtros -->
       <header class="cabecalho-alunos-turma">
-        <!-- O breadcrumb sera implementado em uma tarefa separada -->
-        <nav class="breadcrumb" aria-label="Caminho de navega&ccedil;&atilde;o"></nav>
+        <nav class="breadcrumb" aria-label="Caminho de navega&ccedil;&atilde;o">
+          <a href="./turmas.html">Turmas</a>
+          <span aria-hidden="true">&gt;</span>
+          <span aria-current="page">Turma 2</span>
+        </nav>
 
-        <!-- As ferramentas de pesquisa e filtro serao implementadas separadamente -->
-        <section class="ferramentas-alunos" aria-label="Pesquisa e filtro">
-          <div class="campo-pesquisa"></div>
-          <div class="filtro-alunos"></div>
-        </section>
+        <form class="ferramentas-alunos" aria-label="Pesquisa e filtro">
+          <label class="campo-pesquisa">
+            <span class="sr-only">Pesquisar aluno</span>
+            <input type="search" name="pesquisa" placeholder="Pesquisar aluno">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+          </label>
+
+          <label class="filtro-alunos">
+            <span class="sr-only">Filtrar alunos por situa&ccedil;&atilde;o</span>
+            <select name="situacao">
+              <option value="">Todos os alunos</option>
+              <option value="ativo">Ativos</option>
+              <option value="inativo">Inativos</option>
+            </select>
+            <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+          </label>
+        </form>
       </header>
 
       <!-- Os componentes CardAluno serao implementados em uma tarefa separada -->

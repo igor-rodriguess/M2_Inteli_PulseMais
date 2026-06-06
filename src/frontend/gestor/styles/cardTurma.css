@@ -14,7 +14,18 @@
   padding: 11px 12px;
   border: 1px solid var(--card-turma-color);
   border-radius: 17px;
+  color: inherit;
   background: var(--white);
+  text-decoration: none;
+}
+
+a.card-turma:hover {
+  box-shadow: 0 4px 10px rgba(12, 37, 61, 0.14);
+}
+
+a.card-turma:focus-visible {
+  outline: 2px solid var(--blue-primary);
+  outline-offset: 3px;
 }
 
 .card-turma__identificador {
