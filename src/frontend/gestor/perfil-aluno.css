@@ -1,6 +1,9 @@
 @import url("./styles/base.css");
 @import url("./styles/layoutGestor.css");
+@import url("./styles/sidebar.css");
 @import url("./styles/estruturaPerfilAluno.css");
 @import url("./styles/cabecalhoPerfilAluno.css");
 @import url("./styles/dadosPerfilAluno.css");
 @import url("./styles/jornadaPerfilAluno.css");
+@import url("./styles/anotacoesPerfilAluno.css");
+@import url("./styles/sidebarTurmasResponsive.css");
