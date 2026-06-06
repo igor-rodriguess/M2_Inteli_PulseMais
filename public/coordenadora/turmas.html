@@ -5,15 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Turmas — Coordenadora | Pulse Mais</title>
 
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 
-  
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -32,31 +29,31 @@
 
       <div class="sidebar-user">
         <span class="sidebar-user-avatar">
-          <span class="material-symbols-outlined">person</span>
+          <i data-lucide="circle-user"></i>
         </span>
         <span class="sidebar-user-nome">Olá, Denise</span>
       </div>
 
 
       <nav class="nav">
-        
+
         <a href="dashboard.html" class="nav-link">
-          <span class="material-symbols-outlined">dashboard</span>
+          <i data-lucide="chart-bar"></i>
           Dashboard
         </a>
         <a href="turmas.html" class="nav-link ativo">
-          <span class="material-symbols-outlined">groups</span>
+          <i data-lucide="users"></i>
           Turmas
         </a>
         <a href="comunicados.html" class="nav-link">
-          <span class="material-symbols-outlined">campaign</span>
+          <i data-lucide="message-square"></i>
           Comunicados
         </a>
       </nav>
 
     </aside>
 
-    
+
     <main class="conteudo">
 
   <header class="pagina-cabecalho">
@@ -66,7 +63,7 @@
 
   <section class="filtros">
     <div class="busca">
-      <span class="material-symbols-outlined">search</span>
+      <i data-lucide="search"></i>
       <input type="text" class="busca-input" placeholder="Buscar turma...">
     </div>
     <select class="filtro-select">
@@ -87,9 +84,9 @@
       <div class="turma-detalhes">
         <h3 class="turma-nome">GERAL</h3>
         <p class="turma-info">
-          <span><span class="material-symbols-outlined">groups</span> 87 Alunos</span>
+          <span><i data-lucide="users"></i> 87 Alunos</span>
           <span class="turma-info-separador">·</span>
-          <span><span class="material-symbols-outlined">folder</span> 3 Turmas</span>
+          <span><i data-lucide="folder"></i> 3 Turmas</span>
         </p>
       </div>
     </a>
@@ -98,9 +95,9 @@
       <div class="turma-detalhes">
         <h3 class="turma-nome">TURMA 1</h3>
         <p class="turma-info">
-          <span><span class="material-symbols-outlined">groups</span> 28 Alunos</span>
+          <span><i data-lucide="users"></i> 28 Alunos</span>
           <span class="turma-info-separador">·</span>
-          <span><span class="material-symbols-outlined">person</span> Resp: Diogo Duarte</span>
+          <span><i data-lucide="user"></i> Resp: Diogo Duarte</span>
         </p>
       </div>
     </a>
@@ -109,9 +106,9 @@
       <div class="turma-detalhes">
         <h3 class="turma-nome">TURMA 2</h3>
         <p class="turma-info">
-          <span><span class="material-symbols-outlined">groups</span> 26 Alunos</span>
+          <span><i data-lucide="users"></i> 26 Alunos</span>
           <span class="turma-info-separador">·</span>
-          <span><span class="material-symbols-outlined">person</span> Resp: Eduardo Moura</span>
+          <span><i data-lucide="user"></i> Resp: Eduardo Moura</span>
         </p>
       </div>
     </a>
@@ -120,9 +117,9 @@
       <div class="turma-detalhes">
         <h3 class="turma-nome">TURMA 3</h3>
         <p class="turma-info">
-          <span><span class="material-symbols-outlined">groups</span> 33 Alunos</span>
+          <span><i data-lucide="users"></i> 33 Alunos</span>
           <span class="turma-info-separador">·</span>
-          <span><span class="material-symbols-outlined">person</span> Resp: Denise Ghattas</span>
+          <span><i data-lucide="user"></i> Resp: Denise Ghattas</span>
         </p>
       </div>
     </a>
@@ -131,6 +128,13 @@
 </main>
 
   </div>
+
+  <!-- Biblioteca de ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    // Renderiza os ícones Lucide (troca cada <i data-lucide> por um <svg>)
+    lucide.createIcons();
+  </script>
 
 </body>
 </html>

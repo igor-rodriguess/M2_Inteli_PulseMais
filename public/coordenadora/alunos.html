@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -25,32 +24,32 @@
 
       <div class="sidebar-user">
         <span class="sidebar-user-avatar">
-          <span class="material-symbols-outlined">person</span>
+          <i data-lucide="circle-user"></i>
         </span>
         <span class="sidebar-user-nome">Olá, Denise</span>
       </div>
 
       <nav class="nav">
         <a href="dashboard.html" class="nav-link">
-          <span class="material-symbols-outlined">dashboard</span>
+          <i data-lucide="chart-bar"></i>
           Dashboard
         </a>
         <a href="turmas.html" class="nav-link ativo">
-          <span class="material-symbols-outlined">groups</span>
+          <i data-lucide="users"></i>
           Turmas
         </a>
         <a href="comunicados.html" class="nav-link">
-          <span class="material-symbols-outlined">campaign</span>
+          <i data-lucide="message-square"></i>
           Comunicados
         </a>
       </nav>
 
       <div class="sidebar-acoes">
         <button class="btn-sidebar btn-sidebar--ghost" id="btn-importar">
-          <span class="material-symbols-outlined">upload</span> Importar CSV
+          <i data-lucide="upload"></i> Importar CSV
         </button>
         <button class="btn-sidebar btn-sidebar--primario" id="btn-exportar">
-          <span class="material-symbols-outlined">download</span> Exportar CSV
+          <i data-lucide="download"></i> Exportar CSV
         </button>
         <input type="file" id="input-csv" accept=".csv" hidden>
       </div>
@@ -69,7 +68,7 @@
 
         <div class="busca">
           <input type="text" class="busca-input" placeholder="Buscar aluno...">
-          <span class="material-symbols-outlined">search</span>
+          <i data-lucide="search"></i>
         </div>
 
         <select class="filtro-select">
@@ -85,70 +84,70 @@
              Cada card leva ao perfil do aluno (href="#" por enquanto). -->
 
         <a href="#" class="aluno-card">
-          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Davi Alencar</h3>
           <p class="aluno-matricula">Matrícula: 2600278</p>
           <span class="pill pill-ativo">Ativo</span>
         </a>
 
         <a href="#" class="aluno-card">
-          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Lívia Moraes</h3>
           <p class="aluno-matricula">Matrícula: 2600391</p>
           <span class="pill pill-ativo">Ativo</span>
         </a>
 
         <a href="#" class="aluno-card">
-          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Valentina Rocha</h3>
           <p class="aluno-matricula">Matrícula: 2600923</p>
           <span class="pill pill-ativo">Ativo</span>
         </a>
 
         <a href="#" class="aluno-card">
-          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Isabela Nunes</h3>
           <p class="aluno-matricula">Matrícula: 2600587</p>
           <span class="pill pill-ativo">Ativo</span>
         </a>
 
         <a href="#" class="aluno-card">
-          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Miguel Ávila</h3>
           <p class="aluno-matricula">Matrícula: 2600634</p>
           <span class="pill pill-ativo">Ativo</span>
         </a>
 
         <a href="#" class="aluno-card">
-          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Rafael Duarte</h3>
           <p class="aluno-matricula">Matrícula: 2600856</p>
           <span class="pill pill-ativo">Ativo</span>
         </a>
 
         <a href="#" class="aluno-card">
-          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Sofia Farias</h3>
           <p class="aluno-matricula">Matrícula: 2400412</p>
           <span class="pill pill-inativo">Inativo</span>
         </a>
 
         <a href="#" class="aluno-card">
-          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Clara Monteiro</h3>
           <p class="aluno-matricula">Matrícula: 2600634</p>
           <span class="pill pill-inativo">Inativo</span>
         </a>
 
         <a href="#" class="aluno-card">
-          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Theo Albuquerque</h3>
           <p class="aluno-matricula">Matrícula: 2601014</p>
           <span class="pill pill-inativo">Inativo</span>
         </a>
 
         <a href="#" class="aluno-card">
-          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
           <h3 class="aluno-nome">Beatriz Lopes</h3>
           <p class="aluno-matricula">Matrícula: 2601236</p>
           <span class="pill pill-inativo">Inativo</span>
@@ -159,8 +158,14 @@
     </main>
   </div>
 
+  <!-- Biblioteca de ícones Lucide (carrega antes dos nossos scripts) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <!-- JS dos botões de Importar/Exportar CSV (mesmo das outras telas) -->
   <script>
+    // Renderiza os ícones Lucide (troca cada <i data-lucide> por um <svg>)
+    lucide.createIcons();
+
     // DADOS DE EXEMPLO — TODO (back-end): trocar pelos dados reais da API
     const dadosExemplo = [
       { nome: 'Davi Alencar',  matricula: '2600278', status: 'Ativo' },

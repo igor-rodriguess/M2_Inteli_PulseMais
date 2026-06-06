@@ -31,9 +31,10 @@
   min-width: 220px;
 }
 .busca:focus-within { border-color: var(--cor-secundaria); }
-.busca .material-symbols-outlined {
+.busca .lucide {
   color: var(--texto-secundario);
-  font-size: 20px;
+  width: 20px;
+  height: 20px;
 }
 .busca-input {
   border: none;
@@ -114,5 +115,5 @@
   margin: 0;
 }
 .turma-info > span { display: flex; align-items: center; gap: 4px; }
-.turma-info .material-symbols-outlined { font-size: 16px; }
+.turma-info .lucide { width: 16px; height: 16px; }
 .turma-info-separador { opacity: 0.5; }

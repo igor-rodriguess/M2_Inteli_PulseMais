@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -23,17 +22,17 @@
     <aside class="sidebar">
       <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo">
       <div class="sidebar-user">
-        <span class="sidebar-user-avatar"><span class="material-symbols-outlined">person</span></span>
+        <span class="sidebar-user-avatar"><i data-lucide="circle-user"></i></span>
         <span class="sidebar-user-nome">Olá, Denise</span>
       </div>
       <nav class="nav">
-        <a href="dashboard.html" class="nav-link"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
-        <a href="turmas.html" class="nav-link ativo"><span class="material-symbols-outlined">groups</span> Turmas</a>
-        <a href="comunicados.html" class="nav-link"><span class="material-symbols-outlined">campaign</span> Comunicados</a>
+        <a href="dashboard.html" class="nav-link"><i data-lucide="chart-bar"></i> Dashboard</a>
+        <a href="turmas.html" class="nav-link ativo"><i data-lucide="users"></i> Turmas</a>
+        <a href="comunicados.html" class="nav-link"><i data-lucide="message-square"></i> Comunicados</a>
       </nav>
       <div class="sidebar-acoes">
-        <button class="btn-sidebar btn-sidebar--ghost" id="btn-importar"><span class="material-symbols-outlined">upload</span> Importar CSV</button>
-        <button class="btn-sidebar btn-sidebar--primario" id="btn-exportar"><span class="material-symbols-outlined">download</span> Exportar CSV</button>
+        <button class="btn-sidebar btn-sidebar--ghost" id="btn-importar"><i data-lucide="upload"></i> Importar CSV</button>
+        <button class="btn-sidebar btn-sidebar--primario" id="btn-exportar"><i data-lucide="download"></i> Exportar CSV</button>
         <input type="file" id="input-csv" accept=".csv" hidden>
       </div>
     </aside>
@@ -44,12 +43,12 @@
       <!-- DADOS DE EXEMPLO — TODO (back-end): preencher com os dados do aluno -->
       <header class="perfil-cabecalho">
         <div class="perfil-cabecalho-info">
-          <span class="perfil-avatar"><span class="material-symbols-outlined">account_circle</span></span>
+          <span class="perfil-avatar"><i data-lucide="circle-user"></i></span>
           <div>
             <h1 class="perfil-nome">Sofia Farias</h1>
             <div class="perfil-tags">
-              <span class="perfil-tag"><span class="material-symbols-outlined">groups</span> Turma 2</span>
-              <span class="perfil-tag"><span class="material-symbols-outlined">calendar_month</span> Ingresso: 2024</span>
+              <span class="perfil-tag"><i data-lucide="users"></i> Turma 2</span>
+              <span class="perfil-tag"><i data-lucide="calendar"></i> Ingresso: 2024</span>
             </div>
           </div>
         </div>
@@ -66,7 +65,7 @@
 
           <section class="perfil-card">
             <div class="perfil-card-topo">
-              <h2 class="perfil-card-titulo"><span class="material-symbols-outlined">contact_mail</span> Informações de Contato</h2>
+              <h2 class="perfil-card-titulo"><i data-lucide="mail"></i> Informações de Contato</h2>
             </div>
             <div class="campos">
               <div class="campo"><span class="campo-label">E-mail primário*</span><span class="campo-valor">sofia.farias@email.com</span></div>
@@ -81,8 +80,8 @@
           <!-- Dados Pessoais — o botão Editar abre o modal (#320) -->
           <section class="perfil-card">
             <div class="perfil-card-topo">
-              <h2 class="perfil-card-titulo"><span class="material-symbols-outlined">person</span> Dados Pessoais</h2>
-              <a href="#" class="perfil-acao" id="btn-editar-dados"><span class="material-symbols-outlined">edit</span> Editar</a>
+              <h2 class="perfil-card-titulo"><i data-lucide="user"></i> Dados Pessoais</h2>
+              <a href="#" class="perfil-acao" id="btn-editar-dados"><i data-lucide="square-pen"></i> Editar</a>
             </div>
             <div class="campos">
               <div class="campo"><span class="campo-label">Turma - Jornada</span><span class="campo-valor" id="dp-turma">02</span></div>
@@ -100,7 +99,7 @@
 
           <section class="perfil-card">
             <div class="perfil-card-topo">
-              <h2 class="perfil-card-titulo"><span class="material-symbols-outlined">edit_note</span> Anotações da Equipe</h2>
+              <h2 class="perfil-card-titulo"><i data-lucide="clipboard-plus"></i> Anotações da Equipe</h2>
               <span class="perfil-card-contagem">2 registros</span>
             </div>
             <div class="anotacoes">
@@ -117,29 +116,29 @@
 
           <section class="perfil-card">
             <div class="perfil-card-topo">
-              <h2 class="perfil-card-titulo"><span class="material-symbols-outlined" style="color: var(--sucesso)">fact_check</span> Jornada Acadêmica</h2>
-              <a href="#" class="perfil-acao" id="btn-editar-jornada"><span class="material-symbols-outlined">edit</span> Editar</a>
+              <h2 class="perfil-card-titulo"><i data-lucide="file-text" style="color: var(--sucesso)"></i> Jornada Acadêmica</h2>
+              <a href="#" class="perfil-acao" id="btn-editar-jornada"><i data-lucide="square-pen"></i> Editar</a>
             </div>
             <ul class="trilha" id="trilha-jornada">
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 1</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><span class="material-symbols-outlined">close</span></button></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 2</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><span class="material-symbols-outlined">close</span></button></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 3</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><span class="material-symbols-outlined">close</span></button></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 4</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><span class="material-symbols-outlined">close</span></button></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 1</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 2</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 3</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 4</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
             </ul>
-            <button type="button" class="trilha-adicionar" id="btn-add-modulo"><span class="material-symbols-outlined">add</span> Adicionar módulo</button>
+            <button type="button" class="trilha-adicionar" id="btn-add-modulo"><i data-lucide="plus"></i> Adicionar módulo</button>
             <a href="#" class="trilha-link">Ver histórico completo ›</a>
           </section>
 
           <section class="perfil-card">
             <div class="perfil-card-topo">
-              <h2 class="perfil-card-titulo"><span class="material-symbols-outlined" style="color: var(--erro)">work</span> Empregabilidade &amp; Ensino Superior</h2>
-              <a href="#" class="perfil-acao" id="btn-registrar-conquista"><span class="material-symbols-outlined">work</span> Registrar conquista</a>
+              <h2 class="perfil-card-titulo"><i data-lucide="building" style="color: var(--erro)"></i> Empregabilidade &amp; Ensino Superior</h2>
+              <a href="#" class="perfil-acao" id="btn-registrar-conquista"><i data-lucide="building"></i> Registrar conquista</a>
             </div>
             <div class="emp-grade">
-              <div class="emp-box emp-box--azul"><span class="material-symbols-outlined">business_center</span><span class="emp-label">Status profissional</span><span class="emp-valor" id="emp-status">Empregado</span></div>
-              <div class="emp-box emp-box--verde"><span class="material-symbols-outlined">check_circle</span><span class="emp-label">Programas concluídos</span><span class="emp-valor">Finalizado</span></div>
-              <div class="emp-box emp-box--amarelo"><span class="material-symbols-outlined">subject</span><span class="emp-label">Ensino superior</span><span class="emp-valor">Engenharia de Software</span></div>
-              <div class="emp-box emp-box--rosa"><span class="material-symbols-outlined">monitoring</span><span class="emp-label">Engajamento</span><span class="emp-valor">75%</span></div>
+              <div class="emp-box emp-box--azul"><i data-lucide="building"></i><span class="emp-label">Status profissional</span><span class="emp-valor" id="emp-status">Empregado</span></div>
+              <div class="emp-box emp-box--verde"><i data-lucide="square-check"></i><span class="emp-label">Programas concluídos</span><span class="emp-valor">Finalizado</span></div>
+              <div class="emp-box emp-box--amarelo"><i data-lucide="list"></i><span class="emp-label">Ensino superior</span><span class="emp-valor">Engenharia de Software</span></div>
+              <div class="emp-box emp-box--rosa"><i data-lucide="briefcase"></i><span class="emp-label">Engajamento</span><span class="emp-valor">75%</span></div>
             </div>
           </section>
 
@@ -153,8 +152,8 @@
   <div class="modal-overlay" id="modal-editar" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
       <div class="modal-topo">
-        <h2 class="modal-titulo" id="modal-titulo"><span class="material-symbols-outlined">edit</span> Editar Dados Pessoais</h2>
-        <button class="modal-fechar" id="modal-fechar" aria-label="Fechar"><span class="material-symbols-outlined">close</span></button>
+        <h2 class="modal-titulo" id="modal-titulo"><i data-lucide="square-pen"></i> Editar Dados Pessoais</h2>
+        <button class="modal-fechar" id="modal-fechar" aria-label="Fechar"><i data-lucide="x"></i></button>
       </div>
 
       <form class="modal-form" id="form-dados">
@@ -198,8 +197,8 @@
   <div class="modal-overlay" id="modal-conquista" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-conquista-titulo">
       <div class="modal-topo">
-        <h2 class="modal-titulo" id="modal-conquista-titulo"><span class="material-symbols-outlined">work</span> Registrar conquista de emprego</h2>
-        <button class="modal-fechar" id="modal-conquista-fechar" aria-label="Fechar"><span class="material-symbols-outlined">close</span></button>
+        <h2 class="modal-titulo" id="modal-conquista-titulo"><i data-lucide="building"></i> Registrar conquista de emprego</h2>
+        <button class="modal-fechar" id="modal-conquista-fechar" aria-label="Fechar"><i data-lucide="x"></i></button>
       </div>
 
       <form class="modal-form" id="form-conquista">
@@ -235,8 +234,14 @@
     </div>
   </div>
 
+  <!-- Biblioteca de ícones Lucide (carrega antes do nosso script) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <!-- ============ SCRIPT do modal de edição (#320) ============ -->
   <script>
+
+   // Renderiza os ícones Lucide iniciais (troca cada <i data-lucide> por um <svg>)
+   lucide.createIcons();
 
    // Lê nome e RA da URL (vindos da lista de alunos) e ajusta o cabeçalho do perfil
    // TODO (back-end): com o RA/id, buscar TODOS os dados do aluno na API e preencher a página.
@@ -297,10 +302,10 @@
       const li = document.createElement('li');
       li.className = 'trilha-item';
       li.innerHTML =
-        '<span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span>' +
+        '<span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>' +
         '<div class="trilha-modulo"><span class="trilha-modulo-nome"></span>' +
         '<span class="pill-status">Concluído</span>' +
-        '<button type="button" class="trilha-remover" aria-label="Remover módulo"><span class="material-symbols-outlined">close</span></button></div>';
+        '<button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div>';
       // textContent evita injeção de HTML pelo nome digitado
       li.querySelector('.trilha-modulo-nome').textContent = nome;
       return li;
@@ -311,8 +316,10 @@
       e.preventDefault();
       const editando = trilha.classList.toggle('editando');
       btnEditarJornada.innerHTML = editando
-        ? '<span class="material-symbols-outlined">check</span> Concluir'
-        : '<span class="material-symbols-outlined">edit</span> Editar';
+        ? '<i data-lucide="check"></i> Concluir'
+        : '<i data-lucide="square-pen"></i> Editar';
+      // re-renderiza o ícone trocado no botão
+      lucide.createIcons();
 
       // TODO (back-end): ao Concluir, enviar a lista de modulos atualizada para a API
     });
@@ -322,6 +329,8 @@
       const nome = window.prompt('Nome do módulo:');
       if (nome && nome.trim()) {
         trilha.appendChild(criarModulo(nome.trim()));
+        // renderiza os ícones (check / x) do módulo recém-criado
+        lucide.createIcons();
       }
     });
 

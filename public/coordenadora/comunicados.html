@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
@@ -23,17 +22,17 @@
     <aside class="sidebar">
       <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo">
       <div class="sidebar-user">
-        <span class="sidebar-user-avatar"><span class="material-symbols-outlined">person</span></span>
+        <span class="sidebar-user-avatar"><i data-lucide="circle-user"></i></span>
         <span class="sidebar-user-nome">Olá, Denise</span>
       </div>
       <nav class="nav">
-        <a href="dashboard.html" class="nav-link"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
-        <a href="turmas.html" class="nav-link"><span class="material-symbols-outlined">groups</span> Turmas</a>
-        <a href="comunicados.html" class="nav-link ativo"><span class="material-symbols-outlined">campaign</span> Comunicados</a>
+        <a href="dashboard.html" class="nav-link"><i data-lucide="chart-bar"></i> Dashboard</a>
+        <a href="turmas.html" class="nav-link"><i data-lucide="users"></i> Turmas</a>
+        <a href="comunicados.html" class="nav-link ativo"><i data-lucide="message-square"></i> Comunicados</a>
       </nav>
       <div class="sidebar-acoes">
-        <button class="btn-sidebar btn-sidebar--ghost" id="btn-importar"><span class="material-symbols-outlined">upload</span> Importar CSV</button>
-        <button class="btn-sidebar btn-sidebar--primario" id="btn-exportar"><span class="material-symbols-outlined">download</span> Exportar CSV</button>
+        <button class="btn-sidebar btn-sidebar--ghost" id="btn-importar"><i data-lucide="upload"></i> Importar CSV</button>
+        <button class="btn-sidebar btn-sidebar--primario" id="btn-exportar"><i data-lucide="download"></i> Exportar CSV</button>
         <input type="file" id="input-csv" accept=".csv" hidden>
       </div>
     </aside>
@@ -50,7 +49,7 @@
         <div class="com-topo-acoes">
           <div class="busca">
             <input type="text" class="busca-input" placeholder="Buscar comunicado...">
-            <span class="material-symbols-outlined">search</span>
+            <i data-lucide="search"></i>
           </div>
           <select class="filtro-select">
             <option value="">Todos os tipos</option>
@@ -63,16 +62,16 @@
 
       <!-- Histórico -->
       <section class="com-secao">
-        <h2 class="com-secao-titulo"><span class="material-symbols-outlined">history</span> Histórico</h2>
+        <h2 class="com-secao-titulo"><i data-lucide="history"></i> Histórico</h2>
 
         <!-- DADOS DE EXEMPLO — TODO (back-end): carregar os comunicados da API -->
         <div class="com-historico" id="com-historico">
 
           <article class="com-card com-card--evento">
             <!-- menu de opções do card -->
-            <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><span class="material-symbols-outlined">more_vert</span></button>
+            <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
             <div class="com-card-menu">
-              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><span class="material-symbols-outlined">delete</span> Excluir</button>
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
             </div>
             <div class="com-card-topo">
               <span class="com-tag">Eventos</span>
@@ -80,14 +79,14 @@
             </div>
             <h3 class="com-card-titulo">Mentoria com Executivos da TechCo</h3>
             <p class="com-card-texto">Confirmem presença na próxima sessão de mentoria com líderes da TechCo. O encontro acontecerá no auditório...</p>
-            <div class="com-card-rodape"><span class="material-symbols-outlined">groups</span> Turma 1</div>
+            <div class="com-card-rodape"><i data-lucide="users"></i> Turma 1</div>
           </article>
 
           <article class="com-card com-card--info">
             <!-- menu de opções do card -->
-            <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><span class="material-symbols-outlined">more_vert</span></button>
+            <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
             <div class="com-card-menu">
-              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><span class="material-symbols-outlined">delete</span> Excluir</button>
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
             </div>
             <div class="com-card-topo">
               <span class="com-tag">Informativo</span>
@@ -95,22 +94,22 @@
             </div>
             <h3 class="com-card-titulo">Início do Módulo 4 — Desenvolvimento Web</h3>
             <p class="com-card-texto">A partir da próxima segunda-feira começamos o módulo de Desenvolvimento Web. Tragam o notebook carregado e...</p>
-            <div class="com-card-rodape"><span class="material-symbols-outlined">groups</span> Todas as turmas</div>
+            <div class="com-card-rodape"><i data-lucide="users"></i> Todas as turmas</div>
           </article>
 
           <article class="com-card com-card--aviso">
             <!-- menu de opções do card -->
-            <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><span class="material-symbols-outlined">more_vert</span></button>
+            <button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
             <div class="com-card-menu">
-              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><span class="material-symbols-outlined">delete</span> Excluir</button>
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
             </div>
             <div class="com-card-topo">
-              <span class="com-tag"><span class="material-symbols-outlined">warning</span> Aviso</span>
+              <span class="com-tag"><i data-lucide="triangle-alert"></i> Aviso</span>
               <span class="com-data">14/05/2026</span>
             </div>
             <h3 class="com-card-titulo">Atualização do Auxílio Transporte</h3>
             <p class="com-card-texto">Atenção: os valores do auxílio transporte serão depositados até o dia 10 deste mês. Mantenham seus...</p>
-            <div class="com-card-rodape"><span class="material-symbols-outlined">groups</span> Todas as turmas</div>
+            <div class="com-card-rodape"><i data-lucide="users"></i> Todas as turmas</div>
           </article>
 
         </div>
@@ -118,7 +117,7 @@
 
       <!-- Novo comunicado -->
       <section class="com-secao">
-        <h2 class="com-secao-titulo"><span class="material-symbols-outlined" style="color: var(--sucesso)">add_circle</span> Novo comunicado</h2>
+        <h2 class="com-secao-titulo"><i data-lucide="circle-plus" style="color: var(--sucesso)"></i> Novo comunicado</h2>
 
         <form class="com-form" id="form-comunicado">
           <div class="com-form-linha">
@@ -148,14 +147,14 @@
           <div class="com-editor">
             <!-- Barra de formatação: visual por enquanto (um editor de texto rico é fora do escopo) -->
             <div class="com-toolbar">
-              <button type="button" aria-label="Negrito"><span class="material-symbols-outlined">format_bold</span></button>
-              <button type="button" aria-label="Itálico"><span class="material-symbols-outlined">format_italic</span></button>
-              <button type="button" aria-label="Sublinhado"><span class="material-symbols-outlined">format_underlined</span></button>
-              <button type="button" aria-label="Lista"><span class="material-symbols-outlined">format_list_bulleted</span></button>
-              <button type="button" aria-label="Link"><span class="material-symbols-outlined">link</span></button>
-              <button type="button" aria-label="Anexar"><span class="material-symbols-outlined">attach_file</span></button>
-              <button type="button" aria-label="Imagem"><span class="material-symbols-outlined">image</span></button>
-              <button type="button" aria-label="Emoji"><span class="material-symbols-outlined">mood</span></button>
+              <button type="button" aria-label="Negrito"><i data-lucide="bold"></i></button>
+              <button type="button" aria-label="Itálico"><i data-lucide="italic"></i></button>
+              <button type="button" aria-label="Sublinhado"><i data-lucide="underline"></i></button>
+              <button type="button" aria-label="Lista"><i data-lucide="list"></i></button>
+              <button type="button" aria-label="Link"><i data-lucide="link"></i></button>
+              <button type="button" aria-label="Anexar"><i data-lucide="paperclip"></i></button>
+              <button type="button" aria-label="Imagem"><i data-lucide="image"></i></button>
+              <button type="button" aria-label="Emoji"><i data-lucide="smile"></i></button>
             </div>
             <textarea name="conteudo" placeholder="Escreva o conteúdo do comunicado aqui..."></textarea>
           </div>
@@ -169,8 +168,14 @@
     </main>
   </div>
 
+  <!-- Biblioteca de ícones Lucide (carrega antes do nosso script) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
   <!-- ============ SCRIPT: publicar comunicado ============ -->
   <script>
+    // Renderiza os ícones Lucide iniciais (troca cada <i data-lucide> por um <svg>)
+    lucide.createIcons();
+
     const formCom = document.getElementById('form-comunicado');
     const historico = document.getElementById('com-historico');
 
@@ -195,9 +200,9 @@
       const card = document.createElement('article');
       card.className = 'com-card com-card--' + classe;
       card.innerHTML =
-        '<button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><span class="material-symbols-outlined">more_vert</span></button>' +
+        '<button type="button" class="com-card-menu-btn" aria-label="Opções do comunicado"><i data-lucide="ellipsis-vertical"></i></button>' +
         '<div class="com-card-menu">' +
-          '<button type="button" class="com-card-menu-item com-card-menu-item--excluir"><span class="material-symbols-outlined">delete</span> Excluir</button>' +
+          '<button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>' +
         '</div>' +
         '<div class="com-card-topo">' +
           '<span class="com-tag"></span>' +
@@ -205,7 +210,7 @@
         '</div>' +
         '<h3 class="com-card-titulo"></h3>' +
         '<p class="com-card-texto"></p>' +
-        '<div class="com-card-rodape"><span class="material-symbols-outlined">groups</span> <span class="com-dest"></span></div>';
+        '<div class="com-card-rodape"><i data-lucide="users"></i> <span class="com-dest"></span></div>';
 
       // textContent = seguro contra HTML colado pelo usuário
       card.querySelector('.com-tag').textContent = tipo;
@@ -215,6 +220,9 @@
       card.querySelector('.com-dest').textContent = dest;
 
       historico.prepend(card);
+
+      // Renderiza os ícones Lucide do card recém-criado (senão eles não aparecem)
+      lucide.createIcons();
 
       // TODO (back-end): enviar o comunicado para a API (ex.: POST /comunicados)
       // em vez de só exibir na tela.
