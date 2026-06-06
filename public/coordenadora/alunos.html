@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alunos — Coordenadora | Pulse Mais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/alunos.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ============ BARRA LATERAL (igual às outras telas) ============ -->
+    <aside class="sidebar">
+      <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo">
+
+      <div class="sidebar-user">
+        <span class="sidebar-user-avatar">
+          <span class="material-symbols-outlined">person</span>
+        </span>
+        <span class="sidebar-user-nome">Olá, Denise</span>
+      </div>
+
+      <nav class="nav">
+        <a href="dashboard.html" class="nav-link">
+          <span class="material-symbols-outlined">dashboard</span>
+          Dashboard
+        </a>
+        <a href="turmas.html" class="nav-link ativo">
+          <span class="material-symbols-outlined">groups</span>
+          Turmas
+        </a>
+        <a href="comunicados.html" class="nav-link">
+          <span class="material-symbols-outlined">campaign</span>
+          Comunicados
+        </a>
+      </nav>
+
+      <div class="sidebar-acoes">
+        <button class="btn-sidebar btn-sidebar--ghost" id="btn-importar">
+          <span class="material-symbols-outlined">upload</span> Importar CSV
+        </button>
+        <button class="btn-sidebar btn-sidebar--primario" id="btn-exportar">
+          <span class="material-symbols-outlined">download</span> Exportar CSV
+        </button>
+        <input type="file" id="input-csv" accept=".csv" hidden>
+      </div>
+    </aside>
+
+    <!-- ============ CONTEÚDO ============ -->
+    <main class="conteudo">
+
+      <!-- Barra superior: breadcrumb + busca + filtro -->
+      <div class="alunos-topo">
+        <nav class="breadcrumb" aria-label="Caminho">
+          <a href="turmas.html">Turmas</a>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-atual">Geral</span>
+        </nav>
+
+        <div class="busca">
+          <input type="text" class="busca-input" placeholder="Buscar aluno...">
+          <span class="material-symbols-outlined">search</span>
+        </div>
+
+        <select class="filtro-select">
+          <option value="">Todos</option>
+          <option value="ativo">Ativos</option>
+          <option value="inativo">Inativos</option>
+        </select>
+      </div>
+
+      <!-- Grade de alunos -->
+      <section class="alunos-grade">
+        <!-- DADOS DE EXEMPLO — TODO (back-end): gerar os cards a partir da API.
+             Cada card leva ao perfil do aluno (href="#" por enquanto). -->
+
+        <a href="#" class="aluno-card">
+          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <h3 class="aluno-nome">Davi Alencar</h3>
+          <p class="aluno-matricula">Matrícula: 2600278</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
+
+        <a href="#" class="aluno-card">
+          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <h3 class="aluno-nome">Lívia Moraes</h3>
+          <p class="aluno-matricula">Matrícula: 2600391</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
+
+        <a href="#" class="aluno-card">
+          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <h3 class="aluno-nome">Valentina Rocha</h3>
+          <p class="aluno-matricula">Matrícula: 2600923</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
+
+        <a href="#" class="aluno-card">
+          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <h3 class="aluno-nome">Isabela Nunes</h3>
+          <p class="aluno-matricula">Matrícula: 2600587</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
+
+        <a href="#" class="aluno-card">
+          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <h3 class="aluno-nome">Miguel Ávila</h3>
+          <p class="aluno-matricula">Matrícula: 2600634</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
+
+        <a href="#" class="aluno-card">
+          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <h3 class="aluno-nome">Rafael Duarte</h3>
+          <p class="aluno-matricula">Matrícula: 2600856</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
+
+        <a href="#" class="aluno-card">
+          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <h3 class="aluno-nome">Sofia Farias</h3>
+          <p class="aluno-matricula">Matrícula: 2400412</p>
+          <span class="pill pill-inativo">Inativo</span>
+        </a>
+
+        <a href="#" class="aluno-card">
+          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <h3 class="aluno-nome">Clara Monteiro</h3>
+          <p class="aluno-matricula">Matrícula: 2600634</p>
+          <span class="pill pill-inativo">Inativo</span>
+        </a>
+
+        <a href="#" class="aluno-card">
+          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <h3 class="aluno-nome">Theo Albuquerque</h3>
+          <p class="aluno-matricula">Matrícula: 2601014</p>
+          <span class="pill pill-inativo">Inativo</span>
+        </a>
+
+        <a href="#" class="aluno-card">
+          <span class="material-symbols-outlined aluno-avatar">account_circle</span>
+          <h3 class="aluno-nome">Beatriz Lopes</h3>
+          <p class="aluno-matricula">Matrícula: 2601236</p>
+          <span class="pill pill-inativo">Inativo</span>
+        </a>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- JS dos botões de Importar/Exportar CSV (mesmo das outras telas) -->
+  <script>
+    // DADOS DE EXEMPLO — TODO (back-end): trocar pelos dados reais da API
+    const dadosExemplo = [
+      { nome: 'Davi Alencar',  matricula: '2600278', status: 'Ativo' },
+      { nome: 'Sofia Farias',  matricula: '2400412', status: 'Inativo' }
+    ];
+
+    document.getElementById('btn-exportar').addEventListener('click', function () {
+      const cabecalho = 'Nome,Matricula,Status';
+      const linhas = dadosExemplo.map(a => `${a.nome},${a.matricula},${a.status}`);
+      const csv = [cabecalho, ...linhas].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'alunos.csv';
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const inputCsv = document.getElementById('input-csv');
+    document.getElementById('btn-importar').addEventListener('click', () => inputCsv.click());
+    inputCsv.addEventListener('change', function () {
+      const arquivo = inputCsv.files[0];
+      if (!arquivo) return;
+      // TODO (back-end): enviar o arquivo para a API processar.
+      alert('Arquivo selecionado: ' + arquivo.name +
+            '\n(O envio ao back-end será implementado na integração.)');
+    });
+  </script>
+
+</body>
+</html>
