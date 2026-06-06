@@ -51,6 +51,7 @@
   border-radius: var(--raio-md); box-shadow: var(--sombra-sm);
   padding: var(--espaco-5); display: flex; flex-direction: column; gap: var(--espaco-3);
   transition: box-shadow var(--transicao), transform var(--transicao);
+  cursor: pointer;   /* o card inteiro abre o comunicado completo */
 }
 .com-card:hover { box-shadow: var(--sombra-md); transform: translateY(-2px); }
 
@@ -84,31 +85,77 @@
 .com-card-menu-item .lucide { width: 18px; height: 18px; }
 .com-card-menu-item--excluir { color: var(--erro); }
 .com-card-menu-item--excluir:hover { background-color: var(--erro-fundo); }
-.com-card-topo { display: flex; align-items: center; justify-content: space-between; }
+/* tag à esquerda; data + botão de 3 pontinhos à direita, sem se sobreporem.
+   O padding-right reserva o espaço do botão (que é posicionado absoluto). */
+.com-card-topo {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--espaco-2); padding-right: var(--espaco-7);
+}
 .com-tag {
   display: inline-flex; align-items: center; gap: 4px;
   border-radius: var(--raio-full); padding: 2px var(--espaco-3);
   font-size: var(--texto-xs); font-weight: var(--peso-semibold);
 }
 .com-tag .lucide { width: 14px; height: 14px; }
-.com-data { font-size: var(--texto-xs); color: var(--texto-secundario); }
+.com-data { font-size: var(--texto-xs); color: var(--texto-secundario); white-space: nowrap; }
 .com-card-titulo { font-size: var(--texto-base); font-weight: var(--peso-semibold); color: var(--texto-principal); }
-.com-card-texto { font-size: var(--texto-sm); color: var(--texto-secundario); line-height: 1.5; }
+.com-card-texto {
+  font-size: var(--texto-sm); color: var(--texto-secundario); line-height: 1.5;
+  /* mostra só um trecho no card (o conteúdo inteiro fica no modal) */
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
 .com-card-rodape {
   display: flex; align-items: center; gap: 6px;
   font-size: var(--texto-xs); color: var(--texto-secundario); margin-top: auto;
 }
 .com-card-rodape .lucide { width: 16px; height: 16px; }
 
-/* tipos (borda do card + cor da tag) */
+/* tipos (borda do card) */
 .com-card--evento { border-color: var(--sucesso); }
-.com-card--evento .com-tag { background-color: var(--sucesso-fundo); color: var(--sucesso); }
-.com-card--info { border-color: var(--cor-secundaria); }
+.com-card--info   { border-color: var(--cor-secundaria); }
+.com-card--aviso  { border-color: var(--alerta); }
+
+/* cor da tag por tipo — classes próprias, reaproveitadas no card e no modal */
+.com-card--evento .com-tag, .com-tag--evento { background-color: var(--sucesso-fundo); color: var(--sucesso); }
 /* azul claro de apoio (mesmo tom usado no perfil) — TODO: virar token --info-fundo */
-.com-card--info .com-tag { background-color: #E8F1FB; color: var(--cor-secundaria); }
-.com-card--aviso { border-color: var(--alerta); }
+.com-card--info .com-tag, .com-tag--info { background-color: #E8F1FB; color: var(--cor-secundaria); }
 /* âmbar escuro só para o texto ter contraste sobre o fundo claro */
-.com-card--aviso .com-tag { background-color: var(--alerta-fundo); color: #8A6D0B; }
+.com-card--aviso .com-tag, .com-tag--aviso { background-color: var(--alerta-fundo); color: #8A6D0B; }
+
+/* ============================================================
+   MODAL — comunicado completo
+   ============================================================ */
+.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: var(--espaco-5); }
+.modal[hidden] { display: none; }
+.modal-overlay { position: absolute; inset: 0; background-color: rgba(12, 37, 61, 0.5); }
+.modal-caixa {
+  position: relative; z-index: 1;
+  background-color: var(--branco); border-radius: var(--raio-md); box-shadow: var(--sombra-lg);
+  padding: var(--espaco-6); width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: var(--espaco-3);
+}
+.modal-fechar {
+  position: absolute; top: var(--espaco-4); right: var(--espaco-4);
+  background: none; border: none; cursor: pointer; color: var(--texto-secundario);
+  padding: 4px; border-radius: var(--raio-sm); display: grid; place-items: center;
+  transition: background-color var(--transicao);
+}
+.modal-fechar:hover { background-color: var(--cinza-fundo); }
+.modal-fechar .lucide { width: 22px; height: 22px; }
+.modal-cabecalho { display: flex; align-items: center; gap: var(--espaco-3); padding-right: var(--espaco-7); }
+.modal-titulo { font-size: var(--texto-xl); font-weight: var(--peso-semibold); color: var(--texto-principal); }
+.modal-dest { display: flex; align-items: center; gap: 6px; font-size: var(--texto-sm); color: var(--texto-secundario); }
+.modal-dest .lucide { width: 16px; height: 16px; }
+.modal-evento {
+  display: flex; flex-direction: column; gap: var(--espaco-2);
+  background-color: var(--cinza-fundo); border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-4);
+}
+.modal-evento[hidden] { display: none; }
+.modal-evento-item { display: flex; align-items: center; gap: var(--espaco-2); font-size: var(--texto-sm); color: var(--texto-principal); }
+.modal-evento-item[hidden] { display: none; }
+.modal-evento-item .lucide { width: 16px; height: 16px; color: var(--cor-secundaria); }
+.modal-conteudo { font-size: var(--texto-sm); color: var(--texto-principal); line-height: 1.6; white-space: pre-line; }
 
 /* ---------- Novo comunicado: formulário ---------- */
 .com-form {
