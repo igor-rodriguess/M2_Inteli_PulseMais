@@ -93,7 +93,7 @@
         </p>
       </div>
     </a>
-    <a href="#" class="turma-linha">
+    <a href="alunos.html?turma=Turma%201" class="turma-linha">   <!-- Turma 1 -->
       <div class="turma-marca turma-marca--verde">T1</div>
       <div class="turma-detalhes">
         <h3 class="turma-nome">TURMA 1</h3>
@@ -104,7 +104,7 @@
         </p>
       </div>
     </a>
-    <a href="#" class="turma-linha">
+    <a href="alunos.html?turma=Turma%202" class="turma-linha">   <!-- Turma 2 -->
       <div class="turma-marca turma-marca--azul">T2</div>
       <div class="turma-detalhes">
         <h3 class="turma-nome">TURMA 2</h3>
@@ -115,7 +115,7 @@
         </p>
       </div>
     </a>
-    <a href="#" class="turma-linha">
+    <a href="alunos.html?turma=Turma%203" class="turma-linha">   <!-- Turma 3 -->
       <div class="turma-marca turma-marca--amarelo">T3</div>
       <div class="turma-detalhes">
         <h3 class="turma-nome">TURMA 3</h3>
@@ -131,50 +131,6 @@
 </main>
 
   </div>
-
-
-<script>
-  // ===== IMPORTAR / EXPORTAR CSV =====
-
-  // DADOS DE EXEMPLO — TODO (back-end): trocar pelos dados reais da API
-  const dadosExemplo = [
-    { nome: 'Ana Souza',  turma: '2024A', status: 'Ativo' },
-    { nome: 'Bruno Lima', turma: '2024B', status: 'Ativo' },
-    { nome: 'Carla Dias', turma: '2023A', status: 'Inativo' }
-  ];
-
-  // EXPORTAR: gera o CSV e baixa (funciona 100% no front)
-  document.getElementById('btn-exportar').addEventListener('click', function () {
-    const cabecalho = 'Nome,Turma,Status';
-    const linhas = dadosExemplo.map(a => `${a.nome},${a.turma},${a.status}`);
-    const csv = [cabecalho, ...linhas].join('\n');
-
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'alunos.csv';
-    link.click();
-    URL.revokeObjectURL(url);
-  });
-
-  // IMPORTAR: por enquanto só abre o seletor de arquivo
-  const inputCsv = document.getElementById('input-csv');
-  document.getElementById('btn-importar').addEventListener('click', () => inputCsv.click());
-
-  inputCsv.addEventListener('change', function () {
-    const arquivo = inputCsv.files[0];
-    if (!arquivo) return;
-    // TODO (back-end): enviar o arquivo para a API processar. Ex.:
-    //   const formData = new FormData();
-    //   formData.append('csv', arquivo);
-    //   fetch('/dashboard/importar-csv', { method: 'POST', body: formData });
-    alert('Arquivo selecionado: ' + arquivo.name +
-          '\n(O envio ao back-end será implementado na integração.)');
-  });
-</script>
-
-
 
 </body>
 </html>

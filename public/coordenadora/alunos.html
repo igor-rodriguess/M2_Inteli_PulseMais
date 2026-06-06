@@ -191,5 +191,17 @@
     });
   </script>
 
+  <!-- Lê o parâmetro "turma" da URL e ajusta o breadcrumb (mantém "Geral" se não houver) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const params = new URLSearchParams(window.location.search);
+      const turma = params.get('turma');
+      if (turma) {
+        document.querySelector('.breadcrumb-atual').textContent = turma;
+      }
+      // TODO (back-end): usar o "turma" da URL pra carregar só os alunos dessa turma
+    });
+  </script>
+
 </body>
 </html>
