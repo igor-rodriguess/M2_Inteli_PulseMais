@@ -66,4 +66,12 @@ router.get('/coordenadora/:rm/alunos/:ra/relatórios', (req,res,next) => {
   controller.listarRelatorios(req, res).catch(next); 
 })
 
+router.get('/coordenadora/:rm/alunos/:ra/relatorios', (req, res, next) => {
+  console.log('[ROUTE] GET /coordenadora/:rm/alunos/:ra/relatorios - Requisicao recebida', {
+    rm: req.params.rm,
+    ra: req.params.ra,
+  });
+  controller.listarRelatorios(req, res).catch(next);
+});
+
 export default router;
