@@ -22,31 +22,18 @@
     <!-- ============ BARRA LATERAL ============ -->
     <aside class="sidebar">
       <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo">
-
       <div class="sidebar-user">
         <span class="sidebar-user-avatar"><span class="material-symbols-outlined">person</span></span>
         <span class="sidebar-user-nome">Olá, Denise</span>
       </div>
-
       <nav class="nav">
-        <a href="dashboard.html" class="nav-link">
-          <span class="material-symbols-outlined">dashboard</span> Dashboard
-        </a>
-        <a href="turmas.html" class="nav-link ativo">
-          <span class="material-symbols-outlined">groups</span> Turmas
-        </a>
-        <a href="comunicados.html" class="nav-link">
-          <span class="material-symbols-outlined">campaign</span> Comunicados
-        </a>
+        <a href="dashboard.html" class="nav-link"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+        <a href="turmas.html" class="nav-link ativo"><span class="material-symbols-outlined">groups</span> Turmas</a>
+        <a href="comunicados.html" class="nav-link"><span class="material-symbols-outlined">campaign</span> Comunicados</a>
       </nav>
-
       <div class="sidebar-acoes">
-        <button class="btn-sidebar btn-sidebar--ghost" id="btn-importar">
-          <span class="material-symbols-outlined">upload</span> Importar CSV
-        </button>
-        <button class="btn-sidebar btn-sidebar--primario" id="btn-exportar">
-          <span class="material-symbols-outlined">download</span> Exportar CSV
-        </button>
+        <button class="btn-sidebar btn-sidebar--ghost" id="btn-importar"><span class="material-symbols-outlined">upload</span> Importar CSV</button>
+        <button class="btn-sidebar btn-sidebar--primario" id="btn-exportar"><span class="material-symbols-outlined">download</span> Exportar CSV</button>
         <input type="file" id="input-csv" accept=".csv" hidden>
       </div>
     </aside>
@@ -54,7 +41,6 @@
     <!-- ============ CONTEÚDO ============ -->
     <main class="conteudo">
 
-      <!-- ===== Cabeçalho do perfil ===== -->
       <!-- DADOS DE EXEMPLO — TODO (back-end): preencher com os dados do aluno -->
       <header class="perfil-cabecalho">
         <div class="perfil-cabecalho-info">
@@ -73,91 +59,54 @@
         </div>
       </header>
 
-      <!-- ===== Grade de 2 colunas ===== -->
       <div class="perfil-grade">
 
         <!-- ====== COLUNA DA ESQUERDA ====== -->
         <div class="perfil-coluna">
 
-          <!-- Informações de Contato -->
           <section class="perfil-card">
             <div class="perfil-card-topo">
-              <h2 class="perfil-card-titulo">
-                <span class="material-symbols-outlined">contact_mail</span> Informações de Contato
-              </h2>
+              <h2 class="perfil-card-titulo"><span class="material-symbols-outlined">contact_mail</span> Informações de Contato</h2>
             </div>
             <div class="campos">
-              <div class="campo">
-                <span class="campo-label">E-mail primário*</span>
-                <span class="campo-valor">sofia.farias@email.com</span>
-              </div>
-              <div class="campo">
-                <span class="campo-label">E-mail secundário</span>
-                <span class="campo-valor">sofiafarias26@email.com</span>
-              </div>
+              <div class="campo"><span class="campo-label">E-mail primário*</span><span class="campo-valor">sofia.farias@email.com</span></div>
+              <div class="campo"><span class="campo-label">E-mail secundário</span><span class="campo-valor">sofiafarias26@email.com</span></div>
               <div class="campos-linha">
-                <div class="campo">
-                  <span class="campo-label">Telefone primário*</span>
-                  <span class="campo-valor">(11) 99143-5127</span>
-                </div>
-                <div class="campo">
-                  <span class="campo-label">Telefone secundário</span>
-                  <span class="campo-valor">(11) 9875-3000</span>
-                </div>
+                <div class="campo"><span class="campo-label">Telefone primário*</span><span class="campo-valor">(11) 99143-5127</span></div>
+                <div class="campo"><span class="campo-label">Telefone secundário</span><span class="campo-valor">(11) 9875-3000</span></div>
               </div>
             </div>
           </section>
 
-          <!-- Dados Pessoais (botão Editar -> funcionalidade no card #320) -->
+          <!-- Dados Pessoais — o botão Editar abre o modal (#320) -->
           <section class="perfil-card">
             <div class="perfil-card-topo">
-              <h2 class="perfil-card-titulo">
-                <span class="material-symbols-outlined">person</span> Dados Pessoais
-              </h2>
-              <a href="#" class="perfil-acao"><span class="material-symbols-outlined">edit</span> Editar</a>
+              <h2 class="perfil-card-titulo"><span class="material-symbols-outlined">person</span> Dados Pessoais</h2>
+              <a href="#" class="perfil-acao" id="btn-editar-dados"><span class="material-symbols-outlined">edit</span> Editar</a>
             </div>
             <div class="campos">
-              <div class="campo">
-                <span class="campo-label">Turma - Jornada</span>
-                <span class="campo-valor">02</span>
+              <div class="campo"><span class="campo-label">Turma - Jornada</span><span class="campo-valor" id="dp-turma">02</span></div>
+              <div class="campos-linha">
+                <div class="campo"><span class="campo-label">Gênero</span><span class="campo-valor" id="dp-genero">Feminino</span></div>
+                <div class="campo"><span class="campo-label">Obs</span><span class="campo-valor" id="dp-obs">—</span></div>
               </div>
               <div class="campos-linha">
-                <div class="campo">
-                  <span class="campo-label">Gênero</span>
-                  <span class="campo-valor">Feminino</span>
-                </div>
-                <div class="campo">
-                  <span class="campo-label">Obs</span>
-                  <span class="campo-valor">—</span>
-                </div>
-              </div>
-              <div class="campos-linha">
-                <div class="campo">
-                  <span class="campo-label">Renda familiar</span>
-                  <span class="campo-valor">R$ 3.000,00</span>
-                </div>
+                <div class="campo"><span class="campo-label">Renda familiar</span><span class="campo-valor" id="dp-renda">R$ 3.000,00</span></div>
                 <div class="campo"><span class="campo-label">&nbsp;</span></div>
               </div>
-              <div class="campo">
-                <span class="campo-label">Endereço</span>
-                <span class="campo-valor">Rua torres, 73 - São Paulo, SP</span>
-              </div>
+              <div class="campo"><span class="campo-label">Endereço</span><span class="campo-valor" id="dp-endereco">Rua torres, 73 - São Paulo, SP</span></div>
             </div>
           </section>
 
-          <!-- Anotações da Equipe -->
           <section class="perfil-card">
             <div class="perfil-card-topo">
-              <h2 class="perfil-card-titulo">
-                <span class="material-symbols-outlined">edit_note</span> Anotações da Equipe
-              </h2>
+              <h2 class="perfil-card-titulo"><span class="material-symbols-outlined">edit_note</span> Anotações da Equipe</h2>
               <span class="perfil-card-contagem">2 registros</span>
             </div>
             <div class="anotacoes">
               <div class="anotacao"><span class="anotacao-bolinha"></span> Gabriela Ferreira - Psicóloga</div>
               <div class="anotacao"><span class="anotacao-bolinha"></span> Rafael Santana - Mentor</div>
             </div>
-            <!-- Adicionar anotação: comportamento a ligar depois -->
             <button class="btn-anotacao">+ Adicionar nova anotação</button>
           </section>
 
@@ -166,75 +115,126 @@
         <!-- ====== COLUNA DA DIREITA ====== -->
         <div class="perfil-coluna">
 
-          <!-- Jornada Acadêmica (no protótipo o título aparece repetido como
-               "Informações de Contato" — parece engano; deixei "Jornada Acadêmica") -->
           <section class="perfil-card">
             <div class="perfil-card-topo">
-              <h2 class="perfil-card-titulo">
-                <span class="material-symbols-outlined" style="color: var(--sucesso)">fact_check</span> Jornada Acadêmica
-              </h2>
+              <h2 class="perfil-card-titulo"><span class="material-symbols-outlined" style="color: var(--sucesso)">fact_check</span> Jornada Acadêmica</h2>
               <a href="#" class="perfil-acao"><span class="material-symbols-outlined">edit</span> Editar</a>
             </div>
-
             <ul class="trilha">
-              <li class="trilha-item">
-                <span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span>
-                <div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 1</span><span class="pill-status">Concluído</span></div>
-              </li>
-              <li class="trilha-item">
-                <span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span>
-                <div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 2</span><span class="pill-status">Concluído</span></div>
-              </li>
-              <li class="trilha-item">
-                <span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span>
-                <div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 3</span><span class="pill-status">Concluído</span></div>
-              </li>
-              <li class="trilha-item">
-                <span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span>
-                <div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 4</span><span class="pill-status">Concluído</span></div>
-              </li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 1</span><span class="pill-status">Concluído</span></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 2</span><span class="pill-status">Concluído</span></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 3</span><span class="pill-status">Concluído</span></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 4</span><span class="pill-status">Concluído</span></div></li>
             </ul>
-
             <a href="#" class="trilha-link">Ver histórico completo ›</a>
           </section>
 
-          <!-- Empregabilidade & Ensino Superior (registrar conquista -> card #321) -->
           <section class="perfil-card">
             <div class="perfil-card-topo">
-              <h2 class="perfil-card-titulo">
-                <span class="material-symbols-outlined" style="color: var(--erro)">work</span> Empregabilidade &amp; Ensino Superior
-              </h2>
+              <h2 class="perfil-card-titulo"><span class="material-symbols-outlined" style="color: var(--erro)">work</span> Empregabilidade &amp; Ensino Superior</h2>
             </div>
             <div class="emp-grade">
-              <div class="emp-box emp-box--azul">
-                <span class="material-symbols-outlined">business_center</span>
-                <span class="emp-label">Status profissional</span>
-                <span class="emp-valor">Empregado</span>
-              </div>
-              <div class="emp-box emp-box--verde">
-                <span class="material-symbols-outlined">check_circle</span>
-                <span class="emp-label">Programas concluídos</span>
-                <span class="emp-valor">Finalizado</span>
-              </div>
-              <div class="emp-box emp-box--amarelo">
-                <span class="material-symbols-outlined">subject</span>
-                <span class="emp-label">Ensino superior</span>
-                <span class="emp-valor">Engenharia de Software</span>
-              </div>
-              <div class="emp-box emp-box--rosa">
-                <span class="material-symbols-outlined">monitoring</span>
-                <span class="emp-label">Engajamento</span>
-                <span class="emp-valor">75%</span>
-              </div>
+              <div class="emp-box emp-box--azul"><span class="material-symbols-outlined">business_center</span><span class="emp-label">Status profissional</span><span class="emp-valor">Empregado</span></div>
+              <div class="emp-box emp-box--verde"><span class="material-symbols-outlined">check_circle</span><span class="emp-label">Programas concluídos</span><span class="emp-valor">Finalizado</span></div>
+              <div class="emp-box emp-box--amarelo"><span class="material-symbols-outlined">subject</span><span class="emp-label">Ensino superior</span><span class="emp-valor">Engenharia de Software</span></div>
+              <div class="emp-box emp-box--rosa"><span class="material-symbols-outlined">monitoring</span><span class="emp-label">Engajamento</span><span class="emp-valor">75%</span></div>
             </div>
           </section>
 
         </div>
 
       </div>
-
     </main>
   </div>
+
+  <!-- ============ MODAL: Editar Dados Pessoais (#320) ============ -->
+  <div class="modal-overlay" id="modal-editar" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="modal-topo">
+        <h2 class="modal-titulo" id="modal-titulo"><span class="material-symbols-outlined">edit</span> Editar Dados Pessoais</h2>
+        <button class="modal-fechar" id="modal-fechar" aria-label="Fechar"><span class="material-symbols-outlined">close</span></button>
+      </div>
+
+      <form class="modal-form" id="form-dados">
+        <label class="form-campo">
+          <span class="form-label">Turma - Jornada</span>
+          <input type="text" name="turma">
+        </label>
+        <div class="form-linha">
+          <label class="form-campo">
+            <span class="form-label">Gênero</span>
+            <select name="genero">
+              <option>Feminino</option>
+              <option>Masculino</option>
+              <option>Outro</option>
+              <option>Prefiro não informar</option>
+            </select>
+          </label>
+          <label class="form-campo">
+            <span class="form-label">Renda familiar</span>
+            <input type="text" name="renda">
+          </label>
+        </div>
+        <label class="form-campo">
+          <span class="form-label">Endereço</span>
+          <input type="text" name="endereco">
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Observações</span>
+          <textarea name="obs" rows="3" placeholder="Anotações gerais sobre o aluno..."></textarea>
+        </label>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn-modal btn-modal--ghost" id="modal-cancelar">Cancelar</button>
+          <button type="submit" class="btn-modal btn-modal--primario">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ SCRIPT do modal de edição (#320) ============ -->
+  <script>
+    const modal     = document.getElementById('modal-editar');
+    const btnAbrir  = document.getElementById('btn-editar-dados');
+    const btnFechar = document.getElementById('modal-fechar');
+    const btnCancel = document.getElementById('modal-cancelar');
+    const form      = document.getElementById('form-dados');
+
+    // Abre o modal e preenche o formulário com o que já está na tela
+    function abrirModal(e) {
+      if (e) e.preventDefault();
+      form.turma.value    = document.getElementById('dp-turma').textContent.trim();
+      form.genero.value   = document.getElementById('dp-genero').textContent.trim();
+      form.renda.value    = document.getElementById('dp-renda').textContent.trim();
+      form.endereco.value = document.getElementById('dp-endereco').textContent.trim();
+      const obs = document.getElementById('dp-obs').textContent.trim();
+      form.obs.value = (obs === '—') ? '' : obs;
+      modal.hidden = false;
+    }
+    function fecharModal() { modal.hidden = true; }
+
+    btnAbrir.addEventListener('click', abrirModal);
+    btnFechar.addEventListener('click', fecharModal);
+    btnCancel.addEventListener('click', fecharModal);
+    // clicar no fundo escuro (fora da caixa) fecha
+    modal.addEventListener('click', (e) => { if (e.target === modal) fecharModal(); });
+    // tecla ESC fecha
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) fecharModal(); });
+
+    // Salvar: por enquanto só atualiza a tela
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('dp-turma').textContent    = form.turma.value;
+      document.getElementById('dp-genero').textContent   = form.genero.value;
+      document.getElementById('dp-renda').textContent    = form.renda.value;
+      document.getElementById('dp-endereco').textContent = form.endereco.value;
+      document.getElementById('dp-obs').textContent      = form.obs.value.trim() || '—';
+
+      // TODO (back-end): enviar os dados para a API (ex.: PUT /alunos/:id)
+      // em vez de só atualizar a tela. Os "name" dos campos já batem com os dados.
+      fecharModal();
+    });
+  </script>
 
 </body>
 </html>

@@ -170,3 +170,73 @@
 .emp-box--amarelo .material-symbols-outlined { color: var(--alerta); }
 .emp-box--rosa    { background-color: var(--erro-fundo); border-color: var(--erro); }
 .emp-box--rosa    .material-symbols-outlined { color: var(--erro); }
+
+/* =====================================================
+   #320 — Modal de edição (Editar Dados Pessoais)
+   ===================================================== */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background-color: rgba(12, 37, 61, 0.45);
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--espaco-5);
+  z-index: 1000;
+}
+.modal-overlay[hidden] { display: none; }
+
+.modal {
+  background-color: var(--branco);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-lg);
+  width: 100%; max-width: 520px;
+  max-height: 90vh; overflow-y: auto;
+  padding: var(--espaco-6);
+}
+.modal-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--espaco-5); }
+.modal-titulo {
+  display: flex; align-items: center; gap: var(--espaco-2);
+  font-size: var(--texto-lg); font-weight: var(--peso-semibold); color: var(--texto-principal);
+}
+.modal-titulo .material-symbols-outlined { font-size: 22px; color: var(--cor-secundaria); }
+.modal-fechar {
+  background: none; border: none; cursor: pointer; color: var(--texto-secundario);
+  display: grid; place-items: center; padding: 4px; border-radius: var(--raio-sm);
+  transition: background-color var(--transicao);
+}
+.modal-fechar:hover { background-color: var(--cinza-fundo); }
+
+.modal-form { display: flex; flex-direction: column; gap: var(--espaco-4); }
+.form-linha { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-4); }
+.form-campo { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: var(--texto-xs); color: var(--texto-secundario); text-transform: uppercase; letter-spacing: 0.03em; }
+.form-campo input,
+.form-campo select,
+.form-campo textarea {
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-4);
+  font-size: var(--texto-sm);
+  font-family: var(--fonte);
+  color: var(--texto-principal);
+  background-color: var(--branco);
+  width: 100%;
+}
+.form-campo input:focus,
+.form-campo select:focus,
+.form-campo textarea:focus { outline: none; border-color: var(--cor-secundaria); }
+.form-campo textarea { resize: vertical; }
+
+.modal-acoes { display: flex; justify-content: flex-end; gap: var(--espaco-3); margin-top: var(--espaco-2); }
+.btn-modal {
+  border: none; border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-5);
+  font-size: var(--texto-sm); font-weight: var(--peso-medio);
+  font-family: var(--fonte); cursor: pointer; transition: background-color var(--transicao);
+}
+.btn-modal--primario { background-color: var(--cor-secundaria); color: var(--branco); }
+.btn-modal--primario:hover { background-color: var(--cor-primaria); }
+.btn-modal--ghost { background-color: var(--cinza-fundo); color: var(--texto-secundario); }
+.btn-modal--ghost:hover { background-color: var(--cinza-borda); }
+
+@media (max-width: 520px) {
+  .form-linha { grid-template-columns: 1fr; }
+}
