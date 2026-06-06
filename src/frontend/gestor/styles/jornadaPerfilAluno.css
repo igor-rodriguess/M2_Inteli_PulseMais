@@ -85,7 +85,7 @@
   min-height: 58px;
   padding: 14px 12px;
   border-radius: 8px;
-  background: var(--surface);
+  background: #f2f5f8;
 }
 
 .etapa-jornada__conteudo h3,
@@ -131,7 +131,7 @@
 }
 
 .jornada-rodape {
-  margin: 16px 10px 0;
+  margin: 15px 10px 0;
   padding-top: 13px;
   border-top: 1px solid var(--line);
 }

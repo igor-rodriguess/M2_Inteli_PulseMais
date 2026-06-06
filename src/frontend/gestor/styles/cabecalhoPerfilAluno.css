@@ -65,6 +65,7 @@
   min-height: 30px;
   border-radius: 999px;
   font-size: 13px;
+  line-height: 1;
 }
 
 .cabecalho-perfil__status {
@@ -86,11 +87,13 @@
 
 @media (max-width: 650px) {
   .cabecalho-perfil {
+    display: grid;
     align-items: flex-start;
     padding: 16px;
   }
 
   .cabecalho-perfil__situacao {
+    justify-self: stretch;
     min-width: 110px;
   }
 

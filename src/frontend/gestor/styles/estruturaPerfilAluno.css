@@ -10,7 +10,7 @@
 .pagina-perfil-aluno {
   min-width: 0;
   min-height: 100vh;
-  padding: 26px 14px 28px 18px;
+  padding: 26px 29px 28px 18px;
   background: #e1e4ea;
 }
 
@@ -28,6 +28,7 @@
 }
 
 .painel-perfil {
+  overflow: hidden;
   border-radius: 14px;
   background: var(--white);
 }
@@ -63,5 +64,9 @@
 
   .conteudo-perfil {
     grid-template-columns: 1fr;
+  }
+
+  .pagina-perfil-aluno {
+    padding: 22px 18px;
   }
 }
