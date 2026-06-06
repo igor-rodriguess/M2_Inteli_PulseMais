@@ -118,14 +118,15 @@
           <section class="perfil-card">
             <div class="perfil-card-topo">
               <h2 class="perfil-card-titulo"><span class="material-symbols-outlined" style="color: var(--sucesso)">fact_check</span> Jornada Acadêmica</h2>
-              <a href="#" class="perfil-acao"><span class="material-symbols-outlined">edit</span> Editar</a>
+              <a href="#" class="perfil-acao" id="btn-editar-jornada"><span class="material-symbols-outlined">edit</span> Editar</a>
             </div>
-            <ul class="trilha">
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 1</span><span class="pill-status">Concluído</span></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 2</span><span class="pill-status">Concluído</span></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 3</span><span class="pill-status">Concluído</span></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 4</span><span class="pill-status">Concluído</span></div></li>
+            <ul class="trilha" id="trilha-jornada">
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 1</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><span class="material-symbols-outlined">close</span></button></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 2</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><span class="material-symbols-outlined">close</span></button></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 3</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><span class="material-symbols-outlined">close</span></button></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 4</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><span class="material-symbols-outlined">close</span></button></div></li>
             </ul>
+            <button type="button" class="trilha-adicionar" id="btn-add-modulo"><span class="material-symbols-outlined">add</span> Adicionar módulo</button>
             <a href="#" class="trilha-link">Ver histórico completo ›</a>
           </section>
 
@@ -233,6 +234,50 @@
       // TODO (back-end): enviar os dados para a API (ex.: PUT /alunos/:id)
       // em vez de só atualizar a tela. Os "name" dos campos já batem com os dados.
       fecharModal();
+    });
+
+    /* ============ Jornada Acadêmica — modo de edição ============ */
+    const btnEditarJornada = document.getElementById('btn-editar-jornada');
+    const trilha           = document.getElementById('trilha-jornada');
+    const btnAddModulo      = document.getElementById('btn-add-modulo');
+
+    // Cria um <li> de módulo com a mesma estrutura dos já existentes
+    function criarModulo(nome) {
+      const li = document.createElement('li');
+      li.className = 'trilha-item';
+      li.innerHTML =
+        '<span class="trilha-rail"><span class="trilha-check"><span class="material-symbols-outlined">check</span></span></span>' +
+        '<div class="trilha-modulo"><span class="trilha-modulo-nome"></span>' +
+        '<span class="pill-status">Concluído</span>' +
+        '<button type="button" class="trilha-remover" aria-label="Remover módulo"><span class="material-symbols-outlined">close</span></button></div>';
+      // textContent evita injeção de HTML pelo nome digitado
+      li.querySelector('.trilha-modulo-nome').textContent = nome;
+      return li;
+    }
+
+    // Alterna entre entrar/sair do modo de edição
+    btnEditarJornada.addEventListener('click', (e) => {
+      e.preventDefault();
+      const editando = trilha.classList.toggle('editando');
+      btnEditarJornada.innerHTML = editando
+        ? '<span class="material-symbols-outlined">check</span> Concluir'
+        : '<span class="material-symbols-outlined">edit</span> Editar';
+
+      // TODO (back-end): ao Concluir, enviar a lista de modulos atualizada para a API
+    });
+
+    // Adiciona um novo módulo ao final da lista
+    btnAddModulo.addEventListener('click', () => {
+      const nome = window.prompt('Nome do módulo:');
+      if (nome && nome.trim()) {
+        trilha.appendChild(criarModulo(nome.trim()));
+      }
+    });
+
+    // Delegação: remover funciona também nos módulos criados depois
+    trilha.addEventListener('click', (e) => {
+      const botao = e.target.closest('.trilha-remover');
+      if (botao) botao.closest('.trilha-item').remove();
     });
   </script>
 

@@ -148,6 +148,39 @@
   color: var(--cor-secundaria); font-size: var(--texto-sm); font-weight: var(--peso-medio);
 }
 
+/* ---------- Jornada Acadêmica: modo de edição ---------- */
+/* Botão de remover módulo (vermelho). Escondido fora do modo de edição. */
+.trilha-remover {
+  display: none;
+  background: none; border: none; cursor: pointer; padding: 2px;
+  color: var(--erro); border-radius: var(--raio-sm);
+  align-items: center; justify-content: center;
+  transition: background-color var(--transicao);
+}
+.trilha-remover .material-symbols-outlined { font-size: 20px; }
+.trilha-remover:hover { background-color: var(--erro-fundo); }
+
+/* Botão "+ Adicionar módulo". Escondido fora do modo de edição. */
+.trilha-adicionar {
+  display: none;
+  margin-top: var(--espaco-4);
+  width: 100%;
+  align-items: center; justify-content: center; gap: 4px;
+  background-color: var(--cinza-fundo);
+  border: 1px dashed var(--cor-secundaria);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-4);
+  font-size: var(--texto-sm); font-weight: var(--peso-medio);
+  font-family: var(--fonte); color: var(--cor-secundaria);
+  cursor: pointer; transition: background-color var(--transicao);
+}
+.trilha-adicionar .material-symbols-outlined { font-size: 18px; }
+.trilha-adicionar:hover { background-color: var(--cinza-borda); }
+
+/* Mostra os controles só quando a trilha está em modo de edição */
+.trilha.editando .trilha-remover { display: inline-flex; }
+.trilha.editando + .trilha-adicionar { display: inline-flex; }
+
 /* =====================================================
    Empregabilidade & Ensino Superior (4 quadros coloridos)
    ===================================================== */
