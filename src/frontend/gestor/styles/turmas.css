@@ -1,6 +1,6 @@
-@import url("../globalStyle/base.css");
-@import url("../globalStyle/layoutGestor.css");
-@import url("../globalStyle/sidebar.css");
-@import url("../globalStyle/paginaTurmas.css");
-@import url("../globalStyle/cardTurma.css");
-@import url("../globalStyle/sidebarTurmasResponsive.css");
+@import url("../../globalStyle/base.css");
+@import url("../../globalStyle/layoutGestor.css");
+@import url("../../globalStyle/sidebar.css");
+@import url("../../globalStyle/paginaTurmas.css");
+@import url("../../globalStyle/cardTurma.css");
+@import url("../../globalStyle/sidebarTurmasResponsive.css");
