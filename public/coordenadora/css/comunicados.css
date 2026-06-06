@@ -39,7 +39,7 @@
   font-size: var(--texto-lg); font-weight: var(--peso-semibold);
   color: var(--texto-principal); margin-bottom: var(--espaco-4);
 }
-.com-secao-titulo .lucide { width: 22px; height: 22px; color: var(--cor-secundaria); }
+.com-secao-titulo .lucide { width: 20px; height: 20px; color: var(--cor-secundaria); }
 
 /* ---------- Histórico: cards ---------- */
 .com-historico {

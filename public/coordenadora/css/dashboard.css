@@ -35,7 +35,7 @@
 }
 
 .card-valor {
-  font-size: var(--texto-xl);     
+  font-size: 1.75rem;   /* ~28px — número de destaque do KPI */
   font-weight: var(--peso-bold);
   color: var(--texto-principal);
 }

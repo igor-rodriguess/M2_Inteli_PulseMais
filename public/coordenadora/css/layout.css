@@ -1,6 +1,7 @@
 .app {
   display: flex;
-  min-height: 100vh;   
+  min-height: 100vh;
+  background-color: var(--cinza-fundo);  /* preenche as laterais quando o conteúdo é centralizado */
 }
  
 
@@ -68,6 +69,9 @@
 
 .conteudo {
   flex: 1;
+  width: 100%;
+  max-width: 1280px;   /* não esticar demais em telas largas */
+  margin: 0 auto;      /* centraliza o conteúdo quando sobra espaço */
   padding: var(--espaco-6);
   background-color: var(--cinza-fundo);
 }

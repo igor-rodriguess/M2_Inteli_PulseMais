@@ -38,12 +38,12 @@
 
   /* Escala de tamanhos */
   --texto-2xs:  0.5rem;  /* 8px*/
-  --texto-xs:   0.75rem;   /* 12px */
-  --texto-sm:   0.8125rem;  /* 13px */
-  --texto-base: 1rem;      /* 16px */
-  --texto-lg:   1.125rem;  /* 18px */
-  --texto-xl:   1.5rem;    /* 24px */
-  --texto-2xl:  2.5rem;     /* 40px */
+  --texto-xs:   0.6875rem; /* 11px */
+  --texto-sm:   0.8125rem; /* 13px */
+  --texto-base: 0.875rem;  /* 14px */
+  --texto-lg:   1rem;      /* 16px */
+  --texto-xl:   1.25rem;   /* 20px */
+  --texto-2xl:  1.5rem;    /* 24px */
 
   --altura-linha: 1.5; 
 
@@ -52,14 +52,14 @@
   --espaco-2: 0.5rem;  /* 8px  */
   --espaco-3: 0.75rem; /* 12px */
   --espaco-4: 1rem;    /* 16px */
-  --espaco-5: 1.5rem;  /* 24px */
-  --espaco-6: 2rem;    /* 32px */
-  --espaco-7: 3rem;    /* 48px */
+  --espaco-5: 1.25rem; /* 20px */
+  --espaco-6: 1.5rem;  /* 24px */
+  --espaco-7: 2.5rem;  /* 40px */
 
    /* raio de borda */
-  --raio-sm:   6px;   
-  --raio-md:   12px;  
-  --raio-lg:   16px;  
+  --raio-sm:   6px;
+  --raio-md:   10px;
+  --raio-lg:   12px;
   --raio-full: 999px;
 
    /* sombras */
@@ -68,7 +68,7 @@
   --sombra-lg: 0 8px 24px rgba(12, 37, 61, 0.10);
 
    /* layout */
-  --largura-menu: 200px;  
+  --largura-menu: 240px;
   --altura-topo:  64px;  
 
   --transicao: 160ms ease;
