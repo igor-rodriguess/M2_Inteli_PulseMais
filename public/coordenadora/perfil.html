@@ -133,9 +133,10 @@
           <section class="perfil-card">
             <div class="perfil-card-topo">
               <h2 class="perfil-card-titulo"><span class="material-symbols-outlined" style="color: var(--erro)">work</span> Empregabilidade &amp; Ensino Superior</h2>
+              <a href="#" class="perfil-acao" id="btn-registrar-conquista"><span class="material-symbols-outlined">work</span> Registrar conquista</a>
             </div>
             <div class="emp-grade">
-              <div class="emp-box emp-box--azul"><span class="material-symbols-outlined">business_center</span><span class="emp-label">Status profissional</span><span class="emp-valor">Empregado</span></div>
+              <div class="emp-box emp-box--azul"><span class="material-symbols-outlined">business_center</span><span class="emp-label">Status profissional</span><span class="emp-valor" id="emp-status">Empregado</span></div>
               <div class="emp-box emp-box--verde"><span class="material-symbols-outlined">check_circle</span><span class="emp-label">Programas concluídos</span><span class="emp-valor">Finalizado</span></div>
               <div class="emp-box emp-box--amarelo"><span class="material-symbols-outlined">subject</span><span class="emp-label">Ensino superior</span><span class="emp-valor">Engenharia de Software</span></div>
               <div class="emp-box emp-box--rosa"><span class="material-symbols-outlined">monitoring</span><span class="emp-label">Engajamento</span><span class="emp-valor">75%</span></div>
@@ -187,6 +188,47 @@
 
         <div class="modal-acoes">
           <button type="button" class="btn-modal btn-modal--ghost" id="modal-cancelar">Cancelar</button>
+          <button type="submit" class="btn-modal btn-modal--primario">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ MODAL: Registrar conquista de emprego ============ -->
+  <div class="modal-overlay" id="modal-conquista" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-conquista-titulo">
+      <div class="modal-topo">
+        <h2 class="modal-titulo" id="modal-conquista-titulo"><span class="material-symbols-outlined">work</span> Registrar conquista de emprego</h2>
+        <button class="modal-fechar" id="modal-conquista-fechar" aria-label="Fechar"><span class="material-symbols-outlined">close</span></button>
+      </div>
+
+      <form class="modal-form" id="form-conquista">
+        <label class="form-campo">
+          <span class="form-label">Status profissional</span>
+          <select name="status">
+            <option>Empregado</option>
+            <option>Estágio</option>
+            <option>Buscando recolocação</option>
+            <option>Desempregado</option>
+          </select>
+        </label>
+        <div class="form-linha">
+          <label class="form-campo">
+            <span class="form-label">Empresa</span>
+            <input type="text" name="empresa" placeholder="Opcional">
+          </label>
+          <label class="form-campo">
+            <span class="form-label">Cargo</span>
+            <input type="text" name="cargo" placeholder="Opcional">
+          </label>
+        </div>
+        <label class="form-campo">
+          <span class="form-label">Data de início</span>
+          <input type="date" name="data_inicio">
+        </label>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn-modal btn-modal--ghost" id="modal-conquista-cancelar">Cancelar</button>
           <button type="submit" class="btn-modal btn-modal--primario">Salvar</button>
         </div>
       </form>
@@ -287,6 +329,39 @@
     trilha.addEventListener('click', (e) => {
       const botao = e.target.closest('.trilha-remover');
       if (botao) botao.closest('.trilha-item').remove();
+    });
+
+    /* ============ Registrar conquista de emprego (modal próprio) ============ */
+    const modalConquista     = document.getElementById('modal-conquista');
+    const btnConquista       = document.getElementById('btn-registrar-conquista');
+    const btnConquistaFechar = document.getElementById('modal-conquista-fechar');
+    const btnConquistaCancel = document.getElementById('modal-conquista-cancelar');
+    const formConquista      = document.getElementById('form-conquista');
+    const empStatus          = document.getElementById('emp-status');
+
+    function abrirConquista(e) {
+      if (e) e.preventDefault();
+      // começa o select já no status que está na tela
+      formConquista.status.value = empStatus.textContent.trim();
+      modalConquista.hidden = false;
+    }
+    function fecharConquista() { modalConquista.hidden = true; }
+
+    btnConquista.addEventListener('click', abrirConquista);
+    btnConquistaFechar.addEventListener('click', fecharConquista);
+    btnConquistaCancel.addEventListener('click', fecharConquista);
+    // clicar no fundo escuro fecha
+    modalConquista.addEventListener('click', (e) => { if (e.target === modalConquista) fecharConquista(); });
+    // tecla ESC fecha
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modalConquista.hidden) fecharConquista(); });
+
+    // Salvar: atualiza SOMENTE o valor da caixa "Status profissional"
+    formConquista.addEventListener('submit', (e) => {
+      e.preventDefault();
+      empStatus.textContent = formConquista.status.value;
+
+      // TODO (back-end): enviar empresa, cargo, data e status para a API (ex.: POST /alunos/:id/emprego)
+      fecharConquista();
     });
   </script>
 
