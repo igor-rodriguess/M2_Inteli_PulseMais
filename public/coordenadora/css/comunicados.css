@@ -168,3 +168,68 @@
 @media (max-width: 760px) {
   .com-form-linha { grid-template-columns: 1fr; }
 }
+
+
+/* ===== Modal: comunicado completo ===== */
+/* Container: cobre a tela, escurece o fundo e centraliza a caixa.
+   O JS alterna o atributo [hidden], então o esconder mora aqui. */
+.modal {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: var(--espaco-5);
+  background-color: rgba(12, 37, 61, 0.45);
+}
+.modal[hidden] { display: none; }
+
+/* Camada transparente que fecha o modal ao clicar fora da caixa */
+.modal-overlay { position: absolute; inset: 0; }
+
+.modal-caixa {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  background-color: var(--branco);
+  border-radius: var(--raio-lg); box-shadow: var(--sombra-lg);
+  padding: var(--espaco-6);
+  display: flex; flex-direction: column; gap: var(--espaco-3);
+}
+
+.modal-fechar {
+  position: absolute; top: var(--espaco-4); right: var(--espaco-4);
+  background: none; border: none; cursor: pointer;
+  color: var(--texto-secundario); padding: 4px;
+  border-radius: var(--raio-sm); display: grid; place-items: center;
+  transition: background-color var(--transicao);
+}
+.modal-fechar:hover { background-color: var(--cinza-fundo); }
+.modal-fechar .lucide { width: 22px; height: 22px; }
+
+.modal-cabecalho {
+  display: flex; align-items: center; gap: var(--espaco-3);
+  padding-right: var(--espaco-7);   /* reserva espaço pro botão de fechar */
+}
+.modal-titulo { font-size: var(--texto-lg); font-weight: var(--peso-bold); color: var(--texto-principal); }
+
+/* Linhas de detalhe: ícone ao lado do texto, na mesma linha */
+.modal-dest,
+.modal-evento-item {
+  display: flex; align-items: center; gap: var(--espaco-2);
+  font-size: var(--texto-sm); color: var(--texto-secundario);
+}
+.modal-dest .lucide,
+.modal-evento-item .lucide {
+  width: 16px; height: 16px; flex-shrink: 0; color: var(--cor-secundaria);
+}
+
+/* Bloco de evento (local + data), agrupado num cartão claro */
+.modal-evento {
+  display: flex; flex-direction: column; gap: var(--espaco-2);
+  background-color: var(--cinza-fundo);
+  border-radius: var(--raio-sm); padding: var(--espaco-4);
+}
+.modal-evento[hidden] { display: none; }
+.modal-evento-item[hidden] { display: none; }
+
+.modal-conteudo {
+  font-size: var(--texto-sm); color: var(--texto-principal);
+  line-height: var(--altura-linha);
+}
