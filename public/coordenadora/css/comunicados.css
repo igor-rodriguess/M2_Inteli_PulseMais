@@ -55,7 +55,7 @@
 
 /* Menu de opções do card (três pontinhos + dropdown) */
 .com-card-menu-btn {
-  position: absolute; top: var(--espaco-3); right: var(--espaco-3);
+  position: absolute; top: var(--espaco-4); right: var(--espaco-3);
   background: none; border: none; cursor: pointer;
   color: var(--texto-secundario); padding: 4px;
   border-radius: var(--raio-sm); display: grid; place-items: center;
@@ -65,7 +65,7 @@
 .com-card-menu-btn .lucide { width: 20px; height: 20px; }
 
 .com-card-menu {
-  position: absolute; top: calc(var(--espaco-3) + 28px); right: var(--espaco-3);
+  position: absolute; top: calc(var(--espaco-4) + 28px); right: var(--espaco-3);
   background-color: var(--branco); border: 1px solid var(--cinza-borda);
   border-radius: var(--raio-sm); box-shadow: var(--sombra-md);
   padding: var(--espaco-1); min-width: 140px; z-index: 10;
@@ -83,7 +83,13 @@
 .com-card-menu-item .lucide { width: 18px; height: 18px; }
 .com-card-menu-item--excluir { color: var(--erro); }
 .com-card-menu-item--excluir:hover { background-color: var(--erro-fundo); }
-.com-card-topo { display: flex; align-items: center; justify-content: space-between; }
+/* Tag à esquerda; data à direita na mesma linha. O padding-right reserva o
+   espaço do botão de três pontinhos (absoluto), evitando sobreposição. */
+.com-card-topo {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--espaco-2);
+  padding-right: calc(var(--espaco-5) + var(--espaco-2));
+}
 .com-tag {
   display: inline-flex; align-items: center; gap: 4px;
   border-radius: var(--raio-full); padding: 2px var(--espaco-3);

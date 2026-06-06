@@ -31,11 +31,16 @@
       <nav class="nav">
         <a href="dashboard.html" class="nav-link"><i data-lucide="chart-bar"></i> Dashboard</a>
         <a href="turmas.html" class="nav-link ativo"><i data-lucide="users"></i> Turmas</a>
-        <a href="comunicados.html" class="nav-link"><i data-lucide="message-square"></i> Comunicados</a>
+        <a href="comunicados.html" class="nav-link"><i data-lucide="message-square-dot"></i> Comunicados</a>
       </nav>
     </aside>
 
     <main class="conteudo">
+
+      <!-- Volta para a tela anterior (lista de alunos/turmas) -->
+      <button type="button" class="perfil-voltar" onclick="history.back()">
+        <i data-lucide="arrow-left"></i> Voltar
+      </button>
 
       <!-- DADOS DE EXEMPLO — TODO (back-end): preencher com os dados do aluno -->
       <header class="perfil-cabecalho">

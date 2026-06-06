@@ -1,5 +1,20 @@
 /* Perfil individual do aluno */
 
+/* ===== Botão Voltar (pill discreto acima do cabeçalho) ===== */
+.perfil-voltar {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-bottom: var(--espaco-4);
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-full);
+  padding: var(--espaco-2) var(--espaco-4);
+  font-size: var(--texto-sm); font-weight: var(--peso-medio); font-family: var(--fonte);
+  color: var(--texto-secundario);
+  cursor: pointer; transition: background-color var(--transicao), color var(--transicao);
+}
+.perfil-voltar:hover { background-color: var(--cinza-fundo); color: var(--cor-primaria); }
+.perfil-voltar .lucide { width: 16px; height: 16px; }
+
 /* ===== Cabeçalho (banner azul do topo) ===== */
 .perfil-cabecalho {
   background-color: var(--cor-primaria);
