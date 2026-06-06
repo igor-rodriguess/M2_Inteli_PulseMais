@@ -127,8 +127,55 @@
         </div>
       </section>
 
-      <!-- O formulario sera implementado em uma tarefa separada -->
-      <section class="novo-comunicado" aria-label="Novo comunicado"></section>
+      <!-- Formulario de criacao de comunicado -->
+      <section class="novo-comunicado" aria-labelledby="titulo-novo-comunicado">
+        <h2 id="titulo-novo-comunicado">
+          <span class="material-symbols-rounded" aria-hidden="true">add_circle</span>
+          Novo comunicado
+        </h2>
+
+        <form class="formulario-comunicado">
+          <label class="campo-titulo">
+            <span>T&iacute;tulo</span>
+            <input type="text" name="titulo">
+          </label>
+
+          <label>
+            <span>Tipo</span>
+            <select name="tipo">
+              <option>Informativo</option>
+              <option>Aviso</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Destinat&aacute;rio</span>
+            <select name="destinatario">
+              <option>Todas as turmas</option>
+              <option>Turma 1</option>
+              <option>Turma 2</option>
+              <option>Turma 3</option>
+            </select>
+          </label>
+
+          <div class="editor-comunicado">
+            <div class="editor-comunicado__barra" aria-label="Ferramentas de formata&ccedil;&atilde;o">
+              <button type="button" aria-label="Negrito"><strong>B</strong></button>
+              <button type="button" aria-label="It&aacute;lico"><em>I</em></button>
+              <button type="button" aria-label="Sublinhado"><u>U</u></button>
+              <span aria-hidden="true"></span>
+              <button type="button" aria-label="Lista"><span class="material-symbols-rounded">format_list_bulleted</span></button>
+              <button type="button" aria-label="Adicionar link"><span class="material-symbols-rounded">link</span></button>
+              <span aria-hidden="true"></span>
+              <button type="button" aria-label="Anexar arquivo"><span class="material-symbols-rounded">attach_file</span></button>
+              <button type="button" aria-label="Adicionar imagem"><span class="material-symbols-rounded">image</span></button>
+              <button type="button" aria-label="Adicionar emoji"><span class="material-symbols-rounded">sentiment_satisfied</span></button>
+            </div>
+
+            <textarea name="conteudo" aria-label="Conte&uacute;do do comunicado" placeholder="Escreva o conte&uacute;do do comunicado aqui..."></textarea>
+          </div>
+        </form>
+      </section>
     </main>
   </div>
 </body>
