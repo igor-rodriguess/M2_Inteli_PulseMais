@@ -602,6 +602,66 @@ describe('GestorController', () => {
       expect(res.json).toHaveBeenCalledWith({ error: 'RM invalido.' });
     });
 
+    it('deve retornar 400 quando filtro numerico for invalido', async () => {
+      const service = makeService();
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1010' }, {}, {}, undefined, { idade_min: 'abc' }),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['idade_min'],
+      });
+    });
+
+    it('deve retornar 400 quando filtro nao for permitido', async () => {
+      const service = makeService();
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1010' }, {}, {}, undefined, { curso: 'Backend' }),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['curso'],
+      });
+    });
+
+    it('deve retornar 400 quando filtro minimo for maior que o maximo', async () => {
+      const service = makeService();
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq(
+          { rm: '1010' },
+          {},
+          {},
+          undefined,
+          { idade_min: '30', idade_max: '20' },
+        ),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['idade_min', 'idade_max'],
+      });
+    });
+
     it('deve retornar 500 quando ocorrer erro inesperado ao filtrar alunos', async () => {
       const service = makeService();
       (service as any).filtrarAlunos.mockRejectedValueOnce(new Error('Erro no banco'));

@@ -159,6 +159,45 @@ describe('GestorRoutes', () => {
       expect(queryMock).not.toHaveBeenCalled();
     });
 
+    it('deve retornar 400 quando filtro numerico for invalido', async () => {
+      const response = await request(app)
+        .get('/gestor/1010/alunos/filtros')
+        .query({ idade_min: 'abc' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Filtros invalidos.',
+        campos: ['idade_min'],
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('deve retornar 400 quando filtro nao for permitido', async () => {
+      const response = await request(app)
+        .get('/gestor/1010/alunos/filtros')
+        .query({ curso: 'Backend' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Filtros invalidos.',
+        campos: ['curso'],
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('deve retornar 400 quando filtro minimo for maior que o maximo', async () => {
+      const response = await request(app)
+        .get('/gestor/1010/alunos/filtros')
+        .query({ eventos_min: '10', eventos_max: '2' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Filtros invalidos.',
+        campos: ['eventos_min', 'eventos_max'],
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
     it('deve retornar 500 quando ocorrer erro inesperado ao filtrar alunos', async () => {
       queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
 
