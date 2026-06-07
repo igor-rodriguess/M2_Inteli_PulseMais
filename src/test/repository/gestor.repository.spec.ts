@@ -371,69 +371,69 @@ describe('GestorRepository', () => {
       expect(queryMock).not.toHaveBeenCalled();
     });
   });
-});
-// GET /gestor/:rm/alunos/filtros
+  // GET /gestor/:rm/alunos/filtros
 
-describe('GET /gestor/:rm/alunos/filtros', () => {
-  const filtros = {
-    idade_min: 18,
-    idade_max: 25,
-    empregabilidade: 'Empregado',
-    id_turma: 1,
-    localizacao: 'Paraisopolis',
-    eventos_min: 2,
-    eventos_max: 10,
-    genero: 'M',
-  };
+  describe('GET /gestor/:rm/alunos/filtros', () => {
+    const filtros = {
+      idade_min: 18,
+      idade_max: 25,
+      empregabilidade: 'Empregado',
+      id_turma: 1,
+      localizacao: 'Paraisopolis',
+      eventos_min: 2,
+      eventos_max: 10,
+      genero: 'M',
+    };
 
-  const alunosFiltrados: AlunoGestor[] = [
-    {
-      ra: 1,
-      nome: 'Carlos Sales',
-      status: 'Capacitado',
-      nivel_formacao: 'Ensino Medio',
-      idTurma: 1,
-      frequencia: true,
-      empregabilidade: {
-        empresa: 'Tech Corp',
-        cargo: 'Desenvolvedor',
-        faixa_salarial: 'R$: 3000,00',
+    const alunosFiltrados: AlunoGestor[] = [
+      {
+        ra: 1,
+        nome: 'Carlos Sales',
+        status: 'Capacitado',
+        nivel_formacao: 'Ensino Medio',
+        idTurma: 1,
+        frequencia: true,
+        empregabilidade: {
+          empresa: 'Tech Corp',
+          cargo: 'Desenvolvedor',
+          faixa_salarial: 'R$: 3000,00',
+        },
       },
-    },
-  ];
+    ];
 
-  it('deve filtrar alunos do gestor usando rm e filtros como parametros', async () => {
-    queryMock.mockResolvedValueOnce({ rows: alunosFiltrados });
-    const repository = new GestorRepository();
+    it('deve filtrar alunos do gestor usando rm e filtros como parametros', async () => {
+      queryMock.mockResolvedValueOnce({ rows: alunosFiltrados });
+      const repository = new GestorRepository();
 
-    const resultado = await (repository as any).filtrarAlunos(1010, filtros);
+      const resultado = await (repository as any).filtrarAlunos(1010, filtros);
 
-    expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('WHERE g.rm = $1'),
-      expect.arrayContaining([1010]),
-    );
-    expect(resultado).toEqual(alunosFiltrados);
-  });
+      expect(queryMock).toHaveBeenCalledWith(
+        expect.stringContaining('WHERE g.rm = $1'),
+        expect.arrayContaining([1010]),
+      );
+      expect(resultado).toEqual(alunosFiltrados);
+    });
 
-  it('deve retornar lista vazia quando nenhum aluno corresponder aos filtros', async () => {
-    queryMock.mockResolvedValueOnce({ rows: [] });
-    const repository = new GestorRepository();
+    it('deve retornar lista vazia quando nenhum aluno corresponder aos filtros', async () => {
+      queryMock.mockResolvedValueOnce({ rows: [] });
+      const repository = new GestorRepository();
 
-    const resultado = await (repository as any).filtrarAlunos(1010, filtros);
+      const resultado = await (repository as any).filtrarAlunos(1010, filtros);
 
-    expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('WHERE g.rm = $1'),
-      expect.arrayContaining([1010]),
-    );
-    expect(resultado).toEqual([]);
-  });
+      expect(queryMock).toHaveBeenCalledWith(
+        expect.stringContaining('WHERE g.rm = $1'),
+        expect.arrayContaining([1010]),
+      );
+      expect(resultado).toEqual([]);
+    });
 
-  it('deve propagar erro quando falhar ao filtrar alunos', async () => {
-    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
-    const repository = new GestorRepository();
+    it('deve propagar erro quando falhar ao filtrar alunos', async () => {
+      queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+      const repository = new GestorRepository();
 
-    await expect(
-      (repository as any).filtrarAlunos(1010, filtros),
-    ).rejects.toThrow('Erro no banco');
+      await expect(
+        (repository as any).filtrarAlunos(1010, filtros),
+      ).rejects.toThrow('Erro no banco');
+    });
   });
 });
