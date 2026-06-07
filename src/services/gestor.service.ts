@@ -4,6 +4,7 @@ import {
   AlunoGestor,
   ArquivoImportacaoCsv,
   ComunicadoGestor,
+  FiltrosAluno,
   Gestor,
   ResultadoImportacaoCsv,
 } from '../database/models/gestor.model';
@@ -21,6 +22,10 @@ export class GestorService {
 
   async buscarAlunoPorRa(rm: number, ra: number): Promise<AlunoDetalhadoGestor | null> {
     return this.gestorRepository.buscarAlunoPorRa(rm, ra);
+  }
+
+  async filtrarAlunos(rm: number, filtros: FiltrosAluno): Promise<AlunoGestor[]> {
+    return this.gestorRepository.filtrarAlunos(rm, filtros);
   }
 
   async enviarComunicado(comunicado: ComunicadoGestor): Promise<void> {
