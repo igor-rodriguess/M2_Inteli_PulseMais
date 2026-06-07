@@ -1,0 +1,44 @@
+/* ================================================================
+   public/psicologa/css/psi-tokens.css
+   Tokens extraídos do padrão da coordenadora (branch dev).
+   Fonte única de verdade — não duplicar em nenhum outro arquivo.
+   ================================================================ */
+
+:root {
+  /* ---- Cores (mesmos valores da coordenadora) ---- */
+  --psi-navy:        #003870;
+  --psi-navy-dark:   #0C253D;
+  --psi-blue:        #5696D6;
+  --psi-blue-light:  #99CCFF;
+  --psi-white:       #FFFFFF;
+
+  /* ---- Tipografia ---- */
+  --psi-fonte: 'Poppins', system-ui, -apple-system, sans-serif;
+
+  --psi-peso-regular:  400;
+  --psi-peso-medio:    500;
+  --psi-peso-semibold: 600;
+  --psi-peso-bold:     700;
+
+  /* tamanhos = mesmos aliases da coordenadora */
+  --psi-text-xs:   0.6875rem;  /* cargo/subtítulo   */
+  --psi-text-sm:   0.8125rem;  /* nome/saudação     */
+  --psi-text-base: 0.875rem;   /* corpo do campo    */
+
+  /* ---- Navbar ---- */
+  --psi-navbar-h:      84px;
+  --psi-navbar-radius: 16px;
+  --psi-navbar-px:     28px;
+
+  /* ---- Avatar ---- */
+  --psi-avatar-size: 36px;
+
+  /* ---- Inputs ---- */
+  --psi-input-radius: 10px;   /* raio-md da coordenadora */
+
+  /* ---- Logo ---- */
+  --psi-logo-size: 36px; /* ícone quadrado do escudo */
+
+  /* ---- Transição ---- */
+  --psi-transicao: 160ms ease;
+}
