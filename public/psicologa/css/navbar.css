@@ -120,9 +120,9 @@
 }
 
 .psi-logo-img {
-  width: var(--psi-logo-size);
-  height: var(--psi-logo-size);
-  filter: brightness(0) invert(1);
+  height: 52px;
+  width: auto;
+  /* sem filter — o SVG já é adequado para fundo escuro, igual ao sidebar da coordenadora */
 }
 
 .psi-logo-texto {

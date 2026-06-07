@@ -36,9 +36,6 @@
   /* ---- Inputs ---- */
   --psi-input-radius: 10px;   /* raio-md da coordenadora */
 
-  /* ---- Logo ---- */
-  --psi-logo-size: 36px; /* ícone quadrado do escudo */
-
   /* ---- Transição ---- */
   --psi-transicao: 160ms ease;
 }
