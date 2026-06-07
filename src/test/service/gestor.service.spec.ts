@@ -54,6 +54,7 @@ describe('GestorService', () => {
       buscarAlunoPorRa: jest.fn(),
       enviarComunicado: jest.fn(),
       importarHistoricoCsv: jest.fn(),
+      filtrarAlunos: jest.fn(),
     } as unknown as jest.Mocked<GestorRepository>);
 
   it('deve buscar gestor por RM', async () => {
@@ -191,6 +192,67 @@ describe('GestorService', () => {
         'Erro no banco',
       );
       expect((repository as any).importarHistoricoCsv).toHaveBeenCalledWith(arquivoCsv);
+    });
+  });
+
+  // GET /gestor/:rm/alunos/filtros
+
+  describe('GET /gestor/:rm/alunos/filtros', () => {
+    const filtros = {
+      idade_min: 18,
+      idade_max: 25,
+      empregabilidade: 'Empregado',
+      id_turma: 1,
+      eventos_min: 2,
+      eventos_max: 10,
+      genero: 'M',
+    };
+
+    const alunosFiltrados: AlunoGestor[] = [
+      {
+        ra: 1,
+        nome: 'Carlos Sales',
+        status: 'Capacitado',
+        nivel_formacao: 'Ensino Medio',
+        idTurma: 1,
+        frequencia: true,
+        empregabilidade: {
+          empresa: 'Tech Corp',
+          cargo: 'Desenvolvedor',
+          faixa_salarial: 'R$: 3000,00',
+        },
+      },
+    ];
+
+    it('deve filtrar alunos vinculados ao gestor com filtros informados', async () => {
+      const repository = makeRepository();
+      (repository as any).filtrarAlunos.mockResolvedValueOnce(alunosFiltrados);
+      const service = new GestorService(repository);
+
+      const resultado = await (service as any).filtrarAlunos(1010, filtros);
+
+      expect((repository as any).filtrarAlunos).toHaveBeenCalledWith(1010, filtros);
+      expect(resultado).toEqual(alunosFiltrados);
+    });
+
+    it('deve retornar lista vazia quando nenhum aluno corresponder aos filtros', async () => {
+      const repository = makeRepository();
+      (repository as any).filtrarAlunos.mockResolvedValueOnce([]);
+      const service = new GestorService(repository);
+
+      const resultado = await (service as any).filtrarAlunos(1010, filtros);
+
+      expect((repository as any).filtrarAlunos).toHaveBeenCalledWith(1010, filtros);
+      expect(resultado).toEqual([]);
+    });
+
+    it('deve propagar erro quando repository falhar ao filtrar alunos', async () => {
+      const repository = makeRepository();
+      (repository as any).filtrarAlunos.mockRejectedValueOnce(new Error('Erro no banco'));
+      const service = new GestorService(repository);
+
+      await expect((service as any).filtrarAlunos(1010, filtros)).rejects.toThrow('Erro no banco');
+      expect((repository as any).filtrarAlunos).toHaveBeenCalledWith(1010, filtros);
     });
   });
 });
