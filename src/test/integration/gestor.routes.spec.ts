@@ -103,6 +103,74 @@ describe('GestorRoutes', () => {
     expect(response.body).toEqual({ error: 'Erro interno ao buscar dados dos alunos.' });
   });
 
+  describe('GET /gestor/:rm/alunos/filtros', () => {
+    it('deve retornar alunos filtrados do gestor', async () => {
+      queryMock.mockResolvedValueOnce({ rows: [alunos[0]] });
+
+      const response = await request(app)
+        .get('/gestor/1010/alunos/filtros')
+        .query({
+          idade_min: '18',
+          idade_max: '25',
+          empregabilidade: 'Desenvolvedor',
+          id_turma: '1',
+          localizacao: 'Paraisopolis',
+          eventos_min: '2',
+          eventos_max: '10',
+          genero: 'Masculino',
+        });
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual([alunos[0]]);
+      expect(queryMock).toHaveBeenCalledWith(
+        expect.stringContaining('ORDER BY a.ra'),
+        [
+          1010,
+          18,
+          25,
+          'Desenvolvedor',
+          1,
+          'Paraisopolis',
+          'Masculino',
+          2,
+          10,
+        ],
+      );
+    });
+
+    it('deve retornar 404 quando nenhum aluno corresponder aos filtros', async () => {
+      queryMock.mockResolvedValueOnce({ rows: [] });
+
+      const response = await request(app)
+        .get('/gestor/1010/alunos/filtros')
+        .query({ id_turma: '99' });
+
+      expect(response.status).toBe(404);
+      expect(response.body).toEqual({ error: 'Nenhum aluno encontrado.' });
+    });
+
+    it('deve retornar 400 quando RM for invalido', async () => {
+      const response = await request(app)
+        .get('/gestor/abc/alunos/filtros')
+        .query({ idade_min: '18' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({ error: 'RM invalido.' });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado ao filtrar alunos', async () => {
+      queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const response = await request(app)
+        .get('/gestor/1010/alunos/filtros')
+        .query({ genero: 'Masculino' });
+
+      expect(response.status).toBe(500);
+      expect(response.body).toEqual({ error: 'Erro interno ao filtrar alunos.' });
+    });
+  });
+
   it('GET /gestor/:rm/alunos/:ra deve retornar aluno especifico do gestor', async () => {
     queryMock.mockResolvedValueOnce({ rows: [alunoDetalhado] });
 
