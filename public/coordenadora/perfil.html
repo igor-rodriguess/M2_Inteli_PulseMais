@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil do Aluno — Coordenadora | Pulse Mais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Barra lateral -->
+    <aside class="sidebar">
+      <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo">
+      <div class="sidebar-user">
+        <span class="sidebar-user-avatar"><i data-lucide="circle-user"></i></span>
+        <div class="sidebar-user-info">
+          <span class="sidebar-user-nome">Olá, Mariana</span>
+          <span class="sidebar-user-cargo">Coord. Pedagógica</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="dashboard.html" class="nav-link"><i data-lucide="chart-bar"></i> Dashboard</a>
+        <a href="turmas.html" class="nav-link ativo"><i data-lucide="users"></i> Turmas</a>
+        <a href="comunicados.html" class="nav-link"><i data-lucide="message-square-dot"></i> Comunicados</a>
+      </nav>
+    </aside>
+
+    <main class="conteudo">
+
+      <!-- Volta para a tela anterior (lista de alunos/turmas) -->
+      <button type="button" class="perfil-voltar" onclick="history.back()">
+        <i data-lucide="arrow-left"></i> Voltar
+      </button>
+
+      <!-- DADOS DE EXEMPLO — TODO (back-end): preencher com os dados do aluno -->
+      <header class="perfil-cabecalho">
+        <div class="perfil-cabecalho-info">
+          <span class="perfil-avatar"><i data-lucide="circle-user"></i></span>
+          <div>
+            <h1 class="perfil-nome">Sofia Farias</h1>
+            <div class="perfil-tags">
+              <span class="perfil-tag"><i data-lucide="users"></i> Turma 2</span>
+              <span class="perfil-tag"><i data-lucide="calendar"></i> Ingresso: 2024</span>
+            </div>
+          </div>
+        </div>
+        <div class="perfil-cabecalho-status">
+          <span class="perfil-status"><span class="ponto"></span> Capacitado</span>
+          <span class="perfil-ra">RA: 2400412</span>
+        </div>
+      </header>
+
+      <div class="perfil-grade">
+
+        <!-- Coluna da esquerda -->
+        <div class="perfil-coluna">
+
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="mail"></i> Informações de Contato</h2>
+            </div>
+            <div class="campos">
+              <div class="campo"><span class="campo-label">E-mail primário*</span><span class="campo-valor">sofia.farias@email.com</span></div>
+              <div class="campo"><span class="campo-label">E-mail secundário</span><span class="campo-valor">sofiafarias26@email.com</span></div>
+              <div class="campos-linha">
+                <div class="campo"><span class="campo-label">Telefone primário*</span><span class="campo-valor">(11) 99143-5127</span></div>
+                <div class="campo"><span class="campo-label">Telefone secundário</span><span class="campo-valor">(11) 9875-3000</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dados Pessoais — o botão Editar abre o modal -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="user"></i> Dados Pessoais</h2>
+              <a href="#" class="perfil-acao" id="btn-editar-dados"><i data-lucide="square-pen"></i> Editar</a>
+            </div>
+            <div class="campos">
+              <div class="campo"><span class="campo-label">Turma - Jornada</span><span class="campo-valor" id="dp-turma">02</span></div>
+              <div class="campos-linha">
+                <div class="campo"><span class="campo-label">Gênero</span><span class="campo-valor" id="dp-genero">Feminino</span></div>
+                <div class="campo"><span class="campo-label">Obs</span><span class="campo-valor" id="dp-obs">—</span></div>
+              </div>
+              <div class="campos-linha">
+                <div class="campo"><span class="campo-label">Renda familiar</span><span class="campo-valor" id="dp-renda">R$ 3.000,00</span></div>
+                <div class="campo"><span class="campo-label">&nbsp;</span></div>
+              </div>
+              <div class="campo"><span class="campo-label">Endereço</span><span class="campo-valor" id="dp-endereco">Rua torres, 73 - São Paulo, SP</span></div>
+            </div>
+          </section>
+
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="clipboard-plus"></i> Anotações da Equipe</h2>
+              <span class="perfil-card-contagem">2 registros</span>
+            </div>
+            <div class="anotacoes">
+              <div class="anotacao"><span class="anotacao-bolinha"></span> Gabriela Ferreira - Psicóloga</div>
+              <div class="anotacao"><span class="anotacao-bolinha"></span> Rafael Santana - Mentor</div>
+            </div>
+            <button class="btn-anotacao">+ Adicionar nova anotação</button>
+          </section>
+
+        </div>
+
+        <!-- Coluna da direita -->
+        <div class="perfil-coluna">
+
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="file-text" style="color: var(--sucesso)"></i> Jornada Acadêmica</h2>
+              <a href="#" class="perfil-acao" id="btn-editar-jornada"><i data-lucide="square-pen"></i> Editar</a>
+            </div>
+            <ul class="trilha" id="trilha-jornada">
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 1</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 2</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 3</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 4</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
+            </ul>
+            <button type="button" class="trilha-adicionar" id="btn-add-modulo"><i data-lucide="plus"></i> Adicionar módulo</button>
+            <a href="#" class="trilha-link">Ver histórico completo ›</a>
+          </section>
+
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="building" style="color: var(--erro)"></i> Empregabilidade &amp; Ensino Superior</h2>
+              <a href="#" class="perfil-acao" id="btn-registrar-conquista"><i data-lucide="building"></i> Registrar conquista</a>
+            </div>
+            <div class="emp-grade">
+              <div class="emp-box emp-box--azul"><i data-lucide="building"></i><span class="emp-label">Status profissional</span><span class="emp-valor" id="emp-status">Empregado</span></div>
+              <div class="emp-box emp-box--verde"><i data-lucide="square-check"></i><span class="emp-label">Programas concluídos</span><span class="emp-valor">Finalizado</span></div>
+              <div class="emp-box emp-box--amarelo"><i data-lucide="list"></i><span class="emp-label">Ensino superior</span><span class="emp-valor">Engenharia de Software</span></div>
+              <div class="emp-box emp-box--rosa"><i data-lucide="briefcase"></i><span class="emp-label">Engajamento</span><span class="emp-valor">75%</span></div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+  <!-- Modal: editar dados pessoais -->
+  <div class="modal-overlay" id="modal-editar" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <div class="modal-topo">
+        <h2 class="modal-titulo" id="modal-titulo"><i data-lucide="square-pen"></i> Editar Dados Pessoais</h2>
+        <button class="modal-fechar" id="modal-fechar" aria-label="Fechar"><i data-lucide="x"></i></button>
+      </div>
+
+      <form class="modal-form" id="form-dados">
+        <label class="form-campo">
+          <span class="form-label">Turma - Jornada</span>
+          <input type="text" name="turma">
+        </label>
+        <div class="form-linha">
+          <label class="form-campo">
+            <span class="form-label">Gênero</span>
+            <select name="genero">
+              <option>Feminino</option>
+              <option>Masculino</option>
+              <option>Outro</option>
+              <option>Prefiro não informar</option>
+            </select>
+          </label>
+          <label class="form-campo">
+            <span class="form-label">Renda familiar</span>
+            <input type="text" name="renda">
+          </label>
+        </div>
+        <label class="form-campo">
+          <span class="form-label">Endereço</span>
+          <input type="text" name="endereco">
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Observações</span>
+          <textarea name="obs" rows="3" placeholder="Anotações gerais sobre o aluno..."></textarea>
+        </label>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn-modal btn-modal--ghost" id="modal-cancelar">Cancelar</button>
+          <button type="submit" class="btn-modal btn-modal--primario">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: registrar conquista de emprego -->
+  <div class="modal-overlay" id="modal-conquista" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-conquista-titulo">
+      <div class="modal-topo">
+        <h2 class="modal-titulo" id="modal-conquista-titulo"><i data-lucide="building"></i> Registrar conquista de emprego</h2>
+        <button class="modal-fechar" id="modal-conquista-fechar" aria-label="Fechar"><i data-lucide="x"></i></button>
+      </div>
+
+      <form class="modal-form" id="form-conquista">
+        <label class="form-campo">
+          <span class="form-label">Status profissional</span>
+          <select name="status">
+            <option>Empregado</option>
+            <option>Estágio</option>
+            <option>Buscando recolocação</option>
+            <option>Desempregado</option>
+          </select>
+        </label>
+        <div class="form-linha">
+          <label class="form-campo">
+            <span class="form-label">Empresa</span>
+            <input type="text" name="empresa" placeholder="Opcional">
+          </label>
+          <label class="form-campo">
+            <span class="form-label">Cargo</span>
+            <input type="text" name="cargo" placeholder="Opcional">
+          </label>
+        </div>
+        <label class="form-campo">
+          <span class="form-label">Data de início</span>
+          <input type="date" name="data_inicio">
+        </label>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn-modal btn-modal--ghost" id="modal-conquista-cancelar">Cancelar</button>
+          <button type="submit" class="btn-modal btn-modal--primario">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Modais de edição, jornada e conquista -->
+  <script>
+    lucide.createIcons();
+
+    // Lê nome e RA da URL (vindos da lista de alunos) e ajusta o cabeçalho
+    // TODO (back-end): com o RA/id, buscar todos os dados do aluno na API e preencher a página
+    const paramsPerfil = new URLSearchParams(window.location.search);
+    const nomeAluno = paramsPerfil.get('nome');
+    const raAluno = paramsPerfil.get('ra');
+      if (nomeAluno) document.querySelector('.perfil-nome').textContent = nomeAluno;
+      if (raAluno) document.querySelector('.perfil-ra').textContent = 'RA: ' + raAluno;
+
+    const modal     = document.getElementById('modal-editar');
+    const btnAbrir  = document.getElementById('btn-editar-dados');
+    const btnFechar = document.getElementById('modal-fechar');
+    const btnCancel = document.getElementById('modal-cancelar');
+    const form      = document.getElementById('form-dados');
+
+    // Abre o modal preenchendo o formulário com o que já está na tela
+    function abrirModal(e) {
+      if (e) e.preventDefault();
+      form.turma.value    = document.getElementById('dp-turma').textContent.trim();
+      form.genero.value   = document.getElementById('dp-genero').textContent.trim();
+      form.renda.value    = document.getElementById('dp-renda').textContent.trim();
+      form.endereco.value = document.getElementById('dp-endereco').textContent.trim();
+      const obs = document.getElementById('dp-obs').textContent.trim();
+      form.obs.value = (obs === '—') ? '' : obs;
+      modal.hidden = false;
+    }
+    function fecharModal() { modal.hidden = true; }
+
+    btnAbrir.addEventListener('click', abrirModal);
+    btnFechar.addEventListener('click', fecharModal);
+    btnCancel.addEventListener('click', fecharModal);
+    // clicar no fundo escuro (fora da caixa) fecha
+    modal.addEventListener('click', (e) => { if (e.target === modal) fecharModal(); });
+    // tecla ESC fecha
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) fecharModal(); });
+
+    // Salvar: por enquanto só atualiza a tela
+    // TODO (back-end): enviar os dados para a API (ex.: PUT /alunos/:id) — os "name" dos campos já batem
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('dp-turma').textContent    = form.turma.value;
+      document.getElementById('dp-genero').textContent   = form.genero.value;
+      document.getElementById('dp-renda').textContent    = form.renda.value;
+      document.getElementById('dp-endereco').textContent = form.endereco.value;
+      document.getElementById('dp-obs').textContent      = form.obs.value.trim() || '—';
+
+      fecharModal();
+    });
+
+    // ===== Jornada acadêmica (editar trilha de módulos) =====
+    const btnEditarJornada = document.getElementById('btn-editar-jornada');
+    const trilha           = document.getElementById('trilha-jornada');
+    const btnAddModulo      = document.getElementById('btn-add-modulo');
+
+    // Cria um <li> de módulo com a mesma estrutura dos já existentes
+    function criarModulo(nome) {
+      const li = document.createElement('li');
+      li.className = 'trilha-item';
+      li.innerHTML =
+        '<span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>' +
+        '<div class="trilha-modulo"><span class="trilha-modulo-nome"></span>' +
+        '<span class="pill-status">Concluído</span>' +
+        '<button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div>';
+      // textContent evita injeção de HTML pelo nome digitado
+      li.querySelector('.trilha-modulo-nome').textContent = nome;
+      return li;
+    }
+
+    // Alterna entrar/sair do modo de edição
+    btnEditarJornada.addEventListener('click', (e) => {
+      e.preventDefault();
+      const editando = trilha.classList.toggle('editando');
+      btnEditarJornada.innerHTML = editando
+        ? '<i data-lucide="check"></i> Concluir'
+        : '<i data-lucide="square-pen"></i> Editar';
+      lucide.createIcons();
+      // TODO (back-end): ao Concluir, enviar a lista de módulos atualizada para a API
+    });
+
+    btnAddModulo.addEventListener('click', () => {
+      const nome = window.prompt('Nome do módulo:');
+      if (nome && nome.trim()) {
+        trilha.appendChild(criarModulo(nome.trim()));
+        lucide.createIcons();   // renderiza os ícones do módulo recém-criado
+      }
+    });
+
+    // Delegação: remover funciona também nos módulos criados depois
+    trilha.addEventListener('click', (e) => {
+      const botao = e.target.closest('.trilha-remover');
+      if (botao) botao.closest('.trilha-item').remove();
+    });
+
+    // ===== Modal: registrar conquista de emprego =====
+    const modalConquista     = document.getElementById('modal-conquista');
+    const btnConquista       = document.getElementById('btn-registrar-conquista');
+    const btnConquistaFechar = document.getElementById('modal-conquista-fechar');
+    const btnConquistaCancel = document.getElementById('modal-conquista-cancelar');
+    const formConquista      = document.getElementById('form-conquista');
+    const empStatus          = document.getElementById('emp-status');
+
+    function abrirConquista(e) {
+      if (e) e.preventDefault();
+      // Começa o select já no status que está na tela
+      formConquista.status.value = empStatus.textContent.trim();
+      modalConquista.hidden = false;
+    }
+    function fecharConquista() { modalConquista.hidden = true; }
+
+    btnConquista.addEventListener('click', abrirConquista);
+    btnConquistaFechar.addEventListener('click', fecharConquista);
+    btnConquistaCancel.addEventListener('click', fecharConquista);
+    
+    modalConquista.addEventListener('click', (e) => { if (e.target === modalConquista) fecharConquista(); });
+    // tecla ESC fecha
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modalConquista.hidden) fecharConquista(); });
+
+    // Salvar: atualiza só a caixa "Status profissional"
+    // TODO (back-end): enviar empresa, cargo, data e status para a API (ex.: POST /alunos/:id/emprego)
+    formConquista.addEventListener('submit', (e) => {
+      e.preventDefault();
+      empStatus.textContent = formConquista.status.value;
+
+      fecharConquista();
+    });
+  </script>
+
+</body>
+</html>
