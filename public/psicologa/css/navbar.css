@@ -1,0 +1,125 @@
+/* ================================================================
+   public/psicologa/css/navbar.css
+   Navbar compartilhada — Psicóloga (Atendimentos + Prontuário).
+   Requer psi-tokens.css carregado antes.
+   ================================================================ */
+
+/* ===== WRAPPER ===== */
+
+.psi-navbar {
+  margin-bottom: 12px;
+}
+
+.psi-navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background-color: var(--psi-navy);
+  border-radius: var(--psi-navbar-radius);
+  padding: 0 var(--psi-navbar-px);
+  height: var(--psi-navbar-h);
+}
+
+/* ===== SAUDAÇÃO (esquerda) ===== */
+
+.psi-saudacao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.psi-avatar {
+  width: var(--psi-avatar-size);
+  height: var(--psi-avatar-size);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.psi-avatar .lucide { width: 22px; height: 22px; }
+
+.psi-saudacao-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.psi-saudacao-nome {
+  color: #fff;
+  font-size: var(--psi-text-sm);
+  font-weight: var(--psi-peso-semibold);
+}
+
+.psi-saudacao-sub {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: var(--psi-text-xs);
+}
+
+/* ===== CENTRO: busca + filtro ===== */
+
+.psi-navbar-centro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+}
+
+.psi-busca {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: var(--psi-input-radius);
+  padding: 8px 14px;
+  gap: 8px;
+  width: 280px;
+}
+
+/* ícone fica à esquerda — mesmo padrão da coordenadora */
+.psi-busca .lucide {
+  width: 18px;
+  height: 18px;
+  color: #9aa0a8;
+  flex-shrink: 0;
+}
+
+.psi-busca input {
+  border: none;
+  outline: none;
+  font-family: var(--psi-fonte);
+  font-size: var(--psi-text-base);
+  flex: 1;
+  color: #333;
+  background: transparent;
+}
+
+.psi-select {
+  background: #fff;
+  border: none;
+  border-radius: var(--psi-input-radius);
+  padding: 8px 14px;
+  font-family: var(--psi-fonte);
+  font-size: var(--psi-text-base);
+  color: #555;
+  cursor: pointer;
+  outline: none;
+  transition: var(--psi-transicao);
+}
+
+/* ===== LOGO (direita) ===== */
+
+.psi-navbar-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.psi-logo-img {
+  height: 56px;
+  width: auto;
+  /* sem filter — o SVG já é adequado para fundo escuro, igual ao sidebar da coordenadora */
+}
