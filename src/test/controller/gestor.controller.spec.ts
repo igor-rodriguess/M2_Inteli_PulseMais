@@ -10,6 +10,7 @@ describe('GestorController', () => {
       buscarAlunoPorRa: jest.fn(),
       enviarComunicado: jest.fn(),
       importarHistoricoCsv: jest.fn(),
+      filtrarAlunos: jest.fn(),
     } as unknown as jest.Mocked<GestorService>);
 
   const makeRes = () => {
@@ -24,6 +25,7 @@ describe('GestorController', () => {
     body: object = {},
     headers: Record<string, string> = {},
     file?: object,
+    query: object = {},
   ) => {
     const normalizedHeaders = Object.fromEntries(
       Object.entries(headers).map(([key, value]) => [key.toLowerCase(), value]),
@@ -32,6 +34,7 @@ describe('GestorController', () => {
     return {
       params,
       body,
+      query,
       headers: normalizedHeaders,
       file,
       get: jest.fn((name: string) => normalizedHeaders[name.toLowerCase()]),
@@ -517,6 +520,103 @@ describe('GestorController', () => {
       expect(res.json).toHaveBeenCalledWith({
         error: 'Erro interno ao processar o arquivo de importacao.',
       });
+    });
+  });
+
+  // GET /gestor/:rm/alunos/filtros
+
+  describe('GET /gestor/:rm/alunos/filtros', () => {
+    const filtros = {
+      idade_min: '18',
+      idade_max: '25',
+      empregabilidade: 'Empregado',
+      id_turma: '1',
+      localizacao: 'Paraisopolis',
+      eventos_min: '2',
+      eventos_max: '10',
+      genero: 'M',
+    };
+
+    const alunosFiltrados = [
+      {
+        ra: 1,
+        nome: 'Carlos Sales',
+        status: 'Capacitado',
+        nivel_formacao: 'Ensino Medio',
+        idTurma: 1,
+        frequencia: true,
+        empregabilidade: {
+          empresa: 'Tech Corp',
+          cargo: 'Desenvolvedor',
+          faixa_salarial: 'R$: 3000,00',
+        },
+      },
+    ];
+
+    it('deve retornar 200 com os alunos filtrados', async () => {
+      const service = makeService();
+      (service as any).filtrarAlunos.mockResolvedValueOnce(alunosFiltrados);
+
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1010' }, {}, {}, undefined, filtros),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).toHaveBeenCalledWith(1010, expect.any(Object));
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith(alunosFiltrados);
+    });
+
+    it('deve retornar 404 quando nenhum aluno corresponder aos filtros', async () => {
+      const service = makeService();
+      (service as any).filtrarAlunos.mockResolvedValueOnce([]);
+
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1010' }, {}, {}, undefined, filtros),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).toHaveBeenCalledWith(1010, expect.any(Object));
+      expect(res.status).toHaveBeenCalledWith(404);
+      expect(res.json).toHaveBeenCalledWith({ error: 'Nenhum aluno encontrado.' });
+    });
+
+    it('deve retornar 400 quando RM for invalido', async () => {
+      const service = makeService();
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: 'abc' }, {}, {}, undefined, filtros),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({ error: 'RM invalido.' });
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado ao filtrar alunos', async () => {
+      const service = makeService();
+      (service as any).filtrarAlunos.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1010' }, {}, {}, undefined, filtros),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).toHaveBeenCalledWith(1010, expect.any(Object));
+      expect(res.status).toHaveBeenCalledWith(500);
+      expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao filtrar alunos.' });
     });
   });
 });
