@@ -1,0 +1,235 @@
+/* ================================================================
+   public/psicologa/css/atendimentos.css
+   Tela de Atendimentos da Psicóloga
+   Fonte: Nunito | Fundo: #eef1f4
+   ================================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  background-color: #eef1f4;
+  color: #1a2a3a;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+  margin-bottom: 12px;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #0f3a8a, #0a2a66);
+  border-radius: 16px;
+  padding: 0 28px;
+  height: 84px;
+}
+
+.navbar-saudacao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-avatar {
+  width: 48px;
+  height: 48px;
+  background-color: #5b8def;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.navbar-avatar .lucide { width: 26px; height: 26px; }
+
+.navbar-saudacao-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navbar-nome {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.navbar-sub {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-logo-img {
+  width: 36px;
+  height: 36px;
+  filter: brightness(0) invert(1);
+}
+
+.navbar-logo-texto {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+/* ===== CONTAINER ===== */
+
+.container-atendimentos {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px 32px 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.atend-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.atend-titulo {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1a2a3a;
+}
+
+.atend-subtitulo {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.btn-adicionar {
+  border: 1.5px solid #5b8def;
+  color: #2563eb;
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ===== GRADE ===== */
+
+.atend-grade {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+}
+
+/* ===== CARD ===== */
+
+.aluno-card {
+  background: #fff;
+  border: 1.5px solid #d4e2f7;
+  border-radius: 14px;
+  padding: 16px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.card-cadeado {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: #2563eb;
+  line-height: 0;
+}
+
+.card-cadeado .lucide { width: 17px; height: 17px; }
+
+.card-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-color: #c8cdd4;
+  display: grid;
+  place-items: center;
+  color: #9aa0a8;
+  margin-top: 4px;
+}
+
+.card-avatar .lucide { width: 48px; height: 48px; }
+
+.card-nome {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  color: #1a2a3a;
+  line-height: 1.2;
+}
+
+.card-matricula {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge--acompanhamento { background: #7be0a0; color: #0b5a2c; }
+.badge--atencao        { background: #f4a3a3; color: #7a1414; }
+.badge--estavel        { background: #fff; border: 1.5px solid #eab308; color: #a16207; }
+
+.btn-info {
+  display: block;
+  width: 100%;
+  border: 1.5px solid #5b8def;
+  color: #2563eb;
+  background: #fff;
+  border-radius: 999px;
+  padding: 7px 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  margin-top: 2px;
+}
+
+/* ===== RODAPÉ ===== */
+
+.atend-rodape {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f4f8;
+}
+
+.atend-mais {
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
