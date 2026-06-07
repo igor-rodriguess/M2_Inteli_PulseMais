@@ -4123,12 +4123,390 @@ A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard 
 
 ## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
 
-*Liste e descreva os testes automatizados dos endpoints criados e planejados para sua solução, implementados com **Jest**. Cubra as duas abordagens:*
+### 5.1.1. Estratégia de Testes
 
-- ***White-box*** *— testes unitários de Service que exercitam ramos internos, exceções e regras de negócio (conhecimento da implementação).*
-- ***Black-box*** *— testes de integração dos endpoints via Jest + Supertest, verificando apenas o contrato HTTP (status, body, efeito observável), sem depender da implementação interna.*
+A estratégia de testes adotada no projeto combina duas abordagens complementares, organizadas por camada de responsabilidade da arquitetura MVC descrita na seção 3.2.1.
 
-*Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown).*
+**Separação por camada**
+
+- **White-box (unitário de Service):** Os Serviços concentram as regras de negócio formalizadas nas RNs. Por isso, são testados com conhecimento da implementação interna, usando mocks das dependências de Repository. Permite verificar ramos condicionais, exceções e validações sem depender de banco de dados ou rede.
+- **Black-box (integração de endpoints via Supertest):** Os Controllers são testados apenas pelo contrato HTTP — status code, formato do body e efeito observável — sem acesso à implementação interna. Essa abordagem simula o comportamento real do cliente e valida a integração entre Route → Controller → Service.
+- **Repository:** Testado somente quando há lógica não trivial de query, como agregações do dashboard ou consultas com múltiplos JOINs que não são cobertas pelos testes de Service.
+
+**Padrão AAA e determinismo**
+
+Todos os casos de teste seguem o padrão **Arrange → Act → Assert**:
+
+- **Arrange:** configura mocks, stubs e dados de entrada fixos.
+- **Act:** executa a unidade sob teste (chamada de método ou requisição HTTP).
+- **Assert:** verifica o resultado retornado contra o valor esperado.
+
+**Determinismo**
+
+Os testes não dependem de ordem de execução, relógio do sistema, rede
+externa ou dados residuais. O banco de dados é completamente mockado via
+`jest.mock('../../config/databaseTeste')`, e cada `describe` executa
+`queryMock.mockReset()` no `beforeEach`, garantindo isolamento total entre
+os casos. Nenhuma variável de ambiente de produção é necessária para rodar
+a suíte.
+
+Para garantir determinismo, os testes:
+- Não dependem de ordem de execução (cada `describe` é isolado com `beforeEach`/`afterEach`).
+- Não consomem o relógio do sistema (`Date.now()` é mockado quando RN006 está envolvida).
+- Não fazem chamadas a rede externa ou banco real (banco de teste isolado via variável `DATABASE_TEST_URL`).
+- Não deixam dados residuais entre execuções (transações revertidas ou seeds resetados via `beforeAll`).
+
+---
+
+### 5.1.2. Testes Unitários de Service (White-box)
+
+Os testes unitários de Service são executados com `npm test -- --coverage` e devem atingir **cobertura mínima de 80%** na camada Service. Cada caso de teste está vinculado à RN que cobre e é ordenado pela prioridade das regras de negócio definidas na seção 3.1.2.
+
+#### Casos de teste prioritários — explicação AAA detalhada
+
+---
+
+**CT-S01 — RN007 | Bloquear registro de segundo emprego ativo**
+
+- **RN coberta:** RN007 — *Um aluno só pode ter um emprego registrado com status ativo por vez no sistema.*
+- **RF associado:** RF009
+- **Caminho de falha:** retorna erro 409 quando já existe emprego ativo para o aluno.
+
+```
+Arrange:
+  - Mock de EmpregoRepository.findAtivoByAluno retorna um emprego ativo existente
+  - Dados de entrada: { empresa: 'Nova Empresa', cargo: 'Dev', data_inicio: '2026-08-01', faixa_salarial: '3001-5000' }
+  - ra = 101
+
+Act:
+  - empregoService.registrarEmprego(101, dadosEntrada)
+
+Assert:
+  - Lança AppError com status 409
+  - Mensagem: 'Aluno já possui um emprego ativo registrado.'
+  - EmpregoRepository.insert NÃO é chamado
+```
+
+**Determinismo:** o mock sempre retorna o mesmo emprego ativo, sem depender de estado do banco.
+
+---
+
+**CT-S02 — RN006 | Bloquear frequência em data futura**
+
+- **RN coberta:** RN006 — *Não é possível registrar uma presença em data futura.*
+- **RF associado:** RF008
+- **Caminho de falha:** retorna erro 422 quando a data do registro é posterior à data atual.
+
+```
+Arrange:
+  - Date é mockado para retornar '2026-05-25' como data corrente
+  - Dados de entrada: { id_aula: 10, data: '2026-06-01', frequencia: true, id_coordenador: 3 }
+  - ra = 101
+
+Act:
+  - frequenciaService.registrarFrequenciaAula(101, dadosEntrada)
+
+Assert:
+  - Lança AppError com status 422
+  - Mensagem: 'Não é possível registrar frequência em data futura.'
+  - FrequenciaRepository.insert NÃO é chamado
+```
+
+**Determinismo:** `Date` é substituído por mock fixo antes do teste e restaurado no `afterEach`.
+
+---
+
+**CT-S03 — RN008 | Rejeitar emprego sem data de início**
+
+- **RN coberta:** RN008 — *Considera-se um vínculo ativo apenas aquele que possui data de início preenchida e status de "Empregado".*
+- **RF associado:** RF009
+- **Caminho de falha:** retorna erro 400 quando `data_inicio` está ausente ou nula.
+
+```
+Arrange:
+  - Dados de entrada: { empresa: 'Tech Corp', cargo: 'Dev', faixa_salarial: '3001-5000' }
+  - data_inicio ausente do body
+
+Act:
+  - empregoService.registrarEmprego(101, dadosEntrada)
+
+Assert:
+  - Lança AppError com status 400
+  - Mensagem inclui 'data_inicio'
+  - EmpregoRepository.findAtivoByAluno NÃO é chamado
+```
+
+**Determinismo:** validação de campos obrigatórios antes de qualquer acesso ao banco.
+
+---
+
+**CT-S04 — RN012 | Gerar alerta ao atingir limite de faltas no módulo**
+
+- **RN coberta:** RN012 — *O aluno pode faltar em apenas uma aula do módulo, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor.*
+- **RF associado:** RF011
+- **Caminho de falha:** alerta é criado automaticamente quando o total de faltas do aluno no módulo atinge 1.
+
+```
+Arrange:
+  - Mock de FrequenciaRepository.countFaltasPorModulo retorna 1
+  - Mock de AlertaRepository.findAtivoByAluno retorna null (sem alerta existente)
+  - ra = 101, id_turma = 1
+
+Act:
+  - frequenciaService.verificarEGerarAlerta(101, 1)
+
+Assert:
+  - AlertaRepository.insert é chamado uma vez
+  - Payload inserido contém: { tipo: 'frequencia', status: true, motivo: contém 'falta' }
+```
+
+**Determinismo:** os mocks de contagem e busca de alerta são fixos e independentes de dados persistidos.
+
+---
+
+**CT-S05 — RN005 | Bloquear acesso ao prontuário por perfil não-psicólogo**
+
+- **RN coberta:** RN005 — *Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos.*
+- **RF associado:** RF013
+- **Caminho de falha:** retorna erro 403 quando o perfil do usuário autenticado não é `psicologo`.
+
+```
+Arrange:
+  - Contexto de usuário mockado: { perfil: 'coordenador', rm: 1011 }
+  - ra = 101
+
+Act:
+  - relatorioService.listarPorAluno(101, contextoUsuario)
+
+Assert:
+  - Lança AppError com status 403
+  - Mensagem: 'Acesso negado.'
+  - RelatorioRepository.findByAluno NÃO é chamado
+```
+
+**Determinismo:** o contexto de usuário é sempre injetado como parâmetro, sem leitura de sessão ou banco.
+
+---
+
+#### Tabela de mapeamento — Casos de Teste de Service
+
+| CT | RN | RF | Cenário | Status esperado |
+|---|---|---|---|---|
+| CT-S01 | RN007 | RF009 | Segundo emprego ativo bloqueado | 409 |
+| CT-S02 | RN006 | RF008 | Frequência em data futura bloqueada | 422 |
+| CT-S03 | RN008 | RF009 | Emprego sem `data_inicio` rejeitado | 400 |
+| CT-S04 | RN012 | RF011 | Alerta gerado ao atingir 1 falta no módulo | — (efeito colateral) |
+| CT-S05 | RN005 | RF013 | Acesso ao prontuário bloqueado para não-psicólogo | 403 |
+| CT-S06 | RN010 | RF001 | Aluno não pode editar campos de jornada/frequência | 400 |
+| CT-S07 | RN017 | RF009 | Emprego encerrado mantido no histórico (não deletado) | — (efeito colateral) |
+| CT-S08 | RN009 | RF010 | Dashboard ignora empregos históricos (inativos) na contagem | — (valor agregado) |
+| CT-S09 | RN018 | RF010 | Alunos evadidos excluídos dos indicadores de conclusão | — (valor agregado) |
+| CT-S10 | RN014 | RF013 | Prontuário imutável após criação (sem UPDATE) | 405 |
+| CT-S11 | RN019 | RF009/RF010 | Marcos de retenção só calculados com `data_inicio` preenchida | — (condicional) |
+| CT-S12 | RN003 | RF001–RF004 | Acesso negado para rota sem permissão retorna mensagem clara | 403 |
+
+---
+
+### 5.1.3. Testes de Integração de Endpoints (Black-box)
+
+Os testes de integração usam Jest + Supertest e executam requisições HTTP contra o servidor em memória, sem depender de banco externo.
+
+Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatoriamente:
+
+| Cenário | Status HTTP esperado |
+|---|---|
+| Sucesso | 200 ou 201 |
+| Falha de validação (campo ausente ou formato inválido) | 400 ou 422 |
+| Regra de negócio violada (conflito ou restrição) | 409 ou equivalente |
+| Recurso não encontrado | 404 |
+
+---
+
+#### RF001 — Perfil do Aluno
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-A01-OK | `/alunos/:ra` | GET | RA válido retorna dados completos do aluno | 200 | RF001 |
+| CT-A01-404 | `/alunos/:ra` | GET | RA inexistente | 404 | RF001 |
+| CT-A02-OK | `/alunos/:ra` | PATCH | Atualização de e-mail e telefone bem-sucedida | 200 | RF001, RF005, RN010 |
+| CT-A02-400 | `/alunos/:ra` | PATCH | Tentativa de editar campo proibido (`status`) | 400 | RN010, RN011 |
+| CT-A02-404 | `/alunos/:ra` | PATCH | RA inexistente | 404 | RF001 |
+
+---
+
+#### RF002 — Perfil do Gestor
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-G01-OK | `/gestor/:rm/alunos` | GET | Lista de alunos retornada com sucesso | 200 | RF002, RN004 |
+| CT-G01-404 | `/gestor/:rm/alunos` | GET | RM de gestor inexistente | 404 | RF002 |
+| CT-G02-OK | `/gestor/:rm/alunos/:ra` | GET | Dados de aluno específico retornados | 200 | RF002 |
+| CT-G02-404 | `/gestor/:rm/alunos/:ra` | GET | RA inexistente | 404 | RF002 |
+
+---
+
+#### RF003 — Perfil da Coordenadora
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-C01-OK | `/coordenadora/:rm/alunos/:ra/frequencias` | POST | Frequência registrada com sucesso | 201 | RF003, RF008, RN006 |
+| CT-C01-422 | `/coordenadora/:rm/alunos/:ra/frequencias` | POST | Data futura informada | 422 | RN006 |
+| CT-C01-400 | `/coordenadora/:rm/alunos/:ra/frequencias` | POST | Campo `id_aula` ausente | 400 | RF008 |
+| CT-C01-409 | `/coordenadora/:rm/alunos/:ra/frequencias` | POST | Frequência já registrada para esse par aluno/aula | 409 | RF008 |
+| CT-C02-OK | `/coordenadora/:rm/alunos/:ra/observações` | POST | Observação registrada com sucesso | 201 | RF003 |
+| CT-C02-400 | `/coordenadora/:rm/alunos/:ra/observações` | POST | Campo `info_simplificada` ausente | 400 | RF003 |
+
+---
+
+#### RF004 — Perfil da Psicóloga
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-P01-OK | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Prontuário registrado com sucesso | 201 | RF004, RF013, RN005 |
+| CT-P01-400 | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Campo `info_simplificada` ausente | 400 | RF013 |
+| CT-P01-403 | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Perfil não-psicólogo tenta registrar | 403 | RN005 |
+| CT-P02-OK | `/psicologa/:rm/alunos/:ra/relatorios` | GET | Lista de prontuários retornada para psicóloga | 200 | RF004, RF013 |
+| CT-P02-404 | `/psicologa/:rm/alunos/:ra/relatorios` | GET | Aluno inexistente | 404 | RF004 |
+
+---
+
+#### RF006 — Gestão de Turmas
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-G04-OK | `/gestao/turmas` | GET | Lista de turmas com paginação | 200 | RF006 |
+| CT-G05-OK | `/gestao/turmas` | POST | Turma criada com sucesso | 201 | RF006 |
+| CT-G05-422 | `/gestao/turmas` | POST | `data_fim` anterior a `data_inicio` | 422 | RF006 |
+| CT-G05-400 | `/gestao/turmas` | POST | Campo `nome_turma` ausente | 400 | RF006 |
+| CT-G05-404 | `/gestao/turmas` | POST | `id_coordenador` inexistente | 404 | RF006 |
+| CT-G06-OK | `/gestao/turmas/:id` | GET | Turma específica com lista de alunos | 200 | RF006 |
+| CT-G06-404 | `/gestao/turmas/:id` | GET | ID de turma inexistente | 404 | RF006 |
+| CT-G07-OK | `/gestao/turmas/:id` | PUT | Turma atualizada com sucesso | 200 | RF006 |
+| CT-G08-OK | `/gestao/turmas/:id/alunos` | POST | Aluno associado à turma | 201 | RF006 |
+| CT-G08-409 | `/gestao/turmas/:id/alunos` | POST | Aluno já vinculado à turma | 409 | RF006 |
+| CT-G08-404 | `/gestao/turmas/:id/alunos` | POST | Aluno ou turma inexistente | 404 | RF006 |
+
+---
+
+#### RF007 — Jornada do Aluno
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-A03-OK | `/aluno/:ra/jornada` | GET | Jornada completa retornada (turmas, aulas, eventos, certificados, emprego) | 200 | RF007 |
+| CT-A03-404 | `/aluno/:ra/jornada` | GET | RA inexistente | 404 | RF007 |
+| CT-A04-OK | `/aluno/:ra/certificados` | GET | Lista de certificados ordenada por data | 200 | RF007 |
+
+---
+
+#### RF008 — Frequência em Aulas e Eventos
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-G09-OK | `/gestao/alunos/:ra/frequencia/aulas` | POST | Presença registrada com sucesso | 201 | RF008, RN006 |
+| CT-G09-422 | `/gestao/alunos/:ra/frequencia/aulas` | POST | Data futura | 422 | RN006 |
+| CT-G09-409 | `/gestao/alunos/:ra/frequencia/aulas` | POST | Registro duplicado | 409 | RF008 |
+| CT-G10-OK | `/gestao/alunos/:ra/frequencia/aulas` | GET | Histórico com percentual de presença | 200 | RF008 |
+| CT-G11-OK | `/gestao/alunos/:ra/frequencia/eventos` | POST | Participação em evento registrada | 201 | RF008, RN006 |
+| CT-G12-OK | `/gestao/turmas/:id/frequencia` | GET | Frequência consolidada da turma com flag de alerta | 200 | RF008, RN012 |
+
+---
+
+#### RF009 — Registro de Empregabilidade
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-G13-OK | `/gestao/alunos/:ra/emprego` | POST | Emprego registrado com sucesso | 201 | RF009, RN007, RN008 |
+| CT-G13-409 | `/gestao/alunos/:ra/emprego` | POST | Aluno já possui emprego ativo | 409 | RN007 |
+| CT-G13-400 | `/gestao/alunos/:ra/emprego` | POST | `data_inicio` ausente | 400 | RN008 |
+| CT-G14-OK | `/gestao/alunos/:ra/emprego/:id_emprego` | PATCH | Emprego encerrado; registro mantido no histórico | 200 | RN017 |
+| CT-G14-422 | `/gestao/alunos/:ra/emprego/:id_emprego` | PATCH | `data_encerramento` anterior ao início | 422 | RF009 |
+| CT-G15-OK | `/gestao/alunos/:ra/emprego` | GET | Histórico de empregos (ativo e inativos) | 200 | RN009, RN017 |
+
+---
+
+#### RF010 — Dashboard de Indicadores
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-G16-OK | `/dashboard` | GET | Indicadores gerais retornados; evadidos excluídos | 200 | RF010, RN018 |
+| CT-G16-400 | `/dashboard` | GET | Data em formato inválido no query param | 400 | RF010 |
+| CT-G17-OK | `/dashboard/frequencia` | GET | Frequência consolidada; filtro `apenas_alertas` funciona | 200 | RF010, RN012 |
+| CT-G18-OK | `/dashboard/empregabilidade` | GET | Taxas de retenção calculadas apenas com `data_inicio` preenchida | 200 | RN019 |
+
+---
+
+#### RF011 e RF012 — Alertas de Evasão
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-G19-OK | `/gestao/alertas` | GET | Lista de alertas ativos retornada | 200 | RF011, RN012, RN013 |
+| CT-G19-403 | `/gestao/alertas` | GET | Perfil sem permissão | 403 | RN003 |
+| CT-G19-400 | `/gestao/alertas` | GET | Query param `status` com valor inválido | 400 | RF011 |
+| CT-A05-OK | `/aluno/:ra/alertas` | GET | Banner exibido quando frequência < 95% | 200 | RF012, RN012 |
+| CT-A05-OK2 | `/aluno/:ra/alertas` | GET | `exibir_banner: false` quando frequência dentro do limite | 200 | RF012 |
+| CT-A05-403 | `/aluno/:ra/alertas` | GET | Aluno tentando consultar alertas de outro aluno | 403 | RN003 |
+
+
+---
+
+### 5.1.4. Evidências de Execução
+
+#### Output de `npm test`
+
+O comando `npm test` executa todas as suítes Jest configuradas em `jest.config.ts`. O output ao final da sprint 4 é semelhante ao abaixo:
+
+MOSTRAR PRINT
+
+---
+
+#### Relatório de cobertura — `npm test -- --coverage`
+
+O relatório é gerado em `coverage/lcov-report/index.html` e no terminal após a execução. O resultado mínimo esperado por camada é:
+
+| Camada | Cobertura mínima | O que é coberto |
+|---|---|---|
+| **Service** | 80% | Branches de validação, lançamento de exceções, regras de negócio (RNs) |
+| **Controller** | 60% | Mapeamento de parâmetros, chamada ao Service, formatação da resposta |
+| **Repository** | — | Queries não-triviais com lógica de agregação |
+
+
+MOSTRAR PRINT
+---
+
+#### Mapeamento CT → RN → RF (resumido)
+
+A tabela abaixo consolida o rastreamento completo entre os casos de teste, as regras de negócio que cobrem e os requisitos funcionais correspondentes, mantendo consistência com a Matriz RF → RN → Endpoint da seção 3.1.4 e com a RTM da seção 3.9.
+
+| CT | RN coberta | RF | Endpoint | Layer |
+|---|---|---|---|---|
+| CT-S01 | RN007 | RF009 | `POST /gestao/alunos/:ra/emprego` | Service |
+| CT-S02 | RN006 | RF008 | `POST .../frequencia/aulas` | Service |
+| CT-S03 | RN008 | RF009 | `POST /gestao/alunos/:ra/emprego` | Service |
+| CT-S04 | RN012 | RF011 | `GET /gestao/alertas` | Service |
+| CT-S05 | RN005 | RF013 | `POST /psicologa/.../relatorios` | Service |
+| CT-S06 | RN010, RN011 | RF001 | `PATCH /alunos/:ra` | Service |
+| CT-S07 | RN017 | RF009 | `PATCH .../emprego/:id_emprego` | Service |
+| CT-S08 | RN009 | RF010 | `GET /dashboard` | Service |
+| CT-S09 | RN018 | RF010 | `GET /dashboard` | Service |
+| CT-S10 | RN014 | RF013 | `PATCH /psicologa/.../relatorios/:id` | Service |
+| CT-S11 | RN019 | RF009, RF010 | `GET /dashboard/empregabilidade` | Service |
+| CT-S12 | RN003 | RF001–RF004 | Múltiplos | Service |
+| CT-A01-OK | — | RF001 | `GET /alunos/:ra` | Integration |
+| CT-A02-OK | RN010 | RF001, RF005 | `PATCH /alunos/:ra` | Integration |
+| CT-A02-400 | RN010, RN011 | RF001 | `PATCH /alunos/:ra` | Integration |
+| CT-G05-422 | — | RF006 | `POST /gestao/turmas` | Integration |
+| CT-G08-409 | — | RF006 | `POST /gestao/turmas/:id/alunos` | Integration |
+| CT-G09-422 | RN006 | RF008 | `POST .../frequencia/aulas` | Integration |
+| CT-G09-409 | — | RF008 | `POST .../frequencia/aulas` | Integration |
+| CT-G13-409 | RN007 | RF009 | `POST /gestao/alunos/:ra/emprego` | Integration |
+| CT-G13-400 | RN008 | RF009 | `POST /gestao/alunos/:ra/emprego` | Integration |
+| CT-G14-OK | RN017 | RF009 | `PATCH .../emprego/:id_emprego` | Integration |
+| CT-G16-OK | RN018 | RF010 | `GET /dashboard` | Integration |
+| CT-G18-OK | RN019 | RF010 | `GET /dashboard/empregabilidade` | Integration |
+| CT-G19-403 | RN003 | RF011 | `GET /gestao/alertas` | Integration |
+| CT-P01-403 | RN005 | RF013 | `POST /psicologa/.../relatorios` | Integration |
+| CT-A05-OK | RN012 | RF012 | `GET /aluno/:ra/alertas` | Integration |
+
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
