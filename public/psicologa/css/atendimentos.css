@@ -27,7 +27,7 @@ body {
 .navbar-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 24px;
   background: linear-gradient(90deg, #0f3a8a, #0a2a66);
   border-radius: 16px;
   padding: 0 28px;
@@ -70,6 +70,55 @@ body {
   font-size: 13px;
 }
 
+/* Filtros: busca + select */
+
+.navbar-centro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+}
+
+.navbar-busca {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  gap: 8px;
+  width: 280px;
+}
+
+.navbar-busca input {
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  flex: 1;
+  color: #333;
+  background: transparent;
+}
+
+.navbar-busca .lucide {
+  width: 18px;
+  height: 18px;
+  color: #9aa0a8;
+  flex-shrink: 0;
+}
+
+.navbar-select {
+  background: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 20px 8px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #555;
+  cursor: pointer;
+  outline: none;
+}
+
 .navbar-logo {
   display: flex;
   align-items: center;
@@ -87,6 +136,29 @@ body {
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.06em;
+}
+
+/* ===== AVISO LGPD ===== */
+
+.aviso-lgpd {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background-color: #eef4ff;
+  border: 1px solid #c7dbff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  color: #1d4ed8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.aviso-lgpd .lucide {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
 }
 
 /* ===== CONTAINER ===== */
@@ -128,7 +200,10 @@ body {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background 160ms ease;
 }
+
+.btn-adicionar:hover { background: #eef4ff; }
 
 /* ===== GRADE ===== */
 
@@ -215,7 +290,10 @@ body {
   text-align: center;
   text-decoration: none;
   margin-top: 2px;
+  transition: background 160ms ease;
 }
+
+.btn-info:hover { background: #eef4ff; }
 
 /* ===== RODAPÉ ===== */
 
