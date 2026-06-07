@@ -115,19 +115,11 @@
 .psi-navbar-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
   flex-shrink: 0;
 }
 
 .psi-logo-img {
-  height: 52px;
+  height: 56px;
   width: auto;
   /* sem filter — o SVG já é adequado para fundo escuro, igual ao sidebar da coordenadora */
-}
-
-.psi-logo-texto {
-  color: #fff;
-  font-size: 15px;
-  font-weight: var(--psi-peso-bold);
-  letter-spacing: 0.06em;
 }
