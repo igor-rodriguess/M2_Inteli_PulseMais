@@ -3804,6 +3804,10 @@ As atividades principais envolvem o registro e acompanhamento da jornada dos alu
 
 As principais parcerias envolvem instituições de ensino, empresas apoiadoras, financiadores, mentores voluntários e organizações do terceiro setor que colaboram com a missão da Pulse Mais. Essas parcerias são fundamentais para ampliar oportunidades de formação, empregabilidade e desenvolvimento dos jovens atendidos, além de contribuir para a sustentabilidade da organização.
 
+### 6.7.9. Estrutura de Custos
+
+A estrutura de custos é composta pelos investimentos necessários para desenvolvimento e manutenção da plataforma, infraestrutura de hospedagem, licenciamento de ferramentas tecnológicas, suporte operacional e capacitação dos usuários. Também são considerados custos relacionados às atividades pedagógicas, acompanhamento psicossocial, eventos e ações de relacionamento com alunos e parceiros.
+
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
