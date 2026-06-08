@@ -3796,6 +3796,10 @@ Por se tratar de uma organização do terceiro setor, a sustentabilidade finance
 
 Os recursos principais incluem a plataforma web desenvolvida como Single Source of Truth (SSOT), o banco de dados centralizado, a infraestrutura tecnológica necessária para hospedagem do sistema, além da equipe técnica, pedagógica e psicossocial da Pulse Mais. Também fazem parte dos recursos essenciais os dados históricos dos alunos, a metodologia de acompanhamento utilizada pela organização e sua rede de parceiros e mentores.
 
+### 6.7.7. Atividades Principais
+
+As atividades principais envolvem o registro e acompanhamento da jornada dos alunos, o monitoramento de frequência, participação em eventos, mentorias e indicadores de empregabilidade. Também são realizadas atividades relacionadas à geração de relatórios, análise de indicadores de impacto, manutenção da plataforma e suporte aos usuários. Essas ações garantem a atualização contínua dos dados e o funcionamento adequado da solução.
+
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
