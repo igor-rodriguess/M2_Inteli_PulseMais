@@ -3788,6 +3788,9 @@ A entrega da solução ocorre principalmente por meio da plataforma web, acessad
 
 O relacionamento com os usuários é baseado no acompanhamento contínuo da jornada dos jovens e na utilização da plataforma como ferramenta central de comunicação e gestão. A equipe da Pulse Mais mantém contato frequente com alunos e ex-alunos por meio de mentorias, eventos e ações de acompanhamento. A plataforma contribui para fortalecer esse relacionamento ao disponibilizar informações atualizadas e acessíveis para todos os envolvidos.
 
+### 6.7.5. Fontes de Receita
+
+Por se tratar de uma organização do terceiro setor, a sustentabilidade financeira da Pulse Mais está associada principalmente a doações, patrocínios, editais, parcerias institucionais e programas de investimento social privado. A plataforma contribui para a captação desses recursos ao fornecer indicadores confiáveis de impacto social, facilitando a prestação de contas e a demonstração dos resultados alcançados.
 
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
