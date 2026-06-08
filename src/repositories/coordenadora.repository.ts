@@ -89,6 +89,13 @@ export class CoordenadoraRepository {
     return result.rows;
   }
 
+  async filtrarAlunos(
+    rm: number,
+    filtros: FiltrosAlunoCoordenadora,
+  ): Promise<AlunoCoordenadora[]> {
+    return this.listarAlunosComFiltros(rm, filtros);
+  }
+
   async registrarFrequencia(
     rm: number,
     ra: number,
