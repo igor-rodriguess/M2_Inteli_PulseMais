@@ -1,0 +1,96 @@
+.lista-alunos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px 32px;
+  margin-top: 40px;
+}
+
+.card-aluno {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  height: 248px;
+  padding: 26px 14px 18px;
+  border: 1px solid var(--blue-soft);
+  border-radius: 10px;
+  background: var(--white);
+  text-align: center;
+}
+
+.card-aluno__avatar {
+  color: #7c7c7c;
+  font-size: 80px;
+  line-height: 1;
+}
+
+.card-aluno__nome {
+  margin: 7px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.card-aluno__matricula {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.card-aluno__status {
+  display: inline-grid;
+  min-width: 58px;
+  min-height: 20px;
+  place-items: center;
+  margin-top: 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.card-aluno__status--ativo {
+  color: #079447;
+  background: #86efac;
+}
+
+.card-aluno__status--inativo {
+  color: #b91c1c;
+  background: #f28b8b;
+}
+
+@media (max-width: 1280px) {
+  .lista-alunos {
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 1040px) {
+  .lista-alunos {
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .lista-alunos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .card-aluno {
+    height: 220px;
+    padding: 20px 8px 14px;
+  }
+
+  .card-aluno__avatar {
+    font-size: 70px;
+  }
+}
+
+@media (max-width: 460px) {
+  .lista-alunos {
+    grid-template-columns: 1fr;
+  }
+}

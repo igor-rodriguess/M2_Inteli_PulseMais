@@ -1,0 +1,104 @@
+﻿.cabecalho-perfil {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  min-height: 102px;
+  padding: 14px 52px 14px 20px;
+  border-radius: 14px;
+  color: var(--white);
+  background: var(--blue-primary);
+}
+
+.cabecalho-perfil__identidade {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.cabecalho-perfil__avatar {
+  color: #397ebd;
+  font-size: 76px;
+  line-height: 1;
+}
+
+.cabecalho-perfil__nome {
+  margin: 0 0 7px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cabecalho-perfil__marcadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cabecalho-perfil__marcadores > span {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border: 1px solid #70a8db;
+  border-radius: 999px;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.cabecalho-perfil__marcadores .material-icons {
+  font-size: 11px;
+}
+
+.cabecalho-perfil__situacao {
+  display: grid;
+  justify-items: stretch;
+  gap: 7px;
+  min-width: 128px;
+}
+
+.cabecalho-perfil__status,
+.cabecalho-perfil__registro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.cabecalho-perfil__status {
+  gap: 8px;
+  color: #08795d;
+  background: #d7fbe8;
+}
+
+.cabecalho-perfil__status > span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0c8a67;
+}
+
+.cabecalho-perfil__registro {
+  border: 1px solid #397ebd;
+}
+
+@media (max-width: 650px) {
+  .cabecalho-perfil {
+    display: grid;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .cabecalho-perfil__situacao {
+    justify-self: stretch;
+    min-width: 110px;
+  }
+
+  .cabecalho-perfil__avatar {
+    font-size: 60px;
+  }
+}
+

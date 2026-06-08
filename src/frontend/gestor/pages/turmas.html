@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor | Turmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/turmas.css">
+</head>
+<body>
+  <!-- Layout principal da pagina Turmas do Gestor -->
+  <div class="layout-gestor app-shell">
+    <!-- Sidebar: Logo, CardPerfil, Menu -->
+    <aside class="sidebar" aria-label="Menu do gestor">
+      <a class="brand" href="./dashboard.html" aria-label="Pulse Mais">
+        <img class="brand-logo" src="../../assets/imagemPulse.png" alt="Pulse Mais">
+      </a>
+
+      <section class="manager-card" aria-label="Usu&aacute;rio logado">
+        <span class="material-icons manager-icon" aria-hidden="true">account_circle</span>
+        <p>Ol&aacute;, Gestor<br>Rafael</p>
+      </section>
+
+      <nav class="sidebar-nav" aria-label="Navega&ccedil;&atilde;o principal">
+        <a class="nav-item" href="./dashboard.html">
+          <span class="material-icons" aria-hidden="true">insert_chart</span>
+          Dashboard
+        </a>
+        <a class="nav-item active" href="./turmas.html" aria-current="page">
+          <span class="material-icons" aria-hidden="true">groups</span>
+          Turmas
+        </a>
+        <a class="nav-item" href="./comunicados.html">
+          <span class="material-icons" aria-hidden="true">bookmark</span>
+          Comunicados
+        </a>
+      </nav>
+    </aside>
+
+    <main class="pagina-turmas">
+      <!-- Cabecalho da pagina Turmas -->
+      <header class="cabecalho-turmas">
+        <h1>Turmas</h1>
+        <p>Acompanhe o progresso das 4 turmas ativas &middot; 87 alunos no total</p>
+      </header>
+
+      <!-- CardTurma com dados mockados -->
+      <section class="lista-turmas" aria-label="Turmas do gestor">
+        <article class="card-turma card-turma--geral">
+          <div class="card-turma__identificador" aria-hidden="true">G</div>
+          <div class="card-turma__conteudo">
+            <h2 class="card-turma__titulo">Geral</h2>
+            <p class="card-turma__detalhes">
+              <span class="card-turma__detalhe">
+                <span class="material-icons" aria-hidden="true">mail</span>
+                87 Alunos
+              </span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="card-turma__detalhe">
+                <span class="material-icons" aria-hidden="true">folder</span>
+                3 Turmas
+              </span>
+            </p>
+          </div>
+        </article>
+
+        <article class="card-turma card-turma--verde">
+          <div class="card-turma__identificador" aria-hidden="true">T1</div>
+          <div class="card-turma__conteudo">
+            <h2 class="card-turma__titulo">Turma 1</h2>
+            <p class="card-turma__detalhes">
+              <span class="card-turma__detalhe">
+                <span class="material-icons" aria-hidden="true">mail</span>
+                28 Alunos
+              </span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="card-turma__detalhe">
+                <span class="material-icons" aria-hidden="true">folder</span>
+                Resp.: Diogo Duarte
+              </span>
+            </p>
+          </div>
+        </article>
+
+        <a class="card-turma card-turma--azul" href="./alunos-turma.html" aria-label="Ver alunos da Turma 2">
+          <div class="card-turma__identificador" aria-hidden="true">T2</div>
+          <div class="card-turma__conteudo">
+            <h2 class="card-turma__titulo">Turma 2</h2>
+            <p class="card-turma__detalhes">
+              <span class="card-turma__detalhe">
+                <span class="material-icons" aria-hidden="true">mail</span>
+                26 Alunos
+              </span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="card-turma__detalhe">
+                <span class="material-icons" aria-hidden="true">folder</span>
+                Resp.: Eduardo Moura
+              </span>
+            </p>
+          </div>
+        </a>
+
+        <article class="card-turma card-turma--amarelo">
+          <div class="card-turma__identificador" aria-hidden="true">T3</div>
+          <div class="card-turma__conteudo">
+            <h2 class="card-turma__titulo">Turma 3</h2>
+            <p class="card-turma__detalhes">
+              <span class="card-turma__detalhe">
+                <span class="material-icons" aria-hidden="true">mail</span>
+                33 Alunos
+              </span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="card-turma__detalhe">
+                <span class="material-icons" aria-hidden="true">folder</span>
+                Resp.: Denise Ghattas
+              </span>
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+

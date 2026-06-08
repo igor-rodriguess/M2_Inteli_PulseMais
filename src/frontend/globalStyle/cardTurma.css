@@ -1,0 +1,100 @@
+﻿.lista-turmas {
+  display: grid;
+  gap: 18px;
+  padding: 0;
+}
+
+.card-turma {
+  --card-turma-color: var(--blue-soft);
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 102px;
+  padding: 11px 12px;
+  border: 1px solid var(--card-turma-color);
+  border-radius: 17px;
+  color: inherit;
+  background: var(--white);
+  text-decoration: none;
+}
+
+a.card-turma:hover {
+  box-shadow: 0 4px 10px rgba(12, 37, 61, 0.14);
+}
+
+a.card-turma:focus-visible {
+  outline: 2px solid var(--blue-primary);
+  outline-offset: 3px;
+}
+
+.card-turma__identificador {
+  display: grid;
+  flex: 0 0 96px;
+  height: 80px;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--white);
+  background: var(--card-turma-color);
+  font-size: 45px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.card-turma__conteudo {
+  min-width: 0;
+}
+
+.card-turma__titulo {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.card-turma__detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.card-turma__detalhe {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.card-turma__detalhe .material-icons {
+  color: var(--blue-primary);
+  font-size: 16px;
+}
+
+.card-turma--geral {
+  --card-turma-color: #15528c;
+}
+
+.card-turma--verde {
+  --card-turma-color: var(--green);
+}
+
+.card-turma--azul {
+  --card-turma-color: var(--blue-soft);
+}
+
+.card-turma--amarelo {
+  --card-turma-color: var(--yellow);
+}
+
+@media (max-width: 760px) {
+  .card-turma__identificador {
+    flex-basis: 76px;
+    height: 70px;
+    font-size: 36px;
+  }
+}
+

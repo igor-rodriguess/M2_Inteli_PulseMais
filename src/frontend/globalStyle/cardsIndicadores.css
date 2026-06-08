@@ -1,0 +1,86 @@
+.indicator-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.indicator-card {
+  position: relative;
+  min-height: 150px;
+  padding: 18px 20px 16px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.indicator-card .card-icon {
+  display: inline-grid;
+  place-items: center;
+  margin-bottom: 14px;
+  font-size: 34px;
+  color: currentColor;
+}
+
+.indicator-card h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.indicator-card strong {
+  display: block;
+  margin-top: -1px;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #000000;
+}
+
+.indicator-card p {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: #2f3338;
+}
+
+.metric-blue {
+  color: #4d91df;
+}
+
+.metric-green {
+  color: var(--green);
+}
+
+.metric-yellow {
+  color: var(--yellow);
+}
+
+.metric-red {
+  color: #ffb7b7;
+}
+
+.badge {
+  position: absolute;
+  top: 22px;
+  right: 16px;
+  display: inline-grid;
+  min-width: 28px;
+  height: 18px;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.badge.positive {
+  color: #059669;
+  background: #86efac;
+  border: 1px solid #22c55e;
+}
+
+.badge.danger {
+  color: #991b1b;
+  background: #f87171;
+  border: 1px solid #dc2626;
+}
