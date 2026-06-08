@@ -3800,6 +3800,10 @@ Os recursos principais incluem a plataforma web desenvolvida como Single Source 
 
 As atividades principais envolvem o registro e acompanhamento da jornada dos alunos, o monitoramento de frequência, participação em eventos, mentorias e indicadores de empregabilidade. Também são realizadas atividades relacionadas à geração de relatórios, análise de indicadores de impacto, manutenção da plataforma e suporte aos usuários. Essas ações garantem a atualização contínua dos dados e o funcionamento adequado da solução.
 
+### 6.7.8. Parcerias Principais
+
+As principais parcerias envolvem instituições de ensino, empresas apoiadoras, financiadores, mentores voluntários e organizações do terceiro setor que colaboram com a missão da Pulse Mais. Essas parcerias são fundamentais para ampliar oportunidades de formação, empregabilidade e desenvolvimento dos jovens atendidos, além de contribuir para a sustentabilidade da organização.
+
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
