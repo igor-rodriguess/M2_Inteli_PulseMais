@@ -20,7 +20,7 @@ router.get('/coordenadora/:rm/alunos/filtros', (req, res, next) => {
     rm: req.params.rm,
     query: req.query,
   });
-  controller.listarAlunosComFiltros(req, res).catch(next);
+  controller.filtrarAlunos(req, res).catch(next);
 });
 
 router.get('/coordenadora/:rm/alunos', (req, res, next) => {
