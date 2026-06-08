@@ -1,6 +1,11 @@
 import pool from '../config/databaseTeste';
 import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, Relatorio } from '../database/models/coordenadora.model';
 
+interface FiltrosAlunoCoordenadora {
+  status?: string;
+  id_turma?: number;
+}
+
 export class CoordenadoraRepository {
   async buscarPorRm(rm: number): Promise<Coordenadora | null> {
     const result = await pool.query<Coordenadora>(
@@ -39,6 +44,56 @@ export class CoordenadoraRepository {
     );
 
     return result.rows;
+  }
+
+  async listarAlunosComFiltros(
+    rm: number,
+    filtros: FiltrosAlunoCoordenadora,
+  ): Promise<AlunoCoordenadora[]> {
+    const condicoes: string[] = [
+      `EXISTS (
+        SELECT 1
+        FROM coordenador
+        WHERE coordenador.rm = $1
+      )`,
+    ];
+    const params: unknown[] = [rm];
+    let indice = 2;
+
+    if (filtros.status !== undefined) {
+      condicoes.push(`aluno.status = $${indice}`);
+      params.push(filtros.status);
+      indice += 1;
+    }
+
+    if (filtros.id_turma !== undefined) {
+      condicoes.push(`aluno.id_turma = $${indice}`);
+      params.push(filtros.id_turma);
+    }
+
+    const result = await pool.query<AlunoCoordenadora>(
+      `SELECT
+        aluno.ra,
+        aluno.nome,
+        aluno.status,
+        aluno.nivel_formacao,
+        aluno.id_turma,
+        COALESCE(frequenta.frequencia, false) AS frequencia
+       FROM aluno
+       LEFT JOIN frequenta ON frequenta.id_aluno = aluno.ra
+       WHERE ${condicoes.join(' AND ')}
+       ORDER BY aluno.ra`,
+      params,
+    );
+
+    return result.rows;
+  }
+
+  async filtrarAlunos(
+    rm: number,
+    filtros: FiltrosAlunoCoordenadora,
+  ): Promise<AlunoCoordenadora[]> {
+    return this.listarAlunosComFiltros(rm, filtros);
   }
 
   async registrarFrequencia(
