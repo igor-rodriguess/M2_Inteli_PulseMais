@@ -3,6 +3,7 @@ import {
   ArquivoImportacaoCsv,
   ComunicadoGestor,
   DestinatariosComunicado,
+  FiltrosAluno,
 } from '../database/models/gestor.model';
 import { GestorService } from '../services/gestor.service';
 
@@ -85,6 +86,144 @@ export class GestorController {
       return res.status(200).json(aluno);
     } catch {
       return res.status(500).json({ error: 'Erro interno ao buscar dados dos alunos.' });
+    }
+  }
+
+  async filtrarAlunos(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+
+      if (!Number.isInteger(rm) || rm <= 0) {
+        return res.status(400).json({ error: 'RM invalido.' });
+      }
+
+      const filtros: FiltrosAluno = {};
+      const camposInvalidos: string[] = [];
+      const filtrosPermitidos = new Set([
+        'idade_min',
+        'idade_max',
+        'empregabilidade',
+        'id_turma',
+        'localizacao',
+        'eventos_min',
+        'eventos_max',
+        'genero',
+      ]);
+
+      const obterTexto = (valor: unknown): string | undefined => {
+        if (Array.isArray(valor)) {
+          return obterTexto(valor[0]);
+        }
+
+        if (typeof valor !== 'string') {
+          return undefined;
+        }
+
+        const texto = valor.trim();
+        return texto.length > 0 ? texto : undefined;
+      };
+
+      const obterNumero = (campo: string, valor: unknown): number | undefined => {
+        const texto = obterTexto(valor);
+
+        if (texto === undefined) {
+          camposInvalidos.push(campo);
+          return undefined;
+        }
+
+        const numero = Number(texto);
+
+        if (!Number.isInteger(numero) || numero < 0) {
+          camposInvalidos.push(campo);
+          return undefined;
+        }
+
+        return numero;
+      };
+
+      const obterFiltroTexto = (campo: string, valor: unknown): string | undefined => {
+        const texto = obterTexto(valor);
+
+        if (texto === undefined) {
+          camposInvalidos.push(campo);
+          return undefined;
+        }
+
+        return texto;
+      };
+
+      Object.keys(req.query).forEach((campo) => {
+        if (!filtrosPermitidos.has(campo)) {
+          camposInvalidos.push(campo);
+        }
+      });
+
+      const idadeMin = req.query.idade_min !== undefined
+        ? obterNumero('idade_min', req.query.idade_min)
+        : undefined;
+      const idadeMax = req.query.idade_max !== undefined
+        ? obterNumero('idade_max', req.query.idade_max)
+        : undefined;
+      const idTurma = req.query.id_turma !== undefined
+        ? obterNumero('id_turma', req.query.id_turma)
+        : undefined;
+      const eventosMin = req.query.eventos_min !== undefined
+        ? obterNumero('eventos_min', req.query.eventos_min)
+        : undefined;
+      const eventosMax = req.query.eventos_max !== undefined
+        ? obterNumero('eventos_max', req.query.eventos_max)
+        : undefined;
+      const empregabilidade = req.query.empregabilidade !== undefined
+        ? obterFiltroTexto('empregabilidade', req.query.empregabilidade)
+        : undefined;
+      const localizacao = req.query.localizacao !== undefined
+        ? obterFiltroTexto('localizacao', req.query.localizacao)
+        : undefined;
+      const genero = req.query.genero !== undefined
+        ? obterFiltroTexto('genero', req.query.genero)
+        : undefined;
+
+      if (
+        idadeMin !== undefined &&
+        idadeMax !== undefined &&
+        idadeMin > idadeMax
+      ) {
+        camposInvalidos.push('idade_min', 'idade_max');
+      }
+
+      if (
+        eventosMin !== undefined &&
+        eventosMax !== undefined &&
+        eventosMin > eventosMax
+      ) {
+        camposInvalidos.push('eventos_min', 'eventos_max');
+      }
+
+      if (camposInvalidos.length > 0) {
+        return res.status(400).json({
+          error: 'Filtros invalidos.',
+          campos: Array.from(new Set(camposInvalidos)),
+        });
+      }
+
+      if (idadeMin !== undefined) filtros.idade_min = idadeMin;
+      if (idadeMax !== undefined) filtros.idade_max = idadeMax;
+      if (idTurma !== undefined) filtros.id_turma = idTurma;
+      if (eventosMin !== undefined) filtros.eventos_min = eventosMin;
+      if (eventosMax !== undefined) filtros.eventos_max = eventosMax;
+      if (empregabilidade !== undefined) filtros.empregabilidade = empregabilidade;
+      if (localizacao !== undefined) filtros.localizacao = localizacao;
+      if (genero !== undefined) filtros.genero = genero;
+
+      const alunos = await this.gestorService.filtrarAlunos(rm, filtros);
+
+      if (alunos.length === 0) {
+        return res.status(404).json({ error: 'Nenhum aluno encontrado.' });
+      }
+
+      return res.status(200).json(alunos);
+    } catch {
+      return res.status(500).json({ error: 'Erro interno ao filtrar alunos.' });
     }
   }
 

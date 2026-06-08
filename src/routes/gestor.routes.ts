@@ -119,6 +119,15 @@ router.get('/gestor/:rm', (req, res, next) => {
   controller.buscarPorRm(req, res).catch(next);
 });
 
+// GET /gestor/:rm/alunos/filtros - RF015
+router.get('/gestor/:rm/alunos/filtros', (req, res, next) => {
+  console.log('[ROUTE] GET /gestor/:rm/alunos/filtros - Requisicao recebida', {
+    rm: req.params.rm,
+    filtros: req.query,
+  });
+  controller.filtrarAlunos(req, res).catch(next);
+});
+
 // GET /gestor/:rm/alunos - RF002
 router.get('/gestor/:rm/alunos', (req, res, next) => {
   console.log('[ROUTE] GET /gestor/:rm/alunos - Requisicao recebida', { rm: req.params.rm });

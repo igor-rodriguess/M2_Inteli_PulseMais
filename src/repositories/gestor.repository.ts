@@ -6,6 +6,7 @@ import {
   AlunoGestor,
   ArquivoImportacaoCsv,
   ComunicadoGestor,
+  FiltrosAluno,
   Gestor,
   RegistroHistoricoCsv,
   ResultadoImportacaoCsv,
@@ -93,6 +94,88 @@ export class GestorRepository {
     );
 
     return result.rows[0] ?? null;
+  }
+
+  async filtrarAlunos(rm: number, filtros: FiltrosAluno): Promise<AlunoGestor[]> {
+    const condicoes: string[] = ['EXISTS (SELECT 1 FROM gestor g WHERE g.rm = $1)'];
+    const params: unknown[] = [rm];
+    let indice = 2;
+
+    if (filtros.idade_min !== undefined) {
+      condicoes.push(`DATE_PART('year', AGE(a.data_nasc)) >= $${indice}`);
+      params.push(filtros.idade_min);
+      indice += 1;
+    }
+
+    if (filtros.idade_max !== undefined) {
+      condicoes.push(`DATE_PART('year', AGE(a.data_nasc)) <= $${indice}`);
+      params.push(filtros.idade_max);
+      indice += 1;
+    }
+
+    if (filtros.empregabilidade !== undefined) {
+      condicoes.push(`e.cargo ILIKE $${indice}`);
+      params.push(filtros.empregabilidade);
+      indice += 1;
+    }
+
+    if (filtros.id_turma !== undefined) {
+      condicoes.push(`a.id_turma = $${indice}`);
+      params.push(filtros.id_turma);
+      indice += 1;
+    }
+
+    if (filtros.localizacao !== undefined) {
+      condicoes.push(`a.localizacao ILIKE $${indice}`);
+      params.push(filtros.localizacao);
+      indice += 1;
+    }
+
+    if (filtros.genero !== undefined) {
+      condicoes.push(`a.genero ILIKE $${indice}`);
+      params.push(filtros.genero);
+      indice += 1;
+    }
+
+    if (filtros.eventos_min !== undefined) {
+      condicoes.push(`(SELECT COUNT(*) FROM participa p WHERE p.id_aluno = a.ra) >= $${indice}`);
+      params.push(filtros.eventos_min);
+      indice += 1;
+    }
+
+    if (filtros.eventos_max !== undefined) {
+      condicoes.push(`(SELECT COUNT(*) FROM participa p WHERE p.id_aluno = a.ra) <= $${indice}`);
+      params.push(filtros.eventos_max);
+      indice += 1;
+    }
+
+    const where = condicoes.join(' AND ');
+
+    const result = await pool.query<AlunoGestor>(
+      `SELECT
+        a.ra,
+        a.nome,
+        a.status,
+        a.nivel_formacao,
+        a.id_turma AS "idTurma",
+        COALESCE(f.frequencia, false) AS frequencia,
+        CASE
+          WHEN e.id_emprego IS NULL THEN NULL
+          ELSE json_build_object(
+            'empresa', e.empresa,
+            'cargo', e.cargo,
+            'faixa_salarial', e.faixa_salarial
+          )
+        END AS empregabilidade
+      FROM aluno a
+      LEFT JOIN frequenta f ON f.id_aluno = a.ra
+      LEFT JOIN empregabilidade e ON e.id_aluno = a.ra
+      WHERE ${where}
+      ORDER BY a.ra`,
+      params,
+    );
+
+    return result.rows;
   }
 
   async enviarComunicado(comunicado: ComunicadoGestor): Promise<void> {

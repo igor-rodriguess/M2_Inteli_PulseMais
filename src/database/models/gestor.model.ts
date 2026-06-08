@@ -89,3 +89,14 @@ export interface AlunoConflitoImportacao {
   cpf: string;
   email_primario: string;
 }
+
+export interface FiltrosAluno {
+  idade_min?: number;
+  idade_max?: number;
+  empregabilidade?: string;
+  id_turma?: number;
+  localizacao?: string;
+  eventos_min?: number;
+  eventos_max?: number;
+  genero?: string;
+}
