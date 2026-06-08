@@ -171,4 +171,70 @@ export class CoordenadoraController {
       return res.status(500).json({ error: 'Erro interno ao listar relatórios.' });
     }
   }
+
+  async filtrarAlunos(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+
+      if (!Number.isInteger(rm) || rm <= 0) {
+        return res.status(400).json({ error: 'RM invalido.' });
+      }
+
+      const filtros: Record<string, string | number> = {};
+
+      const obterTexto = (valor: unknown): string | undefined => {
+        if (Array.isArray(valor)) {
+          return obterTexto(valor[0]);
+        }
+
+        if (typeof valor !== 'string') {
+          return undefined;
+        }
+
+        const texto = valor.trim();
+        return texto.length > 0 ? texto : undefined;
+      };
+
+      const obterNumero = (valor: unknown): number | undefined => {
+        const texto = obterTexto(valor);
+
+        if (texto === undefined) {
+          return undefined;
+        }
+
+        const numero = Number(texto);
+        return Number.isInteger(numero) && numero >= 0 ? numero : undefined;
+      };
+
+      const idadeMin = obterNumero(req.query.idade_min);
+      const idadeMax = obterNumero(req.query.idade_max);
+      const idTurma = obterNumero(req.query.id_turma);
+      const eventosMin = obterNumero(req.query.eventos_min);
+      const eventosMax = obterNumero(req.query.eventos_max);
+      const empregabilidade = obterTexto(req.query.empregabilidade);
+      const localizacao = obterTexto(req.query.localizacao);
+      const genero = obterTexto(req.query.genero);
+      const status = obterTexto(req.query.status);
+
+      if (idadeMin !== undefined) filtros.idade_min = idadeMin;
+      if (idadeMax !== undefined) filtros.idade_max = idadeMax;
+      if (idTurma !== undefined) filtros.id_turma = idTurma;
+      if (eventosMin !== undefined) filtros.eventos_min = eventosMin;
+      if (eventosMax !== undefined) filtros.eventos_max = eventosMax;
+      if (empregabilidade !== undefined) filtros.empregabilidade = empregabilidade;
+      if (localizacao !== undefined) filtros.localizacao = localizacao;
+      if (genero !== undefined) filtros.genero = genero;
+      if (status !== undefined) filtros.status = status;
+
+      const alunos = await this.coordenadoraService.filtrarAlunos(rm, filtros);
+
+      if (alunos.length === 0) {
+        return res.status(404).json({ error: 'Nenhum aluno encontrado.' });
+      }
+
+      return res.status(200).json(alunos);
+    } catch {
+      return res.status(500).json({ error: 'Erro interno ao filtrar alunos.' });
+    }
+  }
 }
