@@ -519,6 +519,64 @@ describe('CoordenadoraController', () => {
       expect(res.json).toHaveBeenCalledWith({ error: 'RM invalido.' });
     });
 
+    it('deve retornar 400 quando filtro numerico for invalido', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, { idade_min: 'abc' }),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['idade_min'],
+      });
+    });
+
+    it('deve retornar 400 quando filtro nao for permitido', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, { curso: 'Backend' }),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['curso'],
+      });
+    });
+
+    it('deve retornar 400 quando filtro minimo for maior que o maximo', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq(
+          { rm: '1011' },
+          {},
+          { eventos_min: '10', eventos_max: '2' },
+        ),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['eventos_min', 'eventos_max'],
+      });
+    });
+
     it('deve retornar 500 quando ocorrer erro inesperado ao filtrar alunos', async () => {
       const service = makeService();
       (service as any).filtrarAlunos.mockRejectedValueOnce(new Error('Erro no banco'));
