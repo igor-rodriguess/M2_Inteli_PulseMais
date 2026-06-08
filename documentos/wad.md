@@ -3784,6 +3784,11 @@ A proposta de valor consiste em disponibilizar uma plataforma centralizada para 
 
 A entrega da solução ocorre principalmente por meio da plataforma web, acessada mediante autenticação pelos colaboradores da ONG e pelos alunos cadastrados. Complementarmente, são utilizados canais institucionais como e-mail, reuniões de acompanhamento, treinamentos e ações presenciais para capacitação dos usuários. O Portal do Aluno atua como canal permanente de comunicação entre a organização e os jovens participantes.
 
+### 6.7.4. Relacionamento com Clientes
+
+O relacionamento com os usuários é baseado no acompanhamento contínuo da jornada dos jovens e na utilização da plataforma como ferramenta central de comunicação e gestão. A equipe da Pulse Mais mantém contato frequente com alunos e ex-alunos por meio de mentorias, eventos e ações de acompanhamento. A plataforma contribui para fortalecer esse relacionamento ao disponibilizar informações atualizadas e acessíveis para todos os envolvidos.
+
+
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
