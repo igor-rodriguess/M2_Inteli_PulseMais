@@ -1,5 +1,10 @@
 import pool from '../config/databaseTeste';
-import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, } from '../database/models/coordenadora.model';
+import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, Relatorio } from '../database/models/coordenadora.model';
+
+interface FiltrosAlunoCoordenadora {
+  status?: string;
+  id_turma?: number;
+}
 
 export class CoordenadoraRepository {
   async buscarPorRm(rm: number): Promise<Coordenadora | null> {
@@ -39,6 +44,56 @@ export class CoordenadoraRepository {
     );
 
     return result.rows;
+  }
+
+  async listarAlunosComFiltros(
+    rm: number,
+    filtros: FiltrosAlunoCoordenadora,
+  ): Promise<AlunoCoordenadora[]> {
+    const condicoes: string[] = [
+      `EXISTS (
+        SELECT 1
+        FROM coordenador
+        WHERE coordenador.rm = $1
+      )`,
+    ];
+    const params: unknown[] = [rm];
+    let indice = 2;
+
+    if (filtros.status !== undefined) {
+      condicoes.push(`aluno.status = $${indice}`);
+      params.push(filtros.status);
+      indice += 1;
+    }
+
+    if (filtros.id_turma !== undefined) {
+      condicoes.push(`aluno.id_turma = $${indice}`);
+      params.push(filtros.id_turma);
+    }
+
+    const result = await pool.query<AlunoCoordenadora>(
+      `SELECT
+        aluno.ra,
+        aluno.nome,
+        aluno.status,
+        aluno.nivel_formacao,
+        aluno.id_turma,
+        COALESCE(frequenta.frequencia, false) AS frequencia
+       FROM aluno
+       LEFT JOIN frequenta ON frequenta.id_aluno = aluno.ra
+       WHERE ${condicoes.join(' AND ')}
+       ORDER BY aluno.ra`,
+      params,
+    );
+
+    return result.rows;
+  }
+
+  async filtrarAlunos(
+    rm: number,
+    filtros: FiltrosAlunoCoordenadora,
+  ): Promise<AlunoCoordenadora[]> {
+    return this.listarAlunosComFiltros(rm, filtros);
   }
 
   async registrarFrequencia(
@@ -143,5 +198,30 @@ export class CoordenadoraRepository {
         rm,
       ],
     );
+  }
+
+  async listarRelatorios(rm: number, ra: number): Promise<Relatorio[]> {
+    const result = await pool.query<Relatorio>(
+      `SELECT
+        relatorio.id_relatorio,
+        relatorio.info_simplificada,
+        relatorio.observacoes,
+        relatorio.data,
+        relatorio.id_aluno,
+        relatorio.id_psicologo
+       FROM relatorio
+       JOIN aluno ON aluno.ra = relatorio.id_aluno
+       WHERE aluno.ra = $2
+       AND EXISTS (
+         SELECT 1
+         FROM coordenador
+         WHERE coordenador.rm = $1
+         AND coordenador.id_turma = aluno.id_turma
+       )
+       ORDER BY relatorio.data DESC`,
+      [rm, ra],
+    );
+
+    return result.rows;
   }
 }

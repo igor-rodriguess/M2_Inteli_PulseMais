@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prontuário — Psicóloga | Pulse Mais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/psi-tokens.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/prontuario.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="psi-navbar">
+    <div class="psi-navbar-inner">
+
+      <div class="psi-saudacao">
+        <div class="psi-avatar">
+          <i data-lucide="user"></i>
+        </div>
+        <div class="psi-saudacao-texto">
+          <span class="psi-saudacao-nome">Olá, psicóloga!</span>
+          <span class="psi-saudacao-sub">seja bem vinda de volta.</span>
+        </div>
+      </div>
+
+      <div class="psi-navbar-centro">
+        <div class="psi-busca">
+          <i data-lucide="search"></i>
+          <input type="text" placeholder="Buscar alunos">
+        </div>
+        <select class="psi-select">
+          <option>Select</option>
+        </select>
+      </div>
+
+      <div class="psi-navbar-logo">
+        <img src="../coordenadora/img/logo-pulse.svg" alt="Pulse Mais" class="psi-logo-img">
+      </div>
+
+    </div>
+  </header>
+
+  <!-- BOTÃO NOVO REGISTRO -->
+  <div class="acoes-topo">
+    <button class="btn-novo-registro">+ Novo Registro</button>
+  </div>
+
+  <!-- ÁREA PRINCIPAL: 2 colunas -->
+  <div class="prontuario-grid">
+
+    <!-- COLUNA ESQUERDA: perfil do aluno -->
+    <div class="card-prontuario">
+
+      <div class="pil-titulo">Ana Silva Santos</div>
+
+      <div class="perfil-corpo">
+
+        <div class="perfil-foto-col">
+          <div class="perfil-foto-box">
+            <div class="foto-placeholder">
+              <i data-lucide="user"></i>
+            </div>
+            <span class="pil-matricula">Matrícula: 2024001</span>
+          </div>
+        </div>
+
+        <div class="perfil-campos">
+          <div class="campo-dado">
+            <span class="campo-rotulo">Data de Nascimento:</span>
+            <span class="campo-valor">07/10/2006</span>
+          </div>
+          <div class="campo-dado">
+            <span class="campo-rotulo">Gênero:</span>
+            <span class="campo-valor">Feminino</span>
+          </div>
+          <div class="campo-dado">
+            <span class="campo-rotulo">Turma – Jornada:</span>
+            <span class="campo-valor">SISTEMAS WEB</span>
+          </div>
+          <div class="campo-dado">
+            <span class="campo-rotulo">Endereço:</span>
+            <span class="campo-valor">Rua das Flores, 123 – São Paulo, SP</span>
+          </div>
+          <div class="campo-dado">
+            <span class="campo-rotulo">Data de Ingresso:</span>
+            <span class="campo-valor">05/10/2024</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COLUNA DIREITA: editor do prontuário -->
+    <div class="card-prontuario">
+
+      <div class="pil-titulo">Prontuario</div>
+
+      <div class="editor-caixa">
+        <div class="editor-toolbar">
+          <button class="toolbar-btn" aria-label="Negrito"><i data-lucide="bold"></i></button>
+          <button class="toolbar-btn" aria-label="Itálico"><i data-lucide="italic"></i></button>
+          <button class="toolbar-btn" aria-label="Sublinhado"><i data-lucide="underline"></i></button>
+          <span class="toolbar-sep"></span>
+          <button class="toolbar-btn" aria-label="Lista"><i data-lucide="list"></i></button>
+          <button class="toolbar-btn" aria-label="Link"><i data-lucide="link"></i></button>
+          <span class="toolbar-sep"></span>
+          <button class="toolbar-btn" aria-label="Anexo"><i data-lucide="paperclip"></i></button>
+          <button class="toolbar-btn" aria-label="Imagem"><i data-lucide="image"></i></button>
+          <button class="toolbar-btn" aria-label="Emoji"><i data-lucide="smile"></i></button>
+        </div>
+        <textarea class="editor-area" placeholder="Escreva o conteúdo do comunicado aqui..."></textarea>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- LINHA INFERIOR: 2 colunas -->
+  <div class="prontuario-grid" style="margin-bottom: 0">
+
+    <!-- ANOTAÇÕES – AVISOS -->
+    <div class="caixa-anotacoes">
+      <h3>Anotações – Avisos</h3>
+      <ul>
+        <li>Devido a imprevistos no andamento das atividades, algumas entregas poderão sofrer atraso. Estamos ajustando o cronograma para garantir que tudo seja concluído da melhor forma possível.</li>
+        <li>Certos processos exigem mais tempo do que o previsto inicialmente, o que pode impactar o prazo final de algumas tarefas. Pedimos compreensão enquanto realizamos os ajustes necessários.</li>
+      </ul>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="caixa-feedback">
+      <p class="feedback-data">21/07/2026 – FEEDBACK</p>
+      <p class="feedback-texto">A consulta foi muito importante para mim, porque consegui falar sobre minha ansiedade e as dificuldades com a rotina acadêmica. Me senti acolhida e confortável durante toda a conversa, pois o psicólogo me ouviu com atenção e sem julgamentos. Saí da sessão me sentindo mais leve e com uma visão melhor sobre como lidar com minhas emoções e com a pressão do dia a dia.</p>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>lucide.createIcons();</script>
+
+</body>
+</html>

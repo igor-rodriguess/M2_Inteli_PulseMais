@@ -234,4 +234,96 @@ describe('CoordenadoraRepository', () => {
       (repository as any).registrarObservacao(1011, 1, dados),
     ).rejects.toThrow('Erro no banco');
   });
+
+  // GET /coordenadora/:rm/alunos/:ra/relatorios
+  it('deve listar relatorios do aluno usando rm e ra como parametros', async () => {
+    const relatorios = [
+      {
+        id_relatorio: 1,
+        info_simplificada: 'Aluno demonstrou evolução significativa.',
+        observacoes: 'Participou ativamente das atividades em grupo.',
+        data: '2026-05-25',
+        id_aluno: 101,
+        id_psicologo: 2,
+      },
+    ];
+    queryMock.mockResolvedValueOnce({ rows: relatorios });
+    const repository = new CoordenadoraRepository();
+
+    const resultado = await (repository as any).listarRelatorios(1011, 101);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('FROM relatorio'),
+      [1011, 101],
+    );
+    expect(resultado).toEqual(relatorios);
+  });
+
+  it('deve retornar lista vazia quando nenhum relatorio for encontrado', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+    const repository = new CoordenadoraRepository();
+
+    const resultado = await (repository as any).listarRelatorios(1011, 101);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('FROM relatorio'),
+      [1011, 101],
+    );
+    expect(resultado).toEqual([]);
+  });
+
+  it('deve propagar erro quando falhar ao listar relatorios', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+    const repository = new CoordenadoraRepository();
+
+    await expect(
+      (repository as any).listarRelatorios(1011, 101),
+    ).rejects.toThrow('Erro no banco');
+  });
+
+  // NOVO: GET /coordenadora/:rm/alunos/filtros
+
+  it('deve listar alunos filtrados vinculados a coordenadora usando RM e filtros', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [alunos[0]] });
+    const repository = new CoordenadoraRepository();
+    
+    const filtros = {
+      status: 'Capacitado',
+      id_turma: 1,
+    };
+
+    const resultado = await (repository as any).listarAlunosComFiltros(1011, filtros);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE coordenador.rm = $1'),
+      expect.arrayContaining([1011, 'Capacitado', 1]),
+    );
+    expect(resultado).toEqual([alunos[0]]);
+  });
+
+  it('deve retornar lista vazia quando nenhum aluno corresponder aos filtros', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+    const repository = new CoordenadoraRepository();
+    
+    const filtros = {
+      status: 'Inexistente',
+    };
+
+    const resultado = await (repository as any).listarAlunosComFiltros(1011, filtros);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('WHERE coordenador.rm = $1'),
+      expect.arrayContaining([1011, 'Inexistente']),
+    );
+    expect(resultado).toEqual([]);
+  });
+
+  it('deve propagar erro quando falhar ao listar alunos com filtros', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro ao aplicar filtros'));
+    const repository = new CoordenadoraRepository();
+
+    await expect(
+      (repository as any).listarAlunosComFiltros(1011, { status: 'Capacitado' }),
+    ).rejects.toThrow('Erro ao aplicar filtros');
+  });
 });

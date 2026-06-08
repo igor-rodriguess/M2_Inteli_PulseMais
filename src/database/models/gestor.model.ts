@@ -39,3 +39,64 @@ export interface AlunoDetalhadoGestor {
     nivel_formacao: string | null;
   } | null;
 }
+
+export type DestinatariosComunicado = 'ativos' | 'ex-alunos' | 'todos';
+
+export interface ComunicadoGestor {
+  titulo: string;
+  conteudo: string;
+  destinatarios: DestinatariosComunicado;
+}
+
+export interface AlunoDestinatarioComunicado {
+  ra: number;
+  nome: string;
+  email_primario: string;
+}
+
+export interface ArquivoImportacaoCsv {
+  originalname: string;
+  mimetype?: string;
+  buffer: Buffer;
+}
+
+export interface ConflitoImportacao {
+  ra: number;
+  motivo: string;
+}
+
+export interface ResultadoImportacaoCsv {
+  importados: number;
+  conflitos: ConflitoImportacao[];
+  ignorados: number;
+}
+
+export interface RegistroHistoricoCsv {
+  ra: number;
+  nome: string;
+  cpf: string;
+  email_primario: string;
+  tel_primario: string;
+  genero: string;
+  data_nasc: string;
+  data_ingresso: string;
+  categoria: string;
+  status: boolean;
+}
+
+export interface AlunoConflitoImportacao {
+  ra: number;
+  cpf: string;
+  email_primario: string;
+}
+
+export interface FiltrosAluno {
+  idade_min?: number;
+  idade_max?: number;
+  empregabilidade?: string;
+  id_turma?: number;
+  localizacao?: string;
+  eventos_min?: number;
+  eventos_max?: number;
+  genero?: string;
+}

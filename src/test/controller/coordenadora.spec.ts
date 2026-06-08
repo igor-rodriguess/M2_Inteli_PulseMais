@@ -11,7 +11,8 @@ describe('CoordenadoraController', () => {
     atualizarFrequencia: jest.fn(),
     registrarObservacao: jest.fn(),
     registrarEvento: jest.fn(),
-
+    listarRelatorios: jest.fn(),
+    filtrarAlunos: jest.fn(),
   } as unknown as jest.Mocked<CoordenadoraService>);
 
   const makeRes = () => {
@@ -21,8 +22,8 @@ describe('CoordenadoraController', () => {
     return res;
   };
 
-  const makeReq = (params: object, body: object = {}) =>
-    ({ params, body } as unknown as Request);
+  const makeReq = (params: object, body: object = {}, query: object = {}) =>
+    ({ params, body, query } as unknown as Request);
 
   // GET /coordenadora/:rm
 
@@ -287,6 +288,7 @@ describe('CoordenadoraController', () => {
       error: 'Erro interno ao registrar frequência.',
     });
   });
+
   // PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula
 
   it('deve retornar 200 quando atualizar frequencia com sucesso', async () => {
@@ -440,6 +442,156 @@ describe('CoordenadoraController', () => {
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json).toHaveBeenCalledWith({
       error: 'Erro interno ao registrar observação.',
+    });
+  });
+
+  // GET /coordenadora/:rm/alunos/filtros - RF015
+
+  describe('GET /coordenadora/:rm/alunos/filtros', () => {
+    const filtros = {
+      idade_min: '18',
+      idade_max: '25',
+      empregabilidade: 'Empregado',
+      id_turma: '1',
+      localizacao: 'Paraisopolis',
+      eventos_min: '2',
+      eventos_max: '10',
+      genero: 'M',
+    };
+
+    const alunosFiltrados = [
+      {
+        ra: 1,
+        nome: 'Carlos Sales',
+        status: 'Capacitado',
+        nivel_formacao: 'Ensino Medio',
+        id_turma: 1,
+        frequencia: true,
+      },
+    ];
+
+    it('deve retornar 200 com os alunos filtrados', async () => {
+      const service = makeService();
+      (service as any).filtrarAlunos.mockResolvedValueOnce(alunosFiltrados);
+
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, filtros),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).toHaveBeenCalledWith(1011, expect.any(Object));
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith(alunosFiltrados);
+    });
+
+    it('deve retornar 404 quando nenhum aluno corresponder aos filtros', async () => {
+      const service = makeService();
+      (service as any).filtrarAlunos.mockResolvedValueOnce([]);
+
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, filtros),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).toHaveBeenCalledWith(1011, expect.any(Object));
+      expect(res.status).toHaveBeenCalledWith(404);
+      expect(res.json).toHaveBeenCalledWith({ error: 'Nenhum aluno encontrado.' });
+    });
+
+    it('deve retornar 400 quando RM for invalido', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: 'abc' }, {}, filtros),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({ error: 'RM invalido.' });
+    });
+
+    it('deve retornar 400 quando filtro numerico for invalido', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, { idade_min: 'abc' }),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['idade_min'],
+      });
+    });
+
+    it('deve retornar 400 quando filtro nao for permitido', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, { curso: 'Backend' }),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['curso'],
+      });
+    });
+
+    it('deve retornar 400 quando filtro minimo for maior que o maximo', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq(
+          { rm: '1011' },
+          {},
+          { eventos_min: '10', eventos_max: '2' },
+        ),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['eventos_min', 'eventos_max'],
+      });
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado ao filtrar alunos', async () => {
+      const service = makeService();
+      (service as any).filtrarAlunos.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, filtros),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).toHaveBeenCalledWith(1011, expect.any(Object));
+      expect(res.status).toHaveBeenCalledWith(500);
+      expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao filtrar alunos.' });
     });
   });
 });

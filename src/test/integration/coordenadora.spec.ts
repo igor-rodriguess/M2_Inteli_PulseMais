@@ -1,7 +1,7 @@
 import request from 'supertest';
 import pool from '../../config/databaseTeste';
 import app from '../../../app';
-import { AlunoCoordenadora, Coordenadora } from '../../database/models/coordenadora.model';
+import { AlunoCoordenadora, Coordenadora, Relatorio } from '../../database/models/coordenadora.model';
 
 jest.mock('../../config/databaseTeste', () => ({
   __esModule: true,
@@ -37,6 +37,17 @@ describe('CoordenadoraRoutes', () => {
       nivel_formacao: 'Ensino Medio',
       id_turma: 1,
       frequencia: false,
+    },
+  ];
+
+  const relatorios: Relatorio[] = [
+    {
+      id_relatorio: 1,
+      info_simplificada: 'Aluno demonstrou evoluÃ§Ã£o significativa.',
+      observacoes: 'Participou ativamente das atividades em grupo.',
+      data: '2026-05-25',
+      id_aluno: 101,
+      id_psicologo: 2,
     },
   ];
 
@@ -104,6 +115,84 @@ describe('CoordenadoraRoutes', () => {
 
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao buscar alunos.' });
+  });
+
+  describe('GET /coordenadora/:rm/alunos/filtros', () => {
+    it('deve retornar alunos filtrados da coordenadora', async () => {
+      queryMock.mockResolvedValueOnce({ rows: [alunos[0]] });
+
+      const response = await request(app)
+        .get('/coordenadora/1011/alunos/filtros')
+        .query({
+          status: 'Capacitado',
+          id_turma: '1',
+        });
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual([alunos[0]]);
+      expect(queryMock).toHaveBeenCalledWith(
+        expect.stringContaining('WHERE coordenador.rm = $1'),
+        expect.arrayContaining([1011, 'Capacitado', 1]),
+      );
+    });
+
+    it('deve retornar 404 quando nenhum aluno corresponder aos filtros', async () => {
+      queryMock.mockResolvedValueOnce({ rows: [] });
+
+      const response = await request(app)
+        .get('/coordenadora/1011/alunos/filtros')
+        .query({ status: 'Inexistente' });
+
+      expect(response.status).toBe(404);
+      expect(response.body).toEqual({ error: 'Nenhum aluno encontrado.' });
+    });
+
+    it('deve retornar 400 quando RM for invalido', async () => {
+      const response = await request(app)
+        .get('/coordenadora/abc/alunos/filtros')
+        .query({ status: 'Capacitado' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({ error: 'RM invalido.' });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('deve retornar 400 quando filtro numerico for invalido', async () => {
+      const response = await request(app)
+        .get('/coordenadora/1011/alunos/filtros')
+        .query({ id_turma: 'abc' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Filtros invalidos.',
+        campos: ['id_turma'],
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('deve retornar 400 quando filtro nao for permitido', async () => {
+      const response = await request(app)
+        .get('/coordenadora/1011/alunos/filtros')
+        .query({ curso: 'Backend' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Filtros invalidos.',
+        campos: ['curso'],
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado ao filtrar alunos', async () => {
+      queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const response = await request(app)
+        .get('/coordenadora/1011/alunos/filtros')
+        .query({ status: 'Capacitado' });
+
+      expect(response.status).toBe(500);
+      expect(response.body).toEqual({ error: 'Erro interno ao filtrar alunos.' });
+    });
   });
 
   it('POST /coordenadora/:rm/eventos deve registrar evento com sucesso', async () => {
@@ -321,5 +410,44 @@ describe('CoordenadoraRoutes', () => {
 
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao atualizar frequência.' });
+  });
+
+  it('GET /coordenadora/:rm/alunos/:ra/relatorios deve retornar relatorios do aluno', async () => {
+    queryMock.mockResolvedValueOnce({ rows: relatorios });
+
+    const response = await request(app).get('/coordenadora/1011/alunos/101/relatorios');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(relatorios);
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('FROM relatorio'),
+      [1011, 101],
+    );
+  });
+
+  it('GET /coordenadora/:rm/alunos/:ra/relatorios deve retornar 404 quando nenhum relatorio existir', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+
+    const response = await request(app).get('/coordenadora/1011/alunos/101/relatorios');
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: 'Nenhum relatório encontrado.' });
+  });
+
+  it('GET /coordenadora/:rm/alunos/:ra/relatorios deve retornar 400 quando parametros forem invalidos', async () => {
+    const response = await request(app).get('/coordenadora/abc/alunos/101/relatorios');
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'Parâmetros inválidos.' });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
+  it('GET /coordenadora/:rm/alunos/:ra/relatorios deve retornar 500 quando ocorrer erro inesperado', async () => {
+    queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+    const response = await request(app).get('/coordenadora/1011/alunos/101/relatorios');
+
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Erro interno ao listar relatórios.' });
   });
 });
