@@ -3776,6 +3776,14 @@ O Business Model Canvas foi elaborado com o objetivo de representar de forma est
 
 O principal segmento de clientes é composto pela equipe interna da Pulse Mais, incluindo gestores, coordenadores pedagógicos, psicólogos e diretoria, responsáveis pelo acompanhamento da jornada dos jovens atendidos pela organização. Como segmento secundário, foram identificados os alunos e ex-alunos da instituição, que utilizam o Portal do Aluno para acompanhar sua trajetória, atualizar informações e manter vínculo com a rede da ONG. Também foram considerados parceiros institucionais, financiadores e empresas apoiadoras que utilizam os dados gerados pela plataforma para acompanhamento dos resultados e indicadores de impacto social.
 
+### 6.7.2 Proposta de Valor
+
+A proposta de valor consiste em disponibilizar uma plataforma centralizada para gestão da jornada dos jovens atendidos pela Pulse Mais, consolidando informações que atualmente se encontram distribuídas em planilhas e registros informais. A solução permite acompanhar indicadores acadêmicos, frequência, mentorias, eventos e empregabilidade, além de fornecer dashboards para análise de resultados e apoio à tomada de decisão. O Portal do Aluno amplia o engajamento dos participantes e fortalece a estratégia de relacionamento da organização.
+
+### 6.7.3. Canais
+
+A entrega da solução ocorre principalmente por meio da plataforma web, acessada mediante autenticação pelos colaboradores da ONG e pelos alunos cadastrados. Complementarmente, são utilizados canais institucionais como e-mail, reuniões de acompanhamento, treinamentos e ações presenciais para capacitação dos usuários. O Portal do Aluno atua como canal permanente de comunicação entre a organização e os jovens participantes.
+
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
