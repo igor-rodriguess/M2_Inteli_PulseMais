@@ -3792,6 +3792,10 @@ O relacionamento com os usuários é baseado no acompanhamento contínuo da jorn
 
 Por se tratar de uma organização do terceiro setor, a sustentabilidade financeira da Pulse Mais está associada principalmente a doações, patrocínios, editais, parcerias institucionais e programas de investimento social privado. A plataforma contribui para a captação desses recursos ao fornecer indicadores confiáveis de impacto social, facilitando a prestação de contas e a demonstração dos resultados alcançados.
 
+### 6.7.6. Recursos Principais
+
+Os recursos principais incluem a plataforma web desenvolvida como Single Source of Truth (SSOT), o banco de dados centralizado, a infraestrutura tecnológica necessária para hospedagem do sistema, além da equipe técnica, pedagógica e psicossocial da Pulse Mais. Também fazem parte dos recursos essenciais os dados históricos dos alunos, a metodologia de acompanhamento utilizada pela organização e sua rede de parceiros e mentores.
+
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
