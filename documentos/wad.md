@@ -3772,6 +3772,11 @@ O Business Model Canvas foi elaborado com o objetivo de representar de forma est
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+### 6.7.1 Segmentos de Clientes
+
+O principal segmento de clientes é composto pela equipe interna da Pulse Mais, incluindo gestores, coordenadores pedagógicos, psicólogos e diretoria, responsáveis pelo acompanhamento da jornada dos jovens atendidos pela organização. Como segmento secundário, foram identificados os alunos e ex-alunos da instituição, que utilizam o Portal do Aluno para acompanhar sua trajetória, atualizar informações e manter vínculo com a rede da ONG. Também foram considerados parceiros institucionais, financiadores e empresas apoiadoras que utilizam os dados gerados pela plataforma para acompanhamento dos resultados e indicadores de impacto social.
+
+
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
 *Escreva de que formas a solução da aplicação web atingiu os objetivos descritos na seção 2 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral.*
