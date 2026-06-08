@@ -234,4 +234,51 @@ describe('CoordenadoraRepository', () => {
       (repository as any).registrarObservacao(1011, 1, dados),
     ).rejects.toThrow('Erro no banco');
   });
+  // GET /coordenadora/:rm/alunos/:ra/relatorios
+
+it('deve listar relatorios do aluno usando rm e ra como parametros', async () => {
+  const relatorios = [
+    {
+      id_relatorio: 1,
+      info_simplificada: 'Aluno demonstrou evolução significativa.',
+      observacoes: 'Participou ativamente das atividades em grupo.',
+      data: '2026-05-25',
+      id_aluno: 101,
+      id_psicologo: 2,
+    },
+  ];
+  queryMock.mockResolvedValueOnce({ rows: relatorios });
+  const repository = new CoordenadoraRepository();
+
+  const resultado = await (repository as any).listarRelatorios(1011, 101);
+
+  expect(queryMock).toHaveBeenCalledWith(
+    expect.stringContaining('FROM relatorio'),
+    [1011, 101],
+  );
+  expect(resultado).toEqual(relatorios);
 });
+
+it('deve retornar lista vazia quando nenhum relatorio for encontrado', async () => {
+  queryMock.mockResolvedValueOnce({ rows: [] });
+  const repository = new CoordenadoraRepository();
+
+  const resultado = await (repository as any).listarRelatorios(1011, 101);
+
+  expect(queryMock).toHaveBeenCalledWith(
+    expect.stringContaining('FROM relatorio'),
+    [1011, 101],
+  );
+  expect(resultado).toEqual([]);
+});
+
+it('deve propagar erro quando falhar ao listar relatorios', async () => {
+  queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+  const repository = new CoordenadoraRepository();
+
+  await expect(
+    (repository as any).listarRelatorios(1011, 101),
+  ).rejects.toThrow('Erro no banco');
+});
+});
+

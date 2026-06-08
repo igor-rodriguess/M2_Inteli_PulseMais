@@ -150,4 +150,25 @@ export class CoordenadoraController {
       });
     }
   }
+
+  async listarRelatorios(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+      const ra = Number(req.params.ra);
+
+      if (isNaN(rm) || isNaN(ra)) {
+        return res.status(400).json({ error: 'Parâmetros inválidos.' });
+      }
+
+      const relatorios = await this.coordenadoraService.listarRelatorios(rm, ra);
+
+      if (relatorios.length === 0) {
+        return res.status(404).json({ error: 'Nenhum relatório encontrado.' });
+      }
+
+      return res.status(200).json(relatorios);
+    } catch {
+      return res.status(500).json({ error: 'Erro interno ao listar relatórios.' });
+    }
+  }
 }
