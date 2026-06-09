@@ -22,8 +22,11 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 24px;
+  gap: var(--espaco-5);
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--espaco-6);
 }
 
 @media (max-width: 760px) {
