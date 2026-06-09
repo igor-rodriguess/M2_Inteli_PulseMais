@@ -211,7 +211,7 @@ describe('CoordenadoraRoutes', () => {
     expect(response.status).toBe(201);
     expect(response.body).toEqual({ message: 'Evento registrado com sucesso.' });
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('INSERT INTO evento'),
+      expect.stringContaining('INSERT INTO comunicado'),
       [
         'Workshop de Empregabilidade',
         'Sede Central',

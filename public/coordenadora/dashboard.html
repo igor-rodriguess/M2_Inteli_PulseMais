@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/fluxos.css">
 </head>
 
 
@@ -47,6 +48,10 @@
         <a href="turmas.html" class="nav-link">
           <i data-lucide="users"></i>
           Turmas
+        </a>
+        <a href="registros.html" class="nav-link">
+          <i data-lucide="clipboard-check"></i>
+          Registros
         </a>
         <a href="comunicados.html" class="nav-link">
           <i data-lucide="message-square-dot"></i>
@@ -132,7 +137,7 @@
       <span class="card-subtexto">presença geral</span>
     </article>
 
-    <article class="card card--erro">
+    <a href="risco-evasao.html" class="card card--erro">
       <div class="card-topo">
         <div class="card-icone card-icone--erro">
           <i data-lucide="triangle-alert"></i>
@@ -142,7 +147,7 @@
       <span class="card-rotulo">Risco de Evasão</span>
       <span class="card-valor">12</span>
       <span class="card-subtexto">alunos em atenção</span>
-    </article>
+    </a>
 
   </section>
 
@@ -206,6 +211,7 @@
 <!-- Bibliotecas via CDN: ícones (Lucide) e gráficos (Chart.js) -->
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/fluxos.js"></script>
 
 <script>
   lucide.createIcons();
@@ -275,9 +281,7 @@
   inputCsv.addEventListener('change', function () {
     const arquivo = inputCsv.files[0];
     if (!arquivo) return;
-    // TODO (back-end): enviar o arquivo para a API processar (ex.: POST /dashboard/importar-csv com FormData)
-    alert('Arquivo selecionado: ' + arquivo.name +
-          '\n(O envio ao back-end será implementado na integração.)');
+    window.location.href = 'importacao-csv.html?arquivo=' + encodeURIComponent(arquivo.name);
   });
 </script>
 

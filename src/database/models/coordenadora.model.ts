@@ -65,3 +65,4 @@ export interface Relatorio {
   data: string;
   id_aluno: number;
   id_psicologo: number;
+}

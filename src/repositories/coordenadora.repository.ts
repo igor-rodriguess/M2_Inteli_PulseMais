@@ -178,11 +178,11 @@ export class CoordenadoraRepository {
     dados: RegistrarEvento,
   ): Promise<void> {
     await pool.query(
-      `INSERT INTO evento (
+      `INSERT INTO comunicado (
       tema,
       sede,
       data,
-      categoria
+      tipo
     )
     SELECT $1, $2, $3, $4
     WHERE EXISTS (
