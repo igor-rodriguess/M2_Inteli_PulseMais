@@ -35,7 +35,7 @@
   display: grid; place-items: center; flex-shrink: 0;
 }
 .perfil-avatar .lucide { width: 40px; height: 40px; color: var(--cor-secundaria-clara); }
-.perfil-nome { font-size: var(--texto-xl); font-weight: var(--peso-bold); margin-bottom: var(--espaco-2); }
+.perfil-nome { font-size: var(--texto-xl); font-weight: var(--peso-bold); color: var(--branco); margin-bottom: var(--espaco-2); }
 .perfil-tags { display: flex; gap: var(--espaco-2); flex-wrap: wrap; }
 .perfil-tag {
   display: inline-flex; align-items: center; gap: 4px;

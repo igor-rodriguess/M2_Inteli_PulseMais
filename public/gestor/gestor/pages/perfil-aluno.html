@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor | Perfil do Aluno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../globalStyle/tokens.css">
+  <link rel="stylesheet" href="../styles/perfil-aluno.css">
+</head>
+<body>
+  <!-- Layout principal da pagina Perfil do Aluno -->
+  <div class="layout-gestor app-shell">
+    <!-- Sidebar: Logo, CardPerfil, Menu -->
+    <aside class="sidebar" aria-label="Menu do gestor">
+      <a class="brand" href="./dashboard.html" aria-label="Pulse Mais">
+        <img class="brand-logo" src="../../assets/imagemPulse.png" alt="Pulse Mais">
+      </a>
+
+      <section class="manager-card" aria-label="Usu&aacute;rio logado">
+        <span class="manager-avatar">
+          <i data-lucide="circle-user" aria-hidden="true"></i>
+        </span>
+        <p>Ol&aacute;, Gestor<br>Rafael</p>
+      </section>
+
+      <nav class="sidebar-nav" aria-label="Navega&ccedil;&atilde;o principal">
+        <a class="nav-item" href="./dashboard.html">
+          <i data-lucide="chart-bar" aria-hidden="true"></i>
+          Dashboard
+        </a>
+        <a class="nav-item active" href="./turmas.html" aria-current="page">
+          <i data-lucide="users" aria-hidden="true"></i>
+          Turmas
+        </a>
+        <a class="nav-item" href="./comunicados.html">
+          <i data-lucide="message-square-dot" aria-hidden="true"></i>
+          Comunicados
+        </a>
+      </nav>
+    </aside>
+
+    <main class="pagina-perfil-aluno">
+
+      <!-- Volta para a tela anterior (lista de alunos) -->
+      <button type="button" class="perfil-voltar" onclick="history.back()">
+        <i data-lucide="arrow-left"></i> Voltar
+      </button>
+
+      <!-- Cabecalho: avatar, nome, chips, selo de status e RA -->
+      <header class="perfil-cabecalho">
+        <div class="perfil-cabecalho-info">
+          <span class="perfil-avatar"><i data-lucide="circle-user"></i></span>
+          <div>
+            <h1 class="perfil-nome">Sofia Farias</h1>
+            <div class="perfil-tags">
+              <span class="perfil-tag"><i data-lucide="users"></i> Turma 2</span>
+              <span class="perfil-tag"><i data-lucide="calendar"></i> Ingresso: 2024</span>
+            </div>
+          </div>
+        </div>
+        <div class="perfil-cabecalho-status">
+          <span class="perfil-status"><span class="ponto"></span> Capacitado</span>
+          <span class="perfil-ra">RA: 2400412</span>
+        </div>
+      </header>
+
+      <div class="perfil-grade">
+
+        <!-- Coluna da esquerda -->
+        <div class="perfil-coluna">
+
+          <!-- Informacoes de Contato -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="mail"></i> Informa&ccedil;&otilde;es de Contato</h2>
+            </div>
+            <div class="campos">
+              <div class="campo"><span class="campo-label">E-mail prim&aacute;rio*</span><span class="campo-valor">sofia.farias@email.com</span></div>
+              <div class="campo"><span class="campo-label">E-mail secund&aacute;rio</span><span class="campo-valor">sofiafarias26@email.com</span></div>
+              <div class="campos-linha">
+                <div class="campo"><span class="campo-label">Telefone prim&aacute;rio*</span><span class="campo-valor">(11) 99143-5127</span></div>
+                <div class="campo"><span class="campo-label">Telefone secund&aacute;rio</span><span class="campo-valor">(11) 9875-3000</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Dados Pessoais (somente leitura, sem botao Editar) -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="user"></i> Dados Pessoais</h2>
+            </div>
+            <div class="campos">
+              <div class="campo"><span class="campo-label">Turma - Jornada</span><span class="campo-valor">02</span></div>
+              <div class="campos-linha">
+                <div class="campo"><span class="campo-label">G&ecirc;nero</span><span class="campo-valor">Feminino</span></div>
+                <div class="campo"><span class="campo-label">Obs</span><span class="campo-valor">&mdash;</span></div>
+              </div>
+              <div class="campos-linha">
+                <div class="campo"><span class="campo-label">Renda familiar</span><span class="campo-valor">R$ 3.000,00</span></div>
+                <div class="campo"><span class="campo-label">&nbsp;</span></div>
+              </div>
+              <div class="campo"><span class="campo-label">Endere&ccedil;o</span><span class="campo-valor">Rua torres, 73 - S&atilde;o Paulo, SP</span></div>
+            </div>
+          </section>
+
+          <!-- Anotacoes da Equipe (somente leitura, sem botao adicionar) -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="clipboard-plus"></i> Anota&ccedil;&otilde;es da Equipe</h2>
+              <span class="perfil-card-contagem">2 registros</span>
+            </div>
+            <div class="anotacoes">
+              <div class="anotacao"><span class="anotacao-bolinha"></span> Gabriela Ferreira - Psic&oacute;loga</div>
+              <div class="anotacao"><span class="anotacao-bolinha"></span> Rafael Santana - Mentor</div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Coluna da direita -->
+        <div class="perfil-coluna">
+
+          <!-- Jornada Academica (titulo corrigido) -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="file-text" style="color: var(--sucesso)"></i> Jornada Acad&ecirc;mica</h2>
+            </div>
+            <ul class="trilha">
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">M&oacute;dulo 1</span><span class="pill-status">Conclu&iacute;do</span></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">M&oacute;dulo 2</span><span class="pill-status">Conclu&iacute;do</span></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">M&oacute;dulo 3</span><span class="pill-status">Conclu&iacute;do</span></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">M&oacute;dulo 4</span><span class="pill-status">Conclu&iacute;do</span></div></li>
+            </ul>
+            <a href="#" class="trilha-link">Ver hist&oacute;rico completo &rsaquo;</a>
+          </section>
+
+          <!-- Empregabilidade & Ensino Superior -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="building" style="color: var(--erro)"></i> Empregabilidade &amp; Ensino Superior</h2>
+            </div>
+            <div class="emp-grade">
+              <div class="emp-box emp-box--azul"><i data-lucide="building"></i><span class="emp-label">Status profissional</span><span class="emp-valor">Empregado</span></div>
+              <div class="emp-box emp-box--verde"><i data-lucide="square-check"></i><span class="emp-label">Programas conclu&iacute;dos</span><span class="emp-valor">Finalizado</span></div>
+              <div class="emp-box emp-box--amarelo"><i data-lucide="list"></i><span class="emp-label">Ensino superior</span><span class="emp-valor">Engenharia de Software</span></div>
+              <div class="emp-box emp-box--rosa"><i data-lucide="briefcase"></i><span class="emp-label">Engajamento</span><span class="emp-valor">75%</span></div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+
+    // Le nome e RA da URL (vindos da lista de alunos) e ajusta o cabecalho.
+    // O restante dos dados permanece fixo (perfil somente leitura para o gestor).
+    const paramsPerfil = new URLSearchParams(window.location.search);
+    const nomeAluno = paramsPerfil.get('nome');
+    const raAluno = paramsPerfil.get('ra');
+    if (nomeAluno) document.querySelector('.perfil-nome').textContent = nomeAluno;
+    if (raAluno) document.querySelector('.perfil-ra').textContent = 'RA: ' + raAluno;
+  </script>
+</body>
+</html>

@@ -43,7 +43,7 @@
   gap: var(--espaco-3);
   padding: var(--espaco-3) var(--espaco-4);
   border-radius: var(--raio-sm);
-  color: var(--cor-secundaria-clara);
+  color: var(--branco);
   font-weight: var(--peso-medio);
   transition: background-color var(--transicao), color var(--transicao);
 }
@@ -83,9 +83,9 @@
   display: flex;
   align-items: center;
   gap: var(--espaco-3);
-  background-color: var(--cor-primaria-escura);
-  border: 1px solid rgba(86, 150, 214, 0.4);
-  border-radius: var(--raio-md);
+  background-color: #1c4e88;
+  border: 1px solid rgba(153, 204, 255, 0.35);
+  border-radius: var(--raio-lg);
   padding: var(--espaco-3);
   color: var(--branco);
 }
@@ -107,8 +107,9 @@
 .sidebar-user-nome {
   font-size: var(--texto-sm);
   font-weight: var(--peso-semibold);
+  color: var(--branco);
 }
 .sidebar-user-cargo {
   font-size: var(--texto-xs);
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--branco);
 }

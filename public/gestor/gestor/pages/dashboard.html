@@ -6,8 +6,9 @@
   <title>Gestor | Dashboard de Impacto</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../globalStyle/tokens.css">
   <link rel="stylesheet" href="../styles/dashboard.css">
 </head>
 <body>
@@ -20,21 +21,23 @@
       </a>
 
       <section class="manager-card" aria-label="Usu&aacute;rio logado">
-        <span class="material-icons manager-icon" aria-hidden="true">account_circle</span>
+        <span class="manager-avatar">
+          <i data-lucide="circle-user" aria-hidden="true"></i>
+        </span>
         <p>Ol&aacute;, Gestor<br>Rafael</p>
       </section>
 
       <nav class="sidebar-nav" aria-label="Navega&ccedil;&atilde;o principal">
         <a class="nav-item active" href="./dashboard.html" aria-current="page">
-          <span class="material-icons" aria-hidden="true">insert_chart</span>
+          <i data-lucide="chart-bar" aria-hidden="true"></i>
           Dashboard
         </a>
-        <a class="nav-item" href="./comunicados.html">
-          <span class="material-icons" aria-hidden="true">groups</span>
+        <a class="nav-item" href="./turmas.html">
+          <i data-lucide="users" aria-hidden="true"></i>
           Turmas
         </a>
-        <a class="nav-item" href="#">
-          <span class="material-icons" aria-hidden="true">bookmark</span>
+        <a class="nav-item" href="./comunicados.html">
+          <i data-lucide="message-square-dot" aria-hidden="true"></i>
           Comunicados
         </a>
       </nav>
@@ -51,8 +54,8 @@
         <form class="toolbar" aria-label="Ferramentas de busca e filtro">
           <label class="search-field">
             <span class="sr-only">Pesquisar</span>
-            <input type="search" placeholder="Pesquisar">
-            <span class="material-icons" aria-hidden="true">search</span>
+            <input type="search" placeholder="Buscar aluno...">
+            <i data-lucide="search" aria-hidden="true"></i>
           </label>
 
           <label class="filter-field">
@@ -63,7 +66,7 @@
               <option>Este trimestre</option>
               <option>Este ano</option>
             </select>
-            <span class="material-icons" aria-hidden="true">expand_more</span>
+            <i data-lucide="chevron-down" aria-hidden="true"></i>
           </label>
         </form>
       </header>
@@ -71,21 +74,21 @@
       <!-- CardsIndicadores: CardAlunosAtivos, CardEngajamento, CardFrequencia, CardEvasao -->
       <section class="indicator-grid" aria-label="Indicadores principais">
         <article class="indicator-card metric-blue">
-          <span class="material-icons card-icon" aria-hidden="true">person</span>
+          <i class="card-icon" data-lucide="users" aria-hidden="true"></i>
           <h2>Alunos Ativos</h2>
           <strong>28</strong>
           <p>+4 ingressos este trimestre</p>
         </article>
 
         <article class="indicator-card metric-green">
-          <span class="material-icons card-icon" aria-hidden="true">business_center</span>
+          <i class="card-icon" data-lucide="briefcase" aria-hidden="true"></i>
           <h2>Engajamento</h2>
           <strong>75%</strong>
           <p>42% dos formados est&atilde;o empregados</p>
         </article>
 
         <article class="indicator-card metric-yellow">
-          <span class="material-icons card-icon" aria-hidden="true">check_circle</span>
+          <i class="card-icon" data-lucide="square-check" aria-hidden="true"></i>
           <span class="badge positive">+6%</span>
           <h2>Frequ&ecirc;ncia M&eacute;dia</h2>
           <strong>87%</strong>
@@ -93,7 +96,7 @@
         </article>
 
         <article class="indicator-card metric-red">
-          <span class="material-icons card-icon" aria-hidden="true">warning</span>
+          <i class="card-icon" data-lucide="triangle-alert" aria-hidden="true"></i>
           <span class="badge danger">+1</span>
           <h2>Risco de Evas&atilde;o</h2>
           <strong>3</strong>
@@ -150,6 +153,11 @@
       </section>
     </main>
   </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
 </body>
 </html>
 
