@@ -4906,6 +4906,17 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 
 ---
 
+### 5.1.4. Evidências de Execução
+
+#### Output de `npm run test`
+
+O comando `npm run test` executa todas as suítes Jest configuradas em `jest.config.ts`. O output ao final da sprint 4 é semelhante ao abaixo:
+
+<div align="center">
+  <sub>Figura  — Print do terminal de npm run test</sub><br>
+  <img src="./assets/printTest.png" width="80%" alt="Print do output de npm run test"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
