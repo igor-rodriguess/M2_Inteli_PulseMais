@@ -4158,6 +4158,155 @@ Para garantir determinismo, os testes:
 
 ---
 
+### 5.1.2. Testes Unitários de Service (White-box)
+
+Os testes unitários de Service são executados com `npm test -- --coverage` e devem atingir **cobertura mínima de 80%** na camada Service. Cada caso de teste está vinculado à RN que cobre e é ordenado pela prioridade das regras de negócio.
+
+#### Casos de teste prioritários — explicação AAA detalhada
+
+---
+
+**CT-S01 — RN007 | Bloquear registro de segundo emprego ativo**
+
+- **RN coberta:** RN007 — *Um aluno só pode ter um emprego registrado com status ativo por vez no sistema.*
+- **RF associado:** RF009
+- **Caminho de falha:** retorna erro 409 quando já existe emprego ativo para o aluno.
+
+```
+Arrange:
+  - Mock de EmpregoRepository.findAtivoByAluno retorna um emprego ativo existente
+  - Dados de entrada: { empresa: 'Nova Empresa', cargo: 'Dev', data_inicio: '2026-08-01', faixa_salarial: '3001-5000' }
+  - ra = 101
+
+Act:
+  - empregoService.registrarEmprego(101, dadosEntrada)
+
+Assert:
+  - Lança AppError com status 409
+  - Mensagem: 'Aluno já possui um emprego ativo registrado.'
+  - EmpregoRepository.insert NÃO é chamado
+```
+
+**Determinismo:** o mock sempre retorna o mesmo emprego ativo, sem depender de estado do banco.
+
+---
+
+**CT-S02 — RN006 | Bloquear frequência em data futura**
+
+- **RN coberta:** RN006 — *Não é possível registrar uma presença em data futura.*
+- **RF associado:** RF008
+- **Caminho de falha:** retorna erro 422 quando a data do registro é posterior à data atual.
+
+```
+Arrange:
+  - Date é mockado para retornar '2026-05-25' como data corrente
+  - Dados de entrada: { id_aula: 10, data: '2026-06-01', frequencia: true, id_coordenador: 3 }
+  - ra = 101
+
+Act:
+  - frequenciaService.registrarFrequenciaAula(101, dadosEntrada)
+
+Assert:
+  - Lança AppError com status 422
+  - Mensagem: 'Não é possível registrar frequência em data futura.'
+  - FrequenciaRepository.insert NÃO é chamado
+```
+
+**Determinismo:** `Date` é substituído por mock fixo antes do teste e restaurado no `afterEach`.
+
+---
+
+**CT-S03 — RN008 | Rejeitar emprego sem data de início**
+
+- **RN coberta:** RN008 — *Considera-se um vínculo ativo apenas aquele que possui data de início preenchida e status de "Empregado".*
+- **RF associado:** RF009
+- **Caminho de falha:** retorna erro 400 quando `data_inicio` está ausente ou nula.
+
+```
+Arrange:
+  - Dados de entrada: { empresa: 'Tech Corp', cargo: 'Dev', faixa_salarial: '3001-5000' }
+  - data_inicio ausente do body
+
+Act:
+  - empregoService.registrarEmprego(101, dadosEntrada)
+
+Assert:
+  - Lança AppError com status 400
+  - Mensagem inclui 'data_inicio'
+  - EmpregoRepository.findAtivoByAluno NÃO é chamado
+```
+
+**Determinismo:** validação de campos obrigatórios antes de qualquer acesso ao banco.
+
+---
+
+**CT-S04 — RN012 | Gerar alerta ao atingir limite de faltas no módulo**
+
+- **RN coberta:** RN012 — *O aluno pode faltar em apenas uma aula do módulo, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor.*
+- **RF associado:** RF011
+- **Caminho de falha:** alerta é criado automaticamente quando o total de faltas do aluno no módulo atinge 1.
+
+```
+Arrange:
+  - Mock de FrequenciaRepository.countFaltasPorModulo retorna 1
+  - Mock de AlertaRepository.findAtivoByAluno retorna null (sem alerta existente)
+  - ra = 101, id_turma = 1
+
+Act:
+  - frequenciaService.verificarEGerarAlerta(101, 1)
+
+Assert:
+  - AlertaRepository.insert é chamado uma vez
+  - Payload inserido contém: { tipo: 'frequencia', status: true, motivo: contém 'falta' }
+```
+
+**Determinismo:** os mocks de contagem e busca de alerta são fixos e independentes de dados persistidos.
+
+---
+
+**CT-S05 — RN005 | Bloquear acesso ao prontuário por perfil não-psicólogo**
+
+- **RN coberta:** RN005 — *Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos.*
+- **RF associado:** RF013
+- **Caminho de falha:** retorna erro 403 quando o perfil do usuário autenticado não é `psicologo`.
+
+```
+Arrange:
+  - Contexto de usuário mockado: { perfil: 'coordenador', rm: 1011 }
+  - ra = 101
+
+Act:
+  - relatorioService.listarPorAluno(101, contextoUsuario)
+
+Assert:
+  - Lança AppError com status 403
+  - Mensagem: 'Acesso negado.'
+  - RelatorioRepository.findByAluno NÃO é chamado
+```
+
+**Determinismo:** o contexto de usuário é sempre injetado como parâmetro, sem leitura de sessão ou banco.
+
+---
+
+#### Tabela de mapeamento — Casos de Teste de Service
+
+| CT | RN | RF | Cenário | Status esperado |
+|---|---|---|---|---|
+| CT-S01 | RN007 | RF009 | Segundo emprego ativo bloqueado | 409 |
+| CT-S02 | RN006 | RF008 | Frequência em data futura bloqueada | 422 |
+| CT-S03 | RN008 | RF009 | Emprego sem `data_inicio` rejeitado | 400 |
+| CT-S04 | RN012 | RF011 | Alerta gerado ao atingir 1 falta no módulo | — (efeito colateral) |
+| CT-S05 | RN005 | RF013 | Acesso ao prontuário bloqueado para não-psicólogo | 403 |
+| CT-S06 | RN010 | RF001 | Aluno não pode editar campos de jornada/frequência | 400 |
+| CT-S07 | RN017 | RF009 | Emprego encerrado mantido no histórico (não deletado) | — (efeito colateral) |
+| CT-S08 | RN009 | RF010 | Dashboard ignora empregos históricos (inativos) na contagem | — (valor agregado) |
+| CT-S09 | RN018 | RF010 | Alunos evadidos excluídos dos indicadores de conclusão | — (valor agregado) |
+| CT-S10 | RN014 | RF013 | Prontuário imutável após criação (sem UPDATE) | 405 |
+| CT-S11 | RN019 | RF009/RF010 | Marcos de retenção só calculados com `data_inicio` preenchida | — (condicional) |
+| CT-S12 | RN003 | RF001–RF004 | Acesso negado para rota sem permissão retorna mensagem clara | 403 |
+
+---
+
 ## 5.2. Testes de usabilidade (sprint 5)
 
 ### 5.2.1. Relatório de testes de guerrilha
