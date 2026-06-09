@@ -21,7 +21,9 @@
       </a>
 
       <section class="manager-card" aria-label="Usu&aacute;rio logado">
-        <i class="manager-icon" data-lucide="circle-user" aria-hidden="true"></i>
+        <span class="manager-avatar">
+          <i data-lucide="circle-user" aria-hidden="true"></i>
+        </span>
         <p>Ol&aacute;, Gestor<br>Rafael</p>
       </section>
 
@@ -51,12 +53,12 @@
         </nav>
 
         <div class="busca">
-          <input type="text" class="busca-input" placeholder="Pesquisar">
+          <input type="text" class="busca-input" placeholder="Buscar aluno...">
           <i data-lucide="search"></i>
         </div>
 
         <select class="filtro-select" aria-label="Filtrar alunos por situa&ccedil;&atilde;o">
-          <option value="">Filtrar</option>
+          <option value="">Todos</option>
           <option value="ativo">Ativos</option>
           <option value="inativo">Inativos</option>
         </select>
