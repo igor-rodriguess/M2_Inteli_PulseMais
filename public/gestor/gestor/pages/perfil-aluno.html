@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -42,236 +42,115 @@
     </aside>
 
     <main class="pagina-perfil-aluno">
-      <!-- Cabecalho do perfil do aluno -->
-      <header class="cabecalho-perfil">
-        <div class="cabecalho-perfil__identidade">
-          <i class="material-icons cabecalho-perfil__avatar" data-lucide="circle-user" aria-hidden="true"></i>
 
+      <!-- Volta para a tela anterior (lista de alunos) -->
+      <button type="button" class="perfil-voltar" onclick="history.back()">
+        <i data-lucide="arrow-left"></i> Voltar
+      </button>
+
+      <!-- Cabecalho: avatar, nome, chips, selo de status e RA -->
+      <header class="perfil-cabecalho">
+        <div class="perfil-cabecalho-info">
+          <span class="perfil-avatar"><i data-lucide="circle-user"></i></span>
           <div>
-            <h1 class="cabecalho-perfil__nome">Sofia Farias</h1>
-            <div class="cabecalho-perfil__marcadores">
-              <span>
-                <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
-                Turma 2
-              </span>
-              <span>
-                <i class="material-icons" data-lucide="calendar" aria-hidden="true"></i>
-                Ingresso: 2024
-              </span>
+            <h1 class="perfil-nome">Sofia Farias</h1>
+            <div class="perfil-tags">
+              <span class="perfil-tag"><i data-lucide="users"></i> Turma 2</span>
+              <span class="perfil-tag"><i data-lucide="calendar"></i> Ingresso: 2024</span>
             </div>
           </div>
         </div>
-
-        <div class="cabecalho-perfil__situacao">
-          <span class="cabecalho-perfil__status">
-            <span aria-hidden="true"></span>
-            Capacitado
-          </span>
-          <span class="cabecalho-perfil__registro">RA: 2400412</span>
+        <div class="perfil-cabecalho-status">
+          <span class="perfil-status"><span class="ponto"></span> Capacitado</span>
+          <span class="perfil-ra">RA: 2400412</span>
         </div>
       </header>
 
-      <!-- Estrutura dos paineis do perfil -->
-      <div class="conteudo-perfil">
-        <div class="coluna-perfil coluna-perfil--esquerda">
-          <section class="painel-perfil painel-contato" aria-labelledby="titulo-contato">
-            <h2 class="painel-perfil__titulo" id="titulo-contato">
-              <i class="material-icons" data-lucide="mail" aria-hidden="true"></i>
-              Informa&ccedil;&otilde;es de Contato
-            </h2>
+      <div class="perfil-grade">
 
-            <div class="campos-perfil campos-perfil--duas-colunas">
-              <div class="campo-perfil campo-perfil--completo">
-                <p class="campo-perfil__rotulo">
-                  <i class="material-icons" data-lucide="mail" aria-hidden="true"></i>
-                  E-mail prim&aacute;rio*
-                </p>
-                <p class="campo-perfil__valor">sofia.farias@email.com</p>
-              </div>
+        <!-- Coluna da esquerda -->
+        <div class="perfil-coluna">
 
-              <div class="campo-perfil campo-perfil--completo">
-                <p class="campo-perfil__rotulo">
-                  <i class="material-icons" data-lucide="mail" aria-hidden="true"></i>
-                  E-mail secund&aacute;rio
-                </p>
-                <p class="campo-perfil__valor">sofiafarias26@email.com</p>
-              </div>
-
-              <div class="campo-perfil">
-                <p class="campo-perfil__rotulo">
-                  <i class="material-icons" data-lucide="phone" aria-hidden="true"></i>
-                  Telefone prim&aacute;rio*
-                </p>
-                <p class="campo-perfil__valor">(11) 99143-5127</p>
-              </div>
-
-              <div class="campo-perfil">
-                <p class="campo-perfil__rotulo">
-                  <i class="material-icons" data-lucide="phone" aria-hidden="true"></i>
-                  Telefone secund&aacute;rio
-                </p>
-                <p class="campo-perfil__valor">(11) 9875-3000</p>
+          <!-- Informacoes de Contato -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="mail"></i> Informa&ccedil;&otilde;es de Contato</h2>
+            </div>
+            <div class="campos">
+              <div class="campo"><span class="campo-label">E-mail prim&aacute;rio*</span><span class="campo-valor">sofia.farias@email.com</span></div>
+              <div class="campo"><span class="campo-label">E-mail secund&aacute;rio</span><span class="campo-valor">sofiafarias26@email.com</span></div>
+              <div class="campos-linha">
+                <div class="campo"><span class="campo-label">Telefone prim&aacute;rio*</span><span class="campo-valor">(11) 99143-5127</span></div>
+                <div class="campo"><span class="campo-label">Telefone secund&aacute;rio</span><span class="campo-valor">(11) 9875-3000</span></div>
               </div>
             </div>
           </section>
 
-          <section class="painel-perfil painel-dados-pessoais" aria-labelledby="titulo-dados-pessoais">
-            <h2 class="painel-perfil__titulo" id="titulo-dados-pessoais">
-              <i class="material-icons" data-lucide="user" aria-hidden="true"></i>
-              Dados Pessoais
-            </h2>
-
-            <div class="campos-perfil campos-perfil--duas-colunas">
-              <div class="campo-perfil campo-perfil--completo">
-                <p class="campo-perfil__rotulo">Turma - Jornada</p>
-                <p class="campo-perfil__valor">02</p>
+          <!-- Dados Pessoais (somente leitura, sem botao Editar) -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="user"></i> Dados Pessoais</h2>
+            </div>
+            <div class="campos">
+              <div class="campo"><span class="campo-label">Turma - Jornada</span><span class="campo-valor">02</span></div>
+              <div class="campos-linha">
+                <div class="campo"><span class="campo-label">G&ecirc;nero</span><span class="campo-valor">Feminino</span></div>
+                <div class="campo"><span class="campo-label">Obs</span><span class="campo-valor">&mdash;</span></div>
               </div>
-
-              <div class="campo-perfil">
-                <p class="campo-perfil__rotulo">G&ecirc;nero</p>
-                <p class="campo-perfil__valor">Feminino</p>
+              <div class="campos-linha">
+                <div class="campo"><span class="campo-label">Renda familiar</span><span class="campo-valor">R$ 3.000,00</span></div>
+                <div class="campo"><span class="campo-label">&nbsp;</span></div>
               </div>
-
-              <div class="campo-perfil">
-                <p class="campo-perfil__rotulo">OBS</p>
-                <p class="campo-perfil__valor">&nbsp;</p>
-              </div>
-
-              <div class="campo-perfil">
-                <p class="campo-perfil__rotulo">Renda familiar</p>
-                <p class="campo-perfil__valor">R$ 3.000,00</p>
-              </div>
-
-              <div class="campo-perfil">
-                <p class="campo-perfil__rotulo">&nbsp;</p>
-                <p class="campo-perfil__valor">&nbsp;</p>
-              </div>
-
-              <div class="campo-perfil campo-perfil--completo">
-                <p class="campo-perfil__rotulo">Endere&ccedil;o</p>
-                <p class="campo-perfil__valor">Rua torres, 73 - S&atilde;o Paulo, SP</p>
-              </div>
+              <div class="campo"><span class="campo-label">Endere&ccedil;o</span><span class="campo-valor">Rua torres, 73 - S&atilde;o Paulo, SP</span></div>
             </div>
           </section>
 
-          <section class="painel-perfil painel-anotacoes" aria-labelledby="titulo-anotacoes">
-            <h2 class="painel-perfil__titulo" id="titulo-anotacoes">
-              <i class="material-icons" data-lucide="clipboard-plus" aria-hidden="true"></i>
-              Anota&ccedil;&otilde;es da Equipe
-            </h2>
-
-            <span class="anotacoes-contagem">1 registro</span>
-
-            <article class="anotacao">
-              <header class="anotacao__cabecalho">
-                <span class="anotacao__autor">Rafael Santana - Mentor</span>
-                <time datetime="2016-05-12">12/05/2016</time>
-              </header>
-              <p class="anotacao__texto">Aluna apresentou problemas com entrega de trabalhos e tarefas</p>
-            </article>
-
-            <button class="adicionar-anotacao" type="button">+ Adicionar nova anota&ccedil;&atilde;o</button>
+          <!-- Anotacoes da Equipe (somente leitura, sem botao adicionar) -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="clipboard-plus"></i> Anota&ccedil;&otilde;es da Equipe</h2>
+              <span class="perfil-card-contagem">2 registros</span>
+            </div>
+            <div class="anotacoes">
+              <div class="anotacao"><span class="anotacao-bolinha"></span> Gabriela Ferreira - Psic&oacute;loga</div>
+              <div class="anotacao"><span class="anotacao-bolinha"></span> Rafael Santana - Mentor</div>
+            </div>
           </section>
+
         </div>
 
-        <div class="coluna-perfil coluna-perfil--direita">
-          <section class="painel-perfil painel-jornada" aria-labelledby="titulo-jornada">
-            <h2 class="painel-perfil__titulo" id="titulo-jornada">
-              <i class="material-icons" data-lucide="file-text" aria-hidden="true"></i>
-              Jornada
-            </h2>
+        <!-- Coluna da direita -->
+        <div class="perfil-coluna">
 
-            <a class="jornada-editar" href="#">
-              <i class="material-icons" data-lucide="square-pen" aria-hidden="true"></i>
-              Editar
-            </a>
-
-            <div class="linha-tempo">
-              <article class="etapa-jornada">
-                <span class="etapa-jornada__marcador">
-                  <i class="material-icons" data-lucide="check" aria-hidden="true"></i>
-                </span>
-                <div class="etapa-jornada__conteudo">
-                  <h3>M&Oacute;DULO 1 - Fortalecimento Emocional</h3>
-                  <p>07 de Fevereiro de 2026</p>
-                  <span class="etapa-jornada__status">Conclu&iacute;do</span>
-                </div>
-              </article>
-
-              <article class="etapa-jornada">
-                <span class="etapa-jornada__marcador">
-                  <i class="material-icons" data-lucide="check" aria-hidden="true"></i>
-                </span>
-                <div class="etapa-jornada__conteudo">
-                  <h3>M&Oacute;DULO 2 - Lideran&ccedil;a Resiliente</h3>
-                  <p>09 de Mar&ccedil;o de 2026</p>
-                  <span class="etapa-jornada__status">Conclu&iacute;do</span>
-                </div>
-              </article>
-
-              <article class="etapa-jornada">
-                <span class="etapa-jornada__marcador">
-                  <i class="material-icons" data-lucide="check" aria-hidden="true"></i>
-                </span>
-                <div class="etapa-jornada__conteudo">
-                  <h3>M&Oacute;DULO 3 - Introdu&ccedil;&atilde;o a Intelig&ecirc;ncia Artificial</h3>
-                  <p>02 de Abril de 2026</p>
-                  <span class="etapa-jornada__status">Conclu&iacute;do</span>
-                </div>
-              </article>
-
-              <article class="etapa-jornada etapa-jornada--andamento">
-                <span class="etapa-jornada__marcador">
-                  <i class="material-icons" data-lucide="check" aria-hidden="true"></i>
-                </span>
-                <div class="etapa-jornada__conteudo">
-                  <h3>M&Oacute;DULO 4 - Introdu&ccedil;&atilde;o a programa&ccedil;&atilde;o (Python, Estruturas B&aacute;sicas)</h3>
-                  <p>18 de Abril de 2026</p>
-                  <div class="etapa-jornada__progresso" aria-label="Progresso do m&oacute;dulo: 76 por cento">
-                    <span></span>
-                  </div>
-                </div>
-              </article>
+          <!-- Jornada Academica (titulo corrigido) -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="file-text" style="color: var(--sucesso)"></i> Jornada Acad&ecirc;mica</h2>
             </div>
-
-            <footer class="jornada-rodape">
-              <a href="#">Ver hist&oacute;rico completo &gt;</a>
-            </footer>
+            <ul class="trilha">
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">M&oacute;dulo 1</span><span class="pill-status">Conclu&iacute;do</span></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">M&oacute;dulo 2</span><span class="pill-status">Conclu&iacute;do</span></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">M&oacute;dulo 3</span><span class="pill-status">Conclu&iacute;do</span></div></li>
+              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">M&oacute;dulo 4</span><span class="pill-status">Conclu&iacute;do</span></div></li>
+            </ul>
+            <a href="#" class="trilha-link">Ver hist&oacute;rico completo &rsaquo;</a>
           </section>
 
-          <section class="painel-perfil painel-empregabilidade" aria-labelledby="titulo-empregabilidade">
-            <h2 class="painel-perfil__titulo" id="titulo-empregabilidade">
-              <i class="material-icons" data-lucide="building" aria-hidden="true"></i>
-              Empregabilidade &amp; Ensino Superior
-            </h2>
-
-            <div class="indicadores-empregabilidade">
-              <article class="indicador-empregabilidade">
-                <i class="material-icons indicador-empregabilidade__icone" data-lucide="building" aria-hidden="true"></i>
-                <p class="indicador-empregabilidade__rotulo">Status profissional</p>
-                <p class="indicador-empregabilidade__valor">Empregado</p>
-              </article>
-
-              <article class="indicador-empregabilidade indicador-empregabilidade--programas">
-                <i class="material-icons indicador-empregabilidade__icone" data-lucide="square-check" aria-hidden="true"></i>
-                <p class="indicador-empregabilidade__rotulo">Programas conclu&iacute;dos</p>
-                <p class="indicador-empregabilidade__valor">Finalizado</p>
-              </article>
-
-              <article class="indicador-empregabilidade indicador-empregabilidade--ensino">
-                <i class="material-icons indicador-empregabilidade__icone" data-lucide="list" aria-hidden="true"></i>
-                <p class="indicador-empregabilidade__rotulo">Ensino superior</p>
-                <p class="indicador-empregabilidade__valor">Engenharia de Software</p>
-              </article>
-
-              <article class="indicador-empregabilidade indicador-empregabilidade--engajamento">
-                <i class="material-icons indicador-empregabilidade__icone" data-lucide="briefcase" aria-hidden="true"></i>
-                <p class="indicador-empregabilidade__rotulo">Engajamento</p>
-                <p class="indicador-empregabilidade__valor">75%</p>
-              </article>
+          <!-- Empregabilidade & Ensino Superior -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="building" style="color: var(--erro)"></i> Empregabilidade &amp; Ensino Superior</h2>
+            </div>
+            <div class="emp-grade">
+              <div class="emp-box emp-box--azul"><i data-lucide="building"></i><span class="emp-label">Status profissional</span><span class="emp-valor">Empregado</span></div>
+              <div class="emp-box emp-box--verde"><i data-lucide="square-check"></i><span class="emp-label">Programas conclu&iacute;dos</span><span class="emp-valor">Finalizado</span></div>
+              <div class="emp-box emp-box--amarelo"><i data-lucide="list"></i><span class="emp-label">Ensino superior</span><span class="emp-valor">Engenharia de Software</span></div>
+              <div class="emp-box emp-box--rosa"><i data-lucide="briefcase"></i><span class="emp-label">Engajamento</span><span class="emp-valor">75%</span></div>
             </div>
           </section>
+
         </div>
+
       </div>
     </main>
   </div>
@@ -279,7 +158,14 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     lucide.createIcons();
+
+    // Le nome e RA da URL (vindos da lista de alunos) e ajusta o cabecalho.
+    // O restante dos dados permanece fixo (perfil somente leitura para o gestor).
+    const paramsPerfil = new URLSearchParams(window.location.search);
+    const nomeAluno = paramsPerfil.get('nome');
+    const raAluno = paramsPerfil.get('ra');
+    if (nomeAluno) document.querySelector('.perfil-nome').textContent = nomeAluno;
+    if (raAluno) document.querySelector('.perfil-ra').textContent = 'RA: ' + raAluno;
   </script>
 </body>
 </html>
-
