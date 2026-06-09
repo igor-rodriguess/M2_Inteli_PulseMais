@@ -63,7 +63,7 @@
   gap: var(--espaco-3);
   padding: var(--espaco-3) var(--espaco-4);
   border-radius: var(--raio-sm);
-  color: var(--cor-secundaria-clara);
+  color: var(--branco);
   font-size: var(--texto-base);
   font-weight: var(--peso-medio);
   text-decoration: none;
