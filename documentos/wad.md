@@ -4123,12 +4123,40 @@ A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard 
 
 ## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
 
-*Liste e descreva os testes automatizados dos endpoints criados e planejados para sua solução, implementados com **Jest**. Cubra as duas abordagens:*
+### 5.1.1. Estratégia de Testes
 
-- ***White-box*** *— testes unitários de Service que exercitam ramos internos, exceções e regras de negócio (conhecimento da implementação).*
-- ***Black-box*** *— testes de integração dos endpoints via Jest + Supertest, verificando apenas o contrato HTTP (status, body, efeito observável), sem depender da implementação interna.*
+A estratégia de testes adotada no projeto combina duas abordagens complementares, organizadas por camada de responsabilidade da arquitetura MVC descrita na seção 3.2.1.
 
-*Posicione aqui também o relatório de cobertura de testes Jest se houver (através de link ou transcrito para estrutura markdown).*
+**Separação por camada**
+
+- **White-box (unitário de Service):** Os Serviços concentram as regras de negócio formalizadas nas RNs. Por isso, são testados com conhecimento da implementação interna, usando mocks das dependências de Repository. Permite verificar ramos condicionais, exceções e validações sem depender de banco de dados ou rede.
+- **Black-box (integração de endpoints via Supertest):** Os Controllers são testados apenas pelo contrato HTTP — status code, formato do body e efeito observável — sem acesso à implementação interna. Essa abordagem simula o comportamento real do cliente e valida a integração entre Route → Controller → Service.
+- **Repository:** Testado somente quando há lógica não trivial de query, como agregações do dashboard ou consultas com múltiplos JOINs que não são cobertas pelos testes de Service.
+
+**Padrão AAA e determinismo**
+
+Todos os casos de teste seguem o padrão **Arrange → Act → Assert**:
+
+- **Arrange:** configura mocks, stubs e dados de entrada fixos.
+- **Act:** executa a unidade sob teste (chamada de método ou requisição HTTP).
+- **Assert:** verifica o resultado retornado contra o valor esperado.
+
+**Determinismo**
+
+Os testes não dependem de ordem de execução, relógio do sistema, rede
+externa ou dados residuais. O banco de dados é completamente mockado via
+`jest.mock('../../config/databaseTeste')`, e cada `describe` executa
+`queryMock.mockReset()` no `beforeEach`, garantindo isolamento total entre
+os casos. Nenhuma variável de ambiente de produção é necessária para rodar
+a suíte.
+
+Para garantir determinismo, os testes:
+- Não dependem de ordem de execução (cada `describe` é isolado com `beforeEach`/`afterEach`).
+- Não consomem o relógio do sistema (`Date.now()` é mockado quando RN006 está envolvida).
+- Não fazem chamadas a rede externa ou banco real (banco de teste isolado via variável `DATABASE_TEST_URL`).
+- Não deixam dados residuais entre execuções (transações revertidas ou seeds resetados via `beforeAll`).
+
+---
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
