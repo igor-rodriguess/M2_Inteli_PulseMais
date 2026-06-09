@@ -1,0 +1,146 @@
+(function (window) {
+  const DEFAULT_API_BASE_URL = '';
+  const JSON_CONTENT_TYPE = 'application/json';
+
+  const config = {
+    baseUrl: window.PULSE_API_BASE_URL || DEFAULT_API_BASE_URL,
+  };
+
+  function setBaseUrl(baseUrl) {
+    config.baseUrl = String(baseUrl || '').replace(/\/$/, '');
+  }
+
+  function buildUrl(endpoint, query) {
+    const path = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+    const params = new URLSearchParams();
+
+    Object.entries(query || {}).forEach(([key, value]) => {
+      if (value === undefined || value === null || value === '') {
+        return;
+      }
+
+      params.append(key, value);
+    });
+
+    const queryString = params.toString();
+    return `${config.baseUrl}${path}${queryString ? `?${queryString}` : ''}`;
+  }
+
+  async function parseResponse(response) {
+    if (response.status === 204) {
+      return null;
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+
+    if (contentType.includes(JSON_CONTENT_TYPE)) {
+      return response.json();
+    }
+
+    return response.text();
+  }
+
+  async function request(endpoint, options) {
+    const { query, body, headers, ...fetchOptions } = options || {};
+    const requestOptions = {
+      ...fetchOptions,
+      headers: {
+        Accept: JSON_CONTENT_TYPE,
+        ...headers,
+      },
+    };
+
+    if (body !== undefined) {
+      requestOptions.headers['Content-Type'] = JSON_CONTENT_TYPE;
+      requestOptions.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(buildUrl(endpoint, query), requestOptions);
+    const data = await parseResponse(response);
+
+    if (!response.ok) {
+      const message = data && typeof data === 'object' && data.error
+        ? data.error
+        : 'Erro ao realizar requisicao.';
+      const error = new Error(message);
+      error.status = response.status;
+      error.data = data;
+      throw error;
+    }
+
+    return data;
+  }
+
+  function get(endpoint, query) {
+    return request(endpoint, {
+      method: 'GET',
+      query,
+    });
+  }
+
+  function post(endpoint, body) {
+    return request(endpoint, {
+      method: 'POST',
+      body,
+    });
+  }
+
+  function patch(endpoint, body) {
+    return request(endpoint, {
+      method: 'PATCH',
+      body,
+    });
+  }
+
+  const CoordenadoraAPI = {
+    setBaseUrl,
+
+    buscarCoordenadora(rm) {
+      return get(`/coordenadora/${rm}`);
+    },
+
+    listarAlunos(rm) {
+      return get(`/coordenadora/${rm}/alunos`);
+    },
+
+    filtrarAlunos(rm, filtros) {
+      return get(`/coordenadora/${rm}/alunos/filtros`, filtros);
+    },
+
+    buscarAlunoPorRa(ra) {
+      return get(`/alunos/${ra}`);
+    },
+
+    atualizarAluno(ra, dados) {
+      return patch(`/alunos/${ra}`, dados);
+    },
+
+    listarRelatorios(rm, ra) {
+      return get(`/coordenadora/${rm}/alunos/${ra}/relatorios`);
+    },
+
+    registrarObservacao(rm, ra, dados) {
+      return post(
+        `/coordenadora/${rm}/alunos/${ra}/observa%C3%A7%C3%B5es`,
+        dados,
+      );
+    },
+
+    registrarFrequencia(rm, ra, dados) {
+      return post(`/coordenadora/${rm}/alunos/${ra}/frequencias`, dados);
+    },
+
+    atualizarFrequencia(rm, ra, idAula, dados) {
+      return patch(
+        `/coordenadora/${rm}/alunos/${ra}/frequencias/${idAula}`,
+        dados,
+      );
+    },
+
+    registrarEvento(rm, dados) {
+      return post(`/coordenadora/${rm}/eventos`, dados);
+    },
+  };
+
+  window.CoordenadoraAPI = CoordenadoraAPI;
+})(window);
