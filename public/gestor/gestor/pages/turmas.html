@@ -43,84 +43,78 @@
 
     <main class="pagina-turmas">
       <!-- Cabecalho da pagina Turmas -->
-      <header class="cabecalho-turmas">
+      <header class="pagina-cabecalho">
         <h1>Turmas</h1>
-        <p>Acompanhe o progresso das 4 turmas ativas &middot; 87 alunos no total</p>
+        <p class="pagina-subtitulo">Acompanhe o progresso das 4 turmas ativas &middot; 87 alunos no total</p>
       </header>
 
-      <!-- CardTurma com dados mockados -->
+      <!-- Busca, filtro de status e ordenacao -->
+      <section class="filtros">
+        <div class="busca">
+          <i data-lucide="search"></i>
+          <input type="text" class="busca-input" placeholder="Buscar turma...">
+        </div>
+        <select class="filtro-select">
+          <option value="">Status: todas</option>
+          <option value="ativas">Ativas</option>
+          <option value="inativas">Inativas</option>
+        </select>
+        <select class="filtro-select">
+          <option value="az">Ordenar: A-Z</option>
+          <option value="za">Ordenar: Z-A</option>
+          <option value="mais-alunos">Mais alunos</option>
+        </select>
+      </section>
+
+      <!-- Linhas de turma: cada uma leva aos alunos passando a turma na URL -->
       <section class="lista-turmas" aria-label="Turmas do gestor">
-        <article class="card-turma card-turma--geral">
-          <div class="card-turma__identificador" aria-hidden="true">G</div>
-          <div class="card-turma__conteudo">
-            <h2 class="card-turma__titulo">Geral</h2>
-            <p class="card-turma__detalhes">
-              <span class="card-turma__detalhe">
-                <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
-                87 Alunos
-              </span>
-              <span aria-hidden="true">&middot;</span>
-              <span class="card-turma__detalhe">
-                <i class="material-icons" data-lucide="folder" aria-hidden="true"></i>
-                3 Turmas
-              </span>
-            </p>
-          </div>
-        </article>
-
-        <article class="card-turma card-turma--verde">
-          <div class="card-turma__identificador" aria-hidden="true">T1</div>
-          <div class="card-turma__conteudo">
-            <h2 class="card-turma__titulo">Turma 1</h2>
-            <p class="card-turma__detalhes">
-              <span class="card-turma__detalhe">
-                <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
-                28 Alunos
-              </span>
-              <span aria-hidden="true">&middot;</span>
-              <span class="card-turma__detalhe">
-                <i class="material-icons" data-lucide="user" aria-hidden="true"></i>
-                Resp.: Diogo Duarte
-              </span>
-            </p>
-          </div>
-        </article>
-
-        <a class="card-turma card-turma--azul" href="./alunos-turma.html" aria-label="Ver alunos da Turma 2">
-          <div class="card-turma__identificador" aria-hidden="true">T2</div>
-          <div class="card-turma__conteudo">
-            <h2 class="card-turma__titulo">Turma 2</h2>
-            <p class="card-turma__detalhes">
-              <span class="card-turma__detalhe">
-                <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
-                26 Alunos
-              </span>
-              <span aria-hidden="true">&middot;</span>
-              <span class="card-turma__detalhe">
-                <i class="material-icons" data-lucide="user" aria-hidden="true"></i>
-                Resp.: Eduardo Moura
-              </span>
+        <a href="./alunos-turma.html" class="turma-linha" data-fixo="1">
+          <div class="turma-marca turma-marca--azul-escuro">G</div>
+          <div class="turma-detalhes">
+            <h3 class="turma-nome">GERAL</h3>
+            <p class="turma-info">
+              <span><i data-lucide="users"></i> 87 Alunos</span>
+              <span class="turma-info-separador">&middot;</span>
+              <span><i data-lucide="folder"></i> 3 Turmas</span>
             </p>
           </div>
         </a>
 
-        <article class="card-turma card-turma--amarelo">
-          <div class="card-turma__identificador" aria-hidden="true">T3</div>
-          <div class="card-turma__conteudo">
-            <h2 class="card-turma__titulo">Turma 3</h2>
-            <p class="card-turma__detalhes">
-              <span class="card-turma__detalhe">
-                <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
-                33 Alunos
-              </span>
-              <span aria-hidden="true">&middot;</span>
-              <span class="card-turma__detalhe">
-                <i class="material-icons" data-lucide="user" aria-hidden="true"></i>
-                Resp.: Denise Ghattas
-              </span>
+        <a href="./alunos-turma.html?turma=Turma%201" class="turma-linha" data-status="ativa" data-alunos="28">
+          <div class="turma-marca turma-marca--verde">T1</div>
+          <div class="turma-detalhes">
+            <h3 class="turma-nome">TURMA 1</h3>
+            <p class="turma-info">
+              <span><i data-lucide="users"></i> 28 Alunos</span>
+              <span class="turma-info-separador">&middot;</span>
+              <span><i data-lucide="user"></i> Resp.: Diogo Duarte</span>
             </p>
           </div>
-        </article>
+        </a>
+
+        <a href="./alunos-turma.html?turma=Turma%202" class="turma-linha" data-status="ativa" data-alunos="26">
+          <div class="turma-marca turma-marca--azul">T2</div>
+          <div class="turma-detalhes">
+            <h3 class="turma-nome">TURMA 2</h3>
+            <p class="turma-info">
+              <span><i data-lucide="users"></i> 26 Alunos</span>
+              <span class="turma-info-separador">&middot;</span>
+              <span><i data-lucide="user"></i> Resp.: Eduardo Moura</span>
+            </p>
+          </div>
+        </a>
+
+        <a href="./alunos-turma.html?turma=Turma%203" class="turma-linha" data-status="ativa" data-alunos="33">
+          <div class="turma-marca turma-marca--amarelo">T3</div>
+          <div class="turma-detalhes">
+            <h3 class="turma-nome">TURMA 3</h3>
+            <p class="turma-info">
+              <span><i data-lucide="users"></i> 33 Alunos</span>
+              <span class="turma-info-separador">&middot;</span>
+              <span><i data-lucide="user"></i> Resp.: Denise Ghattas</span>
+            </p>
+          </div>
+        </a>
       </section>
     </main>
   </div>
@@ -128,6 +122,53 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     lucide.createIcons();
+
+    // ===== Busca + filtro + ordenacao das turmas =====
+    // TODO (back-end): no futuro a filtragem/ordenacao pode vir da API
+    const listaTurmas  = document.querySelector('.lista-turmas');
+    const inputBusca   = document.querySelector('.busca-input');
+    const selects      = document.querySelectorAll('.filtro-select');
+    const selectStatus = selects[0];   // todas / ativas / inativas
+    const selectOrdem  = selects[1];   // az / za / mais-alunos
+    const ehGeral  = (linha) => linha.dataset.fixo === '1';
+    const nomeDe   = (linha) => linha.querySelector('.turma-nome').textContent.trim();
+    const alunosDe = (linha) => parseInt(linha.dataset.alunos || '0', 10);
+
+    function aplicarTurmas() {
+      const termo  = (inputBusca.value || '').trim().toLowerCase();
+      const status = selectStatus.value;
+      const ordem  = selectOrdem.value;
+
+      const linhas = Array.from(listaTurmas.querySelectorAll('.turma-linha'));
+      const geral  = linhas.filter(ehGeral);
+      const demais = linhas.filter((l) => !ehGeral(l));
+
+      // GERAL fica sempre visivel; nas demais aplicamos busca + status
+      geral.forEach((l) => { l.style.display = ''; });
+      demais.forEach((linha) => {
+        const casaBusca = nomeDe(linha).toLowerCase().includes(termo);
+        const casaStatus =
+          !status ||
+          (status === 'ativas'   && linha.dataset.status === 'ativa') ||
+          (status === 'inativas' && linha.dataset.status === 'inativa');
+        linha.style.display = (casaBusca && casaStatus) ? '' : 'none';
+      });
+
+      // Ordena as demais (GERAL nunca entra na ordenacao)
+      demais.sort((a, b) => {
+        if (ordem === 'za')          return nomeDe(b).localeCompare(nomeDe(a), 'pt-BR');
+        if (ordem === 'mais-alunos') return alunosDe(b) - alunosDe(a);
+        return nomeDe(a).localeCompare(nomeDe(b), 'pt-BR'); // az (padrao)
+      });
+
+      // Reescreve a ordem no DOM: GERAL primeiro, depois as demais
+      geral.forEach((l) => listaTurmas.appendChild(l));
+      demais.forEach((l) => listaTurmas.appendChild(l));
+    }
+
+    inputBusca.addEventListener('input', aplicarTurmas);
+    selectStatus.addEventListener('change', aplicarTurmas);
+    selectOrdem.addEventListener('change', aplicarTurmas);
   </script>
 </body>
 </html>

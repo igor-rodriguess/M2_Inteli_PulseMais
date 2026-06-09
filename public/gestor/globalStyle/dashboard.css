@@ -1,88 +1,97 @@
+/* Painel do gráfico (Evolução da Jornada) — alinhado à coordenadora (tokens).
+   A visualização (pizza + barras em CSS) e os dados são mantidos; só o visual
+   foi padronizado com os tokens de cor, tipografia, raio e sombra. */
+
 .dashboard-panel {
-  padding: 20px;
-  border-radius: 10px;
-  background: var(--white);
+  padding: var(--espaco-5);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-md);
+  background-color: var(--branco);
+  box-shadow: var(--sombra-sm);
 }
 
 .dashboard-header {
   display: flex;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--espaco-6);
   align-items: flex-start;
-  margin-bottom: 24px;
+  margin-bottom: var(--espaco-6);
 }
 
 .dashboard-header h2 {
   margin: 0;
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1.2;
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-semibold);
+  line-height: 1.25;
+  color: var(--texto-principal);
 }
 
 .dashboard-header p {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: #2f3338;
+  margin: var(--espaco-1) 0 0;
+  font-size: var(--texto-sm);
+  color: var(--texto-secundario);
 }
 
 .legend {
   display: flex;
-  gap: 34px;
+  gap: var(--espaco-5);
   align-items: center;
-  margin: 6px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  color: var(--texto-secundario);
 }
 
 .legend li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--espaco-2);
 }
 
 .dot {
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
 }
 
 .dot.blue {
-  background: var(--blue-soft);
+  background: var(--cor-secundaria);
 }
 
 .dot.green {
-  background: var(--green);
+  background: var(--sucesso);
 }
 
 .charts-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  gap: var(--espaco-6);
 }
 
 .chart-card {
   position: relative;
   min-height: 442px;
-  padding: 22px;
-  border-radius: 10px;
-  background: var(--white);
-  box-shadow: var(--shadow);
+  padding: var(--espaco-5);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-md);
+  background-color: var(--branco);
+  box-shadow: var(--sombra-sm);
 }
 
 .month-pill {
   position: absolute;
-  top: 18px;
-  right: 18px;
+  top: var(--espaco-4);
+  right: var(--espaco-4);
   z-index: 2;
-  padding: 10px 18px;
-  border-radius: 8px;
-  color: var(--white);
-  background: var(--blue-dark);
-  box-shadow: 0 5px 8px rgba(12, 37, 61, 0.28);
-  font-size: 18px;
-  font-weight: 500;
+  padding: var(--espaco-2) var(--espaco-4);
+  border-radius: var(--raio-sm);
+  color: var(--branco);
+  background: var(--cor-primaria-escura);
+  box-shadow: var(--sombra-md);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-medio);
 }
 
 .pie-card {
@@ -95,8 +104,8 @@
   width: min(73%, 410px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: conic-gradient(var(--blue-soft) 0 31%, var(--green) 31% 100%);
-  box-shadow: 0 8px 16px rgba(12, 37, 61, 0.22);
+  background: conic-gradient(var(--cor-secundaria) 0 31%, var(--sucesso) 31% 100%);
+  box-shadow: var(--sombra-lg);
 }
 
 .pie-chart::after {
@@ -110,9 +119,9 @@
 .pie-label {
   position: absolute;
   z-index: 1;
-  color: var(--white);
-  font-size: 17px;
-  font-weight: 400;
+  color: var(--branco);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-regular);
   line-height: 1.2;
   text-align: center;
 }
@@ -141,16 +150,17 @@
 .chart-axis {
   position: absolute;
   inset: 0 0 40px 0;
-  border-left: 2px solid #9aa0a6;
-  border-bottom: 2px solid #9aa0a6;
+  border-left: 2px solid var(--cinza-borda);
+  border-bottom: 2px solid var(--cinza-borda);
 }
 
 .axis-label {
   position: absolute;
   left: -34px;
   transform: translateY(50%);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  color: var(--texto-secundario);
 }
 
 .y200 {
@@ -186,21 +196,24 @@
   position: absolute;
   bottom: 40px;
   width: 100%;
+  border-radius: var(--raio-sm) var(--raio-sm) 0 0;
 }
 
 .bar-value {
   position: absolute;
   z-index: 1;
-  font-size: 18px;
-  font-weight: 500;
+  font-size: var(--texto-base);
+  font-weight: var(--peso-medio);
+  color: var(--texto-principal);
 }
 
 .bar-name {
   position: absolute;
   bottom: 0;
   min-width: 150px;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  color: var(--texto-secundario);
   text-align: center;
 }
 
@@ -210,7 +223,7 @@
 
 .employed-bar .bar {
   height: 174px;
-  background: var(--green);
+  background: var(--sucesso);
 }
 
 .employed-bar .bar-value {
@@ -223,7 +236,7 @@
 
 .unemployed-bar .bar {
   height: 78px;
-  background: var(--blue-soft);
+  background: var(--cor-secundaria);
 }
 
 .unemployed-bar .bar-value {
@@ -231,9 +244,9 @@
 }
 
 .chart-caption {
-  margin: 8px 0 0;
-  color: #3f4550;
-  font-size: 13px;
-  font-weight: 400;
+  margin: var(--espaco-2) 0 0;
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-regular);
   text-align: center;
 }

@@ -47,7 +47,7 @@
         <nav class="breadcrumb" aria-label="Caminho de navega&ccedil;&atilde;o">
           <a href="./turmas.html">Turmas</a>
           <span aria-hidden="true">&gt;</span>
-          <span aria-current="page">Turma 2</span>
+          <span class="breadcrumb-atual" aria-current="page">Geral</span>
         </nav>
 
         <form class="ferramentas-alunos" aria-label="Pesquisa e filtro">
@@ -147,6 +147,16 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     lucide.createIcons();
+
+    // Le o "turma" da URL e ajusta o breadcrumb (mantem "Geral" se nao houver)
+    document.addEventListener('DOMContentLoaded', function () {
+      const params = new URLSearchParams(window.location.search);
+      const turma = params.get('turma');
+      if (turma) {
+        document.querySelector('.breadcrumb-atual').textContent = turma;
+      }
+      // TODO (back-end): usar o "turma" da URL pra carregar so os alunos dessa turma
+    });
   </script>
 </body>
 </html>
