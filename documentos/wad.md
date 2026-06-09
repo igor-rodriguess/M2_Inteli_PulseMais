@@ -4938,6 +4938,53 @@ O relatório é gerado em `coverage/lcov-report/index.html` e no terminal após 
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+#### Mapeamento CT → RN → RF (resumido)
+
+A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de negócio cobertas e os requisitos funcionais correspondentes.
+
+| RF | Casos de Teste (CT) | RN Coberta | Endpoint | Camada |
+|----|---------------------|------------|----------|---------|
+| RF001 | CT-S06 | RN010, RN011 | `PATCH /alunos/:ra` | Service |
+| RF001 | CT-S12 | RN003 | Múltiplos | Service |
+| RF001 | CT-A01-OK | — | `GET /alunos/:ra` | Integration |
+| RF001 | CT-A02-400 | RN010, RN011 | `PATCH /alunos/:ra` | Integration |
+| RF001, RF005 | CT-A02-OK | RN010 | `PATCH /alunos/:ra` | Integration |
+| RF001–RF004 | CT-S12 | RN003 | Múltiplos | Service |
+| RF006 | CT-G05-422 | — | `POST /gestao/turmas` | Integration |
+| RF006 | CT-G08-409 | — | `POST /gestao/turmas/:id/alunos` | Integration |
+| RF008 | CT-S02 | RN006 | `POST /gestao/alunos/:ra/frequencia/aulas` | Service |
+| RF008 | CT-G09-422 | RN006 | `POST /gestao/alunos/:ra/frequencia/aulas` | Integration |
+| RF008 | CT-G09-409 | — | `POST /gestao/alunos/:ra/frequencia/aulas` | Integration |
+| RF009 | CT-S01 | RN007 | `POST /gestao/alunos/:ra/emprego` | Service |
+| RF009 | CT-S03 | RN008 | `POST /gestao/alunos/:ra/emprego` | Service |
+| RF009 | CT-S07 | RN017 | `PATCH /gestao/alunos/:ra/emprego/:id_emprego` | Service |
+| RF009, RF010 | CT-S11 | RN019 | `GET /dashboard/empregabilidade` | Service |
+| RF009 | CT-G13-409 | RN007 | `POST /gestao/alunos/:ra/emprego` | Integration |
+| RF009 | CT-G13-400 | RN008 | `POST /gestao/alunos/:ra/emprego` | Integration |
+| RF009 | CT-G14-OK | RN017 | `PATCH /gestao/alunos/:ra/emprego/:id_emprego` | Integration |
+| RF010 | CT-S08 | RN009 | `GET /dashboard` | Service |
+| RF010 | CT-S09 | RN018 | `GET /dashboard` | Service |
+| RF010 | CT-G16-OK | RN018 | `GET /dashboard` | Integration |
+| RF010 | CT-G18-OK | RN019 | `GET /dashboard/empregabilidade` | Integration |
+| RF011 | CT-S04 | RN012 | `GET /gestao/alertas` | Service |
+| RF011 | CT-G19-403 | RN003 | `GET /gestao/alertas` | Integration |
+| RF012 | CT-A05-OK | RN012 | `GET /aluno/:ra/alertas` | Integration |
+| RF013 | CT-S05 | RN005 | `POST /psicologa/:rm/alunos/:ra/relatorios` | Service |
+| RF013 | CT-S10 | RN014 | `PATCH /psicologa/.../relatorios/:id` | Service |
+| RF013 | CT-P01-403 | RN005 | `POST /psicologa/:rm/alunos/:ra/relatorios` | Integration |
+| RF016 | CT-G21-OK | — | `POST /gestor/comunicados` | Integration |
+| RF016 | CT-G21-400-campos | — | `POST /gestor/comunicados` | Integration |
+| RF016 | CT-G21-400-dest | — | `POST /gestor/comunicados` | Integration |
+| RF016 | CT-G21-400-titulo | — | `POST /gestor/comunicados` | Integration |
+| RF016 | CT-G21-403 | RN003 | `POST /gestor/comunicados` | Integration |
+| RF016 | CT-G21-500 | — | `POST /gestor/comunicados` | Integration |
+| RF017 | CT-G22-OK | — | `POST /gestor/importacao` | Integration |
+| RF017 | CT-G22-400-ausente | — | `POST /gestor/importacao` | Integration |
+| RF017 | CT-G22-400-formato | — | `POST /gestor/importacao` | Integration |
+| RF017 | CT-G22-403 | RN003 | `POST /gestor/importacao` | Integration |
+| RF017 | CT-G22-422 | — | `POST /gestor/importacao` | Integration |
+| RF017 | CT-G22-500 | — | `POST /gestor/importacao` | Integration |
+
 ## 5.2. Testes de usabilidade (sprint 5)
 
 ### 5.2.1. Relatório de testes de guerrilha
