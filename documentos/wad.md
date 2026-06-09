@@ -4918,6 +4918,26 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
+---
+
+#### Relatório de cobertura — `npm test -- --coverage`
+
+Foram executados 273 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (27 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. A execução dos testes resultou em uma cobertura global de 70,01% de statements, 60,68% de branches, 76,39% de funções e 70,61% de linhas de código, evidenciando uma ampla validação dos componentes da aplicação.
+
+O relatório é gerado em `coverage/lcov-report/index.html` e no terminal após a execução. O output ao final da sprint 4 é semelhante ao abaixo:
+
+<div align="center">
+  <sub>Figura  — Print do terminal de npm -- --coverage</sub><br>
+  <img src="./assets/printCoverage1.png" width="80%" alt="Print do output de npm -- --coverage"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura  — Continuação de print do terminal de npm -- --coverage</sub><br>
+  <img src="./assets/printCoverage2.png" width="80%" alt="Print do output de npm -- --coverage"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 ## 5.2. Testes de usabilidade (sprint 5)
 
 ### 5.2.1. Relatório de testes de guerrilha
