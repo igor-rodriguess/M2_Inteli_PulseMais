@@ -20,24 +20,25 @@
   }
 
   .sidebar {
-    gap: 24px;
-    padding: 24px;
+    gap: var(--espaco-6);
+    padding: var(--espaco-6);
   }
 
   .sidebar-nav {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: var(--espaco-2);
   }
 
   .nav-item {
     justify-content: center;
     min-height: 50px;
-    padding: 10px;
+    padding: var(--espaco-3);
     font-size: 0;
   }
 
-  .nav-item .material-icons {
-    font-size: 30px;
+  .nav-item .lucide {
+    width: 24px;
+    height: 24px;
   }
 
   .content {

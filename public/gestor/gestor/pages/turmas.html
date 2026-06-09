@@ -6,8 +6,9 @@
   <title>Gestor | Turmas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../globalStyle/tokens.css">
   <link rel="stylesheet" href="../styles/turmas.css">
 </head>
 <body>
@@ -20,21 +21,21 @@
       </a>
 
       <section class="manager-card" aria-label="Usu&aacute;rio logado">
-        <span class="material-icons manager-icon" aria-hidden="true">account_circle</span>
+        <i class="manager-icon" data-lucide="circle-user" aria-hidden="true"></i>
         <p>Ol&aacute;, Gestor<br>Rafael</p>
       </section>
 
       <nav class="sidebar-nav" aria-label="Navega&ccedil;&atilde;o principal">
         <a class="nav-item" href="./dashboard.html">
-          <span class="material-icons" aria-hidden="true">insert_chart</span>
+          <i data-lucide="chart-bar" aria-hidden="true"></i>
           Dashboard
         </a>
         <a class="nav-item active" href="./turmas.html" aria-current="page">
-          <span class="material-icons" aria-hidden="true">groups</span>
+          <i data-lucide="users" aria-hidden="true"></i>
           Turmas
         </a>
         <a class="nav-item" href="./comunicados.html">
-          <span class="material-icons" aria-hidden="true">bookmark</span>
+          <i data-lucide="message-square-dot" aria-hidden="true"></i>
           Comunicados
         </a>
       </nav>
@@ -55,12 +56,12 @@
             <h2 class="card-turma__titulo">Geral</h2>
             <p class="card-turma__detalhes">
               <span class="card-turma__detalhe">
-                <span class="material-icons" aria-hidden="true">mail</span>
+                <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
                 87 Alunos
               </span>
               <span aria-hidden="true">&middot;</span>
               <span class="card-turma__detalhe">
-                <span class="material-icons" aria-hidden="true">folder</span>
+                <i class="material-icons" data-lucide="folder" aria-hidden="true"></i>
                 3 Turmas
               </span>
             </p>
@@ -73,12 +74,12 @@
             <h2 class="card-turma__titulo">Turma 1</h2>
             <p class="card-turma__detalhes">
               <span class="card-turma__detalhe">
-                <span class="material-icons" aria-hidden="true">mail</span>
+                <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
                 28 Alunos
               </span>
               <span aria-hidden="true">&middot;</span>
               <span class="card-turma__detalhe">
-                <span class="material-icons" aria-hidden="true">folder</span>
+                <i class="material-icons" data-lucide="user" aria-hidden="true"></i>
                 Resp.: Diogo Duarte
               </span>
             </p>
@@ -91,12 +92,12 @@
             <h2 class="card-turma__titulo">Turma 2</h2>
             <p class="card-turma__detalhes">
               <span class="card-turma__detalhe">
-                <span class="material-icons" aria-hidden="true">mail</span>
+                <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
                 26 Alunos
               </span>
               <span aria-hidden="true">&middot;</span>
               <span class="card-turma__detalhe">
-                <span class="material-icons" aria-hidden="true">folder</span>
+                <i class="material-icons" data-lucide="user" aria-hidden="true"></i>
                 Resp.: Eduardo Moura
               </span>
             </p>
@@ -109,12 +110,12 @@
             <h2 class="card-turma__titulo">Turma 3</h2>
             <p class="card-turma__detalhes">
               <span class="card-turma__detalhe">
-                <span class="material-icons" aria-hidden="true">mail</span>
+                <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
                 33 Alunos
               </span>
               <span aria-hidden="true">&middot;</span>
               <span class="card-turma__detalhe">
-                <span class="material-icons" aria-hidden="true">folder</span>
+                <i class="material-icons" data-lucide="user" aria-hidden="true"></i>
                 Resp.: Denise Ghattas
               </span>
             </p>
@@ -123,6 +124,11 @@
       </section>
     </main>
   </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
 </body>
 </html>
 

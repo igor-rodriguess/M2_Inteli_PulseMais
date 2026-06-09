@@ -6,8 +6,9 @@
   <title>Gestor | Comunicados</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../globalStyle/tokens.css">
   <link rel="stylesheet" href="../styles/comunicados.css">
 </head>
 <body>
@@ -20,21 +21,21 @@
       </a>
 
       <section class="manager-card" aria-label="Usu&aacute;rio logado">
-        <span class="material-icons manager-icon" aria-hidden="true">account_circle</span>
+        <i class="manager-icon" data-lucide="circle-user" aria-hidden="true"></i>
         <p>Ol&aacute;, Gestor<br>Rafael</p>
       </section>
 
       <nav class="sidebar-nav" aria-label="Navega&ccedil;&atilde;o principal">
         <a class="nav-item" href="./dashboard.html">
-          <span class="material-icons" aria-hidden="true">insert_chart</span>
+          <i data-lucide="chart-bar" aria-hidden="true"></i>
           Dashboard
         </a>
         <a class="nav-item" href="./turmas.html">
-          <span class="material-icons" aria-hidden="true">groups</span>
+          <i data-lucide="users" aria-hidden="true"></i>
           Turmas
         </a>
         <a class="nav-item active" href="./comunicados.html" aria-current="page">
-          <span class="material-icons" aria-hidden="true">bookmark</span>
+          <i data-lucide="message-square-dot" aria-hidden="true"></i>
           Comunicados
         </a>
       </nav>
@@ -53,7 +54,7 @@
           <label class="busca-comunicados">
             <span class="sr-only">Buscar comunicado</span>
             <input type="search" placeholder="Buscar comunicado...">
-            <span class="material-icons" aria-hidden="true">search</span>
+            <i class="material-icons" data-lucide="search" aria-hidden="true"></i>
           </label>
 
           <label class="tipo-comunicado-filtro">
@@ -63,7 +64,7 @@
               <option>Informativo</option>
               <option>Aviso</option>
             </select>
-            <span class="material-icons" aria-hidden="true">expand_more</span>
+            <i class="material-icons" data-lucide="chevron-down" aria-hidden="true"></i>
           </label>
         </form>
       </header>
@@ -71,7 +72,7 @@
       <!-- Historico com dados mockados -->
       <section class="historico-comunicados" aria-labelledby="titulo-historico">
         <h2 id="titulo-historico">
-          <span class="material-icons" aria-hidden="true">schedule</span>
+          <i class="material-icons" data-lucide="calendar" aria-hidden="true"></i>
           Hist&oacute;rico
         </h2>
 
@@ -79,7 +80,7 @@
           <article class="card-comunicado">
             <header class="card-comunicado__cabecalho">
               <span class="card-comunicado__tipo">
-                <span class="material-icons" aria-hidden="true">article</span>
+                <i class="material-icons" data-lucide="file-text" aria-hidden="true"></i>
                 Informativo
               </span>
               <time datetime="2026-05-27">27/05/2026</time>
@@ -87,7 +88,7 @@
             <h3>Libera&ccedil;&atilde;o das Grava&ccedil;&otilde;es e C&oacute;digos das Aulas</h3>
             <div class="card-comunicado__espaco"></div>
             <footer>
-              <span class="material-icons" aria-hidden="true">group</span>
+              <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
               Todas as turmas
             </footer>
           </article>
@@ -95,7 +96,7 @@
           <article class="card-comunicado">
             <header class="card-comunicado__cabecalho">
               <span class="card-comunicado__tipo">
-                <span class="material-icons" aria-hidden="true">article</span>
+                <i class="material-icons" data-lucide="file-text" aria-hidden="true"></i>
                 Informativo
               </span>
               <time datetime="2026-05-26">26/05/2026</time>
@@ -103,7 +104,7 @@
             <h3>Nova Agenda de Plant&atilde;o de D&uacute;vidas Aberta</h3>
             <p>A grade de hor&aacute;rios com os nossos monitores para a pr&oacute;xima semana j&aacute; est&aacute; dispon&iacute;vel.</p>
             <footer>
-              <span class="material-icons" aria-hidden="true">group</span>
+              <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
               Todas as turmas
             </footer>
           </article>
@@ -111,7 +112,7 @@
           <article class="card-comunicado card-comunicado--aviso">
             <header class="card-comunicado__cabecalho">
               <span class="card-comunicado__tipo">
-                <span class="material-icons" aria-hidden="true">warning</span>
+                <i class="material-icons" data-lucide="triangle-alert" aria-hidden="true"></i>
                 Aviso
               </span>
               <time datetime="2026-05-25">25/05/2026</time>
@@ -119,7 +120,7 @@
             <h3>Manuten&ccedil;&atilde;o Programada na Plataforma</h3>
             <p>Aten&ccedil;&atilde;o! No pr&oacute;ximo domingo, o nosso ambiente virtual de aprendizagem passar&aacute; por uma atualiza&ccedil;&atilde;o de infraestrutura e ficar&aacute; fora do ar das 02h &agrave;s 06h.</p>
             <footer>
-              <span class="material-icons" aria-hidden="true">group</span>
+              <i class="material-icons" data-lucide="users" aria-hidden="true"></i>
               Todas as turmas
             </footer>
           </article>
@@ -129,7 +130,7 @@
       <!-- Formulario de criacao de comunicado -->
       <section class="novo-comunicado" aria-labelledby="titulo-novo-comunicado">
         <h2 id="titulo-novo-comunicado">
-          <span class="material-icons" aria-hidden="true">add_circle</span>
+          <i class="material-icons" data-lucide="circle-plus" aria-hidden="true"></i>
           Novo comunicado
         </h2>
 
@@ -159,16 +160,16 @@
 
           <div class="editor-comunicado">
             <div class="editor-comunicado__barra" aria-label="Ferramentas de formata&ccedil;&atilde;o">
-              <button type="button" aria-label="Negrito"><strong>B</strong></button>
-              <button type="button" aria-label="It&aacute;lico"><em>I</em></button>
-              <button type="button" aria-label="Sublinhado"><u>U</u></button>
+              <button type="button" aria-label="Negrito"><i class="material-icons" data-lucide="bold"></i></button>
+              <button type="button" aria-label="It&aacute;lico"><i class="material-icons" data-lucide="italic"></i></button>
+              <button type="button" aria-label="Sublinhado"><i class="material-icons" data-lucide="underline"></i></button>
               <span aria-hidden="true"></span>
-              <button type="button" aria-label="Lista"><span class="material-icons">format_list_bulleted</span></button>
-              <button type="button" aria-label="Adicionar link"><span class="material-icons">link</span></button>
+              <button type="button" aria-label="Lista"><i class="material-icons" data-lucide="list"></i></button>
+              <button type="button" aria-label="Adicionar link"><i class="material-icons" data-lucide="link"></i></button>
               <span aria-hidden="true"></span>
-              <button type="button" aria-label="Anexar arquivo"><span class="material-icons">attach_file</span></button>
-              <button type="button" aria-label="Adicionar imagem"><span class="material-icons">image</span></button>
-              <button type="button" aria-label="Adicionar emoji"><span class="material-icons">sentiment_satisfied</span></button>
+              <button type="button" aria-label="Anexar arquivo"><i class="material-icons" data-lucide="paperclip"></i></button>
+              <button type="button" aria-label="Adicionar imagem"><i class="material-icons" data-lucide="image"></i></button>
+              <button type="button" aria-label="Adicionar emoji"><i class="material-icons" data-lucide="smile"></i></button>
             </div>
 
             <textarea name="conteudo" aria-label="Conte&uacute;do do comunicado" placeholder="Escreva o conte&uacute;do do comunicado aqui..."></textarea>
@@ -177,6 +178,11 @@
       </section>
     </main>
   </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
 </body>
 </html>
 
