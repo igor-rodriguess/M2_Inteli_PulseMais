@@ -3735,6 +3735,387 @@ Content-Type: application/json
 ```
 
 ---
+## RF013 — Registro de observações individuais
+
+> **RF013:** O sistema deve permitir que o psicólogo registre observações individuais sobre o aluno no prontuário de saúde mental, com data e identificação do profissional.
+
+---
+
+### `POST /prontuarios/:ra/observacoes`
+
+**Descrição:** Retorna permite que a psicóloga registre observações individuais sobre um aluno dentro do prontuário de saúde mental, vinculando o registro ao RA do aluno e ao profissional responsável.
+
+**Headers:**
+
+```text
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo    | Descrição                             |
+| ----- | ------- | ------------------------------------- |
+| `ra`  | integer | RA do aluno que receberá a observação |
+
+**Body:**
+
+| Campo        | Tipo   | Obrigatório | Descrição                            |
+| ------------ | ------ | ----------- | ------------------------------------ |
+| `observacao` | string | Sim         | Observação registrada pelo psicólogo |
+
+**Exemplo:**
+
+```json
+{
+  "observacao": "Aluno relatou dificuldades para organizar a rotina acadêmica e relatou sinais de ansiedade durante a execução das atividades."
+}
+```
+
+**Responses:**
+
+`201 Created`
+
+```json
+{
+  "mensagem": "Observacao registrada com sucesso.",
+  "observacao": {
+    "id_observacao": 45,
+    "ra": 101,
+    "observacao": "Aluno relatou dificuldades para organizar a rotina acadêmica e relatou sinais de ansiedade durante a execução das atividades.",
+    "data_registro": "2026-06-05T14:30:00Z",
+    "profissional": {
+      "rm": 7,
+      "nome": "Dra. Maria Silva"
+    }
+  }
+}
+```
+
+`400 Bad Request` — corpo da requisição inválido ou observação não informada
+
+```json
+{
+  "error": "Campo observacao e obrigatorio."
+}
+```
+
+`403 Forbidden` — usuário sem permissão para registrar observações
+
+```json
+{
+  "error": "Acesso nao autorizado para registrar observacoes."
+}
+```
+
+`404 Not Found`
+
+```json
+{
+  "error": "Aluno nao encontrado."
+}
+```
+
+`500 Internal Server Error`
+
+```json
+{
+  "error": "Erro interno ao registrar observacao."
+}
+```
+
+---
+## RF014 — Acesso às informações
+
+> **RF014:** O sistema deve tornar o prontuário de saúde mental acessível apenas ao psicólogo, exibindo para os gestores somente informações gerais sobre a condição emocional do aluno, sem acesso ao conteúdo das observações.
+
+---
+
+### `GET /psicologo/:rm/alunos/:ra/relatorios`
+
+**Descrição:** Retorna os relatórios de saúde mental do aluno, incluindo informações simplificadas e observações registradas pela psicóloga. Este endpoint deve ser acessível apenas por profissionais autorizados.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da psicóloga |
+| `ra` | integer | RA do aluno |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+
+```json
+{
+  "ra": 101,
+  "nome": "Carlos Sales",
+  "relatorios": [
+    {
+      "id_relatorio": 12,
+      "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+      "observacoes": "Recomendado acompanhamento semanal.",
+      "data": "2026-05-25"
+    }
+  ]
+}
+```
+
+`403 Forbidden`
+
+```json
+{
+  "error": "Acesso nao autorizado aos relatorios deste aluno."
+}
+```
+
+`404 Not Found`
+
+```json
+{
+  "error": "Aluno nao encontrado."
+}
+```
+
+`500 Internal Server Error`
+
+```json
+{
+  "error": "Erro interno ao buscar relatorios."
+}
+```
+
+---
+### `GET /coordenadora/:rm/alunos/:ra/relatorios`
+
+**Descrição:** Retorna apenas informações gerais dos relatórios de saúde mental do aluno para consulta da coordenadora. O conteúdo detalhado das observações não deve ser exibido.
+
+**Headers:**
+
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+| `ra` | integer | RA do aluno |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+
+```json
+{
+  "ra": 101,
+  "nome": "Carlos Sales",
+  "relatorios": [
+    {
+      "id_relatorio": 12,
+      "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+      "data": "2026-05-25"
+    }
+  ]
+}
+```
+
+`403 Forbidden`
+
+```json
+{
+  "error": "Acesso nao autorizado aos relatorios deste aluno."
+}
+```
+
+`404 Not Found`
+
+```json
+{
+  "error": "Aluno nao encontrado."
+}
+```
+
+`500 Internal Server Error`
+
+```json
+{
+  "error": "Erro interno ao buscar relatorios."
+}
+```
+# RF015 — Filtragem de alunos
+ 
+> **RF015:** O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero.
+ 
+---
+ 
+## `GET /gestor/:rm/alunos/filtros`
+ 
+**Descrição:** Retorna a listagem de alunos vinculados ao gestor, permitindo aplicar filtros por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM do gestor |
+ 
+**Query Params:**
+ 
+| Param | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `idade_min` | integer | Não | Idade mínima do aluno (calculada a partir de `data_nasc`) |
+| `idade_max` | integer | Não | Idade máxima do aluno (calculada a partir de `data_nasc`) |
+| `empregabilidade` | string | Não | Situação de empregabilidade do aluno |
+| `id_turma` | integer | Não | Identificador da turma |
+| `localizacao` | string | Não | Localização residencial do aluno |
+| `eventos_min` | integer | Não | Quantidade mínima de eventos participados |
+| `eventos_max` | integer | Não | Quantidade máxima de eventos participados |
+| `genero` | string | Não | Gênero do aluno |
+ 
+**Body:** Não se aplica.
+ 
+**Responses:**
+ 
+`200 OK`
+```json
+{
+  "alunos": [
+    {
+      "ra": 101,
+      "nome": "Carlos Sales",
+      "data_nasc": "2005-03-15",
+      "genero": "M",
+      "localizacao": "Paraisopolis",
+      "id_turma": 2,
+      "nome_turma": "Turma A",
+      "empregabilidade": {
+        "empresa": "Empresa X",
+        "cargo": "Estagiário"
+      },
+      "quantidade_eventos": 3
+    }
+  ]
+}
+```
+ 
+`400 Bad Request`
+```json
+{
+  "error": "Parametros de filtro invalidos."
+}
+```
+ 
+`403 Forbidden`
+```json
+{
+  "error": "Acesso nao autorizado para filtrar alunos."
+}
+```
+ 
+`500 Internal Server Error`
+```json
+{
+  "error": "Erro interno ao filtrar alunos."
+}
+```
+---
+
+## `GET /coordenadora/:rm/alunos/filtros`
+ 
+**Descrição:** Retorna a listagem de alunos vinculados à coordenadora, permitindo aplicar filtros por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero.
+ 
+**Headers:**
+ 
+```
+Content-Type: application/json
+Authorization: Bearer <token>
+```
+ 
+**Path Params:**
+ 
+| Param | Tipo | Descrição |
+|---|---|---|
+| `rm` | integer | RM da coordenadora |
+ 
+**Query Params:**
+ 
+| Param | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `idade_min` | integer | Não | Idade mínima do aluno (calculada a partir de `data_nasc`) |
+| `idade_max` | integer | Não | Idade máxima do aluno (calculada a partir de `data_nasc`) |
+| `empregabilidade` | string | Não | Situação de empregabilidade do aluno |
+| `id_turma` | integer | Não | Identificador da turma |
+| `localizacao` | string | Não | Localização residencial do aluno |
+| `eventos_min` | integer | Não | Quantidade mínima de eventos participados |
+| `eventos_max` | integer | Não | Quantidade máxima de eventos participados |
+| `genero` | string | Não | Gênero do aluno |
+ 
+**Body:** Não se aplica.
+ 
+**Responses:**
+ 
+`200 OK`
+```json
+{
+  "alunos": [
+    {
+      "ra": 101,
+      "nome": "Carlos Sales",
+      "data_nasc": "2005-03-15",
+      "genero": "M",
+      "localizacao": "Paraisopolis",
+      "id_turma": 2,
+      "nome_turma": "Turma A",
+      "empregabilidade": {
+        "empresa": "Empresa X",
+        "cargo": "Estagiário"
+      },
+      "quantidade_eventos": 3
+    }
+  ]
+}
+```
+ 
+`400 Bad Request`
+```json
+{
+  "error": "Parametros de filtro invalidos."
+}
+```
+ 
+`403 Forbidden`
+```json
+{
+  "error": "Acesso nao autorizado para filtrar alunos."
+}
+```
+ 
+`500 Internal Server Error`
+```json
+{
+  "error": "Erro interno ao filtrar alunos."
+}
+```
+ 
 
 ## RF016 — Comunicados 
 
