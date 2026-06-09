@@ -4563,6 +4563,14 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 *a) Proposta de Valor Única (até 250 palavras)*
 *Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado.*
 
+A plataforma desenvolvida para a Pulse Mais entrega, em um único ambiente centralizado, a capacidade de acompanhar toda a trajetória do jovem atendido pela ONG — do primeiro cadastro até a inserção no mercado de trabalho —, eliminando a dependência de planilhas fragmentadas que hoje comprometem a agilidade operacional e a credibilidade institucional da organização.
+ 
+O principal valor gerado pela solução é a transformação de dados dispersos em inteligência acionável. Identificou-se que a equipe da Pulse Mais perde tempo considerável consolidando informações distribuídas em arquivos isolados, sem histórico integrado e sem indicadores automáticos de impacto. A plataforma resolve esse gargalo ao oferecer uma fonte única de verdade (SSOT) que reúne frequência, jornada acadêmica, saúde mental, empregabilidade e comunicados em um só lugar, com controle de acesso por perfil que protege dados sensíveis.
+ 
+Para os gestores, o valor está nos dashboards de impacto social que tornam a prestação de contas a financiadores mais rápida e mais robusta. Para a coordenação pedagógica, o valor está na identificação precoce de riscos de evasão e na agilidade para agir antes que o jovem abandone o programa. Para o psicólogo, o valor está em um prontuário digital seguro e exclusivo. Para o aluno, o valor está em enxergar sua própria jornada e sentir-se acompanhado de forma personalizada ao longo de toda a formação.
+ 
+Concluiu-se que a proposta de valor central da plataforma é: transformar a gestão da Pulse Mais de reativa e fragmentada em proativa e baseada em dados, fortalecendo tanto a eficiência interna quanto a capacidade de captação de recursos da organização.
+
 *b) Estratégia de Diferenciação (até 250 palavras)*
 *Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
 
