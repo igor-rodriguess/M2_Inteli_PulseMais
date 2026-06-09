@@ -42,104 +42,97 @@
     </aside>
 
     <main class="pagina-alunos-turma">
-      <!-- Navegacao e filtros -->
-      <header class="cabecalho-alunos-turma">
+      <!-- Barra superior: breadcrumb + busca + filtro -->
+      <div class="alunos-topo">
         <nav class="breadcrumb" aria-label="Caminho de navega&ccedil;&atilde;o">
           <a href="./turmas.html">Turmas</a>
-          <span aria-hidden="true">&gt;</span>
+          <span class="breadcrumb-sep" aria-hidden="true">&rsaquo;</span>
           <span class="breadcrumb-atual" aria-current="page">Geral</span>
         </nav>
 
-        <form class="ferramentas-alunos" aria-label="Pesquisa e filtro">
-          <label class="campo-pesquisa">
-            <span class="sr-only">Pesquisar aluno</span>
-            <input type="search" name="pesquisa" placeholder="Pesquisar aluno">
-            <i class="material-icons" data-lucide="search" aria-hidden="true"></i>
-          </label>
+        <div class="busca">
+          <input type="text" class="busca-input" placeholder="Pesquisar">
+          <i data-lucide="search"></i>
+        </div>
 
-          <label class="filtro-alunos">
-            <span class="sr-only">Filtrar alunos por situa&ccedil;&atilde;o</span>
-            <select name="situacao">
-              <option value="">Todos os alunos</option>
-              <option value="ativo">Ativos</option>
-              <option value="inativo">Inativos</option>
-            </select>
-            <i class="material-icons" data-lucide="chevron-down" aria-hidden="true"></i>
-          </label>
-        </form>
-      </header>
+        <select class="filtro-select" aria-label="Filtrar alunos por situa&ccedil;&atilde;o">
+          <option value="">Filtrar</option>
+          <option value="ativo">Ativos</option>
+          <option value="inativo">Inativos</option>
+        </select>
+      </div>
 
-      <!-- CardAluno com dados mockados -->
-      <section class="lista-alunos" aria-label="Alunos da turma">
-        <article class="card-aluno">
-          <i class="material-icons card-aluno__avatar" data-lucide="circle-user" aria-hidden="true"></i>
-          <h2 class="card-aluno__nome">Davi Alencar</h2>
-          <p class="card-aluno__matricula">Matr&iacute;cula: 2600278</p>
-          <span class="card-aluno__status card-aluno__status--ativo">Ativo</span>
-        </article>
+      <!-- Grade de alunos: cada card abre o perfil passando nome e matricula na URL -->
+      <section class="alunos-grade" aria-label="Alunos da turma">
+        <a href="#" class="aluno-card">
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
+          <h3 class="aluno-nome">Davi Alencar</h3>
+          <p class="aluno-matricula">Matr&iacute;cula: 2600278</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
 
-        <article class="card-aluno">
-          <i class="material-icons card-aluno__avatar" data-lucide="circle-user" aria-hidden="true"></i>
-          <h2 class="card-aluno__nome">L&iacute;via Moraes</h2>
-          <p class="card-aluno__matricula">Matr&iacute;cula: 2600391</p>
-          <span class="card-aluno__status card-aluno__status--ativo">Ativo</span>
-        </article>
+        <a href="#" class="aluno-card">
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
+          <h3 class="aluno-nome">L&iacute;via Moraes</h3>
+          <p class="aluno-matricula">Matr&iacute;cula: 2600391</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
 
-        <article class="card-aluno">
-          <i class="material-icons card-aluno__avatar" data-lucide="circle-user" aria-hidden="true"></i>
-          <h2 class="card-aluno__nome">Valentina Rocha</h2>
-          <p class="card-aluno__matricula">Matr&iacute;cula: 2600923</p>
-          <span class="card-aluno__status card-aluno__status--ativo">Ativo</span>
-        </article>
+        <a href="#" class="aluno-card">
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
+          <h3 class="aluno-nome">Valentina Rocha</h3>
+          <p class="aluno-matricula">Matr&iacute;cula: 2600923</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
 
-        <article class="card-aluno">
-          <i class="material-icons card-aluno__avatar" data-lucide="circle-user" aria-hidden="true"></i>
-          <h2 class="card-aluno__nome">Isabela Nunes</h2>
-          <p class="card-aluno__matricula">Matr&iacute;cula: 2600587</p>
-          <span class="card-aluno__status card-aluno__status--ativo">Ativo</span>
-        </article>
+        <a href="#" class="aluno-card">
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
+          <h3 class="aluno-nome">Isabela Nunes</h3>
+          <p class="aluno-matricula">Matr&iacute;cula: 2600587</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
 
-        <article class="card-aluno">
-          <i class="material-icons card-aluno__avatar" data-lucide="circle-user" aria-hidden="true"></i>
-          <h2 class="card-aluno__nome">Miguel &Aacute;vila</h2>
-          <p class="card-aluno__matricula">Matr&iacute;cula: 2600634</p>
-          <span class="card-aluno__status card-aluno__status--ativo">Ativo</span>
-        </article>
+        <a href="#" class="aluno-card">
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
+          <h3 class="aluno-nome">Miguel &Aacute;vila</h3>
+          <p class="aluno-matricula">Matr&iacute;cula: 2600634</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
 
-        <article class="card-aluno">
-          <i class="material-icons card-aluno__avatar" data-lucide="circle-user" aria-hidden="true"></i>
-          <h2 class="card-aluno__nome">Rafael Duarte</h2>
-          <p class="card-aluno__matricula">Matr&iacute;cula: 2600856</p>
-          <span class="card-aluno__status card-aluno__status--ativo">Ativo</span>
-        </article>
+        <a href="#" class="aluno-card">
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
+          <h3 class="aluno-nome">Rafael Duarte</h3>
+          <p class="aluno-matricula">Matr&iacute;cula: 2600856</p>
+          <span class="pill pill-ativo">Ativo</span>
+        </a>
 
-        <article class="card-aluno">
-          <i class="material-icons card-aluno__avatar" data-lucide="circle-user" aria-hidden="true"></i>
-          <h2 class="card-aluno__nome">Sofia Farias</h2>
-          <p class="card-aluno__matricula">Matr&iacute;cula: 2400412</p>
-          <span class="card-aluno__status card-aluno__status--inativo">Inativo</span>
-        </article>
+        <a href="#" class="aluno-card">
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
+          <h3 class="aluno-nome">Sofia Farias</h3>
+          <p class="aluno-matricula">Matr&iacute;cula: 2400412</p>
+          <span class="pill pill-inativo">Inativo</span>
+        </a>
 
-        <article class="card-aluno">
-          <i class="material-icons card-aluno__avatar" data-lucide="circle-user" aria-hidden="true"></i>
-          <h2 class="card-aluno__nome">Clara Monteiro</h2>
-          <p class="card-aluno__matricula">Matr&iacute;cula: 2600634</p>
-          <span class="card-aluno__status card-aluno__status--inativo">Inativo</span>
-        </article>
+        <a href="#" class="aluno-card">
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
+          <h3 class="aluno-nome">Clara Monteiro</h3>
+          <p class="aluno-matricula">Matr&iacute;cula: 2600634</p>
+          <span class="pill pill-inativo">Inativo</span>
+        </a>
 
-        <article class="card-aluno">
-          <i class="material-icons card-aluno__avatar" data-lucide="circle-user" aria-hidden="true"></i>
-          <h2 class="card-aluno__nome">Theo Albuquerque</h2>
-          <p class="card-aluno__matricula">Matr&iacute;cula: 2601014</p>
-          <span class="card-aluno__status card-aluno__status--inativo">Inativo</span>
-        </article>
+        <a href="#" class="aluno-card">
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
+          <h3 class="aluno-nome">Theo Albuquerque</h3>
+          <p class="aluno-matricula">Matr&iacute;cula: 2601014</p>
+          <span class="pill pill-inativo">Inativo</span>
+        </a>
 
-        <article class="card-aluno">
-          <i class="material-icons card-aluno__avatar" data-lucide="circle-user" aria-hidden="true"></i>
-          <h2 class="card-aluno__nome">Miguel Lopez</h2>
-          <p class="card-aluno__matricula">Matr&iacute;cula: 2601236</p>
-          <span class="card-aluno__status card-aluno__status--inativo">Inativo</span>
-        </article>
+        <a href="#" class="aluno-card">
+          <i data-lucide="circle-user" class="aluno-avatar"></i>
+          <h3 class="aluno-nome">Miguel Lopez</h3>
+          <p class="aluno-matricula">Matr&iacute;cula: 2601236</p>
+          <span class="pill pill-inativo">Inativo</span>
+        </a>
       </section>
     </main>
   </div>
@@ -156,6 +149,14 @@
         document.querySelector('.breadcrumb-atual').textContent = turma;
       }
       // TODO (back-end): usar o "turma" da URL pra carregar so os alunos dessa turma
+    });
+
+    // Liga cada card ao perfil do aluno, passando nome e matricula na URL
+    // TODO (back-end): se houver um id real do aluno, usar ele no lugar da matricula
+    document.querySelectorAll('.aluno-card').forEach((card) => {
+      const nome = card.querySelector('.aluno-nome').textContent.trim();
+      const matricula = card.querySelector('.aluno-matricula').textContent.replace('Matrícula:', '').trim();
+      card.href = 'perfil-aluno.html?nome=' + encodeURIComponent(nome) + '&ra=' + encodeURIComponent(matricula);
     });
   </script>
 </body>
