@@ -28,10 +28,10 @@
   align-items: center;
   gap: var(--espaco-3);
   padding: var(--espaco-3);
-  border: 1px solid rgba(86, 150, 214, 0.4);
-  border-radius: var(--raio-md);
+  border: 1px solid rgba(153, 204, 255, 0.35);
+  border-radius: var(--raio-lg);
   color: var(--branco);
-  background-color: var(--cor-primaria-escura);
+  background-color: #1c4e88;
 }
 
 .manager-icon {
@@ -48,6 +48,7 @@
   font-size: var(--texto-sm);
   font-weight: var(--peso-semibold);
   line-height: 1.25;
+  color: var(--branco);
 }
 
 /* Navegação */
