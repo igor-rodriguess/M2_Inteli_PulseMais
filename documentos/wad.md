@@ -4594,6 +4594,9 @@ A entrega ocorre em camadas. Para gestores, coordenadores e psicólogo, o acesso
 *d) Promoção (até 200 palavras)*
 *Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas.*
 
+Como a plataforma é de uso interno e direcionado, a estratégia de promoção prioriza a adoção pelos usuários e o fortalecimento institucional da Pulse Mais, em vez de aquisição massiva de público. Internamente, o lançamento será apoiado por sessões de onboarding com a equipe, tutoriais curtos em vídeo e guias rápidos de uso, mitigando o risco de baixo engajamento identificado na matriz de riscos. Para os alunos, a divulgação do Portal ocorrerá nos canais já ativos da ONG, como grupos de WhatsApp e comunicados em aula, com mensagens centradas no benefício de acompanhar a própria trajetória.
+
+Externamente, a plataforma alimenta o marketing de conteúdo da instituição: os indicadores do dashboard geram publicações para o LinkedIn e o Instagram institucionais, relatórios para financiadores e apresentações em eventos do terceiro setor, transformando dados de impacto em narrativa de captação de recursos. Práticas de SEO no site da ONG, com palavras-chave como capacitação gratuita de jovens em tecnologia, ampliam a visibilidade orgânica para potenciais doadores e parceiros. Campanhas pagas não são prioritárias dado o orçamento restrito; caso adotadas, o canal indicado é o Google Ad Grants, que oferece crédito gratuito de anúncios para organizações sem fins lucrativos.
 
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
