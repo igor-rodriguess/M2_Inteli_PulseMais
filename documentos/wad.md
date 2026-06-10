@@ -4586,12 +4586,13 @@ Essa escolha se justifica pelas análises anteriores. A análise das Cinco Forç
 *c) Praça (Distribuição) (até 200 palavras)*
 *Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público.*
 
+A distribuição da aplicação é integralmente digital. O canal principal é a própria plataforma web, hospedada em nuvem e acessível por navegador, sem necessidade de instalação, com interface responsiva que se adapta a desktop e dispositivos móveis. Essa escolha reflete o perfil dos usuários: a equipe da Pulse Mais acessa o sistema pelos computadores da instituição durante a rotina de trabalho, enquanto alunos e ex-alunos, majoritariamente usuários de smartphone, acessam o Portal do Aluno pelo celular.
 
+A entrega ocorre em camadas. Para gestores, coordenadores e psicólogo, o acesso se dá por login com permissões diferenciadas por papel, garantindo que cada usuário visualize apenas as informações pertinentes à sua função. Para os jovens, o link do Portal é divulgado nos canais já consolidados da ONG, como o WhatsApp institucional e os comunicados em aula, o que reduz a barreira de adoção ao aproveitar hábitos digitais existentes. Complementarmente, o repositório no GitHub, com código documentado, funciona como canal de distribuição técnica, permitindo que a instituição mantenha e evolua a plataforma com autonomia. A hospedagem em nuvem assegura disponibilidade contínua e escalabilidade conforme o crescimento da base de alunos.
 
 
 *d) Promoção (até 200 palavras)*
 *Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas.*
-
 
 
 
