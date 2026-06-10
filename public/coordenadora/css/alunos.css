@@ -68,6 +68,84 @@
   min-width: 160px;
 }
 
+.filtros-avancados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--espaco-3);
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-4);
+  margin-bottom: var(--espaco-6);
+}
+
+.filtro-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filtro-campo span {
+  color: var(--texto-secundario);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.filtro-campo input,
+.filtro-campo select {
+  background-color: var(--cinza-fundo);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  color: var(--texto-principal);
+  font-family: var(--fonte);
+  font-size: var(--texto-sm);
+  min-height: 40px;
+  padding: 0 var(--espaco-3);
+}
+
+.filtro-campo input:focus,
+.filtro-campo select:focus {
+  border-color: var(--cor-secundaria);
+  outline: none;
+}
+
+.filtros-acoes {
+  display: flex;
+  align-items: end;
+  gap: var(--espaco-2);
+}
+
+.btn-filtro {
+  background-color: var(--cinza-fundo);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  color: var(--texto-secundario);
+  cursor: pointer;
+  font-family: var(--fonte);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  min-height: 40px;
+  padding: 0 var(--espaco-4);
+  transition: background-color var(--transicao), border-color var(--transicao);
+}
+
+.btn-filtro:hover {
+  background-color: var(--cinza-borda);
+}
+
+.btn-filtro--primario {
+  background-color: var(--cor-secundaria);
+  border-color: var(--cor-secundaria);
+  color: var(--branco);
+}
+
+.btn-filtro--primario:hover {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
 
 /* ===== Grade de cards de aluno ===== */
 .alunos-grade {

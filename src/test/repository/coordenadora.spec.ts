@@ -318,6 +318,36 @@ describe('CoordenadoraRepository', () => {
     expect(resultado).toEqual([]);
   });
 
+  it('deve aplicar filtros avancados na listagem de alunos', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [alunos[0]] });
+    const repository = new CoordenadoraRepository();
+
+    const filtros = {
+      idade_min: 18,
+      idade_max: 24,
+      empregabilidade: 'empregado',
+      eventos_min: 1,
+      eventos_max: 4,
+      genero: 'feminino',
+    };
+
+    const resultado = await (repository as any).listarAlunosComFiltros(1011, filtros);
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('EXTRACT(YEAR FROM AGE(CURRENT_DATE, aluno.data_nasc)) >='),
+      expect.arrayContaining([1011, 18, 24, 1, 4, 'feminino']),
+    );
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('FROM empregabilidade'),
+      expect.any(Array),
+    );
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('FROM participa'),
+      expect.any(Array),
+    );
+    expect(resultado).toEqual([alunos[0]]);
+  });
+
   it('deve propagar erro quando falhar ao listar alunos com filtros', async () => {
     queryMock.mockRejectedValueOnce(new Error('Erro ao aplicar filtros'));
     const repository = new CoordenadoraRepository();

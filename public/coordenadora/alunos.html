@@ -68,6 +68,55 @@
         </select>
       </div>
 
+      <form class="filtros-avancados" id="filtros-alunos">
+        <label class="filtro-campo">
+          <span>Idade minima</span>
+          <input type="number" name="idade_min" min="0" placeholder="Ex.: 18">
+        </label>
+        <label class="filtro-campo">
+          <span>Idade maxima</span>
+          <input type="number" name="idade_max" min="0" placeholder="Ex.: 24">
+        </label>
+        <label class="filtro-campo">
+          <span>Empregabilidade</span>
+          <select name="empregabilidade">
+            <option value="">Todas</option>
+            <option value="empregado">Empregado</option>
+            <option value="desempregado">Sem emprego ativo</option>
+          </select>
+        </label>
+        <label class="filtro-campo">
+          <span>Turma</span>
+          <input type="number" name="id_turma" min="1" placeholder="ID da turma">
+        </label>
+        <label class="filtro-campo">
+          <span>Localizacao</span>
+          <input type="text" name="localizacao" placeholder="Cidade, bairro ou CEP">
+        </label>
+        <label class="filtro-campo">
+          <span>Eventos min.</span>
+          <input type="number" name="eventos_min" min="0" placeholder="Ex.: 1">
+        </label>
+        <label class="filtro-campo">
+          <span>Eventos max.</span>
+          <input type="number" name="eventos_max" min="0" placeholder="Ex.: 5">
+        </label>
+        <label class="filtro-campo">
+          <span>Genero</span>
+          <select name="genero">
+            <option value="">Todos</option>
+            <option value="feminino">Feminino</option>
+            <option value="masculino">Masculino</option>
+            <option value="outro">Outro</option>
+            <option value="prefiro nao informar">Prefiro nao informar</option>
+          </select>
+        </label>
+        <div class="filtros-acoes">
+          <button type="submit" class="btn-filtro btn-filtro--primario">Aplicar filtros</button>
+          <button type="button" class="btn-filtro" id="btn-limpar-filtros">Limpar</button>
+        </div>
+      </form>
+
       <section class="alunos-grade" id="alunos-grade" aria-live="polite">
         <p class="alunos-estado">Carregando alunos...</p>
       </section>

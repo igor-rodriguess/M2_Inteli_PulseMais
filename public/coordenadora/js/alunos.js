@@ -90,6 +90,15 @@
     }
   }
 
+  function preencherTurmaInicial() {
+    const campoTurma = document.querySelector('[name="id_turma"]');
+    const idTurma = getIdTurmaInicial();
+
+    if (campoTurma && idTurma) {
+      campoTurma.value = idTurma;
+    }
+  }
+
   function setEstado(mensagem, tipo) {
     const grade = document.getElementById('alunos-grade');
     grade.innerHTML = '';
@@ -169,17 +178,37 @@
 
   function getFiltrosApi() {
     const filtroStatus = document.querySelector('.filtro-select');
+    const formulario = document.getElementById('filtros-alunos');
     const status = filtroStatus ? filtroStatus.value : '';
-    const idTurma = getIdTurmaInicial();
     const filtros = {};
 
     if (status) {
       filtros.status = status;
     }
 
-    if (idTurma) {
-      filtros.id_turma = idTurma;
+    if (!formulario) {
+      return filtros;
     }
+
+    const formData = new FormData(formulario);
+    const camposPermitidos = [
+      'idade_min',
+      'idade_max',
+      'empregabilidade',
+      'id_turma',
+      'localizacao',
+      'eventos_min',
+      'eventos_max',
+      'genero',
+    ];
+
+    camposPermitidos.forEach((campo) => {
+      const valor = String(formData.get(campo) || '').trim();
+
+      if (valor) {
+        filtros[campo] = valor;
+      }
+    });
 
     return filtros;
   }
@@ -211,6 +240,8 @@
   function configurarEventos() {
     const busca = document.querySelector('.busca-input');
     const filtroStatus = document.querySelector('.filtro-select');
+    const formulario = document.getElementById('filtros-alunos');
+    const btnLimpar = document.getElementById('btn-limpar-filtros');
 
     if (busca) {
       busca.addEventListener('input', () => {
@@ -222,10 +253,29 @@
     if (filtroStatus) {
       filtroStatus.addEventListener('change', carregarAlunos);
     }
+
+    if (formulario) {
+      formulario.addEventListener('submit', (event) => {
+        event.preventDefault();
+        carregarAlunos();
+      });
+    }
+
+    if (btnLimpar && formulario) {
+      btnLimpar.addEventListener('click', () => {
+        formulario.reset();
+        if (filtroStatus) {
+          filtroStatus.value = '';
+        }
+        preencherTurmaInicial();
+        carregarAlunos();
+      });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     setBreadcrumb();
+    preencherTurmaInicial();
     configurarEventos();
     carregarAlunos();
   });

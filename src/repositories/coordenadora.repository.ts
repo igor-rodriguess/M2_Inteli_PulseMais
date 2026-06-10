@@ -4,6 +4,13 @@ import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, 
 interface FiltrosAlunoCoordenadora {
   status?: string;
   id_turma?: number;
+  idade_min?: number;
+  idade_max?: number;
+  empregabilidade?: string;
+  localizacao?: string;
+  eventos_min?: number;
+  eventos_max?: number;
+  genero?: string;
 }
 
 export class CoordenadoraRepository {
@@ -61,7 +68,17 @@ export class CoordenadoraRepository {
     let indice = 2;
 
     if (filtros.status !== undefined) {
-      condicoes.push(`aluno.status = $${indice}`);
+      condicoes.push(`(
+        LOWER(aluno.status::text) = LOWER($${indice}::text)
+        OR (
+          LOWER($${indice}::text) IN ('ativo', 'ativa')
+          AND LOWER(aluno.status::text) IN ('true', 't', '1')
+        )
+        OR (
+          LOWER($${indice}::text) IN ('inativo', 'inativa')
+          AND LOWER(aluno.status::text) IN ('false', 'f', '0')
+        )
+      )`);
       params.push(filtros.status);
       indice += 1;
     }
@@ -69,6 +86,82 @@ export class CoordenadoraRepository {
     if (filtros.id_turma !== undefined) {
       condicoes.push(`aluno.id_turma = $${indice}`);
       params.push(filtros.id_turma);
+      indice += 1;
+    }
+
+    if (filtros.idade_min !== undefined) {
+      condicoes.push(`EXTRACT(YEAR FROM AGE(CURRENT_DATE, aluno.data_nasc)) >= $${indice}`);
+      params.push(filtros.idade_min);
+      indice += 1;
+    }
+
+    if (filtros.idade_max !== undefined) {
+      condicoes.push(`EXTRACT(YEAR FROM AGE(CURRENT_DATE, aluno.data_nasc)) <= $${indice}`);
+      params.push(filtros.idade_max);
+      indice += 1;
+    }
+
+    if (filtros.genero !== undefined) {
+      condicoes.push(`LOWER(aluno.genero) = LOWER($${indice})`);
+      params.push(filtros.genero);
+      indice += 1;
+    }
+
+    if (filtros.empregabilidade !== undefined) {
+      const empregabilidade = filtros.empregabilidade.toLowerCase();
+
+      if (['empregado', 'empregada', 'ativo', 'ativa'].includes(empregabilidade)) {
+        condicoes.push(`EXISTS (
+          SELECT 1
+          FROM empregabilidade
+          WHERE empregabilidade.id_aluno = aluno.ra
+          AND empregabilidade.data_encerramento IS NULL
+        )`);
+      } else if (
+        ['desempregado', 'desempregada', 'sem emprego', 'sem emprego ativo'].includes(empregabilidade)
+      ) {
+        condicoes.push(`NOT EXISTS (
+          SELECT 1
+          FROM empregabilidade
+          WHERE empregabilidade.id_aluno = aluno.ra
+          AND empregabilidade.data_encerramento IS NULL
+        )`);
+      }
+    }
+
+    if (filtros.eventos_min !== undefined) {
+      condicoes.push(`(
+        SELECT COUNT(*)::int
+        FROM participa
+        WHERE participa.id_aluno = aluno.ra
+      ) >= $${indice}`);
+      params.push(filtros.eventos_min);
+      indice += 1;
+    }
+
+    if (filtros.eventos_max !== undefined) {
+      condicoes.push(`(
+        SELECT COUNT(*)::int
+        FROM participa
+        WHERE participa.id_aluno = aluno.ra
+      ) <= $${indice}`);
+      params.push(filtros.eventos_max);
+      indice += 1;
+    }
+
+    if (filtros.localizacao !== undefined) {
+      const colunasLocalizacao = await this.listarColunasAluno(['endereco', 'cep']);
+
+      if (colunasLocalizacao.length === 0) {
+        condicoes.push('FALSE');
+      } else {
+        const condicoesLocalizacao = colunasLocalizacao.map(
+          coluna => `aluno.${coluna} ILIKE $${indice}`,
+        );
+        condicoes.push(`(${condicoesLocalizacao.join(' OR ')})`);
+        params.push(`%${filtros.localizacao}%`);
+        indice += 1;
+      }
     }
 
     const result = await pool.query<AlunoCoordenadora>(
@@ -87,6 +180,19 @@ export class CoordenadoraRepository {
     );
 
     return result.rows;
+  }
+
+  private async listarColunasAluno(colunas: string[]): Promise<string[]> {
+    const result = await pool.query<{ column_name: string }>(
+      `SELECT column_name
+       FROM information_schema.columns
+       WHERE table_schema = 'public'
+       AND table_name = 'aluno'
+       AND column_name = ANY($1::text[])`,
+      [colunas],
+    );
+
+    return result.rows.map(row => row.column_name);
   }
 
   async filtrarAlunos(
