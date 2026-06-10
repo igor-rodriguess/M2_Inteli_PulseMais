@@ -171,72 +171,68 @@
           <span class="ra-top">RA: 2024001</span>
         </header>
 
-        <div class="filters-row">
-          <label class="search-field">
-            <input type="search" placeholder="Value" />
+        <section class="filtros">
+          <div class="busca">
             <i data-lucide="search"></i>
-          </label>
-          <label class="select-field">
-            <select>
-              <option>Value</option>
-              <option>Concluído</option>
-              <option>Em andamento</option>
-              <option>Em breve</option>
-            </select>
-          </label>
-        </div>
-
-        <section class="timeline-card" aria-label="Linha do tempo da jornada">
-          <div class="timeline-line"></div>
-
-          <article class="timeline-entry muted future">
-            <div class="timeline-dot"><i data-lucide="check"></i></div>
-            <time>MAR 21</time>
-            <div class="journey-card">
-              <div>
-                <h3>Módulo 4 - Introdução a programação (Python, Estruturas Básicas)</h3>
-                <p>Inicie sua jornada no desenvolvimento de software com Python. Aprenda a sintaxe básica, manipulação de variáveis, laços de repetição e as estruturas de dados essenciais para construir lógicas de programação robustas.</p>
-              </div>
-              <span>Em breve</span>
-            </div>
-          </article>
-
-          <article class="timeline-entry muted current">
-            <div class="timeline-dot"><i data-lucide="check"></i></div>
-            <time>MAR 7</time>
-            <div class="journey-card">
-              <div>
-                <h3>Módulo 3 - Introdução a Inteligência Artificial</h3>
-                <p>Comece aqui o seu desenvolvimento em IAs generativas, aprendendo a utilizá-la como ferramenta e não como o fim.</p>
-              </div>
-              <span>Em andamento</span>
-            </div>
-          </article>
-
-          <article class="timeline-entry done">
-            <div class="timeline-dot"><i data-lucide="check"></i></div>
-            <time>FEV 21</time>
-            <div class="journey-card">
-              <div>
-                <h3>Módulo 2 - Liderança Resiliente</h3>
-                <p>Desenvolva habilidades de liderança para guiar equipes em ambientes de mudança e incerteza. Aprenda a cultivar a resiliência coletiva, a empatia e a capacidade de superar crises.</p>
-              </div>
-              <span>Concluído</span>
-            </div>
-          </article>
-
-          <article class="timeline-entry done">
-            <div class="timeline-dot"><i data-lucide="check"></i></div>
-            <time>FEV 7</time>
-            <div class="journey-card">
-              <div>
-                <h3>Módulo 1 - Fortalecimento Emocional</h3>
-                <p>Fortaleça sua inteligência emocional e aprenda estratégias de autoconhecimento para lidar com o estresse e a pressão. Uma base sólida para sua saúde mental e desempenho sustentável.</p>
-              </div>
-              <span>Concluído</span>
-            </div>
-          </article>
+            <input type="search" class="busca-input" placeholder="Buscar módulo...">
+          </div>
+          <select class="filtro-select">
+            <option value="">Todos</option>
+            <option value="concluido">Concluído</option>
+            <option value="andamento">Em andamento</option>
+            <option value="breve">Em breve</option>
+          </select>
         </section>
+
+        <ul class="trilha" aria-label="Linha do tempo da jornada">
+          <li class="trilha-item trilha-item--breve">
+            <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
+            <div class="trilha-modulo">
+              <div class="trilha-modulo-topo">
+                <time class="trilha-data">MAR 21</time>
+                <span class="pill-status">Em breve</span>
+              </div>
+              <h3 class="trilha-titulo">Módulo 4 - Introdução a programação (Python, Estruturas Básicas)</h3>
+              <p class="trilha-desc">Inicie sua jornada no desenvolvimento de software com Python. Aprenda a sintaxe básica, manipulação de variáveis, laços de repetição e as estruturas de dados essenciais para construir lógicas de programação robustas.</p>
+            </div>
+          </li>
+
+          <li class="trilha-item trilha-item--andamento">
+            <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
+            <div class="trilha-modulo">
+              <div class="trilha-modulo-topo">
+                <time class="trilha-data">MAR 7</time>
+                <span class="pill-status">Em andamento</span>
+              </div>
+              <h3 class="trilha-titulo">Módulo 3 - Introdução a Inteligência Artificial</h3>
+              <p class="trilha-desc">Comece aqui o seu desenvolvimento em IAs generativas, aprendendo a utilizá-la como ferramenta e não como o fim.</p>
+            </div>
+          </li>
+
+          <li class="trilha-item trilha-item--concluido">
+            <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
+            <div class="trilha-modulo">
+              <div class="trilha-modulo-topo">
+                <time class="trilha-data">FEV 21</time>
+                <span class="pill-status">Concluído</span>
+              </div>
+              <h3 class="trilha-titulo">Módulo 2 - Liderança Resiliente</h3>
+              <p class="trilha-desc">Desenvolva habilidades de liderança para guiar equipes em ambientes de mudança e incerteza. Aprenda a cultivar a resiliência coletiva, a empatia e a capacidade de superar crises.</p>
+            </div>
+          </li>
+
+          <li class="trilha-item trilha-item--concluido">
+            <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
+            <div class="trilha-modulo">
+              <div class="trilha-modulo-topo">
+                <time class="trilha-data">FEV 7</time>
+                <span class="pill-status">Concluído</span>
+              </div>
+              <h3 class="trilha-titulo">Módulo 1 - Fortalecimento Emocional</h3>
+              <p class="trilha-desc">Fortaleça sua inteligência emocional e aprenda estratégias de autoconhecimento para lidar com o estresse e a pressão. Uma base sólida para sua saúde mental e desempenho sustentável.</p>
+            </div>
+          </li>
+        </ul>
       </section>
 
       <!-- SCREEN: COMUNICADOS -->
