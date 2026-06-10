@@ -1,5 +1,5 @@
 (function (window, document) {
-  const DEFAULT_RM_COORDENADORA = '1011';
+  const DEFAULT_RM_COORDENADORA = '1001';
 
   function getParams() {
     return new URLSearchParams(window.location.search);
@@ -15,7 +15,11 @@
   }
 
   function getRaAluno() {
-    return getParams().get('ra');
+    return getParams().get('ra') || window.localStorage.getItem('alunoSelecionadoRa');
+  }
+
+  function getDataHoje() {
+    return new Date().toISOString().slice(0, 10);
   }
 
   function formatarData(valor) {
@@ -169,5 +173,128 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', carregarRelatorios);
+  function setFeedbackAnotacao(mensagem, tipo) {
+    const feedback = document.getElementById('modal-anotacao-feedback');
+
+    if (!feedback) return;
+
+    feedback.textContent = mensagem || '';
+    feedback.className = `modal-feedback${tipo ? ` modal-feedback--${tipo}` : ''}`;
+  }
+
+  function setAnotacaoCarregando(carregando) {
+    const form = document.getElementById('form-anotacao');
+    const botaoSalvar = form?.querySelector('[type="submit"]');
+
+    if (!form) return;
+
+    Array.from(form.elements).forEach((elemento) => {
+      elemento.disabled = carregando;
+    });
+
+    if (botaoSalvar) {
+      botaoSalvar.textContent = carregando ? 'Salvando...' : 'Salvar';
+    }
+  }
+
+  function abrirModalAnotacao() {
+    const modal = document.getElementById('modal-anotacao');
+    const form = document.getElementById('form-anotacao');
+    const ra = getRaAluno();
+
+    if (!modal || !form) return;
+
+    if (!ra) {
+      setFeedbackAnotacao('Selecione um aluno para registrar uma anotacao.', 'erro');
+      return;
+    }
+
+    form.reset();
+    form.data.value = getDataHoje();
+    setFeedbackAnotacao('');
+    modal.hidden = false;
+  }
+
+  function fecharModalAnotacao() {
+    const modal = document.getElementById('modal-anotacao');
+
+    if (modal) {
+      modal.hidden = true;
+    }
+  }
+
+  async function registrarAnotacao(event) {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const rm = getRmCoordenadora();
+    const ra = getRaAluno();
+    const infoSimplificada = form.info_simplificada.value.trim();
+    const observacoes = form.observacoes.value.trim();
+    const data = form.data.value;
+
+    if (!ra) {
+      setFeedbackAnotacao('Aluno nao informado para registrar anotacao.', 'erro');
+      return;
+    }
+
+    if (!infoSimplificada || !data) {
+      setFeedbackAnotacao('Preencha o resumo e a data da anotacao.', 'erro');
+      return;
+    }
+
+    setAnotacaoCarregando(true);
+    setFeedbackAnotacao('Salvando anotacao...', 'carregando');
+
+    try {
+      await window.CoordenadoraAPI.registrarObservacao(rm, ra, {
+        info_simplificada: infoSimplificada,
+        observacoes,
+        data,
+      });
+
+      await carregarRelatorios();
+      setFeedbackAnotacao('Anotacao registrada com sucesso.', 'sucesso');
+      fecharModalAnotacao();
+    } catch (error) {
+      console.error('[Nova Anotacao Coordenadora]', error);
+      setFeedbackAnotacao(error.message || 'Nao foi possivel salvar a anotacao.', 'erro');
+    } finally {
+      setAnotacaoCarregando(false);
+    }
+  }
+
+  function configurarModalAnotacao() {
+    const btnAbrir = document.getElementById('btn-nova-anotacao');
+    const btnFechar = document.getElementById('modal-anotacao-fechar');
+    const btnCancelar = document.getElementById('modal-anotacao-cancelar');
+    const modal = document.getElementById('modal-anotacao');
+    const form = document.getElementById('form-anotacao');
+
+    btnAbrir?.addEventListener('click', abrirModalAnotacao);
+    btnFechar?.addEventListener('click', fecharModalAnotacao);
+    btnCancelar?.addEventListener('click', fecharModalAnotacao);
+    form?.addEventListener('submit', registrarAnotacao);
+
+    modal?.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        fecharModalAnotacao();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal && !modal.hidden) {
+        fecharModalAnotacao();
+      }
+    });
+  }
+
+  window.PerfilRelatorios = {
+    carregar: carregarRelatorios,
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    configurarModalAnotacao();
+    carregarRelatorios();
+  });
 })(window, document);
