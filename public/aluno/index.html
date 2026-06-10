@@ -245,19 +245,18 @@
           <span class="ra-top">RA: 2024001</span>
         </header>
 
-        <div class="filters-row comunicados-filter">
-          <label class="search-field">
-            <input id="searchNotice" type="search" placeholder="Evento tech" />
+        <section class="filtros">
+          <div class="busca">
             <i data-lucide="search"></i>
-          </label>
-          <button class="month-button" type="button">
-            <i data-lucide="asterisk"></i>
-            Mês
-          </button>
-          <button class="month-arrow" type="button">
-            <i data-lucide="chevron-down"></i>
-          </button>
-        </div>
+            <input id="searchNotice" type="search" class="busca-input" placeholder="Buscar evento...">
+          </div>
+          <select class="filtro-select">
+            <option value="">Todos os meses</option>
+            <option value="maio">Maio</option>
+            <option value="junho">Junho</option>
+            <option value="julho">Julho</option>
+          </select>
+        </section>
 
         <section class="event-grid" id="noticeCards" aria-label="Cards de comunicados"></section>
         <p class="soon-message">
