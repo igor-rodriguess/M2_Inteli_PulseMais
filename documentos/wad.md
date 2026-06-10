@@ -4913,7 +4913,7 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 O comando `npm run test` executa todas as suítes Jest configuradas em `jest.config.ts`. O output ao final da sprint 4 é semelhante ao abaixo:
 
 <div align="center">
-  <sub>Figura  — Print do terminal de npm run test</sub><br>
+  <sub>Figura 82 — Print do terminal de npm run test</sub><br>
   <img src="./assets/printTest.png" width="80%" alt="Print do output de npm run test"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -4924,19 +4924,28 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
 
 Foram executados 273 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (27 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. A execução dos testes resultou em uma cobertura global de 70,01% de statements, 60,68% de branches, 76,39% de funções e 70,61% de linhas de código, evidenciando uma ampla validação dos componentes da aplicação.
 
-O relatório é gerado em `coverage/lcov-report/index.html` e no terminal após a execução. O output ao final da sprint 4 é semelhante ao abaixo:
-
 <div align="center">
-  <sub>Figura  — Print do terminal de npm -- --coverage</sub><br>
+  <sub>Figura 83 — Print do terminal de npm -- --coverage</sub><br>
   <img src="./assets/printCoverage1.png" width="80%" alt="Print do output de npm -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
-  <sub>Figura  — Continuação de print do terminal de npm -- --coverage</sub><br>
+  <sub>Figura 84 — Continuação de print do terminal de npm -- --coverage</sub><br>
   <img src="./assets/printCoverage2.png" width="80%" alt="Print do output de npm -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
+
+As Figuras 83 e 84 apresentam o output do terminal, listando todos os módulos do projeto (config, controllers, database, middlewares, repositories, routes e services) com seus respectivos percentuais de cobertura de statements, branches, funções e linhas, além das linhas não cobertas. Módulos como database e middlewares apresentam 0% de cobertura por não serem diretamente testáveis via testes automatizados da aplicação, enquanto módulos como routes (93.1%) e services (77.35%) demonstram boa cobertura geral.
+
+
+<div align="center">
+  <sub>Figura 85 — Imagem do HTML de npx jest --coverage</sub><br>
+  <img src="./assets/printHtmlCoverage.png" width="80%" alt="Imagem do HTML de npx jest --coverage"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+A Figura 85 exibe o relatório HTML gerado em `coverage/lcov-report/index.html, com foco no diretório controllers, onde é possível visualizar graficamente o nível de cobertura por arquivo — arquivos com alta cobertura aparecem em verde (ex: aluno.controller.ts com 100%, gestor.controller.ts com 95.55%), enquanto arquivos com cobertura crítica são destacados em vermelho (ex: frequenciaController.ts com 3.57% e turmasController.ts com 3.27%).
 
 #### Mapeamento CT → RN → RF (resumido)
 
