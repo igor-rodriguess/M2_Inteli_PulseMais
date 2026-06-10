@@ -110,6 +110,21 @@
   min-height: 64px;
 }
 .anotacao-bolinha { width: 8px; height: 8px; border-radius: 50%; background-color: var(--alerta); flex-shrink: 0; margin-top: 5px; }
+.relatorio-item { align-items: flex-start; }
+.relatorio-conteudo { display: flex; flex-direction: column; gap: 4px; }
+.relatorio-resumo { font-size: var(--texto-sm); color: var(--texto-principal); }
+.relatorio-meta {
+  font-size: var(--texto-xs);
+  color: var(--texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.anotacao-estado { color: var(--texto-secundario); }
+.anotacao-estado--erro {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+.anotacao-estado--erro .anotacao-bolinha { background-color: var(--erro); }
 .btn-anotacao {
   width: 100%;
   background-color: var(--cinza-fundo);

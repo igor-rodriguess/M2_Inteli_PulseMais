@@ -102,11 +102,10 @@
           <section class="perfil-card">
             <div class="perfil-card-topo">
               <h2 class="perfil-card-titulo"><i data-lucide="clipboard-plus"></i> Anotações da Equipe</h2>
-              <span class="perfil-card-contagem">2 registros</span>
+              <span class="perfil-card-contagem" id="relatorios-contagem">Carregando</span>
             </div>
-            <div class="anotacoes">
-              <div class="anotacao"><span class="anotacao-bolinha"></span> Gabriela Ferreira - Psicóloga</div>
-              <div class="anotacao"><span class="anotacao-bolinha"></span> Rafael Santana - Mentor</div>
+            <div class="anotacoes" id="relatorios-lista" aria-live="polite">
+              <div class="anotacao"><span class="anotacao-bolinha"></span> Carregando relatórios...</div>
             </div>
             <button class="btn-anotacao">+ Adicionar nova anotação</button>
           </section>
@@ -240,6 +239,7 @@
 
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/coordenadora-api.js"></script>
+  <script src="js/perfil-relatorios.js"></script>
 
   <!-- Modais de edição, jornada e conquista -->
   <script>
