@@ -146,6 +146,14 @@
   border-color: var(--cor-primaria);
 }
 
+.filtro-select:disabled,
+.filtro-campo input:disabled,
+.filtro-campo select:disabled,
+.btn-filtro:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
 
 /* ===== Grade de cards de aluno ===== */
 .alunos-grade {
@@ -206,18 +214,53 @@
 .pill-neutro  { background-color: var(--cinza-fundo);   color: var(--texto-secundario); }
 
 .alunos-estado {
+  align-items: center;
   grid-column: 1 / -1;
   background-color: var(--branco);
   border: 1px solid var(--cinza-borda);
   border-radius: var(--raio-sm);
   color: var(--texto-secundario);
   font-size: var(--texto-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-3);
+  justify-content: center;
+  min-height: 96px;
   padding: var(--espaco-5);
   text-align: center;
+}
+
+.alunos-estado--carregando {
+  color: var(--cor-primaria);
 }
 
 .alunos-estado--erro {
   background-color: var(--erro-fundo);
   border-color: var(--erro);
   color: var(--erro);
+}
+
+.estado-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--cor-secundaria-clara);
+  border-top-color: var(--cor-primaria);
+  border-radius: 50%;
+  animation: estado-spin 800ms linear infinite;
+}
+
+.btn-estado {
+  background-color: var(--branco);
+  border: 1px solid currentColor;
+  border-radius: var(--raio-sm);
+  color: inherit;
+  cursor: pointer;
+  font-family: var(--fonte);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  padding: var(--espaco-2) var(--espaco-4);
+}
+
+@keyframes estado-spin {
+  to { transform: rotate(360deg); }
 }

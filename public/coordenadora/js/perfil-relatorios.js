@@ -49,18 +49,40 @@
     contagem.textContent = `${total} registros`;
   }
 
-  function criarEstado(mensagem, tipo) {
+  function setTextoContagem(texto) {
+    const contagem = document.getElementById('relatorios-contagem');
+
+    if (contagem) {
+      contagem.textContent = texto;
+    }
+  }
+
+  function criarEstado(mensagem, tipo, acao) {
     const estado = document.createElement('div');
     estado.className = `anotacao anotacao-estado${tipo ? ` anotacao-estado--${tipo}` : ''}`;
 
     const bolinha = document.createElement('span');
     bolinha.className = 'anotacao-bolinha';
 
+    if (tipo === 'carregando') {
+      bolinha.classList.add('anotacao-spinner');
+      bolinha.setAttribute('aria-hidden', 'true');
+    }
+
     const texto = document.createElement('span');
     texto.textContent = mensagem;
 
     estado.appendChild(bolinha);
     estado.appendChild(texto);
+
+    if (acao) {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'btn-anotacao-estado';
+      botao.textContent = acao.rotulo;
+      botao.addEventListener('click', acao.onClick);
+      estado.appendChild(botao);
+    }
 
     return estado;
   }
@@ -124,6 +146,10 @@
       return;
     }
 
+    setTextoContagem('Carregando');
+    lista.innerHTML = '';
+    lista.appendChild(criarEstado('Carregando relatorios...', 'carregando'));
+
     try {
       const relatorios = await window.CoordenadoraAPI.listarRelatorios(rm, ra);
       renderizarRelatorios(relatorios);
@@ -136,7 +162,10 @@
       console.error('[Relatorios Coordenadora]', error);
       atualizarContagem(0);
       lista.innerHTML = '';
-      lista.appendChild(criarEstado('Nao foi possivel carregar os relatorios.', 'erro'));
+      lista.appendChild(criarEstado('Nao foi possivel carregar os relatorios.', 'erro', {
+        rotulo: 'Tentar novamente',
+        onClick: carregarRelatorios,
+      }));
     }
   }
 

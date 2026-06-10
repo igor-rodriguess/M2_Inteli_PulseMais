@@ -120,11 +120,38 @@
   letter-spacing: 0.03em;
 }
 .anotacao-estado { color: var(--texto-secundario); }
+.anotacao-estado--carregando {
+  align-items: center;
+  color: var(--cor-primaria);
+}
 .anotacao-estado--erro {
   background-color: var(--erro-fundo);
   color: var(--erro);
 }
 .anotacao-estado--erro .anotacao-bolinha { background-color: var(--erro); }
+.anotacao-spinner {
+  width: 18px;
+  height: 18px;
+  background-color: transparent;
+  border: 3px solid var(--cor-secundaria-clara);
+  border-top-color: var(--cor-primaria);
+  animation: anotacao-spin 800ms linear infinite;
+}
+.btn-anotacao-estado {
+  margin-left: auto;
+  background-color: var(--branco);
+  border: 1px solid currentColor;
+  border-radius: var(--raio-sm);
+  color: inherit;
+  cursor: pointer;
+  font-family: var(--fonte);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  padding: var(--espaco-2) var(--espaco-4);
+}
+@keyframes anotacao-spin {
+  to { transform: rotate(360deg); }
+}
 .btn-anotacao {
   width: 100%;
   background-color: var(--cinza-fundo);

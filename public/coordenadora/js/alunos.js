@@ -4,6 +4,7 @@
   const state = {
     alunos: [],
     termoBusca: '',
+    carregando: false,
   };
 
   function getParams() {
@@ -99,14 +100,51 @@
     }
   }
 
-  function setEstado(mensagem, tipo) {
+  function setEstado(mensagem, tipo, acao) {
     const grade = document.getElementById('alunos-grade');
     grade.innerHTML = '';
 
-    const estado = document.createElement('p');
+    const estado = document.createElement('div');
     estado.className = `alunos-estado${tipo ? ` alunos-estado--${tipo}` : ''}`;
-    estado.textContent = mensagem;
+
+    if (tipo === 'carregando') {
+      const spinner = document.createElement('span');
+      spinner.className = 'estado-spinner';
+      spinner.setAttribute('aria-hidden', 'true');
+      estado.appendChild(spinner);
+    }
+
+    const texto = document.createElement('span');
+    texto.textContent = mensagem;
+    estado.appendChild(texto);
+
+    if (acao) {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'btn-estado';
+      botao.textContent = acao.rotulo;
+      botao.addEventListener('click', acao.onClick);
+      estado.appendChild(botao);
+    }
+
     grade.appendChild(estado);
+  }
+
+  function setControlesCarregando(carregando) {
+    const formulario = document.getElementById('filtros-alunos');
+    const filtroStatus = document.querySelector('.filtro-select');
+
+    state.carregando = carregando;
+
+    if (filtroStatus) {
+      filtroStatus.disabled = carregando;
+    }
+
+    if (formulario) {
+      Array.from(formulario.elements).forEach((elemento) => {
+        elemento.disabled = carregando;
+      });
+    }
   }
 
   function criarCardAluno(aluno) {
@@ -162,8 +200,13 @@
 
     grade.innerHTML = '';
 
+    if (alunos.length === 0 && state.alunos.length > 0) {
+      setEstado('Nenhum aluno corresponde a busca atual.');
+      return;
+    }
+
     if (alunos.length === 0) {
-      setEstado('Nenhum aluno encontrado.');
+      setEstado('Nenhum aluno encontrado para os filtros aplicados.');
       return;
     }
 
@@ -218,7 +261,8 @@
     const filtros = getFiltrosApi();
     const temFiltros = Object.keys(filtros).length > 0;
 
-    setEstado('Carregando alunos...');
+    setControlesCarregando(true);
+    setEstado('Carregando alunos...', 'carregando');
 
     try {
       state.alunos = temFiltros
@@ -233,7 +277,12 @@
       }
 
       console.error('[Alunos Coordenadora]', error);
-      setEstado('Nao foi possivel carregar os alunos. Tente novamente.', 'erro');
+      setEstado('Nao foi possivel carregar os alunos.', 'erro', {
+        rotulo: 'Tentar novamente',
+        onClick: carregarAlunos,
+      });
+    } finally {
+      setControlesCarregando(false);
     }
   }
 
