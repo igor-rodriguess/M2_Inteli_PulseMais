@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse Mais | Portal do Aluno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+  <main class="app-shell" id="portalApp">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" aria-label="Menu lateral do portal do aluno">
+
+      <div class="brand" aria-label="Pulse Mais" style="display:flex;justify-content:center;">
+        <img src="../coordenadora/img/logo-pulse.svg" alt="Pulse Mais">
+      </div>
+
+      <div class="student-chip">
+        <div class="avatar avatar-sidebar" aria-hidden="true">
+          <i data-lucide="circle-user"></i>
+        </div>
+        <div>
+          <span>Olá, Carlos</span>
+          <small>Aluno</small>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-item active" type="button" data-screen="dados" aria-label="Abrir meus dados">
+          <i data-lucide="file-text"></i>
+          <span>Meus dados</span>
+        </button>
+        <button class="nav-item" type="button" data-screen="jornada" aria-label="Abrir jornada">
+          <i data-lucide="monitor-smartphone"></i>
+          <span>Jornada</span>
+        </button>
+        <button class="nav-item" type="button" data-screen="comunicados" aria-label="Abrir comunicados">
+          <i data-lucide="message-square-dot"></i>
+          <span>Comunicados</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ── CONTENT AREA ── -->
+    <section class="content-area">
+
+      <!-- SCREEN: DADOS -->
+      <section class="screen active" id="screen-dados" aria-labelledby="dadosTitle">
+        <header class="page-header dados-header">
+          <h1 id="dadosTitle">DADOS DO ALUNO</h1>
+        </header>
+
+        <section class="profile-banner" aria-label="Resumo do aluno">
+          <div class="avatar avatar-banner" aria-hidden="true">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="profile-main">
+            <h2 id="studentName">Carlos Sales de Alcântara</h2>
+            <div class="profile-tags">
+              <span>
+                <i data-lucide="users"></i>
+                Turma 1
+              </span>
+              <span>
+                <i data-lucide="calendar"></i>
+                Ingresso: 2024
+              </span>
+            </div>
+          </div>
+          <div class="profile-status">
+            <span class="status-pill"><i></i>Capacitado</span>
+            <span class="ra-pill">RA: <strong id="studentRa">2024001</strong></span>
+          </div>
+        </section>
+
+        <section class="info-card contact-card">
+          <div class="card-title-row">
+            <h3>
+              <i data-lucide="clipboard-list" class="title-icon green"></i>
+              Informações de Contato
+            </h3>
+            <button class="small-outline" id="editProfileButton" type="button">
+              <i data-lucide="square-pen"></i>
+              Editar
+            </button>
+          </div>
+          <div class="data-grid two-columns">
+            <article class="data-field">
+              <span><i data-lucide="mail"></i> EMAIL PRINCIPAL*</span>
+              <strong id="studentEmail">carlossantos@email.com</strong>
+            </article>
+            <article class="data-field">
+              <span><i data-lucide="phone"></i> TELEFONE PRIMÁRIO*</span>
+              <strong id="studentPhone">(11) 98735-3004</strong>
+            </article>
+            <article class="data-field">
+              <span><i data-lucide="mail"></i> EMAIL SECUNDÁRIO</span>
+              <strong id="studentEmail2">carlossantos@email.com</strong>
+            </article>
+            <article class="data-field">
+              <span><i data-lucide="phone"></i> TELEFONE SECUNDÁRIO</span>
+              <strong id="studentPhone2">(11) 98754-3000</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="info-card personal-card">
+          <h3>
+            <i data-lucide="file" class="title-icon blue"></i>
+            Dados Pessoais
+          </h3>
+          <div class="data-grid two-columns personal-grid">
+            <article class="data-field"><span>GÊNERO</span><strong id="gender">Masculino</strong></article>
+            <article class="data-field"><span>CEP</span><strong id="cep">55443-00</strong></article>
+            <article class="data-field"><span>TURMA - JORNADA</span><strong id="studentClass">Carreira Tech em Inteligência Artificial</strong></article>
+            <article class="data-field"><span>RENDA FAMILIAR</span><strong id="income">R$1610,00</strong></article>
+            <article class="data-field"><span>DATA DE NASCIMENTO</span><strong id="birthDate">09/12/2004</strong></article>
+            <article class="data-field"><span>RUA E NÚMERO</span><strong id="street">Rua ABC nº1</strong></article>
+            <article class="data-field"><span>CPF</span><strong id="cpf">999.666.333-00</strong></article>
+            <article class="data-field"><span>BAIRRO/ESTADO</span><strong id="district">Morumbi, São Paulo</strong></article>
+          </div>
+        </section>
+      </section>
+
+      <!-- SCREEN: EDITAR -->
+      <section class="screen" id="screen-editar" aria-labelledby="editarTitle">
+        <header class="page-header dados-header">
+          <h1 id="editarTitle">DADOS DO ALUNO</h1>
+        </header>
+
+        <section class="profile-banner" aria-label="Resumo do aluno em edição">
+          <div class="avatar avatar-banner" aria-hidden="true">
+            <i data-lucide="user"></i>
+          </div>
+          <div class="profile-main">
+            <h2>Carlos Sales de Alcântara</h2>
+            <div class="profile-tags">
+              <span><i data-lucide="users"></i> Turma 1</span>
+              <span><i data-lucide="calendar"></i> Ingresso: 2024</span>
+            </div>
+          </div>
+          <div class="profile-status">
+            <span class="status-pill"><i></i>Capacitado</span>
+            <span class="ra-pill">RA: 2024001</span>
+          </div>
+        </section>
+
+        <section class="info-card edit-card">
+          <div class="card-title-row">
+            <h3>
+              <i data-lucide="clipboard-list" class="title-icon green"></i>
+              Informações de Contato
+            </h3>
+            <button class="small-outline" id="cancelEditButton" type="button">
+              <i data-lucide="undo-2"></i>
+              VOLTAR
+            </button>
+          </div>
+          <div class="data-grid two-columns edit-grid">
+            <label class="input-field">
+              <span><i data-lucide="mail"></i> EMAIL PRINCIPAL*</span>
+              <input id="editEmail" value="carlossantos@email.com" />
+            </label>
+            <label class="input-field">
+              <span><i data-lucide="phone"></i> TELEFONE PRIMÁRIO*</span>
+              <input id="editPhone" value="(11) 98735-3004" />
+            </label>
+            <label class="input-field">
+              <span><i data-lucide="mail"></i> EMAIL SECUNDÁRIO</span>
+              <input id="editEmail2" value="carlossantos@email.com" />
+            </label>
+            <label class="input-field">
+              <span><i data-lucide="phone"></i> TELEFONE SECUNDÁRIO</span>
+              <input id="editPhone2" value="(11) 98754-3000" />
+            </label>
+          </div>
+          <div class="edit-actions">
+            <button class="small-outline save-button" id="saveEditButton" type="button">SALVAR</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- SCREEN: JORNADA -->
+      <section class="screen" id="screen-jornada" aria-labelledby="jornadaTitle">
+        <header class="page-header with-ra">
+          <div>
+            <h1 id="jornadaTitle">Jornada</h1>
+            <p>Visão geral - Atualizado há 12 min</p>
+          </div>
+          <span class="ra-top">RA: 2024001</span>
+        </header>
+
+        <div class="filters-row">
+          <label class="search-field">
+            <input type="search" placeholder="Value" />
+            <i data-lucide="search"></i>
+          </label>
+          <label class="select-field">
+            <select>
+              <option>Value</option>
+              <option>Concluído</option>
+              <option>Em andamento</option>
+              <option>Em breve</option>
+            </select>
+          </label>
+        </div>
+
+        <section class="timeline-card" aria-label="Linha do tempo da jornada">
+          <div class="timeline-line"></div>
+
+          <article class="timeline-entry muted future">
+            <div class="timeline-dot"><i data-lucide="check"></i></div>
+            <time>MAR 21</time>
+            <div class="journey-card">
+              <div>
+                <h3>Módulo 4 - Introdução a programação (Python, Estruturas Básicas)</h3>
+                <p>Inicie sua jornada no desenvolvimento de software com Python. Aprenda a sintaxe básica, manipulação de variáveis, laços de repetição e as estruturas de dados essenciais para construir lógicas de programação robustas.</p>
+              </div>
+              <span>Em breve</span>
+            </div>
+          </article>
+
+          <article class="timeline-entry muted current">
+            <div class="timeline-dot"><i data-lucide="check"></i></div>
+            <time>MAR 7</time>
+            <div class="journey-card">
+              <div>
+                <h3>Módulo 3 - Introdução a Inteligência Artificial</h3>
+                <p>Comece aqui o seu desenvolvimento em IAs generativas, aprendendo a utilizá-la como ferramenta e não como o fim.</p>
+              </div>
+              <span>Em andamento</span>
+            </div>
+          </article>
+
+          <article class="timeline-entry done">
+            <div class="timeline-dot"><i data-lucide="check"></i></div>
+            <time>FEV 21</time>
+            <div class="journey-card">
+              <div>
+                <h3>Módulo 2 - Liderança Resiliente</h3>
+                <p>Desenvolva habilidades de liderança para guiar equipes em ambientes de mudança e incerteza. Aprenda a cultivar a resiliência coletiva, a empatia e a capacidade de superar crises.</p>
+              </div>
+              <span>Concluído</span>
+            </div>
+          </article>
+
+          <article class="timeline-entry done">
+            <div class="timeline-dot"><i data-lucide="check"></i></div>
+            <time>FEV 7</time>
+            <div class="journey-card">
+              <div>
+                <h3>Módulo 1 - Fortalecimento Emocional</h3>
+                <p>Fortaleça sua inteligência emocional e aprenda estratégias de autoconhecimento para lidar com o estresse e a pressão. Uma base sólida para sua saúde mental e desempenho sustentável.</p>
+              </div>
+              <span>Concluído</span>
+            </div>
+          </article>
+        </section>
+      </section>
+
+      <!-- SCREEN: COMUNICADOS -->
+      <section class="screen" id="screen-comunicados" aria-labelledby="comunicadosTitle">
+        <header class="page-header with-ra">
+          <div>
+            <h1 id="comunicadosTitle">Comunicados</h1>
+            <p>Visão geral - Atualizado há 12 min</p>
+          </div>
+          <span class="ra-top">RA: 2024001</span>
+        </header>
+
+        <div class="filters-row comunicados-filter">
+          <label class="search-field">
+            <input id="searchNotice" type="search" placeholder="Evento tech" />
+            <i data-lucide="search"></i>
+          </label>
+          <button class="month-button" type="button">
+            <i data-lucide="asterisk"></i>
+            Mês
+          </button>
+          <button class="month-arrow" type="button">
+            <i data-lucide="chevron-down"></i>
+          </button>
+        </div>
+
+        <section class="event-grid" id="noticeCards" aria-label="Cards de comunicados"></section>
+        <p class="soon-message">
+          Em breve mais eventos
+          <i data-lucide="hourglass"></i>
+        </p>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- Lucide Icons via CDN (mesmo que o restante do projeto) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script/aluno-script.js"></script>
+  <script>
+    // Reinicializa ícones após renderizar cards dinâmicos
+    const _origRenderNotices = window.renderNotices;
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+
+    // Patch: re-cria ícones sempre que renderNotices for chamado
+    const noticeCards = document.getElementById('noticeCards');
+    if (noticeCards) {
+      const observer = new MutationObserver(() => lucide.createIcons());
+      observer.observe(noticeCards, { childList: true });
+    }
+  </script>
+</body>
+</html>
