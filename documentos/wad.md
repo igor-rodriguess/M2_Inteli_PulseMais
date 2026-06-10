@@ -4578,11 +4578,22 @@ Diferentemente das planilhas e de ferramentas genéricas de gestão, que não di
 *b) Preço (até 200 palavras)*
 *Explique o modelo de precificação adotado e justifique com base nas análises anteriores.*
 
+A plataforma adota um modelo de custo zero de licenciamento: por se tratar de um projeto acadêmico desenvolvido para uma organização sem fins lucrativos, não há cobrança pela aplicação, e os custos operacionais se restringem à hospedagem em nuvem e ao banco de dados PostgreSQL, mantidos em planos gratuitos ou de baixo custo.
+
+Essa escolha se justifica pelas análises anteriores. A análise das Cinco Forças de Porter (seção 2.1.1) evidenciou o alto poder de barganha dos financiadores, agravado pela previsão de redução de aportes apontada no Relatório BISC 2024; nesse cenário, qualquer mensalidade de software comprometeria a sustentabilidade da ONG. Além disso, o público atendido depende de iniciativas gratuitas, o que inviabiliza repassar custos aos usuários finais. Na prática, o preço pago pela Pulse Mais é o custo de adoção: o esforço de migração das planilhas e de treinamento da equipe, mitigado pelos scripts de importação e pela interface construída a partir do fluxo de trabalho real da instituição. Como retorno, a economia de horas na geração de relatórios e a maior capacidade de comprovar impacto fortalecem a captação de recursos.
+
+
 *c) Praça (Distribuição) (até 200 palavras)*
 *Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público.*
 
+
+
+
 *d) Promoção (até 200 palavras)*
 *Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas.*
+
+
+
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
