@@ -186,6 +186,7 @@
           <span class="form-label">Observações</span>
           <textarea name="obs" rows="3" placeholder="Anotações gerais sobre o aluno..."></textarea>
         </label>
+        <p class="modal-feedback" id="modal-editar-feedback" aria-live="polite"></p>
 
         <div class="modal-acoes">
           <button type="button" class="btn-modal btn-modal--ghost" id="modal-cancelar">Cancelar</button>
@@ -259,6 +260,36 @@
     const btnFechar = document.getElementById('modal-fechar');
     const btnCancel = document.getElementById('modal-cancelar');
     const form      = document.getElementById('form-dados');
+    const feedbackEdicao = document.getElementById('modal-editar-feedback');
+    const btnSalvarDados = form.querySelector('[type="submit"]');
+
+    function normalizarValor(valor) {
+      return String(valor || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function extrairNumero(valor) {
+      const numero = String(valor || '').match(/\d+/);
+      return numero ? Number(numero[0]) : undefined;
+    }
+
+    function setFeedbackEdicao(mensagem, tipo) {
+      if (!feedbackEdicao) return;
+
+      feedbackEdicao.textContent = mensagem || '';
+      feedbackEdicao.className = `modal-feedback${tipo ? ` modal-feedback--${tipo}` : ''}`;
+    }
+
+    function setEdicaoCarregando(carregando) {
+      Array.from(form.elements).forEach((elemento) => {
+        elemento.disabled = carregando;
+      });
+
+      btnSalvarDados.textContent = carregando ? 'Salvando...' : 'Salvar';
+    }
 
     // Abre o modal preenchendo o formulário com o que já está na tela
     function abrirModal(e) {
@@ -286,6 +317,42 @@
     // TODO (back-end): enviar os dados para a API (ex.: PUT /alunos/:id) — os "name" dos campos já batem
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const aluno = window.PerfilAluno?.getAlunoAtual();
+      const raEdicao = aluno?.ra || window.PerfilAluno?.getRaAtual();
+      const idTurma = extrairNumero(form.turma.value);
+      const genero = normalizarValor(form.genero.value);
+
+      if (!raEdicao) {
+        setFeedbackEdicao('Aluno nao carregado para edicao.', 'erro');
+        return;
+      }
+
+      if (!idTurma) {
+        setFeedbackEdicao('Informe uma turma valida para salvar.', 'erro');
+        return;
+      }
+
+      setEdicaoCarregando(true);
+      setFeedbackEdicao('Salvando alteracoes...', 'carregando');
+
+      window.CoordenadoraAPI.atualizarAluno(raEdicao, {
+        id_turma: idTurma,
+        genero,
+      })
+        .then(() => window.PerfilAluno.carregar())
+        .then(() => {
+          setFeedbackEdicao('Dados atualizados com sucesso.', 'sucesso');
+          fecharModal();
+        })
+        .catch((error) => {
+          console.error('[Editar Aluno Coordenadora]', error);
+          setFeedbackEdicao(error.message || 'Nao foi possivel salvar os dados.', 'erro');
+        })
+        .finally(() => {
+          setEdicaoCarregando(false);
+        });
+
+      return;
       document.getElementById('dp-turma').textContent    = form.turma.value;
       document.getElementById('dp-genero').textContent   = form.genero.value;
       document.getElementById('dp-renda').textContent    = form.renda.value;

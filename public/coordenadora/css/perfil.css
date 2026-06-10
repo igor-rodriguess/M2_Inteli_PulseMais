@@ -308,6 +308,15 @@
 .form-campo textarea { resize: vertical; }
 
 .modal-acoes { display: flex; justify-content: flex-end; gap: var(--espaco-3); margin-top: var(--espaco-2); }
+.modal-feedback {
+  min-height: 20px;
+  margin: 0;
+  font-size: var(--texto-sm);
+  color: var(--texto-secundario);
+}
+.modal-feedback--carregando { color: var(--cor-primaria); }
+.modal-feedback--sucesso { color: var(--sucesso); }
+.modal-feedback--erro { color: var(--erro); }
 .btn-modal {
   border: none; border-radius: var(--raio-sm);
   padding: var(--espaco-3) var(--espaco-5);

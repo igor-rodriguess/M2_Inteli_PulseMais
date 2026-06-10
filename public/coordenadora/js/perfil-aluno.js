@@ -1,5 +1,6 @@
 (function (window, document) {
   const TEXTO_VAZIO = 'Nao informado';
+  let alunoAtual = null;
 
   function getParams() {
     const params = new URLSearchParams(window.location.search);
@@ -64,6 +65,7 @@
   }
 
   function preencherAluno(aluno) {
+    alunoAtual = aluno;
     const turma = aluno.id_turma ? `Turma ${aluno.id_turma}` : TEXTO_VAZIO;
     const ingresso = aluno.data_ingresso
       ? `Ingresso: ${formatarAno(aluno.data_ingresso)}`
@@ -109,6 +111,16 @@
       setEstadoErro('Nao foi possivel carregar o aluno');
     }
   }
+
+  window.PerfilAluno = {
+    carregar: carregarAluno,
+    getAlunoAtual() {
+      return alunoAtual;
+    },
+    getRaAtual() {
+      return alunoAtual?.ra || getParams().ra;
+    },
+  };
 
   document.addEventListener('DOMContentLoaded', carregarAluno);
 })(window, document);
