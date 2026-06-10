@@ -47,16 +47,16 @@
         <div class="perfil-cabecalho-info">
           <span class="perfil-avatar"><i data-lucide="circle-user"></i></span>
           <div>
-            <h1 class="perfil-nome">Sofia Farias</h1>
+            <h1 class="perfil-nome" id="perfil-nome">Carregando aluno...</h1>
             <div class="perfil-tags">
-              <span class="perfil-tag"><i data-lucide="users"></i> Turma 2</span>
-              <span class="perfil-tag"><i data-lucide="calendar"></i> Ingresso: 2024</span>
+              <span class="perfil-tag"><i data-lucide="users"></i> <span id="perfil-turma-tag">Turma</span></span>
+              <span class="perfil-tag"><i data-lucide="calendar"></i> <span id="perfil-ingresso-tag">Ingresso</span></span>
             </div>
           </div>
         </div>
         <div class="perfil-cabecalho-status">
-          <span class="perfil-status"><span class="ponto"></span> Capacitado</span>
-          <span class="perfil-ra">RA: 2400412</span>
+          <span class="perfil-status"><span class="ponto"></span> <span id="perfil-status-texto">Carregando</span></span>
+          <span class="perfil-ra" id="perfil-ra">RA: --</span>
         </div>
       </header>
 
@@ -70,11 +70,11 @@
               <h2 class="perfil-card-titulo"><i data-lucide="mail"></i> Informações de Contato</h2>
             </div>
             <div class="campos">
-              <div class="campo"><span class="campo-label">E-mail primário*</span><span class="campo-valor">sofia.farias@email.com</span></div>
-              <div class="campo"><span class="campo-label">E-mail secundário</span><span class="campo-valor">sofiafarias26@email.com</span></div>
+              <div class="campo"><span class="campo-label">E-mail primário*</span><span class="campo-valor" id="contato-email-primario">Carregando</span></div>
+              <div class="campo"><span class="campo-label">E-mail secundário</span><span class="campo-valor" id="contato-email-secundario">Carregando</span></div>
               <div class="campos-linha">
-                <div class="campo"><span class="campo-label">Telefone primário*</span><span class="campo-valor">(11) 99143-5127</span></div>
-                <div class="campo"><span class="campo-label">Telefone secundário</span><span class="campo-valor">(11) 9875-3000</span></div>
+                <div class="campo"><span class="campo-label">Telefone primário*</span><span class="campo-valor" id="contato-telefone-primario">Carregando</span></div>
+                <div class="campo"><span class="campo-label">Telefone secundário</span><span class="campo-valor" id="contato-telefone-secundario">Carregando</span></div>
               </div>
             </div>
           </section>
@@ -89,7 +89,7 @@
               <div class="campo"><span class="campo-label">Turma - Jornada</span><span class="campo-valor" id="dp-turma">02</span></div>
               <div class="campos-linha">
                 <div class="campo"><span class="campo-label">Gênero</span><span class="campo-valor" id="dp-genero">Feminino</span></div>
-                <div class="campo"><span class="campo-label">Obs</span><span class="campo-valor" id="dp-obs">—</span></div>
+                <div class="campo"><span class="campo-label">Formação</span><span class="campo-valor" id="dp-formacao">Carregando</span></div>
               </div>
               <div class="campos-linha">
                 <div class="campo"><span class="campo-label">Renda familiar</span><span class="campo-valor" id="dp-renda">R$ 3.000,00</span></div>
@@ -239,6 +239,7 @@
 
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/coordenadora-api.js"></script>
+  <script src="js/perfil-aluno.js"></script>
   <script src="js/perfil-relatorios.js"></script>
 
   <!-- Modais de edição, jornada e conquista -->
@@ -266,7 +267,8 @@
       form.genero.value   = document.getElementById('dp-genero').textContent.trim();
       form.renda.value    = document.getElementById('dp-renda').textContent.trim();
       form.endereco.value = document.getElementById('dp-endereco').textContent.trim();
-      const obs = document.getElementById('dp-obs').textContent.trim();
+      const campoObs = document.getElementById('dp-obs');
+      const obs = campoObs ? campoObs.textContent.trim() : '';
       form.obs.value = (obs === '—') ? '' : obs;
       modal.hidden = false;
     }
@@ -288,7 +290,10 @@
       document.getElementById('dp-genero').textContent   = form.genero.value;
       document.getElementById('dp-renda').textContent    = form.renda.value;
       document.getElementById('dp-endereco').textContent = form.endereco.value;
-      document.getElementById('dp-obs').textContent      = form.obs.value.trim() || '—';
+      const campoObsAtualizado = document.getElementById('dp-obs');
+      if (campoObsAtualizado) {
+        campoObsAtualizado.textContent = form.obs.value.trim() || '—';
+      }
 
       fecharModal();
     });

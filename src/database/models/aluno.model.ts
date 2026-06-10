@@ -7,6 +7,8 @@ export interface Aluno {
   id_turma: number;
   status: string;
   genero: string;
+  data_ingresso?: string;
+  nivel_formacao?: string;
   email_primario: string;
   email_secundario?: string;
   tel_primario: string;

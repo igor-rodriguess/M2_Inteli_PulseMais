@@ -1,5 +1,5 @@
 (function (window, document) {
-  const DEFAULT_RM_COORDENADORA = '1011';
+  const DEFAULT_RM_COORDENADORA = '1001';
 
   const state = {
     alunos: [],
@@ -153,7 +153,7 @@
     const nome = aluno.nome || 'Aluno sem nome';
 
     card.className = 'aluno-card';
-    card.href = `perfil.html?ra=${encodeURIComponent(ra)}&nome=${encodeURIComponent(nome)}`;
+    card.href = `perfil.html?rm=${encodeURIComponent(getRmCoordenadora())}&ra=${encodeURIComponent(ra)}&nome=${encodeURIComponent(nome)}`;
 
     const avatar = document.createElement('i');
     avatar.className = 'aluno-avatar';

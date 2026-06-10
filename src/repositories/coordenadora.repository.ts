@@ -40,10 +40,12 @@ export class CoordenadoraRepository {
         aluno.id_turma,
         COALESCE(BOOL_OR(frequenta.frequencia), false) AS frequencia
        FROM aluno
-       JOIN turma ON turma.id_turma = aluno.id_turma
-       JOIN coordenador ON coordenador.rm = turma.id_coordenador
        LEFT JOIN frequenta ON frequenta.id_aluno = aluno.ra
-       WHERE coordenador.rm = $1
+       WHERE EXISTS (
+        SELECT 1
+        FROM coordenador
+        WHERE coordenador.rm = $1
+       )
        GROUP BY
         aluno.ra,
         aluno.nome,
@@ -62,7 +64,11 @@ export class CoordenadoraRepository {
     filtros: FiltrosAlunoCoordenadora,
   ): Promise<AlunoCoordenadora[]> {
     const condicoes: string[] = [
-      'coordenador.rm = $1',
+      `EXISTS (
+        SELECT 1
+        FROM coordenador
+        WHERE coordenador.rm = $1
+      )`,
     ];
     const params: unknown[] = [rm];
     let indice = 2;
@@ -173,8 +179,6 @@ export class CoordenadoraRepository {
         aluno.id_turma,
         COALESCE(BOOL_OR(frequenta.frequencia), false) AS frequencia
        FROM aluno
-       JOIN turma ON turma.id_turma = aluno.id_turma
-       JOIN coordenador ON coordenador.rm = turma.id_coordenador
        LEFT JOIN frequenta ON frequenta.id_aluno = aluno.ra
        WHERE ${condicoes.join(' AND ')}
        GROUP BY
@@ -325,10 +329,12 @@ export class CoordenadoraRepository {
         relatorio.id_psicologo
        FROM relatorio
        JOIN aluno ON aluno.ra = relatorio.id_aluno
-       JOIN turma ON turma.id_turma = aluno.id_turma
-       JOIN coordenador ON coordenador.rm = turma.id_coordenador
        WHERE aluno.ra = $2
-       AND coordenador.rm = $1
+       AND EXISTS (
+         SELECT 1
+         FROM coordenador
+         WHERE coordenador.rm = $1
+       )
        ORDER BY relatorio.data DESC`,
       [rm, ra],
     );
