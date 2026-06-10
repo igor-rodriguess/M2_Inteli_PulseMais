@@ -82,6 +82,13 @@
   font-size: var(--texto-sm); color: var(--cor-secundaria); font-weight: var(--peso-medio);
 }
 .perfil-acao .lucide { width: 18px; height: 18px; }
+.perfil-acao-botao {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--fonte);
+  padding: 0;
+}
 .perfil-card-contagem {
   font-size: var(--texto-xs); color: var(--texto-secundario);
   text-transform: uppercase; letter-spacing: 0.03em;
@@ -231,6 +238,29 @@
 /* Mostra os controles só quando a trilha está em modo de edição */
 .trilha.editando .trilha-remover { display: inline-flex; }
 .trilha.editando + .trilha-adicionar { display: inline-flex; }
+
+
+/* ===== Frequencia ===== */
+.frequencia-resumo {
+  background-color: var(--cinza-fundo);
+  border-radius: var(--raio-sm);
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  line-height: 1.5;
+  min-height: 52px;
+  padding: var(--espaco-4);
+}
+.frequencia-resumo--sucesso {
+  background-color: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+.frequencia-resumo--erro {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+.frequencia-resumo--carregando {
+  color: var(--cor-primaria);
+}
 
 
 /* ===== Empregabilidade e ensino superior (4 quadros coloridos) ===== */

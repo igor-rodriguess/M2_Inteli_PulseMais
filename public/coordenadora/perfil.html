@@ -132,6 +132,18 @@
 
           <section class="perfil-card">
             <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="calendar-check" style="color: var(--cor-secundaria)"></i> Frequencia</h2>
+              <button type="button" class="perfil-acao perfil-acao-botao" id="btn-registrar-frequencia">
+                <i data-lucide="square-pen"></i> Registrar
+              </button>
+            </div>
+            <div class="frequencia-resumo" id="frequencia-resumo" aria-live="polite">
+              Informe a aula, data e presenca para registrar ou atualizar a frequencia deste aluno.
+            </div>
+          </section>
+
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
               <h2 class="perfil-card-titulo"><i data-lucide="building" style="color: var(--erro)"></i> Empregabilidade &amp; Ensino Superior</h2>
               <a href="#" class="perfil-acao" id="btn-registrar-conquista"><i data-lucide="building"></i> Registrar conquista</a>
             </div>
@@ -174,6 +186,48 @@
 
         <div class="modal-acoes">
           <button type="button" class="btn-modal btn-modal--ghost" id="modal-anotacao-cancelar">Cancelar</button>
+          <button type="submit" class="btn-modal btn-modal--primario">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Modal: registrar frequencia -->
+  <div class="modal-overlay" id="modal-frequencia" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-frequencia-titulo">
+      <div class="modal-topo">
+        <h2 class="modal-titulo" id="modal-frequencia-titulo"><i data-lucide="calendar-check"></i> Registrar frequencia</h2>
+        <button class="modal-fechar" id="modal-frequencia-fechar" aria-label="Fechar"><i data-lucide="x"></i></button>
+      </div>
+
+      <form class="modal-form" id="form-frequencia">
+        <label class="form-campo">
+          <span class="form-label">ID da aula</span>
+          <input type="number" name="id_aula" min="1" step="1" required>
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Data</span>
+          <input type="date" name="data" required>
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Frequencia</span>
+          <select name="frequencia" required>
+            <option value="true">Presente</option>
+            <option value="false">Falta</option>
+          </select>
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Acao</span>
+          <select name="acao" required>
+            <option value="registrar">Registrar nova frequencia</option>
+            <option value="atualizar">Atualizar frequencia existente</option>
+          </select>
+        </label>
+        <p class="modal-feedback" id="modal-frequencia-feedback" aria-live="polite"></p>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn-modal btn-modal--ghost" id="modal-frequencia-cancelar">Cancelar</button>
           <button type="submit" class="btn-modal btn-modal--primario">Salvar</button>
         </div>
       </form>
@@ -273,6 +327,7 @@
   <script src="js/coordenadora-api.js"></script>
   <script src="js/perfil-aluno.js"></script>
   <script src="js/perfil-relatorios.js"></script>
+  <script src="js/perfil-frequencia.js"></script>
 
   <!-- Modais de edição, jornada e conquista -->
   <script>
