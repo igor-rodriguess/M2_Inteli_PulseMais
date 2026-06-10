@@ -38,14 +38,18 @@ export class CoordenadoraRepository {
         aluno.status,
         aluno.nivel_formacao,
         aluno.id_turma,
-        COALESCE(frequenta.frequencia, false) AS frequencia
+        COALESCE(BOOL_OR(frequenta.frequencia), false) AS frequencia
        FROM aluno
+       JOIN turma ON turma.id_turma = aluno.id_turma
+       JOIN coordenador ON coordenador.rm = turma.id_coordenador
        LEFT JOIN frequenta ON frequenta.id_aluno = aluno.ra
-       WHERE EXISTS (
-        SELECT 1
-        FROM coordenador
-        WHERE coordenador.rm = $1
-       )
+       WHERE coordenador.rm = $1
+       GROUP BY
+        aluno.ra,
+        aluno.nome,
+        aluno.status,
+        aluno.nivel_formacao,
+        aluno.id_turma
        ORDER BY aluno.ra`,
       [rm],
     );
@@ -58,11 +62,7 @@ export class CoordenadoraRepository {
     filtros: FiltrosAlunoCoordenadora,
   ): Promise<AlunoCoordenadora[]> {
     const condicoes: string[] = [
-      `EXISTS (
-        SELECT 1
-        FROM coordenador
-        WHERE coordenador.rm = $1
-      )`,
+      'coordenador.rm = $1',
     ];
     const params: unknown[] = [rm];
     let indice = 2;
@@ -171,10 +171,18 @@ export class CoordenadoraRepository {
         aluno.status,
         aluno.nivel_formacao,
         aluno.id_turma,
-        COALESCE(frequenta.frequencia, false) AS frequencia
+        COALESCE(BOOL_OR(frequenta.frequencia), false) AS frequencia
        FROM aluno
+       JOIN turma ON turma.id_turma = aluno.id_turma
+       JOIN coordenador ON coordenador.rm = turma.id_coordenador
        LEFT JOIN frequenta ON frequenta.id_aluno = aluno.ra
        WHERE ${condicoes.join(' AND ')}
+       GROUP BY
+        aluno.ra,
+        aluno.nome,
+        aluno.status,
+        aluno.nivel_formacao,
+        aluno.id_turma
        ORDER BY aluno.ra`,
       params,
     );
@@ -317,13 +325,10 @@ export class CoordenadoraRepository {
         relatorio.id_psicologo
        FROM relatorio
        JOIN aluno ON aluno.ra = relatorio.id_aluno
+       JOIN turma ON turma.id_turma = aluno.id_turma
+       JOIN coordenador ON coordenador.rm = turma.id_coordenador
        WHERE aluno.ra = $2
-       AND EXISTS (
-         SELECT 1
-         FROM coordenador
-         WHERE coordenador.rm = $1
-         AND coordenador.id_turma = aluno.id_turma
-       )
+       AND coordenador.rm = $1
        ORDER BY relatorio.data DESC`,
       [rm, ra],
     );
