@@ -4569,7 +4569,11 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 ## 6.6 Estratégia de Marketing 
 
 *a) Produto/Serviço (até 200 palavras)*
-*Descreva as funcionalidades, benefícios e diferenciais da aplicação*
+
+O produto consiste em uma plataforma web que centraliza os dados da jornada dos jovens atendidos pela Pulse Mais, do ingresso na formação ao acompanhamento após a conclusão, substituindo as planilhas atuais e atuando como fonte única de dados da instituição (Single Source of Truth). A plataforma reúne quatro funcionalidades principais: dashboard de métricas de impacto social, com totais de alunos ativos, formados, empregados e em risco de evasão; módulo de registro de jornada, no qual coordenadores lançam frequência, desempenho e empregabilidade; Portal do Aluno, em que o jovem atualiza seus dados, acompanha sua trajetória e mantém vínculo com a rede após a formação, operacionalizando a cultura de give back da Pulse Mais; e prontuário digital sigiloso, restrito ao psicólogo.
+
+Diferentemente das planilhas e de ferramentas genéricas de gestão, que não distinguem perfis de usuário nem protegem informações sensíveis, a plataforma combina controle de acesso por papel, sigilo clínico e indicadores automatizados voltados à prestação de contas do terceiro setor. O principal benefício é a eliminação da fragmentação de dados, que reduz retrabalho e perda de informações, com meta mensurável de diminuir em pelo menos 45% o tempo de geração do relatório mensal de impacto para financiadores.
+
 
 *b) Preço (até 200 palavras)*
 *Explique o modelo de precificação adotado e justifique com base nas análises anteriores.*
