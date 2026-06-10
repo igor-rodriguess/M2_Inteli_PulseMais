@@ -125,3 +125,21 @@
 }
 .pill-ativo   { background-color: var(--sucesso-fundo); color: var(--sucesso); }
 .pill-inativo { background-color: var(--erro-fundo);    color: var(--erro); }
+.pill-neutro  { background-color: var(--cinza-fundo);   color: var(--texto-secundario); }
+
+.alunos-estado {
+  grid-column: 1 / -1;
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  padding: var(--espaco-5);
+  text-align: center;
+}
+
+.alunos-estado--erro {
+  background-color: var(--erro-fundo);
+  border-color: var(--erro);
+  color: var(--erro);
+}

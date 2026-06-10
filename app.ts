@@ -14,6 +14,7 @@ import dashboardRoutes from './src/routes/dashboard.routes';
 const app = express();
 
 app.use(express.json());
+app.use(express.static('public'));
 app.use('/', exemploRoutes);
 app.use('/', alunoRoutes);
 app.use('/', turmasRoutes);

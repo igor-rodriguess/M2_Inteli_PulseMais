@@ -1,0 +1,232 @@
+(function (window, document) {
+  const DEFAULT_RM_COORDENADORA = '1011';
+
+  const state = {
+    alunos: [],
+    termoBusca: '',
+  };
+
+  function getParams() {
+    return new URLSearchParams(window.location.search);
+  }
+
+  function getRmCoordenadora() {
+    const params = getParams();
+
+    return params.get('rm')
+      || window.localStorage.getItem('rmCoordenadora')
+      || window.PULSE_COORDENADORA_RM
+      || DEFAULT_RM_COORDENADORA;
+  }
+
+  function getIdTurmaInicial() {
+    const params = getParams();
+    const idTurma = params.get('id_turma');
+
+    if (idTurma) {
+      return idTurma;
+    }
+
+    const turma = params.get('turma') || '';
+    const numeroTurma = turma.match(/\d+/);
+
+    return numeroTurma ? numeroTurma[0] : '';
+  }
+
+  function normalizarTexto(valor) {
+    return String(valor || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  function formatarStatus(status) {
+    const texto = String(status || '').trim();
+
+    if (!texto) {
+      return 'Sem status';
+    }
+
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
+  }
+
+  function getClasseStatus(status) {
+    const statusNormalizado = normalizarTexto(status);
+
+    if (statusNormalizado === 'ativo' || statusNormalizado === 'ativa') {
+      return 'pill-ativo';
+    }
+
+    if (
+      statusNormalizado === 'inativo'
+      || statusNormalizado === 'inativa'
+      || statusNormalizado === 'evadido'
+      || statusNormalizado === 'desligado'
+    ) {
+      return 'pill-inativo';
+    }
+
+    return 'pill-neutro';
+  }
+
+  function setBreadcrumb() {
+    const params = getParams();
+    const breadcrumb = document.querySelector('.breadcrumb-atual');
+    const turma = params.get('turma');
+    const idTurma = params.get('id_turma');
+
+    if (!breadcrumb) {
+      return;
+    }
+
+    if (turma) {
+      breadcrumb.textContent = turma;
+      return;
+    }
+
+    if (idTurma) {
+      breadcrumb.textContent = `Turma ${idTurma}`;
+    }
+  }
+
+  function setEstado(mensagem, tipo) {
+    const grade = document.getElementById('alunos-grade');
+    grade.innerHTML = '';
+
+    const estado = document.createElement('p');
+    estado.className = `alunos-estado${tipo ? ` alunos-estado--${tipo}` : ''}`;
+    estado.textContent = mensagem;
+    grade.appendChild(estado);
+  }
+
+  function criarCardAluno(aluno) {
+    const card = document.createElement('a');
+    const ra = aluno.ra;
+    const nome = aluno.nome || 'Aluno sem nome';
+
+    card.className = 'aluno-card';
+    card.href = `perfil.html?ra=${encodeURIComponent(ra)}&nome=${encodeURIComponent(nome)}`;
+
+    const avatar = document.createElement('i');
+    avatar.className = 'aluno-avatar';
+    avatar.setAttribute('data-lucide', 'circle-user');
+
+    const titulo = document.createElement('h3');
+    titulo.className = 'aluno-nome';
+    titulo.textContent = nome;
+
+    const matricula = document.createElement('p');
+    matricula.className = 'aluno-matricula';
+    matricula.textContent = `RA: ${ra}`;
+
+    const status = document.createElement('span');
+    status.className = `pill ${getClasseStatus(aluno.status)}`;
+    status.textContent = formatarStatus(aluno.status);
+
+    card.appendChild(avatar);
+    card.appendChild(titulo);
+    card.appendChild(matricula);
+    card.appendChild(status);
+
+    return card;
+  }
+
+  function getAlunosFiltradosPorBusca() {
+    const termo = normalizarTexto(state.termoBusca);
+
+    if (!termo) {
+      return state.alunos;
+    }
+
+    return state.alunos.filter((aluno) => {
+      const nome = normalizarTexto(aluno.nome);
+      const ra = normalizarTexto(aluno.ra);
+
+      return nome.includes(termo) || ra.includes(termo);
+    });
+  }
+
+  function renderizarAlunos() {
+    const grade = document.getElementById('alunos-grade');
+    const alunos = getAlunosFiltradosPorBusca();
+
+    grade.innerHTML = '';
+
+    if (alunos.length === 0) {
+      setEstado('Nenhum aluno encontrado.');
+      return;
+    }
+
+    alunos.forEach((aluno) => {
+      grade.appendChild(criarCardAluno(aluno));
+    });
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  }
+
+  function getFiltrosApi() {
+    const filtroStatus = document.querySelector('.filtro-select');
+    const status = filtroStatus ? filtroStatus.value : '';
+    const idTurma = getIdTurmaInicial();
+    const filtros = {};
+
+    if (status) {
+      filtros.status = status;
+    }
+
+    if (idTurma) {
+      filtros.id_turma = idTurma;
+    }
+
+    return filtros;
+  }
+
+  async function carregarAlunos() {
+    const rm = getRmCoordenadora();
+    const filtros = getFiltrosApi();
+    const temFiltros = Object.keys(filtros).length > 0;
+
+    setEstado('Carregando alunos...');
+
+    try {
+      state.alunos = temFiltros
+        ? await window.CoordenadoraAPI.filtrarAlunos(rm, filtros)
+        : await window.CoordenadoraAPI.listarAlunos(rm);
+      renderizarAlunos();
+    } catch (error) {
+      if (error.status === 404) {
+        state.alunos = [];
+        renderizarAlunos();
+        return;
+      }
+
+      console.error('[Alunos Coordenadora]', error);
+      setEstado('Nao foi possivel carregar os alunos. Tente novamente.', 'erro');
+    }
+  }
+
+  function configurarEventos() {
+    const busca = document.querySelector('.busca-input');
+    const filtroStatus = document.querySelector('.filtro-select');
+
+    if (busca) {
+      busca.addEventListener('input', () => {
+        state.termoBusca = busca.value;
+        renderizarAlunos();
+      });
+    }
+
+    if (filtroStatus) {
+      filtroStatus.addEventListener('change', carregarAlunos);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    setBreadcrumb();
+    configurarEventos();
+    carregarAlunos();
+  });
+})(window, document);
