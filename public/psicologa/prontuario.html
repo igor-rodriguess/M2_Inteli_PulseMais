@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prontuário — Psicóloga | Pulse Mais</title>
+  <title>Prontuário - Psicóloga | Pulse Mais</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,6 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
   <header class="psi-navbar">
     <div class="psi-navbar-inner">
 
@@ -25,17 +24,18 @@
         </div>
         <div class="psi-saudacao-texto">
           <span class="psi-saudacao-nome">Olá, psicóloga!</span>
-          <span class="psi-saudacao-sub">seja bem vinda de volta.</span>
+          <span class="psi-saudacao-sub">seja bem-vinda de volta.</span>
         </div>
       </div>
 
       <div class="psi-navbar-centro">
         <div class="psi-busca">
           <i data-lucide="search"></i>
-          <input type="text" placeholder="Buscar alunos">
+          <input type="text" id="busca-atendimentos" placeholder="Buscar atendimentos">
         </div>
-        <select class="psi-select">
-          <option>Select</option>
+        <select class="psi-select" id="ordenacao-atendimentos">
+          <option value="recentes">Mais recentes</option>
+          <option value="antigos">Mais antigos</option>
         </select>
       </div>
 
@@ -46,60 +46,52 @@
     </div>
   </header>
 
-  <!-- BOTÃO NOVO REGISTRO -->
   <div class="acoes-topo">
-    <button class="btn-novo-registro">+ Novo Registro</button>
+    <a class="btn-voltar" href="atendimentos.html">
+      <i data-lucide="arrow-left"></i> Atendimentos
+    </a>
+    <button class="btn-novo-registro" id="btn-novo-registro">+ Novo Registro</button>
   </div>
 
-  <!-- ÁREA PRINCIPAL: 2 colunas -->
+  <div class="prontuario-status" id="prontuario-status" role="status">Carregando atendimento...</div>
+
   <div class="prontuario-grid">
-
-    <!-- COLUNA ESQUERDA: perfil do aluno -->
-    <div class="card-prontuario">
-
-      <div class="pil-titulo">Ana Silva Santos</div>
+    <section class="card-prontuario">
+      <div class="pil-titulo" id="aluno-nome">Aluno</div>
 
       <div class="perfil-corpo">
-
         <div class="perfil-foto-col">
           <div class="perfil-foto-box">
             <div class="foto-placeholder">
               <i data-lucide="user"></i>
             </div>
-            <span class="pil-matricula">Matrícula: 2024001</span>
+            <span class="pil-matricula" id="aluno-matricula">Matrícula: -</span>
           </div>
         </div>
 
         <div class="perfil-campos">
           <div class="campo-dado">
-            <span class="campo-rotulo">Data de Nascimento:</span>
-            <span class="campo-valor">07/10/2006</span>
+            <span class="campo-rotulo">Status:</span>
+            <span class="campo-valor" id="aluno-status">-</span>
           </div>
           <div class="campo-dado">
-            <span class="campo-rotulo">Gênero:</span>
-            <span class="campo-valor">Feminino</span>
+            <span class="campo-rotulo">Turma:</span>
+            <span class="campo-valor" id="aluno-turma">-</span>
           </div>
           <div class="campo-dado">
-            <span class="campo-rotulo">Turma – Jornada:</span>
-            <span class="campo-valor">SISTEMAS WEB</span>
+            <span class="campo-rotulo">RM da psicóloga:</span>
+            <span class="campo-valor" id="psicologa-rm">-</span>
           </div>
           <div class="campo-dado">
-            <span class="campo-rotulo">Endereço:</span>
-            <span class="campo-valor">Rua das Flores, 123 – São Paulo, SP</span>
-          </div>
-          <div class="campo-dado">
-            <span class="campo-rotulo">Data de Ingresso:</span>
-            <span class="campo-valor">05/10/2024</span>
+            <span class="campo-rotulo">Atendimentos encontrados:</span>
+            <span class="campo-valor" id="total-atendimentos">0</span>
           </div>
         </div>
-
       </div>
-    </div>
+    </section>
 
-    <!-- COLUNA DIREITA: editor do prontuário -->
-    <div class="card-prontuario">
-
-      <div class="pil-titulo">Prontuario</div>
+    <section class="card-prontuario">
+      <div class="pil-titulo">Novo Registro</div>
 
       <div class="editor-caixa">
         <div class="editor-toolbar">
@@ -114,41 +106,46 @@
           <button class="toolbar-btn" aria-label="Imagem"><i data-lucide="image"></i></button>
           <button class="toolbar-btn" aria-label="Emoji"><i data-lucide="smile"></i></button>
         </div>
-        <textarea class="editor-area" placeholder="Escreva o conteúdo do registro aqui..."></textarea>
+        <textarea class="editor-area" id="editor-prontuario" placeholder="Escreva o conteúdo do registro aqui..."></textarea>
       </div>
       <button type="button" class="btn-salvar-prontuario" id="btn-salvar-prontuario">
         <i data-lucide="lock-keyhole"></i> Salvar registro
       </button>
-
-    </div>
-
+    </section>
   </div>
 
-  <!-- LINHA INFERIOR: 2 colunas -->
   <div class="prontuario-grid" style="margin-bottom: 0">
+    <section class="card-prontuario">
+      <div class="pil-titulo">Atendimentos</div>
+      <div class="lista-relatorios" id="lista-relatorios"></div>
+    </section>
 
-    <!-- ANOTAÇÕES – AVISOS -->
-    <div class="caixa-anotacoes">
-      <h3>Anotações – Avisos</h3>
-      <ul>
-        <li>Devido a imprevistos no andamento das atividades, algumas entregas poderão sofrer atraso. Estamos ajustando o cronograma para garantir que tudo seja concluído da melhor forma possível.</li>
-        <li>Certos processos exigem mais tempo do que o previsto inicialmente, o que pode impactar o prazo final de algumas tarefas. Pedimos compreensão enquanto realizamos os ajustes necessários.</li>
-      </ul>
-    </div>
+    <section class="card-prontuario detalhe-atendimento">
+      <div class="detalhe-cabecalho">
+        <div>
+          <span class="campo-rotulo">Detalhe do atendimento</span>
+          <h2 id="detalhe-titulo">Selecione um atendimento</h2>
+        </div>
+        <span class="detalhe-data" id="detalhe-data">-</span>
+      </div>
 
-    <!-- FEEDBACK -->
-    <div class="caixa-feedback">
-      <p class="feedback-data">21/07/2026 – FEEDBACK</p>
-      <p class="feedback-texto">A consulta foi muito importante para mim, porque consegui falar sobre minha ansiedade e as dificuldades com a rotina acadêmica. Me senti acolhida e confortável durante toda a conversa, pois o psicólogo me ouviu com atenção e sem julgamentos. Saí da sessão me sentindo mais leve e com uma visão melhor sobre como lidar com minhas emoções e com a pressão do dia a dia.</p>
-    </div>
+      <div class="detalhe-bloco">
+        <span class="campo-rotulo">Resumo</span>
+        <p id="detalhe-resumo">Os dados do atendimento aparecerão aqui.</p>
+      </div>
 
+      <div class="detalhe-bloco">
+        <span class="campo-rotulo">Observações</span>
+        <p id="detalhe-observacoes">Selecione um atendimento da lista para visualizar as informações registradas.</p>
+      </div>
+    </section>
   </div>
 
   <div class="psi-modal" id="modal-confirmar-prontuario" hidden>
     <div class="psi-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar-prontuario">
       <div class="psi-modal-icone"><i data-lucide="triangle-alert"></i></div>
       <h2 id="titulo-confirmar-prontuario">Confirmar registro no prontuário?</h2>
-      <p>Este registro não poderá ser editado após salvo.</p>
+      <p>Este registro será salvo no histórico de atendimentos do aluno.</p>
       <label class="psi-confirmacao-explicita">
         <input type="checkbox" id="confirmacao-prontuario">
         <span>Li e confirmo que as informações estão corretas.</span>
@@ -164,10 +161,165 @@
   <script src="js/psicologaService.js"></script>
   <script>
     lucide.createIcons();
+
+    const RM_PADRAO_PSICOLOGA = 1;
+    const paramsPagina = new URLSearchParams(window.location.search);
+    const rmPsicologa = paramsPagina.get('rm') || sessionStorage.getItem('psicologaRm') || localStorage.getItem('psicologaRm') || RM_PADRAO_PSICOLOGA;
+    const raAluno = paramsPagina.get('ra') || paramsPagina.get('id');
+    const relatorioInicial = paramsPagina.get('relatorio');
+    const statusProntuario = document.getElementById('prontuario-status');
+    const listaRelatorios = document.getElementById('lista-relatorios');
+    const buscaAtendimentos = document.getElementById('busca-atendimentos');
+    const ordenacaoAtendimentos = document.getElementById('ordenacao-atendimentos');
+    const editorProntuario = document.getElementById('editor-prontuario');
     const modalProntuario = document.getElementById('modal-confirmar-prontuario');
     const checkProntuario = document.getElementById('confirmacao-prontuario');
     const confirmarProntuario = document.getElementById('confirmar-prontuario');
-    const editorProntuario = document.querySelector('.editor-area');
+    let relatoriosAluno = [];
+    let relatorioSelecionadoId = null;
+
+    function normalizarTexto(valor) {
+      return String(valor || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function formatarData(data) {
+      if (!data) return '-';
+      const dataObj = new Date(data);
+
+      if (Number.isNaN(dataObj.getTime())) {
+        return data;
+      }
+
+      return dataObj.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+    }
+
+    function definirEstado(mensagem, tipo = 'info') {
+      statusProntuario.textContent = mensagem;
+      statusProntuario.dataset.tipo = tipo;
+      statusProntuario.hidden = !mensagem;
+    }
+
+    function preencherAluno(aluno) {
+      document.getElementById('aluno-nome').textContent = aluno?.nome || 'Aluno não encontrado';
+      document.getElementById('aluno-matricula').textContent = `Matrícula: ${raAluno || '-'}`;
+      document.getElementById('aluno-status').textContent = aluno?.status || '-';
+      document.getElementById('aluno-turma').textContent = aluno?.id_turma ? `Turma ${aluno.id_turma}` : '-';
+      document.getElementById('psicologa-rm').textContent = rmPsicologa;
+    }
+
+    function selecionarRelatorio(relatorio) {
+      relatorioSelecionadoId = relatorio.id_relatorio;
+      document.querySelectorAll('.relatorio-item').forEach((item) => {
+        item.classList.toggle('relatorio-item--ativo', Number(item.dataset.id) === Number(relatorio.id_relatorio));
+      });
+
+      document.getElementById('detalhe-titulo').textContent = `Atendimento #${relatorio.id_relatorio}`;
+      document.getElementById('detalhe-data').textContent = formatarData(relatorio.data);
+      document.getElementById('detalhe-resumo').textContent = relatorio.info_simplificada || 'Sem resumo registrado.';
+      document.getElementById('detalhe-observacoes').textContent = relatorio.observacoes || 'Sem observações registradas.';
+
+      const novaUrl = new URL(window.location.href);
+      novaUrl.searchParams.set('rm', rmPsicologa);
+      novaUrl.searchParams.set('ra', raAluno);
+      novaUrl.searchParams.set('relatorio', relatorio.id_relatorio);
+      window.history.replaceState({}, '', novaUrl);
+    }
+
+    function obterRelatoriosFiltrados() {
+      const termoBusca = normalizarTexto(buscaAtendimentos.value);
+      const direcao = ordenacaoAtendimentos.value;
+
+      return relatoriosAluno
+        .filter((relatorio) => {
+          const textoRelatorio = normalizarTexto(`${relatorio.id_relatorio} ${relatorio.data} ${relatorio.info_simplificada} ${relatorio.observacoes}`);
+          return textoRelatorio.includes(termoBusca);
+        })
+        .sort((a, b) => {
+          const dataA = new Date(a.data).getTime() || 0;
+          const dataB = new Date(b.data).getTime() || 0;
+          return direcao === 'recentes' ? dataB - dataA : dataA - dataB;
+        });
+    }
+
+    function renderizarRelatorios() {
+      const relatoriosFiltrados = obterRelatoriosFiltrados();
+      listaRelatorios.innerHTML = '';
+      document.getElementById('total-atendimentos').textContent = String(relatoriosAluno.length);
+
+      if (relatoriosFiltrados.length === 0) {
+        listaRelatorios.innerHTML = '<p class="lista-vazia">Nenhum atendimento encontrado para este aluno.</p>';
+        return;
+      }
+
+      relatoriosFiltrados.forEach((relatorio) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'relatorio-item';
+        item.dataset.id = relatorio.id_relatorio;
+        item.innerHTML = `
+          <span class="relatorio-data">${formatarData(relatorio.data)}</span>
+          <strong></strong>
+          <small></small>
+        `;
+        item.querySelector('strong').textContent = `Atendimento #${relatorio.id_relatorio}`;
+        item.querySelector('small').textContent = relatorio.info_simplificada || 'Sem resumo registrado.';
+        item.addEventListener('click', () => selecionarRelatorio(relatorio));
+        listaRelatorios.appendChild(item);
+      });
+
+      const relatorioAtual = relatoriosFiltrados.find((relatorio) => Number(relatorio.id_relatorio) === Number(relatorioSelecionadoId));
+      if (relatorioAtual) {
+        selecionarRelatorio(relatorioAtual);
+      }
+    }
+
+    async function carregarDetalhes() {
+      if (!raAluno) {
+        preencherAluno(null);
+        definirEstado('Aluno não informado. Volte para a lista de atendimentos e selecione um aluno.', 'erro');
+        return;
+      }
+
+      definirEstado('Carregando atendimento...', 'info');
+
+      try {
+        const [resultadoAlunos, resultadoRelatorios] = await Promise.allSettled([
+          window.PsicologaService.listarAlunosAtendidos(rmPsicologa),
+          window.PsicologaService.listarRelatoriosAluno(rmPsicologa, raAluno),
+        ]);
+
+        if (resultadoAlunos.status === 'rejected') {
+          throw resultadoAlunos.reason;
+        }
+
+        const alunos = resultadoAlunos.value;
+        const aluno = alunos.find((item) => Number(item.ra) === Number(raAluno));
+        preencherAluno(aluno);
+        relatoriosAluno = resultadoRelatorios.status === 'fulfilled' ? resultadoRelatorios.value : [];
+        relatorioSelecionadoId = relatorioInicial || relatoriosAluno[0]?.id_relatorio || null;
+        renderizarRelatorios();
+
+        const relatorioSelecionado = relatoriosAluno.find((relatorio) => Number(relatorio.id_relatorio) === Number(relatorioSelecionadoId));
+        if (relatorioSelecionado) {
+          selecionarRelatorio(relatorioSelecionado);
+        }
+
+        definirEstado(resultadoRelatorios.status === 'rejected' ? 'Nenhum atendimento encontrado para este aluno.' : '', 'vazio');
+      } catch (erro) {
+        preencherAluno(null);
+        relatoriosAluno = [];
+        renderizarRelatorios();
+        definirEstado(erro.message || 'Não foi possível carregar os detalhes do atendimento.', 'erro');
+      }
+    }
+
+    document.getElementById('btn-novo-registro').addEventListener('click', () => {
+      editorProntuario.focus();
+    });
 
     document.getElementById('btn-salvar-prontuario').addEventListener('click', () => {
       if (!editorProntuario.value.trim()) {
@@ -176,21 +328,42 @@
       }
       modalProntuario.hidden = false;
     });
+
     checkProntuario.addEventListener('change', () => {
       confirmarProntuario.disabled = !checkProntuario.checked;
     });
+
     document.getElementById('cancelar-prontuario').addEventListener('click', () => {
       modalProntuario.hidden = true;
       checkProntuario.checked = false;
       confirmarProntuario.disabled = true;
     });
-    confirmarProntuario.addEventListener('click', () => {
-      modalProntuario.hidden = true;
-      editorProntuario.disabled = true;
-      const botaoSalvar = document.getElementById('btn-salvar-prontuario');
-      botaoSalvar.disabled = true;
-      botaoSalvar.textContent = 'Registro salvo';
+
+    confirmarProntuario.addEventListener('click', async () => {
+      const textoRegistro = editorProntuario.value.trim();
+
+      try {
+        confirmarProntuario.disabled = true;
+        await window.PsicologaService.criarRelatorioAluno(rmPsicologa, raAluno, {
+          info_simplificada: textoRegistro.slice(0, 120),
+          observacoes: textoRegistro,
+          data: new Date().toISOString().slice(0, 10),
+        });
+
+        editorProntuario.value = '';
+        modalProntuario.hidden = true;
+        checkProntuario.checked = false;
+        await carregarDetalhes();
+      } catch (erro) {
+        definirEstado(erro.message || 'Não foi possível salvar o atendimento.', 'erro');
+      } finally {
+        confirmarProntuario.disabled = !checkProntuario.checked;
+      }
     });
+
+    buscaAtendimentos.addEventListener('input', renderizarRelatorios);
+    ordenacaoAtendimentos.addEventListener('change', renderizarRelatorios);
+    carregarDetalhes();
   </script>
 
 </body>
