@@ -3784,7 +3784,7 @@ A Nexus oferece uma plataforma centralizada para a gestão da jornada dos alunos
 
 ### 6.7.3. Canais
 
-A entrega da solução ocorre principalmente por meio da plataforma web, acessada mediante autenticação pelos colaboradores da ONG e pelos alunos cadastrados. Complementarmente, são utilizados canais institucionais como e-mail, reuniões de acompanhamento, treinamentos e ações presenciais para capacitação dos usuários. O Portal do Aluno atua como canal permanente de comunicação entre a organização e os jovens participantes.
+A entrega de valor da Nexus ocorre principalmente por meio da própria plataforma web. A equipe gestora acessa a solução através de uma interface administrativa desenvolvida para atender às necessidades operacionais e estratégicas da organização, enquanto alunos e ex-alunos utilizam o Portal do Aluno para consulta e atualização de informações. Complementarmente, a adoção da plataforma é apoiada por treinamentos e processos de onboarding realizados de forma presencial ou remota, garantindo que os usuários compreendam corretamente as funcionalidades disponíveis. Relatórios analíticos, dashboards gerenciais e comunicados institucionais também atuam como mecanismos de distribuição de informações relevantes para os diferentes perfis de usuários.
 
 ### 6.7.4. Relacionamento com Clientes
 
