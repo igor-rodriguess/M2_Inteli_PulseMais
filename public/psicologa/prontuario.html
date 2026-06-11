@@ -17,7 +17,6 @@
 
   <header class="psi-navbar">
     <div class="psi-navbar-inner">
-
       <div class="psi-saudacao">
         <div class="psi-avatar">
           <i data-lucide="user"></i>
@@ -42,7 +41,6 @@
       <div class="psi-navbar-logo">
         <img src="../coordenadora/img/logo-pulse.svg" alt="Pulse Mais" class="psi-logo-img">
       </div>
-
     </div>
   </header>
 
@@ -91,7 +89,12 @@
     </section>
 
     <section class="card-prontuario">
-      <div class="pil-titulo">Novo Registro</div>
+      <div class="pil-titulo" id="form-prontuario-titulo">Novo Registro</div>
+
+      <label class="campo-prontuario">
+        <span>Resumo do atendimento*</span>
+        <input type="text" id="resumo-prontuario" maxlength="160" placeholder="Ex.: Acompanhamento inicial sobre ansiedade">
+      </label>
 
       <div class="editor-caixa">
         <div class="editor-toolbar">
@@ -108,9 +111,13 @@
         </div>
         <textarea class="editor-area" id="editor-prontuario" placeholder="Escreva o conteúdo do registro aqui..."></textarea>
       </div>
-      <button type="button" class="btn-salvar-prontuario" id="btn-salvar-prontuario">
-        <i data-lucide="lock-keyhole"></i> Salvar registro
-      </button>
+
+      <div class="acoes-prontuario-form">
+        <button type="button" class="btn-cancelar-edicao" id="btn-cancelar-edicao" hidden>Cancelar edição</button>
+        <button type="button" class="btn-salvar-prontuario" id="btn-salvar-prontuario">
+          <i data-lucide="lock-keyhole"></i> Salvar registro
+        </button>
+      </div>
     </section>
   </div>
 
@@ -126,7 +133,12 @@
           <span class="campo-rotulo">Detalhe do atendimento</span>
           <h2 id="detalhe-titulo">Selecione um atendimento</h2>
         </div>
-        <span class="detalhe-data" id="detalhe-data">-</span>
+        <div class="detalhe-acoes">
+          <span class="detalhe-data" id="detalhe-data">-</span>
+          <button type="button" class="btn-editar-relatorio" id="btn-editar-relatorio" disabled>
+            <i data-lucide="pencil"></i> Editar
+          </button>
+        </div>
       </div>
 
       <div class="detalhe-bloco">
@@ -145,7 +157,7 @@
     <div class="psi-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar-prontuario">
       <div class="psi-modal-icone"><i data-lucide="triangle-alert"></i></div>
       <h2 id="titulo-confirmar-prontuario">Confirmar registro no prontuário?</h2>
-      <p>Este registro será salvo no histórico de atendimentos do aluno.</p>
+      <p id="texto-confirmar-prontuario">Este registro será salvo no histórico de atendimentos do aluno.</p>
       <label class="psi-confirmacao-explicita">
         <input type="checkbox" id="confirmacao-prontuario">
         <span>Li e confirmo que as informações estão corretas.</span>
@@ -171,12 +183,21 @@
     const listaRelatorios = document.getElementById('lista-relatorios');
     const buscaAtendimentos = document.getElementById('busca-atendimentos');
     const ordenacaoAtendimentos = document.getElementById('ordenacao-atendimentos');
+    const resumoProntuario = document.getElementById('resumo-prontuario');
     const editorProntuario = document.getElementById('editor-prontuario');
+    const tituloFormulario = document.getElementById('form-prontuario-titulo');
+    const botaoSalvarProntuario = document.getElementById('btn-salvar-prontuario');
+    const botaoCancelarEdicao = document.getElementById('btn-cancelar-edicao');
+    const botaoEditarRelatorio = document.getElementById('btn-editar-relatorio');
     const modalProntuario = document.getElementById('modal-confirmar-prontuario');
     const checkProntuario = document.getElementById('confirmacao-prontuario');
     const confirmarProntuario = document.getElementById('confirmar-prontuario');
+    const tituloConfirmarProntuario = document.getElementById('titulo-confirmar-prontuario');
+    const textoConfirmarProntuario = document.getElementById('texto-confirmar-prontuario');
     let relatoriosAluno = [];
     let relatorioSelecionadoId = null;
+    let relatorioEmEdicaoId = null;
+    let usarRelatorioInicial = true;
 
     function normalizarTexto(valor) {
       return String(valor || '')
@@ -221,12 +242,43 @@
       document.getElementById('detalhe-data').textContent = formatarData(relatorio.data);
       document.getElementById('detalhe-resumo').textContent = relatorio.info_simplificada || 'Sem resumo registrado.';
       document.getElementById('detalhe-observacoes').textContent = relatorio.observacoes || 'Sem observações registradas.';
+      botaoEditarRelatorio.disabled = false;
 
       const novaUrl = new URL(window.location.href);
       novaUrl.searchParams.set('rm', rmPsicologa);
       novaUrl.searchParams.set('ra', raAluno);
       novaUrl.searchParams.set('relatorio', relatorio.id_relatorio);
       window.history.replaceState({}, '', novaUrl);
+    }
+
+    function limparFormulario() {
+      relatorioEmEdicaoId = null;
+      resumoProntuario.value = '';
+      editorProntuario.value = '';
+      tituloFormulario.textContent = 'Novo Registro';
+      botaoSalvarProntuario.innerHTML = '<i data-lucide="lock-keyhole"></i> Salvar registro';
+      botaoCancelarEdicao.hidden = true;
+      checkProntuario.checked = false;
+      confirmarProntuario.disabled = true;
+      lucide.createIcons();
+    }
+
+    function iniciarEdicaoRelatorio() {
+      const relatorio = relatoriosAluno.find((item) => Number(item.id_relatorio) === Number(relatorioSelecionadoId));
+
+      if (!relatorio) {
+        definirEstado('Selecione um atendimento antes de editar.', 'erro');
+        return;
+      }
+
+      relatorioEmEdicaoId = relatorio.id_relatorio;
+      resumoProntuario.value = relatorio.info_simplificada || '';
+      editorProntuario.value = relatorio.observacoes || '';
+      tituloFormulario.textContent = `Editar Atendimento #${relatorio.id_relatorio}`;
+      botaoSalvarProntuario.innerHTML = '<i data-lucide="save"></i> Atualizar registro';
+      botaoCancelarEdicao.hidden = false;
+      resumoProntuario.focus();
+      lucide.createIcons();
     }
 
     function obterRelatoriosFiltrados() {
@@ -251,6 +303,7 @@
       document.getElementById('total-atendimentos').textContent = String(relatoriosAluno.length);
 
       if (relatoriosFiltrados.length === 0) {
+        botaoEditarRelatorio.disabled = true;
         listaRelatorios.innerHTML = '<p class="lista-vazia">Nenhum atendimento encontrado para este aluno.</p>';
         return;
       }
@@ -300,7 +353,8 @@
         const aluno = alunos.find((item) => Number(item.ra) === Number(raAluno));
         preencherAluno(aluno);
         relatoriosAluno = resultadoRelatorios.status === 'fulfilled' ? resultadoRelatorios.value : [];
-        relatorioSelecionadoId = relatorioInicial || relatoriosAluno[0]?.id_relatorio || null;
+        relatorioSelecionadoId = relatorioSelecionadoId || (usarRelatorioInicial ? relatorioInicial : null) || relatoriosAluno[relatoriosAluno.length - 1]?.id_relatorio || null;
+        usarRelatorioInicial = false;
         renderizarRelatorios();
 
         const relatorioSelecionado = relatoriosAluno.find((relatorio) => Number(relatorio.id_relatorio) === Number(relatorioSelecionadoId));
@@ -318,16 +372,35 @@
     }
 
     document.getElementById('btn-novo-registro').addEventListener('click', () => {
-      editorProntuario.focus();
+      limparFormulario();
+      resumoProntuario.focus();
     });
 
     document.getElementById('btn-salvar-prontuario').addEventListener('click', () => {
+      if (!raAluno) {
+        definirEstado('Aluno não informado. Selecione um aluno antes de salvar.', 'erro');
+        return;
+      }
+
+      if (!resumoProntuario.value.trim()) {
+        resumoProntuario.focus();
+        return;
+      }
+
       if (!editorProntuario.value.trim()) {
         editorProntuario.focus();
         return;
       }
+
+      tituloConfirmarProntuario.textContent = relatorioEmEdicaoId ? 'Confirmar atualização no prontuário?' : 'Confirmar registro no prontuário?';
+      textoConfirmarProntuario.textContent = relatorioEmEdicaoId
+        ? 'As alterações serão enviadas para a API e exibidas no histórico do aluno.'
+        : 'Este registro será salvo no histórico de atendimentos do aluno.';
       modalProntuario.hidden = false;
     });
+
+    botaoEditarRelatorio.addEventListener('click', iniciarEdicaoRelatorio);
+    botaoCancelarEdicao.addEventListener('click', limparFormulario);
 
     checkProntuario.addEventListener('change', () => {
       confirmarProntuario.disabled = !checkProntuario.checked;
@@ -340,20 +413,39 @@
     });
 
     confirmarProntuario.addEventListener('click', async () => {
-      const textoRegistro = editorProntuario.value.trim();
+      const resumoRegistro = resumoProntuario.value.trim();
+      const observacoesRegistro = editorProntuario.value.trim();
 
       try {
         confirmarProntuario.disabled = true;
-        await window.PsicologaService.criarRelatorioAluno(rmPsicologa, raAluno, {
-          info_simplificada: textoRegistro.slice(0, 120),
-          observacoes: textoRegistro,
-          data: new Date().toISOString().slice(0, 10),
-        });
 
-        editorProntuario.value = '';
+        if (relatorioEmEdicaoId) {
+          await window.PsicologaService.atualizarRelatorioAluno(rmPsicologa, raAluno, relatorioEmEdicaoId, {
+            info_simplificada: resumoRegistro,
+            observacoes: observacoesRegistro,
+          });
+        } else {
+          await window.PsicologaService.criarRelatorioAluno(rmPsicologa, raAluno, {
+            info_simplificada: resumoRegistro,
+            observacoes: observacoesRegistro,
+            data: new Date().toISOString().slice(0, 10),
+          });
+        }
+
         modalProntuario.hidden = true;
-        checkProntuario.checked = false;
+        const relatorioAlteradoId = relatorioEmEdicaoId;
+        limparFormulario();
+        relatorioSelecionadoId = relatorioAlteradoId || null;
         await carregarDetalhes();
+
+        if (relatorioAlteradoId) {
+          const relatorioAtualizado = relatoriosAluno.find((item) => Number(item.id_relatorio) === Number(relatorioAlteradoId));
+          if (relatorioAtualizado) {
+            selecionarRelatorio(relatorioAtualizado);
+          }
+        }
+
+        definirEstado(relatorioAlteradoId ? 'Registro atualizado com sucesso.' : 'Registro salvo com sucesso.', 'sucesso');
       } catch (erro) {
         definirEstado(erro.message || 'Não foi possível salvar o atendimento.', 'erro');
       } finally {
