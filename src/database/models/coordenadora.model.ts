@@ -1,34 +1,36 @@
 export interface Coordenadora {
   rm: number;
   nome: string;
+  cargo?: string | null;
+  setor?: string | null;
   email: string;
 }
 
 export interface AlunoCoordenadora {
   ra: number;
   nome: string;
-  cpf: string;
+  cpf?: string;
   foto?: string;
-  date_nasc: string;
-  genero: string;
-  email_primario: string;
+  date_nasc?: string;
+  genero?: string;
+  email_primario?: string;
   email_secundario?: string;
-  tel_primario: string;
+  tel_primario?: string;
   tel_secundario?: string;
   status: string;
-  data_ingresso: string;
+  data_ingresso?: string;
   data_conclusao?: string;
-  categoria: string;
+  categoria?: string;
   nivel_formacao: string;
-  ex_aluno: boolean;
-  idTurma: number; 
+  ex_aluno?: boolean;
+  id_turma: number;
   frequencia?: boolean; 
 }
 
 
 export interface AlunosFiltros {
   status?: string;
-  idTurma?: number;
+  id_turma?: number;
   genero?: string;
   categoria?: string;
   nivel_formacao?: string;

@@ -1,5 +1,4 @@
 import express, { Request, Response } from 'express';
-import exemploRoutes from './src/routes/exemploRoutes';
 import alunoRoutes from './src/routes/aluno.routes';
 import psicologoRoutes from './src/routes/psicologo.routes';
 import empregoRoutes from './src/routes/emprego.routes';
@@ -18,12 +17,10 @@ app.use(express.static('public'));
 app.get('/', (_req: Request, res: Response) => {
     res.redirect('/coordenadora/login.html');
 });
-app.use('/', exemploRoutes);
 app.use('/', alunoRoutes);
 app.use('/', turmasRoutes);
 app.use('/', jornadaRoutes);
 app.use('/', frequenciaRoutes);
-app.use('/', alunoRoutes); 
 app.use('/', psicologoRoutes);
 app.use('/', coordenadoraRoutes);
 app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
