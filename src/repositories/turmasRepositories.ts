@@ -6,7 +6,7 @@ class TurmasRepository {
 
     const dataResult = await pool.query(
       `SELECT t.id_turma, t.nome_turma, t.data_inicio, t.data_fim,
-              NULL::integer AS id_coordenador,
+              NULL::int AS id_coordenador,
               COUNT(a.ra)::int AS total_alunos
        FROM turma t
        LEFT JOIN aluno a ON a.id_turma = t.id_turma
@@ -23,7 +23,7 @@ class TurmasRepository {
   async findById(id: number) {
     const turmaResult = await pool.query(
       `SELECT t.id_turma, t.nome_turma, t.data_inicio, t.data_fim,
-              NULL::integer AS id_coordenador
+              NULL::int AS id_coordenador
        FROM turma t
        WHERE t.id_turma = $1`,
       [id]

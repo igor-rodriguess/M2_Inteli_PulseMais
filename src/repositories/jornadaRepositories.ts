@@ -26,14 +26,24 @@ class JornadaRepository {
       [ra]
     );
 
-    const eventosRes = await pool.query(
-      `SELECT p.id_evento, e.tema, p.data, e.categoria, p.frequencia
-       FROM participa p
-       JOIN evento e ON e.id_evento = p.id_evento
-       WHERE p.id_aluno = $1
-       ORDER BY p.data`,
-      [ra]
-    );
+    let eventos = [];
+
+    try {
+      const eventosRes = await pool.query(
+        `SELECT p.id_evento, e.tema, p.data, e.categoria, p.frequencia
+         FROM participa p
+         JOIN evento e ON e.id_evento = p.id_evento
+         WHERE p.id_aluno = $1
+         ORDER BY p.data`,
+        [ra]
+      );
+
+      eventos = eventosRes.rows;
+    } catch (error: any) {
+      if (error?.code !== '42P01') {
+        throw error;
+      }
+    }
 
     const certRes = await pool.query(
       `SELECT id_certificado, nome, data FROM certificado WHERE id_aluno = $1 ORDER BY data`,
@@ -54,7 +64,7 @@ class JornadaRepository {
     return {
       turmas: turmasRes.rows,
       aulas: aulasRes.rows,
-      eventos: eventosRes.rows,
+      eventos,
       certificados: certRes.rows,
       empregabilidade: emprego,
     };
