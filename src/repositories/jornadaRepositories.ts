@@ -27,9 +27,9 @@ class JornadaRepository {
     );
 
     const eventosRes = await pool.query(
-      `SELECT p.id_evento, e.tema, p.data, e.categoria, p.frequencia
+      `SELECT p.id_comunicado, c.tema, p.data, c.tipo, p.frequencia
        FROM participa p
-       JOIN evento e ON e.id_evento = p.id_evento
+       JOIN comunicado c ON c.id_comunicado = p.id_comunicado
        WHERE p.id_aluno = $1
        ORDER BY p.data`,
       [ra]

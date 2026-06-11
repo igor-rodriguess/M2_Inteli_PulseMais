@@ -62,17 +62,23 @@ class FrequenciaRepository {
     const aluno = await pool.query('SELECT ra FROM aluno WHERE ra = $1', [ra]);
     if (aluno.rows.length === 0) return { error: 'aluno_not_found' };
 
-    const evento = await pool.query('SELECT id_evento FROM evento WHERE id_evento = $1', [id_evento]);
+    const evento = await pool.query(
+      `SELECT id_comunicado
+       FROM comunicado
+       WHERE id_comunicado = $1
+         AND LOWER(tipo) = 'evento'`,
+      [id_evento]
+    );
     if (evento.rows.length === 0) return { error: 'evento_not_found' };
 
     const dup = await pool.query(
-      'SELECT 1 FROM participa WHERE id_aluno = $1 AND id_evento = $2',
+      'SELECT 1 FROM participa WHERE id_aluno = $1 AND id_comunicado = $2',
       [ra, id_evento]
     );
     if (dup.rows.length > 0) return { error: 'duplicate' };
 
     await pool.query(
-      `INSERT INTO participa (id_aluno, id_evento, data, frequencia)
+      `INSERT INTO participa (id_aluno, id_comunicado, data, frequencia)
        VALUES ($1, $2, $3, $4)`,
       [ra, id_evento, data, frequencia]
     );
