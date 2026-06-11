@@ -95,4 +95,22 @@ export class PsicologoRepository {
 
     return (result.rowCount ?? 0) > 0;
   }
+
+  async atualizarStatusAtendimento(rm: number, ra: number, status: string): Promise<AlunoAtendido | null> {
+    const result = await pool.query<AlunoAtendido>(
+      `UPDATE aluno
+       SET status = $3
+       WHERE ra = $2
+       AND EXISTS (
+         SELECT 1
+         FROM relatorio
+         WHERE relatorio.id_psicologo = $1
+         AND relatorio.id_aluno = aluno.ra
+       )
+       RETURNING ra, nome, status, id_turma`,
+      [rm, ra, status],
+    );
+
+    return result.rows[0] ?? null;
+  }
 }
