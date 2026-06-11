@@ -6,12 +6,11 @@ class TurmasRepository {
 
     const dataResult = await pool.query(
       `SELECT t.id_turma, t.nome_turma, t.data_inicio, t.data_fim,
-              c.rm AS id_coordenador,
+              NULL::int AS id_coordenador,
               COUNT(a.ra)::int AS total_alunos
        FROM turma t
-       LEFT JOIN coordenador c ON c.id_turma = t.id_turma
        LEFT JOIN aluno a ON a.id_turma = t.id_turma
-       GROUP BY t.id_turma, t.nome_turma, t.data_inicio, t.data_fim, c.rm
+       GROUP BY t.id_turma, t.nome_turma, t.data_inicio, t.data_fim
        ORDER BY t.id_turma
        LIMIT $1 OFFSET $2`,
       [limit, offset]
@@ -24,9 +23,8 @@ class TurmasRepository {
   async findById(id: number) {
     const turmaResult = await pool.query(
       `SELECT t.id_turma, t.nome_turma, t.data_inicio, t.data_fim,
-              c.rm AS id_coordenador
+              NULL::int AS id_coordenador
        FROM turma t
-       LEFT JOIN coordenador c ON c.id_turma = t.id_turma
        WHERE t.id_turma = $1`,
       [id]
     );

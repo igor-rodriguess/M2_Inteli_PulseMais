@@ -4,6 +4,8 @@ export interface Coordenadora {
   cargo?: string | null;
   setor?: string | null;
   email: string;
+  cargo?: string | null;
+  setor?: string | null;
 }
 
 export interface AlunoCoordenadora {
@@ -23,7 +25,7 @@ export interface AlunoCoordenadora {
   categoria?: string;
   nivel_formacao: string;
   ex_aluno?: boolean;
-  id_turma: number;
+  id_turma: number; 
   frequencia?: boolean; 
 }
 
@@ -58,6 +60,16 @@ export interface RegistrarEvento {
   sede: string;
   data: string;
   categoria: string;
+  descricao?: string;
+}
+
+export interface ComunicadoCoordenadora {
+  id_comunicado: number;
+  tema: string;
+  sede: string;
+  data: string;
+  tipo: string;
+  descricao?: string;
 }
 
 export interface Relatorio {
