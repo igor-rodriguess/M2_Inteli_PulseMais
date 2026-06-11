@@ -3788,7 +3788,7 @@ A entrega de valor da Nexus ocorre principalmente por meio da própria plataform
 
 ### 6.7.4. Relacionamento com Clientes
 
-O relacionamento com os usuários é baseado no acompanhamento contínuo da jornada dos jovens e na utilização da plataforma como ferramenta central de comunicação e gestão. A equipe da Pulse Mais mantém contato frequente com alunos e ex-alunos por meio de mentorias, eventos e ações de acompanhamento. A plataforma contribui para fortalecer esse relacionamento ao disponibilizar informações atualizadas e acessíveis para todos os envolvidos.
+O relacionamento promovido pela Nexus é baseado em uma combinação de autoatendimento, assistência dedicada e comunicação automatizada. A equipe gestora utiliza a plataforma de forma autônoma para registrar e consultar informações, enquanto alunos e ex-alunos acessam diretamente o Portal do Aluno para acompanhar sua trajetória sem necessidade de intermediação constante. O suporte técnico e os treinamentos fornecem assistência especializada quando necessário, contribuindo para a adoção adequada da solução. Além disso, notificações automáticas auxiliam no acompanhamento contínuo dos participantes, alertando sobre pendências, registros incompletos ou situações que demandem atenção da equipe, fortalecendo a gestão proativa dos dados e dos processos institucionais.
 
 ### 6.7.5. Fontes de Receita
 
