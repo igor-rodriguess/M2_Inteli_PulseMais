@@ -137,6 +137,10 @@
       );
     },
 
+    listarComunicados(rm) {
+      return get(`/coordenadora/${rm}/eventos`);
+    },
+
     registrarEvento(rm, dados) {
       return post(`/coordenadora/${rm}/eventos`, dados);
     },

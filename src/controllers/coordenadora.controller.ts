@@ -153,6 +153,24 @@ export class CoordenadoraController {
     }
   }
 
+  async listarComunicados(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+
+      if (!Number.isInteger(rm) || rm <= 0) {
+        return res.status(400).json({ error: 'RM invalido.' });
+      }
+
+      const comunicados = await this.coordenadoraService.listarComunicados(rm);
+
+      return res.status(200).json(comunicados);
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao listar comunicados.',
+      });
+    }
+  }
+
   async listarRelatorios(req: Request, res: Response): Promise<Response> {
     try {
       const rm = Number(req.params.rm);

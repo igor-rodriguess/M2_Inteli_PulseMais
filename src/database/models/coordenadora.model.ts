@@ -61,6 +61,15 @@ export interface RegistrarEvento {
   descricao?: string;
 }
 
+export interface ComunicadoCoordenadora {
+  id_comunicado: number;
+  tema: string;
+  sede: string;
+  data: string;
+  tipo: string;
+  descricao?: string;
+}
+
 export interface Relatorio {
   id_relatorio: number;
   info_simplificada: string;

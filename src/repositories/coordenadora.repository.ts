@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, Relatorio } from '../database/models/coordenadora.model';
+import { AlunoCoordenadora, AtualizarFrequencia, ComunicadoCoordenadora, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, Relatorio } from '../database/models/coordenadora.model';
 
 interface FiltrosAlunoCoordenadora {
   status?: string;
@@ -318,6 +318,28 @@ export class CoordenadoraRepository {
         rm,
       ],
     );
+  }
+
+  async listarComunicados(rm: number): Promise<ComunicadoCoordenadora[]> {
+    const result = await pool.query<ComunicadoCoordenadora>(
+      `SELECT
+        id_comunicado,
+        tema,
+        sede,
+        data,
+        tipo,
+        descricao
+       FROM comunicado
+       WHERE EXISTS (
+        SELECT 1
+        FROM coordenador
+        WHERE coordenador.rm = $1
+       )
+       ORDER BY data DESC, id_comunicado DESC`,
+      [rm],
+    );
+
+    return result.rows;
   }
 
   async listarRelatorios(rm: number, ra: number): Promise<Relatorio[]> {

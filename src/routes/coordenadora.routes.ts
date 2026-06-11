@@ -28,6 +28,11 @@ router.get('/coordenadora/:rm/alunos', (req, res, next) => {
   controller.listarAlunos(req, res).catch(next);
 });
 
+router.get('/coordenadora/:rm/eventos', (req, res, next) => {
+  console.log('[ROUTE] GET /coordenadora/:rm/eventos - Requisicao recebida', { rm: req.params.rm });
+  controller.listarComunicados(req, res).catch(next);
+});
+
 router.post('/coordenadora/:rm/eventos', (req, res, next) => {
   console.log('[ROUTE] POST /coordenadora/:rm/eventos - Requisicao recebida', {
     rm: req.params.rm,

@@ -158,16 +158,19 @@
           <div class="com-editor">
             <!-- Barra de formatação: visual por enquanto (editor rico fica fora do escopo) -->
             <div class="com-toolbar">
-              <button type="button" aria-label="Negrito"><i data-lucide="bold"></i></button>
-              <button type="button" aria-label="Itálico"><i data-lucide="italic"></i></button>
-              <button type="button" aria-label="Sublinhado"><i data-lucide="underline"></i></button>
-              <button type="button" aria-label="Lista"><i data-lucide="list"></i></button>
-              <button type="button" aria-label="Link"><i data-lucide="link"></i></button>
-              <button type="button" aria-label="Anexar"><i data-lucide="paperclip"></i></button>
-              <button type="button" aria-label="Imagem"><i data-lucide="image"></i></button>
-              <button type="button" aria-label="Emoji"><i data-lucide="smile"></i></button>
+              <button type="button" aria-label="Negrito" title="Negrito" data-acao-editor="negrito"><i data-lucide="bold"></i></button>
+              <button type="button" aria-label="Italico" title="Italico" data-acao-editor="italico"><i data-lucide="italic"></i></button>
+              <button type="button" aria-label="Sublinhado" title="Sublinhado" data-acao-editor="sublinhado"><i data-lucide="underline"></i></button>
+              <button type="button" aria-label="Lista" title="Lista" data-acao-editor="lista"><i data-lucide="list"></i></button>
+              <button type="button" aria-label="Link" title="Link" data-acao-editor="link"><i data-lucide="link"></i></button>
+              <button type="button" aria-label="Anexar" title="Anexar" data-acao-editor="anexo"><i data-lucide="paperclip"></i></button>
+              <button type="button" aria-label="Imagem" title="Imagem" data-acao-editor="imagem"><i data-lucide="image"></i></button>
+              <button type="button" aria-label="Emoji" title="Emoji" data-acao-editor="emoji"><i data-lucide="smile"></i></button>
             </div>
-            <textarea name="conteudo" placeholder="Escreva o conteúdo do comunicado aqui..."></textarea>
+            <input type="hidden" name="conteudo">
+            <div class="com-editor-area" id="com-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Escreva o conteúdo do comunicado aqui..."></div>
+            <input type="file" name="anexo" id="com-anexo-input" class="com-arquivo-input">
+            <input type="file" name="imagem" id="com-imagem-input" class="com-arquivo-input" accept="image/*">
           </div>
 
           <div class="com-form-acoes">
