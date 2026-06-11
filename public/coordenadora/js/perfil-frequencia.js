@@ -33,6 +33,68 @@
     resumo.className = `frequencia-resumo${tipo ? ` frequencia-resumo--${tipo}` : ''}`;
   }
 
+  function getClassePercentual(percentual) {
+    if (percentual >= 85) return 'alta';
+    if (percentual >= 70) return 'media';
+
+    return 'baixa';
+  }
+
+  function renderizarResumoFrequencia(dados) {
+    const resumo = document.getElementById('frequencia-resumo');
+
+    if (!resumo) return;
+
+    const frequencias = Array.isArray(dados?.frequencias) ? dados.frequencias : [];
+    const totalAulas = Number(dados?.total_aulas ?? frequencias.length);
+    const presencas = frequencias.filter(item => item.frequencia === true).length;
+    const faltas = Math.max(totalAulas - presencas, 0);
+    const percentual = Number(dados?.percentual_presenca ?? (
+      totalAulas > 0 ? ((presencas / totalAulas) * 100).toFixed(1) : 0
+    ));
+    const classePercentual = getClassePercentual(percentual);
+
+    resumo.className = `frequencia-resumo frequencia-resumo--painel frequencia-resumo--${classePercentual}`;
+
+    if (totalAulas === 0) {
+      resumo.innerHTML = [
+        '<div class="frequencia-percentual frequencia-percentual--vazio">0%</div>',
+        '<div class="frequencia-detalhes">',
+        '<strong>Nenhuma frequência registrada</strong>',
+        '<span>Registre presença ou falta para começar o acompanhamento.</span>',
+        '</div>',
+      ].join('');
+      return;
+    }
+
+    resumo.innerHTML = [
+      `<div class="frequencia-percentual">${percentual.toLocaleString('pt-BR')}%</div>`,
+      '<div class="frequencia-detalhes">',
+      '<strong>Presença do aluno</strong>',
+      `<span>${totalAulas} aulas registradas · ${presencas} presenças · ${faltas} faltas</span>`,
+      '</div>',
+    ].join('');
+  }
+
+  async function carregarResumoFrequencia() {
+    const ra = getRaAluno();
+
+    if (!ra) {
+      setResumo('Selecione um aluno para visualizar a frequência.', 'erro');
+      return;
+    }
+
+    setResumo('Carregando frequência...', 'carregando');
+
+    try {
+      const dados = await window.CoordenadoraAPI.buscarFrequenciaAluno(ra);
+      renderizarResumoFrequencia(dados);
+    } catch (error) {
+      console.error('[Resumo Frequencia Coordenadora]', error);
+      setResumo(error.message || 'Não foi possível carregar a frequência.', 'erro');
+    }
+  }
+
   function setFeedback(mensagem, tipo) {
     const feedback = document.getElementById('modal-frequencia-feedback');
 
@@ -65,7 +127,7 @@
     if (!modal || !form) return;
 
     if (!ra) {
-      setResumo('Selecione um aluno antes de registrar frequencia.', 'erro');
+      setResumo('Selecione um aluno antes de registrar frequência.', 'erro');
       return;
     }
 
@@ -101,18 +163,18 @@
     const acao = form.acao.value;
 
     if (!ra) {
-      setFeedback('Aluno nao informado para registrar frequencia.', 'erro');
+      setFeedback('Aluno não informado para registrar frequência.', 'erro');
       return;
     }
 
     if (!Number.isInteger(idAula) || idAula <= 0 || !data) {
-      setFeedback('Informe uma aula valida e a data da frequencia.', 'erro');
+      setFeedback('Informe uma aula válida e a data da frequência.', 'erro');
       return;
     }
 
     setCarregando(true);
-    setFeedback('Salvando frequencia...', 'carregando');
-    setResumo('Salvando frequencia...', 'carregando');
+    setFeedback('Salvando frequência...', 'carregando');
+    setResumo('Salvando frequência...', 'carregando');
 
     try {
       if (acao === 'atualizar') {
@@ -129,16 +191,17 @@
 
       const verbo = acao === 'atualizar' ? 'atualizada' : 'registrada';
       setResumo(
-        `Frequencia ${verbo}: aula ${idAula}, ${formatarFrequencia(frequencia)}, data ${data}.`,
+        `Frequência ${verbo}: aula ${idAula}, ${formatarFrequencia(frequencia)}, data ${data}.`,
         'sucesso',
       );
       fecharModal();
+      await carregarResumoFrequencia();
     } catch (error) {
       console.error('[Frequencia Coordenadora]', error);
 
       const mensagem = error.status === 404
-        ? 'Frequencia nao encontrada para atualizar. Use a acao de registrar.'
-        : error.message || 'Nao foi possivel salvar a frequencia.';
+        ? 'Frequência não encontrada para atualizar. Use a ação de registrar.'
+        : error.message || 'Não foi possível salvar a frequência.';
 
       setFeedback(mensagem, 'erro');
       setResumo(mensagem, 'erro');
@@ -172,5 +235,8 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', configurarModal);
+  document.addEventListener('DOMContentLoaded', () => {
+    configurarModal();
+    carregarResumoFrequencia();
+  });
 })(window, document);

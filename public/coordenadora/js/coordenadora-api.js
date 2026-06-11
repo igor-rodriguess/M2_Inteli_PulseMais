@@ -141,6 +141,10 @@
       return get(`/coordenadora/${rm}/alunos/${ra}/relatorios`);
     },
 
+    buscarFrequenciaAluno(ra) {
+      return get(`/gestao/alunos/${ra}/frequencia/aulas`);
+    },
+
     registrarObservacao(rm, ra, dados) {
       return post(
         `/coordenadora/${rm}/alunos/${ra}/observa%C3%A7%C3%B5es`,
