@@ -178,9 +178,9 @@
         <section class="filtros">
           <div class="busca">
             <i data-lucide="search"></i>
-            <input type="search" class="busca-input" placeholder="Buscar módulo...">
+            <input id="searchJourney" type="search" class="busca-input" placeholder="Buscar jornada...">
           </div>
-          <select class="filtro-select">
+          <select class="filtro-select" id="filterJourneyStatus">
             <option value="">Todos</option>
             <option value="concluido">Concluído</option>
             <option value="andamento">Em andamento</option>
@@ -188,55 +188,32 @@
           </select>
         </section>
 
-        <ul class="trilha" aria-label="Linha do tempo da jornada">
-          <li class="trilha-item trilha-item--breve">
-            <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
-            <div class="trilha-modulo">
-              <div class="trilha-modulo-topo">
-                <time class="trilha-data">MAR 21</time>
-                <span class="pill-status">Em breve</span>
-              </div>
-              <h3 class="trilha-titulo">Módulo 4 - Introdução a programação (Python, Estruturas Básicas)</h3>
-              <p class="trilha-desc">Inicie sua jornada no desenvolvimento de software com Python. Aprenda a sintaxe básica, manipulação de variáveis, laços de repetição e as estruturas de dados essenciais para construir lógicas de programação robustas.</p>
-            </div>
-          </li>
+        <div class="profile-feedback profile-feedback--loading" id="jornadaFeedback" role="status" aria-live="polite" hidden>
+          Carregando jornada do aluno...
+        </div>
 
-          <li class="trilha-item trilha-item--andamento">
-            <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
-            <div class="trilha-modulo">
-              <div class="trilha-modulo-topo">
-                <time class="trilha-data">MAR 7</time>
-                <span class="pill-status">Em andamento</span>
-              </div>
-              <h3 class="trilha-titulo">Módulo 3 - Introdução a Inteligência Artificial</h3>
-              <p class="trilha-desc">Comece aqui o seu desenvolvimento em IAs generativas, aprendendo a utilizá-la como ferramenta e não como o fim.</p>
+        <div class="jornada-content" id="jornadaContent" hidden>
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="file-text"></i> Programas cursados</h2>
             </div>
-          </li>
+            <ul class="trilha" id="journeyProgramList" aria-label="Programas e aulas da jornada"></ul>
+          </section>
 
-          <li class="trilha-item trilha-item--concluido">
-            <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
-            <div class="trilha-modulo">
-              <div class="trilha-modulo-topo">
-                <time class="trilha-data">FEV 21</time>
-                <span class="pill-status">Concluído</span>
-              </div>
-              <h3 class="trilha-titulo">Módulo 2 - Liderança Resiliente</h3>
-              <p class="trilha-desc">Desenvolva habilidades de liderança para guiar equipes em ambientes de mudança e incerteza. Aprenda a cultivar a resiliência coletiva, a empatia e a capacidade de superar crises.</p>
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="calendar-days"></i> Eventos</h2>
             </div>
-          </li>
+            <div class="jornada-lista" id="journeyEventList" aria-label="Eventos da jornada"></div>
+          </section>
 
-          <li class="trilha-item trilha-item--concluido">
-            <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
-            <div class="trilha-modulo">
-              <div class="trilha-modulo-topo">
-                <time class="trilha-data">FEV 7</time>
-                <span class="pill-status">Concluído</span>
-              </div>
-              <h3 class="trilha-titulo">Módulo 1 - Fortalecimento Emocional</h3>
-              <p class="trilha-desc">Fortaleça sua inteligência emocional e aprenda estratégias de autoconhecimento para lidar com o estresse e a pressão. Uma base sólida para sua saúde mental e desempenho sustentável.</p>
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="building"></i> Empregabilidade</h2>
             </div>
-          </li>
-        </ul>
+            <div class="jornada-lista" id="journeyEmployability" aria-label="Situação de empregabilidade"></div>
+          </section>
+        </div>
       </section>
 
       <!-- SCREEN: COMUNICADOS -->
@@ -273,8 +250,8 @@
   </main>
   
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="script/aluno-service.js?v=perfil-back-2"></script>
-  <script src="script/aluno-script.js?v=perfil-back-2"></script>
+  <script src="script/aluno-service.js?v=jornada-back-1"></script>
+  <script src="script/aluno-script.js?v=jornada-back-1"></script>
   <script>
     // Reinicializa ícones após renderizar cards dinâmicos
     const _origRenderNotices = window.renderNotices;

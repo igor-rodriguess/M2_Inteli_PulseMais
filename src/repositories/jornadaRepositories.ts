@@ -1,6 +1,69 @@
 import pool from '../config/databaseTeste';
 
+type ColunaSchema = {
+  table_name: string;
+  column_name: string;
+};
+
 class JornadaRepository {
+  private async obterColunas(tabelas: string[]) {
+    const result = await pool.query<ColunaSchema>(
+      `SELECT table_name, column_name
+       FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = ANY($1::text[])`,
+      [tabelas]
+    );
+
+    const colunas = new Set(
+      result.rows.map(coluna => `${coluna.table_name}.${coluna.column_name}`)
+    );
+
+    return {
+      has: (tabela: string, coluna: string) => colunas.has(`${tabela}.${coluna}`),
+    };
+  }
+
+  private async findEventos(ra: number) {
+    const colunas = await this.obterColunas(['participa', 'comunicado', 'evento']);
+
+    if (colunas.has('participa', 'id_comunicado') && colunas.has('comunicado', 'id_comunicado')) {
+      const result = await pool.query(
+        `SELECT p.id_comunicado AS id_evento,
+                c.tema,
+                COALESCE(p.data, c.data) AS data,
+                c.tipo AS categoria,
+                p.frequencia
+         FROM participa p
+         JOIN comunicado c ON c.id_comunicado = p.id_comunicado
+         WHERE p.id_aluno = $1
+         ORDER BY COALESCE(p.data, c.data)`,
+        [ra]
+      );
+
+      return result.rows;
+    }
+
+    if (colunas.has('participa', 'id_evento') && colunas.has('evento', 'id_evento')) {
+      const result = await pool.query(
+        `SELECT p.id_evento,
+                e.tema,
+                COALESCE(p.data, e.data) AS data,
+                e.categoria,
+                p.frequencia
+         FROM participa p
+         JOIN evento e ON e.id_evento = p.id_evento
+         WHERE p.id_aluno = $1
+         ORDER BY COALESCE(p.data, e.data)`,
+        [ra]
+      );
+
+      return result.rows;
+    }
+
+    return [];
+  }
+
   async findAluno(ra: number) {
     const result = await pool.query('SELECT ra, nome FROM aluno WHERE ra = $1', [ra]);
     return result.rows[0] ?? null;
@@ -26,14 +89,7 @@ class JornadaRepository {
       [ra]
     );
 
-    const eventosRes = await pool.query(
-      `SELECT p.id_evento, e.tema, p.data, e.categoria, p.frequencia
-       FROM participa p
-       JOIN evento e ON e.id_evento = p.id_evento
-       WHERE p.id_aluno = $1
-       ORDER BY p.data`,
-      [ra]
-    );
+    const eventos = await this.findEventos(ra);
 
     const certRes = await pool.query(
       `SELECT id_certificado, nome, data FROM certificado WHERE id_aluno = $1 ORDER BY data`,
@@ -54,7 +110,7 @@ class JornadaRepository {
     return {
       turmas: turmasRes.rows,
       aulas: aulasRes.rows,
-      eventos: eventosRes.rows,
+      eventos,
       certificados: certRes.rows,
       empregabilidade: emprego,
     };
@@ -87,13 +143,17 @@ class JornadaRepository {
       `SELECT
          id_alerta,
          'frequencia' AS tipo,
-         CASE WHEN status = true THEN 'ativo' ELSE 'resolvido' END AS status,
+         CASE
+           WHEN LOWER(status::text) IN ('true', 'ativo', '1') THEN 'ativo'
+           ELSE 'resolvido'
+         END AS status,
          COALESCE(motivo, 'Frequencia abaixo do limite exigido.') AS descricao,
          data_inicio::text AS data_alerta
        FROM alerta
        WHERE id_aluno = $1
          AND (
-           tipo = 1
+           tipo::text = '1'
+           OR LOWER(COALESCE(tipo::text, '')) LIKE '%freq%'
            OR LOWER(COALESCE(motivo, '')) LIKE '%frequ%'
          )
        ORDER BY data_inicio DESC, id_alerta DESC`,

@@ -32,6 +32,9 @@ let currentStudentRa = null;
 let currentStudent = null;
 let isProfileLoading = false;
 let feedbackTimeout = null;
+let currentJourney = null;
+let hasJourneyLoaded = false;
+let isJourneyLoading = false;
 
 function byId(id) {
   return document.getElementById(id);
@@ -167,6 +170,25 @@ function formatDate(value) {
   }
 
   return String(value);
+}
+
+function formatShortDate(value) {
+  if (!hasValue(value)) return '';
+
+  const formatted = formatDate(value);
+  if (formatted === EMPTY_VALUE) return '';
+
+  const [day, month] = formatted.split('/');
+  return day && month ? `${day}/${month}` : formatted;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 }
 
 function formatCpf(value) {
@@ -412,6 +434,45 @@ function setProfileLoading(isLoading) {
   setProfileControlsEnabled(Boolean(currentStudent));
 }
 
+function showJourneyFeedback(message, type = 'loading') {
+  const feedback = byId('jornadaFeedback');
+  if (!feedback) return;
+
+  if (!message) {
+    feedback.hidden = true;
+    feedback.textContent = '';
+    return;
+  }
+
+  feedback.hidden = false;
+  feedback.className = `profile-feedback profile-feedback--${type}`;
+  feedback.textContent = message;
+}
+
+function setJourneyLoading(isLoading) {
+  isJourneyLoading = isLoading;
+  const jornadaScreen = byId('screen-jornada');
+  const content = byId('jornadaContent');
+
+  if (jornadaScreen) jornadaScreen.setAttribute('aria-busy', String(isLoading));
+  if (content) content.hidden = isLoading || !currentJourney;
+}
+
+async function getActiveStudentRa() {
+  if (currentStudentRa) return currentStudentRa;
+
+  const studentSource = await resolveStudentSource();
+  currentStudentRa = studentSource.ra || extractRaFromValue(studentSource.student);
+
+  if (studentSource.student && !currentStudent) {
+    currentStudent = normalizeStudentFromApi(studentSource.student);
+    currentStudentRa = currentStudent.ra || currentStudentRa;
+    renderStudent(currentStudent);
+  }
+
+  return currentStudentRa;
+}
+
 function getFriendlyError(error) {
   if (error && error.status === 404) {
     return 'Aluno não encontrado. Confira o RA informado.';
@@ -471,6 +532,178 @@ async function loadStudent(options = {}) {
   }
 }
 
+function getJourneyFilters() {
+  return {
+    query: (byId('searchJourney')?.value || '').trim().toLowerCase(),
+    status: byId('filterJourneyStatus')?.value || '',
+  };
+}
+
+function getJourneyStatusClass(status) {
+  const text = String(status || '').toLowerCase();
+
+  if (text.includes('conclu')) return 'concluido';
+  if (text.includes('andamento')) return 'andamento';
+  return 'breve';
+}
+
+function matchesJourneyQuery(item, query) {
+  if (!query) return true;
+  return Object.values(item).join(' ').toLowerCase().includes(query);
+}
+
+function renderJourneyPrograms(journey, filters) {
+  const list = byId('journeyProgramList');
+  if (!list) return;
+
+  const turmas = Array.isArray(journey.turmas) ? journey.turmas : [];
+  const aulas = Array.isArray(journey.aulas) ? journey.aulas : [];
+  const turmaItems = turmas.map(turma => ({
+    type: 'turma',
+    title: turma.nome_turma || `Turma ${turma.id_turma || ''}`.trim(),
+    date: turma.data_inicio,
+    status: turma.status || 'Em andamento',
+    description: [
+      turma.data_inicio ? `Início: ${formatDate(turma.data_inicio)}` : '',
+      turma.data_fim ? `Fim: ${formatDate(turma.data_fim)}` : '',
+    ].filter(Boolean).join(' • '),
+  }));
+  const aulaItems = aulas.map(aula => ({
+    type: 'aula',
+    title: aula.tema || `Aula ${aula.id_aula || ''}`.trim(),
+    date: aula.data,
+    status: aula.frequencia ? 'Concluído' : 'Em andamento',
+    description: aula.frequencia ? 'Presença registrada.' : 'Presença não registrada.',
+  }));
+
+  const items = [...turmaItems, ...aulaItems]
+    .filter(item => !filters.status || getJourneyStatusClass(item.status) === filters.status)
+    .filter(item => matchesJourneyQuery(item, filters.query));
+
+  if (items.length === 0) {
+    list.innerHTML = '<li class="jornada-empty">Nenhum programa ou aula encontrado.</li>';
+    return;
+  }
+
+  list.innerHTML = items.map(item => {
+    const statusClass = getJourneyStatusClass(item.status);
+    return `
+      <li class="trilha-item trilha-item--${statusClass}">
+        <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
+        <div class="trilha-modulo">
+          <div class="trilha-modulo-topo">
+            <time class="trilha-data">${escapeHtml(formatShortDate(item.date) || item.type)}</time>
+            <span class="pill-status">${escapeHtml(item.status)}</span>
+          </div>
+          <h3 class="trilha-titulo">${escapeHtml(item.title || 'Registro da jornada')}</h3>
+          <p class="trilha-desc">${escapeHtml(item.description || 'Sem detalhes adicionais.')}</p>
+        </div>
+      </li>
+    `;
+  }).join('');
+}
+
+function renderJourneyEvents(journey, filters) {
+  const list = byId('journeyEventList');
+  if (!list) return;
+
+  const events = (Array.isArray(journey.eventos) ? journey.eventos : [])
+    .filter(event => matchesJourneyQuery(event, filters.query));
+
+  if (events.length === 0) {
+    list.innerHTML = '<p class="jornada-empty">Nenhum evento encontrado.</p>';
+    return;
+  }
+
+  list.innerHTML = events.map(event => `
+    <article class="jornada-registro">
+      <div class="jornada-registro-topo">
+        <h3>${escapeHtml(event.tema || 'Evento')}</h3>
+        <span class="pill-status">${escapeHtml(event.frequencia ? 'Presente' : 'Sem presença')}</span>
+      </div>
+      <p>${escapeHtml([event.categoria, formatDate(event.data)].filter(hasValue).join(' • ') || 'Sem detalhes adicionais.')}</p>
+    </article>
+  `).join('');
+}
+
+function renderJourneyEmployability(journey) {
+  const container = byId('journeyEmployability');
+  if (!container) return;
+
+  const emprego = journey.empregabilidade || {};
+  const details = [
+    emprego.empresa,
+    emprego.cargo,
+    emprego.faixa_salarial,
+    emprego.data_inicio ? `Início: ${formatDate(emprego.data_inicio)}` : '',
+  ].filter(hasValue);
+
+  container.innerHTML = `
+    <article class="jornada-registro">
+      <div class="jornada-registro-topo">
+        <h3>${escapeHtml(emprego.status || 'Sem informação de empregabilidade')}</h3>
+        <span class="pill-status">${escapeHtml(emprego.status || 'Não informado')}</span>
+      </div>
+      <p>${escapeHtml(details.join(' • ') || 'Nenhum registro de empregabilidade encontrado.')}</p>
+    </article>
+  `;
+}
+
+function renderJourney() {
+  if (!currentJourney) return;
+
+  const content = byId('jornadaContent');
+  const filters = getJourneyFilters();
+
+  if (content) content.hidden = false;
+  renderJourneyPrograms(currentJourney, filters);
+  renderJourneyEvents(currentJourney, filters);
+  renderJourneyEmployability(currentJourney);
+
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+async function loadJourney(force = false) {
+  if (isJourneyLoading || (hasJourneyLoaded && !force)) {
+    renderJourney();
+    return;
+  }
+
+  setJourneyLoading(true);
+  showJourneyFeedback('Carregando jornada do aluno...', 'loading');
+
+  try {
+    const ra = await getActiveStudentRa();
+
+    if (!ra) {
+      throw new Error('RA do aluno não identificado.');
+    }
+
+    currentJourney = await getAlunoService().buscarJornada(ra);
+    hasJourneyLoaded = true;
+    renderJourney();
+
+    const hasAnyData =
+      (currentJourney.turmas || []).length > 0 ||
+      (currentJourney.aulas || []).length > 0 ||
+      (currentJourney.eventos || []).length > 0 ||
+      Boolean(currentJourney.empregabilidade);
+
+    showJourneyFeedback(hasAnyData ? '' : 'Nenhum dado de jornada encontrado para este aluno.', 'info');
+  } catch (error) {
+    console.error(error);
+    currentJourney = null;
+    hasJourneyLoaded = false;
+    const content = byId('jornadaContent');
+    if (content) content.hidden = true;
+    showJourneyFeedback(error.message || 'Não foi possível carregar a jornada do aluno.', 'error');
+  } finally {
+    setJourneyLoading(false);
+  }
+}
+
 function selectScreen(screenName) {
   document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(button => button.classList.remove('active'));
@@ -478,6 +711,7 @@ function selectScreen(screenName) {
   const button = document.querySelector(`[data-screen="${screenName}"]`);
   if (screen) screen.classList.add('active');
   if (button) button.classList.add('active');
+  if (screenName === 'jornada') loadJourney();
 }
 
 function renderNotices(items = notices) {
@@ -562,6 +796,16 @@ if (cancelEditButton) {
 const saveEditButton = byId('saveEditButton');
 if (saveEditButton) {
   saveEditButton.addEventListener('click', saveStudent);
+}
+
+const searchJourney = byId('searchJourney');
+if (searchJourney) {
+  searchJourney.addEventListener('input', renderJourney);
+}
+
+const filterJourneyStatus = byId('filterJourneyStatus');
+if (filterJourneyStatus) {
+  filterJourneyStatus.addEventListener('change', renderJourney);
 }
 
 const searchNotice = byId('searchNotice');
