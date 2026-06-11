@@ -117,6 +117,14 @@
       return get('/gestao/turmas', query);
     },
 
+    buscarDashboard(filtros) {
+      return get('/dashboard', filtros);
+    },
+
+    buscarFrequenciasDashboard(filtros) {
+      return get('/dashboard/frequencia', filtros);
+    },
+
     buscarAlunoPorRa(ra) {
       return get(`/alunos/${ra}`);
     },
