@@ -3774,7 +3774,8 @@ O Business Model Canvas, proposto por Osterwalder e Pigneur (2010), é uma ferra
 
 ### 6.7.1 Segmentos de Clientes
 
-O principal segmento de clientes é composto pela equipe interna da Pulse Mais, incluindo gestores, coordenadores pedagógicos, psicólogos e diretoria, responsáveis pelo acompanhamento da jornada dos jovens atendidos pela organização. Como segmento secundário, foram identificados os alunos e ex-alunos da instituição, que utilizam o Portal do Aluno para acompanhar sua trajetória, atualizar informações e manter vínculo com a rede da ONG. Também foram considerados parceiros institucionais, financiadores e empresas apoiadoras que utilizam os dados gerados pela plataforma para acompanhamento dos resultados e indicadores de impacto social.
+O segmento principal da plataforma é composto pela equipe gestora da Pulse Mais, incluindo coordenação pedagógica, psicólogos, gestores de projetos e diretoria. Esses usuários utilizam a Nexus para registrar, consultar e analisar informações relacionadas à trajetória dos jovens, apoiando processos de acompanhamento, monitoramento de indicadores e tomada de decisões estratégicas. Como segmento secundário, foram considerados os alunos ativos e ex-alunos da organização, que acessam o Portal do Aluno para acompanhar sua jornada formativa, atualizar informações cadastrais e manter vínculo com a instituição após a conclusão dos programas. Esse público possui papel relevante na estratégia da Pulse Mais, uma vez que contribui para a cultura de give back, na qual ex-alunos retornam à rede como mentores, parceiros ou divulgadores de oportunidades para novos participantes. Embora parceiros institucionais possam se beneficiar dos indicadores gerados pela plataforma, eles não constituem o público-alvo principal da solução.
+
 
 ### 6.7.2 Proposta de Valor
 
