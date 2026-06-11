@@ -3764,11 +3764,11 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 
 ## 6.7 Business Model Canvas
 
-O Business Model Canvas foi elaborado com o objetivo de representar de forma estruturada o modelo de negócio da solução desenvolvida para a Pulse Mais. A análise permitiu identificar os principais elementos necessários para a geração de valor da plataforma, considerando os públicos atendidos, os recursos utilizados, as atividades executadas e os mecanismos de sustentabilidade da iniciativa.
+O Business Model Canvas, proposto por Osterwalder e Pigneur (2010), é uma ferramenta estratégica utilizada para representar a lógica de criação, entrega e captura de valor de um negócio por meio de nove blocos fundamentais. Neste projeto, o Canvas foi elaborado para representar o funcionamento da plataforma Nexus, desenvolvida para apoiar a gestão da jornada dos jovens atendidos pela Pulse Mais. A análise permitiu compreender como a solução gera valor para seus usuários, quais recursos são necessários para sua operação e quais atividades sustentam seu funcionamento. Diferentemente da atuação institucional da ONG, o modelo foi construído considerando a Nexus como uma solução digital independente, voltada à centralização de dados, ao acompanhamento da trajetória dos mais de 180 jovens atendidos pela organização e ao suporte à tomada de decisão baseada em informações confiáveis e atualizadas.
 
 <div align="center">
   <sub>Figura x — Business Model Canvas — Oportunidades</sub><br>
-  <img src="./assets/bussinesModel.png" width="600" alt="Business Model Canvas"><br>
+  <img src="./assets/businessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
