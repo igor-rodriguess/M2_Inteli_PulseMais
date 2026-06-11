@@ -290,6 +290,18 @@ export class GestorController {
     }
   }
 
+  async listarComunicados(_req: Request, res: Response): Promise<Response> {
+    try {
+      const comunicados = await this.gestorService.listarComunicados();
+
+      return res.status(200).json(comunicados);
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao buscar comunicados.',
+      });
+    }
+  }
+
   async importarHistoricoCsv(req: Request, res: Response): Promise<Response> {
     try {
       const perfil = String(req.get('x-perfil') ?? '').toLowerCase();

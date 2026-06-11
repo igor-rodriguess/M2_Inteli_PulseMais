@@ -107,6 +107,12 @@ router.post('/gestor/comunicados', (req, res, next) => {
   controller.enviarComunicado(req, res).catch(next);
 });
 
+// GET /gestor/comunicados - RF016
+router.get('/gestor/comunicados', (req, res, next) => {
+  console.log('[ROUTE] GET /gestor/comunicados - Requisicao recebida');
+  controller.listarComunicados(req, res).catch(next);
+});
+
 // POST /gestor/importacao - RF017
 router.post('/gestor/importacao', arquivoCsvMultipart, (req, res, next) => {
   console.log('[ROUTE] POST /gestor/importacao - Requisicao recebida');

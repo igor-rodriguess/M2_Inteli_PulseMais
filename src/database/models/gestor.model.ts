@@ -48,6 +48,18 @@ export interface ComunicadoGestor {
   destinatarios: DestinatariosComunicado;
 }
 
+export interface ComunicadoListado {
+  id_comunicado: number;
+  titulo: string;
+  conteudo: string | null;
+  tipo: string | null;
+  sede: string | null;
+  destinatarios: string | null;
+  total_destinatarios: number | null;
+  data: string | null;
+  data_envio: string | null;
+}
+
 export interface AlunoDestinatarioComunicado {
   ra: number;
   nome: string;

@@ -257,6 +257,55 @@ describe('GestorRoutes', () => {
     expect(response.body).toEqual({ error: 'Erro interno ao buscar dados dos alunos.' });
   });
 
+  describe('GET /gestor/comunicados', () => {
+    it('deve retornar os comunicados cadastrados', async () => {
+      const comunicados = [
+        {
+          id_comunicado: 1,
+          titulo: 'HackSaude 2024',
+          conteudo: 'Participe do evento.',
+          tipo: 'Evento',
+          sede: 'Sede Central',
+          destinatarios: null,
+          total_destinatarios: null,
+          data: '2024-05-20',
+          data_envio: null,
+        },
+      ];
+
+      queryMock
+        .mockResolvedValueOnce({
+          rows: [
+            { column_name: 'id_comunicado' },
+            { column_name: 'tema' },
+            { column_name: 'descricao' },
+            { column_name: 'tipo' },
+            { column_name: 'sede' },
+            { column_name: 'data' },
+          ],
+        })
+        .mockResolvedValueOnce({ rows: comunicados });
+
+      const response = await request(app).get('/gestor/comunicados');
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual(comunicados);
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringContaining('FROM comunicado'),
+      );
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado', async () => {
+      queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const response = await request(app).get('/gestor/comunicados');
+
+      expect(response.status).toBe(500);
+      expect(response.body).toEqual({ error: 'Erro interno ao buscar comunicados.' });
+    });
+  });
+
   describe('POST /gestor/comunicados', () => {
     const comunicado = {
       titulo: 'Hackathon Pulse Mais 2026',

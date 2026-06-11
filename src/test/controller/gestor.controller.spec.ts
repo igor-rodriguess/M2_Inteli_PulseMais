@@ -9,6 +9,7 @@ describe('GestorController', () => {
       listarAlunos: jest.fn(),
       buscarAlunoPorRa: jest.fn(),
       enviarComunicado: jest.fn(),
+      listarComunicados: jest.fn(),
       importarHistoricoCsv: jest.fn(),
       filtrarAlunos: jest.fn(),
     } as unknown as jest.Mocked<GestorService>);
@@ -379,6 +380,64 @@ describe('GestorController', () => {
       expect(res.status).toHaveBeenCalledWith(500);
       expect(res.json).toHaveBeenCalledWith({
         error: 'Erro interno ao enviar ou registrar comunicado.',
+      });
+    });
+  });
+
+  describe('GET /gestor/comunicados', () => {
+    const comunicados = [
+      {
+        id_comunicado: 1,
+        titulo: 'HackSaude 2024',
+        conteudo: 'Participe do evento.',
+        tipo: 'Evento',
+        sede: 'Sede Central',
+        destinatarios: null,
+        total_destinatarios: null,
+        data: '2024-05-20',
+        data_envio: null,
+      },
+    ];
+
+    it('deve retornar 200 com os comunicados cadastrados', async () => {
+      const service = makeService();
+      (service as any).listarComunicados.mockResolvedValueOnce(comunicados);
+
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).listarComunicados(makeReq(), res);
+
+      expect((service as any).listarComunicados).toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith(comunicados);
+    });
+
+    it('deve retornar 200 com lista vazia quando nao houver comunicados', async () => {
+      const service = makeService();
+      (service as any).listarComunicados.mockResolvedValueOnce([]);
+
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).listarComunicados(makeReq(), res);
+
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith([]);
+    });
+
+    it('deve retornar 500 quando ocorrer erro ao listar comunicados', async () => {
+      const service = makeService();
+      (service as any).listarComunicados.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const controller = new GestorController(service);
+      const res = makeRes();
+
+      await (controller as any).listarComunicados(makeReq(), res);
+
+      expect(res.status).toHaveBeenCalledWith(500);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Erro interno ao buscar comunicados.',
       });
     });
   });

@@ -258,6 +258,84 @@ describe('GestorRepository', () => {
     });
   });
 
+  describe('GET /gestor/comunicados', () => {
+    it('deve listar comunicados usando tema e descricao quando schema for baseado em comunicado de evento', async () => {
+      const comunicado = {
+        id_comunicado: 1,
+        titulo: 'HackSaude 2024',
+        conteudo: 'Participe do evento.',
+        tipo: 'Evento',
+        sede: 'Sede Central',
+        destinatarios: null,
+        total_destinatarios: null,
+        data: '2024-05-20',
+        data_envio: null,
+      };
+
+      queryMock
+        .mockResolvedValueOnce({
+          rows: [
+            { column_name: 'id_comunicado' },
+            { column_name: 'tema' },
+            { column_name: 'descricao' },
+            { column_name: 'tipo' },
+            { column_name: 'sede' },
+            { column_name: 'data' },
+          ],
+        })
+        .mockResolvedValueOnce({ rows: [comunicado] });
+      const repository = new GestorRepository();
+
+      const resultado = await (repository as any).listarComunicados();
+
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringContaining("COALESCE(tema, 'Comunicado'::text) AS titulo"),
+      );
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringContaining('COALESCE(descricao) AS conteudo'),
+      );
+      expect(resultado).toEqual([comunicado]);
+    });
+
+    it('deve listar comunicados usando titulo e conteudo quando schema for baseado em envio', async () => {
+      const comunicado = {
+        id_comunicado: 2,
+        titulo: 'Aviso geral',
+        conteudo: 'Comunicado enviado aos alunos.',
+        tipo: null,
+        sede: null,
+        destinatarios: 'ativos',
+        total_destinatarios: 12,
+        data: null,
+        data_envio: '2026-06-11T12:00:00.000Z',
+      };
+
+      queryMock
+        .mockResolvedValueOnce({
+          rows: [
+            { column_name: 'id_comunicado' },
+            { column_name: 'titulo' },
+            { column_name: 'conteudo' },
+            { column_name: 'destinatarios' },
+            { column_name: 'total_destinatarios' },
+            { column_name: 'data_envio' },
+          ],
+        })
+        .mockResolvedValueOnce({ rows: [comunicado] });
+      const repository = new GestorRepository();
+
+      const resultado = await (repository as any).listarComunicados();
+
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringContaining('data_envio::text AS data_envio'),
+      );
+      expect(resultado).toEqual([comunicado]);
+    });
+  });
+
   describe('POST /gestor/importacao', () => {
     const cabecalhoCsv = [
       'ra',

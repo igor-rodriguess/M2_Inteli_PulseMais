@@ -493,6 +493,7 @@ button { cursor: pointer; background: none; border: none; }
 
 /* ===== Comunicados: cards de evento ===== */
 .event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--espaco-6); }
+.event-grid[hidden] { display: none; }
 .event-card {
   background: var(--branco);
   border: 1px solid var(--cinza-borda);
@@ -525,6 +526,25 @@ button { cursor: pointer; background: none; border: none; }
 .event-image.linkedin div:last-child { padding: var(--espaco-5) var(--espaco-4); }
 .event-image.linkedin strong { font-size: var(--texto-lg); display: block; }
 .event-image.linkedin small { color: var(--cor-secundaria); font-weight: var(--peso-semibold); }
+.event-image.comunicado {
+  gap: var(--espaco-3);
+  background: var(--cinza-fundo);
+}
+.event-image.comunicado .lucide {
+  width: 42px;
+  height: 42px;
+  color: var(--cor-secundaria);
+}
+.event-image.comunicado strong {
+  color: var(--cor-primaria);
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-bold);
+}
+.event-image.comunicado small {
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-semibold);
+}
 .event-content { padding: var(--espaco-4); display: flex; flex-direction: column; flex: 1; }
 /* Selo "Inscrições até [data]" — verde dos tokens */
 .event-deadline {
@@ -567,6 +587,7 @@ button { cursor: pointer; background: none; border: none; }
 }
 .event-actions .primary:hover { background: var(--cor-primaria); }
 .soon-message { text-align: center; margin-top: var(--espaco-7); color: var(--texto-secundario); font-size: var(--texto-sm); display: flex; align-items: center; justify-content: center; gap: var(--espaco-2); }
+.soon-message[hidden] { display: none; }
 .soon-message svg { width: 18px; height: 18px; }
 
 /* ===== Responsivo ===== */

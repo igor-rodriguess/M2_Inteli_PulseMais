@@ -1,33 +1,6 @@
 const EMPTY_VALUE = '--';
 const LOADING_VALUE = 'Carregando...';
 
-const notices = [
-  {
-    title: 'Speed Mentoring',
-    promoter: 'Promovido em parceria com a Softtek',
-    deadline: 'Inscrições até 2 de maio',
-    description: 'Momento de troca, aprendizado e inspiração, conectando talentos a profissionais experientes e fortalecendo o desenvolvimento de carreira.',
-    imageClass: 'softtek',
-    imageHtml: '<strong>PULSE + CARREIRA</strong><span>SPEED MENTORING</span><small>PATROCINADOR</small><strong>Softtek</strong>',
-  },
-  {
-    title: 'PULSAR - Jantar Anual',
-    promoter: 'Promovido pela Pulse Mais',
-    deadline: 'Inscrições até 20 de julho',
-    description: 'Mais do que um jantar, o Pulsar é uma noite recheada de conexão e propósito. Reunimos quem acredita no poder da tecnologia para transformar o futuro de jovens de baixa renda!',
-    imageClass: 'pulsar',
-    imageHtml: '<strong>PULSAR</strong><small>2025 JANTAR ANUAL</small><small>INGRESSOS DE 1º LOTE!</small>',
-  },
-  {
-    title: 'Conectando Talentos',
-    promoter: 'Promovido em parceria com o Mauro Wainstock',
-    deadline: 'Inscrições até 14 de junho',
-    description: 'Evento que irá abordar estratégias para construção de um perfil atrativo, como chamar a atenção de recrutadores, como aumentar sua rede de contatos, e a melhor forma de procurar vagas, além de muito mais.',
-    imageClass: 'linkedin',
-    imageHtml: '<div class="photo-block"></div><div><strong>Conectando Talentos</strong><small>Aprenda o Poder do LinkedIn na Carreira</small><p>Mauro Wainstock</p></div>',
-  },
-];
-
 let currentStudentRa = null;
 let currentStudent = null;
 let isProfileLoading = false;
@@ -35,6 +8,9 @@ let feedbackTimeout = null;
 let currentJourney = null;
 let hasJourneyLoaded = false;
 let isJourneyLoading = false;
+let currentNotices = [];
+let hasNoticesLoaded = false;
+let isNoticesLoading = false;
 
 function byId(id) {
   return document.getElementById(id);
@@ -712,24 +688,207 @@ function selectScreen(screenName) {
   if (screen) screen.classList.add('active');
   if (button) button.classList.add('active');
   if (screenName === 'jornada') loadJourney();
+  if (screenName === 'comunicados') loadNotices();
 }
 
-function renderNotices(items = notices) {
-  byId('noticeCards').innerHTML = items.map(notice => `
+function showNoticeFeedback(message, type = 'loading') {
+  const feedback = byId('noticeFeedback');
+  if (!feedback) return;
+
+  if (!message) {
+    feedback.hidden = true;
+    feedback.textContent = '';
+    return;
+  }
+
+  feedback.hidden = false;
+  feedback.className = `profile-feedback profile-feedback--${type}`;
+  feedback.textContent = message;
+}
+
+function setNoticesLoading(isLoading) {
+  isNoticesLoading = isLoading;
+  const screen = byId('screen-comunicados');
+  const grid = byId('noticeCards');
+
+  if (screen) screen.setAttribute('aria-busy', String(isLoading));
+  if (grid) grid.hidden = isLoading;
+}
+
+function getNoticeDate(notice) {
+  return notice.data || notice.data_envio || notice.created_at || notice.enviado_em || null;
+}
+
+function getNoticeMonthKey(value) {
+  if (!hasValue(value)) return '';
+
+  const rawDate = String(value).slice(0, 10);
+  const isoMatch = rawDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+  if (isoMatch) {
+    return isoMatch[2];
+  }
+
+  const brMatch = rawDate.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  return brMatch ? brMatch[2] : '';
+}
+
+function getMonthLabel(monthKey) {
+  const labels = {
+    '01': 'Janeiro',
+    '02': 'Fevereiro',
+    '03': 'Marco',
+    '04': 'Abril',
+    '05': 'Maio',
+    '06': 'Junho',
+    '07': 'Julho',
+    '08': 'Agosto',
+    '09': 'Setembro',
+    '10': 'Outubro',
+    '11': 'Novembro',
+    '12': 'Dezembro',
+  };
+
+  return labels[monthKey] || monthKey;
+}
+
+function normalizeNoticeFromApi(notice) {
+  const data = notice || {};
+  const date = getNoticeDate(data);
+  const tipo = data.tipo || data.categoria || 'Comunicado';
+  const sede = data.sede || data.local || '';
+  const destinatarios = data.destinatarios ? `Destinatarios: ${data.destinatarios}` : '';
+  const promoter = [tipo, sede, destinatarios].filter(hasValue).join(' - ') || 'Pulse Mais';
+
+  return {
+    id: data.id_comunicado || data.id || data.codigo || '',
+    title: data.titulo || data.tema || data.assunto || 'Comunicado',
+    promoter,
+    date,
+    month: getNoticeMonthKey(date),
+    deadline: date ? `Data: ${formatDate(date)}` : 'Comunicado',
+    description: data.conteudo || data.descricao || data.mensagem || 'Sem detalhes adicionais.',
+    type: tipo,
+  };
+}
+
+function getNoticeFilters() {
+  return {
+    query: (byId('searchNotice')?.value || '').trim().toLowerCase(),
+    month: byId('filterNoticeMonth')?.value || '',
+  };
+}
+
+function matchesNoticeFilters(notice, filters) {
+  const queryText = `${notice.title} ${notice.promoter} ${notice.description} ${notice.type}`.toLowerCase();
+  const matchesQuery = !filters.query || queryText.includes(filters.query);
+  const matchesMonth = !filters.month || notice.month === filters.month;
+
+  return matchesQuery && matchesMonth;
+}
+
+function renderNoticeMonthOptions() {
+  const select = byId('filterNoticeMonth');
+  if (!select) return;
+
+  const selected = select.value;
+  const months = Array.from(new Set(currentNotices.map(notice => notice.month).filter(Boolean))).sort();
+  select.innerHTML = '<option value="">Todos os meses</option>';
+
+  months.forEach(month => {
+    const option = document.createElement('option');
+    option.value = month;
+    option.textContent = getMonthLabel(month);
+    select.appendChild(option);
+  });
+
+  select.value = months.includes(selected) ? selected : '';
+}
+
+function renderNotices() {
+  const grid = byId('noticeCards');
+  const emptyMessage = byId('noticeEmptyMessage');
+  if (!grid) return;
+
+  const filters = getNoticeFilters();
+  const visibleNotices = currentNotices.filter(notice => matchesNoticeFilters(notice, filters));
+
+  grid.hidden = false;
+  if (emptyMessage) emptyMessage.hidden = true;
+
+  if (visibleNotices.length === 0) {
+    grid.innerHTML = '';
+    showNoticeFeedback(
+      currentNotices.length === 0
+        ? 'Nenhum comunicado disponivel.'
+        : 'Nenhum comunicado encontrado para os filtros aplicados.',
+      'info',
+    );
+    return;
+  }
+
+  showNoticeFeedback('');
+  grid.innerHTML = visibleNotices.map(notice => `
     <article class="event-card">
-      <div class="event-image ${notice.imageClass}">${notice.imageHtml}</div>
+      <div class="event-image comunicado">
+        <i data-lucide="message-square-dot"></i>
+        <strong>${escapeHtml(notice.type || 'Comunicado')}</strong>
+        ${notice.date ? `<small>${escapeHtml(formatDate(notice.date))}</small>` : ''}
+      </div>
       <div class="event-content">
-        <span class="event-deadline">${notice.deadline}</span>
-        <h3>${notice.title}</h3>
-        <p class="event-promoter">${notice.promoter}</p>
-        <p class="event-description">${notice.description}</p>
-        <div class="event-actions">
-          <button type="button">Ler mais</button>
-          <button class="primary" type="button">Inscrever-se</button>
-        </div>
+        <span class="event-deadline">${escapeHtml(notice.deadline)}</span>
+        <h3>${escapeHtml(notice.title)}</h3>
+        <p class="event-promoter">${escapeHtml(notice.promoter)}</p>
+        <p class="event-description">${escapeHtml(notice.description)}</p>
       </div>
     </article>
   `).join('');
+
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+async function loadNotices(force = false) {
+  if (isNoticesLoading || (hasNoticesLoaded && !force)) {
+    renderNotices();
+    return;
+  }
+
+  setNoticesLoading(true);
+  showNoticeFeedback('Carregando comunicados...', 'loading');
+
+  try {
+    const response = await getAlunoService().buscarComunicados();
+    const comunicados = Array.isArray(response)
+      ? response
+      : Array.isArray(response?.comunicados)
+        ? response.comunicados
+        : [];
+
+    currentNotices = comunicados.map(normalizeNoticeFromApi);
+    hasNoticesLoaded = true;
+    renderNoticeMonthOptions();
+    renderNotices();
+  } catch (error) {
+    console.error(error);
+    currentNotices = [];
+    hasNoticesLoaded = false;
+    renderNoticeMonthOptions();
+    const grid = byId('noticeCards');
+    const emptyMessage = byId('noticeEmptyMessage');
+    if (grid) {
+      grid.hidden = false;
+      grid.innerHTML = '';
+    }
+    if (emptyMessage) emptyMessage.hidden = true;
+    showNoticeFeedback(
+      error.message || 'Nao foi possivel carregar os comunicados. Tente novamente em instantes.',
+      'error',
+    );
+  } finally {
+    setNoticesLoading(false);
+  }
 }
 
 function getEditPayload() {
@@ -810,12 +969,12 @@ if (filterJourneyStatus) {
 
 const searchNotice = byId('searchNotice');
 if (searchNotice) {
-  searchNotice.addEventListener('input', event => {
-    const query = event.target.value.trim().toLowerCase();
-    const filtered = notices.filter(notice => `${notice.title} ${notice.promoter} ${notice.description}`.toLowerCase().includes(query));
-    renderNotices(query ? filtered : notices);
-  });
+  searchNotice.addEventListener('input', renderNotices);
+}
+
+const filterNoticeMonth = byId('filterNoticeMonth');
+if (filterNoticeMonth) {
+  filterNoticeMonth.addEventListener('change', renderNotices);
 }
 
 loadStudent();
-renderNotices();

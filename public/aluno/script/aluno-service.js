@@ -6,7 +6,7 @@
     jornada: (ra) => `/aluno/${ra}/jornada`,
     certificados: (ra) => `/aluno/${ra}/certificados`,
     alertas: (ra) => `/aluno/${ra}/alertas`,
-    comunicados: (ra) => `/aluno/${ra}/comunicados`,
+    comunicados: () => '/gestor/comunicados',
   };
 
   const CAMPOS_ATUALIZAVEIS = new Set([
@@ -164,9 +164,8 @@
     return request(ENDPOINTS.alertas(raValidado));
   }
 
-  async function buscarComunicados(ra, filtros = {}) {
-    const raValidado = validarRa(ra);
-    return request(ENDPOINTS.comunicados(raValidado), {
+  async function buscarComunicados(filtros = {}) {
+    return request(ENDPOINTS.comunicados(), {
       query: {
         q: filtros.q,
         mes: filtros.mes,

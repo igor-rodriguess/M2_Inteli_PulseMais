@@ -53,6 +53,7 @@ describe('GestorService', () => {
       listarAlunos: jest.fn(),
       buscarAlunoPorRa: jest.fn(),
       enviarComunicado: jest.fn(),
+      listarComunicados: jest.fn(),
       importarHistoricoCsv: jest.fn(),
       filtrarAlunos: jest.fn(),
     } as unknown as jest.Mocked<GestorRepository>);
@@ -149,6 +150,41 @@ describe('GestorService', () => {
         'Erro no banco',
       );
       expect((repository as any).enviarComunicado).toHaveBeenCalledWith(comunicado);
+    });
+  });
+
+  describe('GET /gestor/comunicados', () => {
+    const comunicados = [
+      {
+        id_comunicado: 1,
+        titulo: 'HackSaude 2024',
+        conteudo: 'Participe do evento.',
+        tipo: 'Evento',
+        sede: 'Sede Central',
+        destinatarios: null,
+        total_destinatarios: null,
+        data: '2024-05-20',
+        data_envio: null,
+      },
+    ];
+
+    it('deve delegar a listagem de comunicados ao repository', async () => {
+      const repository = makeRepository();
+      (repository as any).listarComunicados.mockResolvedValueOnce(comunicados);
+      const service = new GestorService(repository);
+
+      const resultado = await (service as any).listarComunicados();
+
+      expect((repository as any).listarComunicados).toHaveBeenCalled();
+      expect(resultado).toEqual(comunicados);
+    });
+
+    it('deve propagar erro quando repository falhar ao listar comunicados', async () => {
+      const repository = makeRepository();
+      (repository as any).listarComunicados.mockRejectedValueOnce(new Error('Erro no banco'));
+      const service = new GestorService(repository);
+
+      await expect((service as any).listarComunicados()).rejects.toThrow('Erro no banco');
     });
   });
 

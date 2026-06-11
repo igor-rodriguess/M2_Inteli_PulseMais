@@ -229,20 +229,20 @@
         <section class="filtros">
           <div class="busca">
             <i data-lucide="search"></i>
-            <input id="searchNotice" type="search" class="busca-input" placeholder="Buscar evento...">
+            <input id="searchNotice" type="search" class="busca-input" placeholder="Buscar comunicado...">
           </div>
-          <select class="filtro-select">
+          <select class="filtro-select" id="filterNoticeMonth">
             <option value="">Todos os meses</option>
-            <option value="maio">Maio</option>
-            <option value="junho">Junho</option>
-            <option value="julho">Julho</option>
           </select>
         </section>
 
+        <div class="profile-feedback profile-feedback--loading" id="noticeFeedback" role="status" aria-live="polite" hidden>
+          Carregando comunicados...
+        </div>
+
         <section class="event-grid" id="noticeCards" aria-label="Cards de comunicados"></section>
-        <p class="soon-message">
-          Em breve mais eventos
-          <i data-lucide="hourglass"></i>
+        <p class="soon-message" id="noticeEmptyMessage" hidden>
+          Nenhum comunicado disponivel.
         </p>
       </section>
 
@@ -250,8 +250,8 @@
   </main>
   
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="script/aluno-service.js?v=jornada-back-1"></script>
-  <script src="script/aluno-script.js?v=jornada-back-1"></script>
+  <script src="script/aluno-service.js?v=comunicados-back-1"></script>
+  <script src="script/aluno-script.js?v=comunicados-back-1"></script>
   <script>
     // Reinicializa ícones após renderizar cards dinâmicos
     const _origRenderNotices = window.renderNotices;

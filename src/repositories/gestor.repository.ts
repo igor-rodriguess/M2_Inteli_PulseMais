@@ -6,6 +6,7 @@ import {
   AlunoGestor,
   ArquivoImportacaoCsv,
   ComunicadoGestor,
+  ComunicadoListado,
   FiltrosAluno,
   Gestor,
   RegistroHistoricoCsv,
@@ -14,6 +15,10 @@ import {
 
 interface ErroCsv extends Error {
   statusCode?: number;
+}
+
+interface ColunaSchema {
+  column_name: string;
 }
 
 export class GestorRepository {
@@ -216,6 +221,61 @@ export class GestorRepository {
         destinatarios.rows.length,
       ],
     );
+  }
+
+  async listarComunicados(): Promise<ComunicadoListado[]> {
+    const colunasResult = await pool.query<ColunaSchema>(
+      `SELECT column_name
+       FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'comunicado'`,
+    );
+    const colunas = new Set(colunasResult.rows.map(coluna => coluna.column_name));
+    const has = (coluna: string) => colunas.has(coluna);
+
+    const tituloCampos = [
+      has('titulo') ? 'titulo' : null,
+      has('tema') ? 'tema' : null,
+      "'Comunicado'::text",
+    ].filter(Boolean).join(', ');
+    const conteudoCampos = [
+      has('conteudo') ? 'conteudo' : null,
+      has('descricao') ? 'descricao' : null,
+    ].filter(Boolean).join(', ');
+    const titulo = `COALESCE(${tituloCampos}) AS titulo`;
+    const conteudo = conteudoCampos
+      ? `COALESCE(${conteudoCampos}) AS conteudo`
+      : 'NULL::text AS conteudo';
+    const tipo = has('tipo') ? 'tipo' : 'NULL::text AS tipo';
+    const sede = has('sede') ? 'sede' : 'NULL::text AS sede';
+    const destinatarios = has('destinatarios') ? 'destinatarios' : 'NULL::text AS destinatarios';
+    const totalDestinatarios = has('total_destinatarios')
+      ? 'total_destinatarios'
+      : 'NULL::integer AS total_destinatarios';
+    const data = has('data') ? 'data::text AS data' : 'NULL::text AS data';
+    const dataEnvio = has('data_envio') ? 'data_envio::text AS data_envio' : 'NULL::text AS data_envio';
+    const orderBy = has('data_envio')
+      ? 'data_envio DESC'
+      : has('data')
+        ? 'data DESC'
+        : 'id_comunicado DESC';
+
+    const result = await pool.query<ComunicadoListado>(
+      `SELECT
+        id_comunicado,
+        ${titulo},
+        ${conteudo},
+        ${tipo},
+        ${sede},
+        ${destinatarios},
+        ${totalDestinatarios},
+        ${data},
+        ${dataEnvio}
+       FROM comunicado
+       ORDER BY ${orderBy}, id_comunicado DESC`,
+    );
+
+    return result.rows;
   }
 
   async importarHistoricoCsv(arquivo: ArquivoImportacaoCsv): Promise<ResultadoImportacaoCsv> {
