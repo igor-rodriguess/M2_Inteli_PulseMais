@@ -3806,7 +3806,7 @@ As atividades-chave da Nexus estão diretamente relacionadas à geração de val
 
 ### 6.7.8. Parcerias Principais
 
-As principais parcerias envolvem instituições de ensino, empresas apoiadoras, financiadores, mentores voluntários e organizações do terceiro setor que colaboram com a missão da Pulse Mais. Essas parcerias são fundamentais para ampliar oportunidades de formação, empregabilidade e desenvolvimento dos jovens atendidos, além de contribuir para a sustentabilidade da organização.
+As parcerias associadas à Nexus abrangem tanto aspectos tecnológicos quanto institucionais. No âmbito tecnológico, destacam-se os provedores de infraestrutura em nuvem, responsáveis por garantir disponibilidade, escalabilidade e segurança da plataforma, além das ferramentas de análise de dados e dos serviços voltados à conformidade com a LGPD. No âmbito institucional, a solução é fortalecida pelas parcerias mantidas pela Pulse Mais com instituições de ensino, empresas apoiadoras, mentores voluntários e organizações parceiras que contribuem para a formação, o acompanhamento e a empregabilidade dos jovens atendidos. Essas relações ampliam a qualidade dos dados registrados na plataforma e fortalecem o ecossistema de apoio que sustenta a jornada dos participantes.
 
 ### 6.7.9. Estrutura de Custos
 
