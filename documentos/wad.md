@@ -3792,7 +3792,8 @@ O relacionamento promovido pela Nexus é baseado em uma combinação de autoaten
 
 ### 6.7.5. Fontes de Receita
 
-Por se tratar de uma organização do terceiro setor, a sustentabilidade financeira da Pulse Mais está associada principalmente a doações, patrocínios, editais, parcerias institucionais e programas de investimento social privado. A plataforma contribui para a captação desses recursos ao fornecer indicadores confiáveis de impacto social, facilitando a prestação de contas e a demonstração dos resultados alcançados.
+Por se tratar de uma solução desenvolvida para uso interno da Pulse Mais, a Nexus não possui atualmente um modelo de comercialização direta. Dessa forma, o bloco de fontes de receita é tratado sob a perspectiva da sustentabilidade financeira da iniciativa. Os recursos necessários para sua manutenção são provenientes principalmente de projetos financiados por editais, doações institucionais e orçamento operacional da própria organização. Embora não gere receita direta, a plataforma produz valor econômico indireto ao reduzir retrabalho, otimizar processos administrativos e aumentar a eficiência operacional. A disponibilidade de indicadores confiáveis fortalece a prestação de contas junto a financiadores e parceiros, ampliando a capacidade de captação de recursos e contribuindo para a sustentabilidade institucional da Pulse Mais. Como oportunidade futura, identifica-se a possibilidade de adaptação e licenciamento da solução para outras organizações do terceiro setor, permitindo a criação de uma fonte complementar de receita baseada em um modelo de software reutilizável.
+
 
 ### 6.7.6. Recursos Principais
 
