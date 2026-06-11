@@ -11,6 +11,7 @@
     aviso: 'Aviso',
   };
   const emojis = ['🙂', '😀', '😊', '👏', '🙌', '💙', '⭐', '✅', '⚠️', '📌', '📅', '🎉', '🚀', '💡', '📚', '🏆'];
+  let comunicadoParaExcluir = null;
 
   function getParams() {
     return new URLSearchParams(window.location.search);
@@ -394,7 +395,7 @@
     const textoConteudo = getTextoConteudo();
 
     if (!titulo || !textoConteudo || !data) {
-      setFeedback('Preencha titulo, data e conteudo do comunicado.', 'erro');
+      setFeedback('Preencha título, data e conteúdo do comunicado.', 'erro');
       return;
     }
 
@@ -418,7 +419,7 @@
       await carregarComunicados();
     } catch (error) {
       console.error('[Comunicados Coordenadora]', error);
-      setFeedback(error.message || 'Nao foi possivel publicar o comunicado.', 'erro');
+      setFeedback(error.message || 'Não foi possível publicar o comunicado.', 'erro');
     } finally {
       setCarregando(false);
     }
@@ -460,6 +461,73 @@
     window.lucide?.createIcons();
   }
 
+  function abrirModalExclusao(card) {
+    const modal = document.getElementById('com-confirmar-exclusao');
+    const idComunicado = card?.dataset.idComunicado;
+
+    if (!modal || !card || !idComunicado) return;
+
+    comunicadoParaExcluir = {
+      card,
+      idComunicado,
+    };
+
+    fecharMenus();
+    modal.hidden = false;
+    window.lucide?.createIcons();
+    modal.querySelector('[data-confirmar-exclusao]')?.focus();
+  }
+
+  function fecharModalExclusao() {
+    const modal = document.getElementById('com-confirmar-exclusao');
+    const botaoConfirmar = modal?.querySelector('[data-confirmar-exclusao]');
+
+    if (botaoConfirmar) {
+      botaoConfirmar.disabled = false;
+      botaoConfirmar.textContent = 'Excluir comunicado';
+    }
+
+    if (modal) {
+      modal.hidden = true;
+    }
+
+    comunicadoParaExcluir = null;
+  }
+
+  async function confirmarExclusaoComunicado() {
+    const modal = document.getElementById('com-confirmar-exclusao');
+    const botaoConfirmar = modal?.querySelector('[data-confirmar-exclusao]');
+
+    if (!comunicadoParaExcluir) return;
+
+    if (botaoConfirmar) {
+      botaoConfirmar.disabled = true;
+      botaoConfirmar.textContent = 'Excluindo...';
+    }
+
+    setFeedback('Excluindo comunicado...', 'carregando');
+
+    try {
+      await window.CoordenadoraAPI.excluirComunicado(
+        getRmCoordenadora(),
+        comunicadoParaExcluir.idComunicado,
+      );
+      comunicadoParaExcluir.card.remove();
+      fecharModalExclusao();
+      aplicarFiltros();
+      setFeedback('Comunicado excluído com sucesso.', 'sucesso');
+    } catch (error) {
+      console.error('[Excluir Comunicado Coordenadora]', error);
+
+      if (botaoConfirmar) {
+        botaoConfirmar.disabled = false;
+        botaoConfirmar.textContent = 'Excluir comunicado';
+      }
+
+      setFeedback(error.message || 'Não foi possível excluir o comunicado.', 'erro');
+    }
+  }
+
   function configurarHistorico() {
     const historico = document.getElementById('com-historico');
 
@@ -487,23 +555,7 @@
           return;
         }
 
-        if (!window.confirm('Excluir este comunicado?')) {
-          return;
-        }
-
-        btnExcluir.disabled = true;
-        setFeedback('Excluindo comunicado...', 'carregando');
-
-        try {
-          await window.CoordenadoraAPI.excluirComunicado(getRmCoordenadora(), idComunicado);
-          card.remove();
-          aplicarFiltros();
-          setFeedback('Comunicado excluido com sucesso.', 'sucesso');
-        } catch (error) {
-          console.error('[Excluir Comunicado Coordenadora]', error);
-          btnExcluir.disabled = false;
-          setFeedback(error.message || 'Nao foi possivel excluir o comunicado.', 'erro');
-        }
+        abrirModalExclusao(card);
         return;
       }
 
@@ -540,6 +592,29 @@
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !modal.hidden) {
         fecharModalComunicado();
+      }
+    });
+  }
+
+  function configurarModalExclusao() {
+    const modal = document.getElementById('com-confirmar-exclusao');
+
+    if (!modal) return;
+
+    modal.addEventListener('click', async (event) => {
+      if (event.target.closest('[data-cancelar-exclusao]')) {
+        fecharModalExclusao();
+        return;
+      }
+
+      if (event.target.closest('[data-confirmar-exclusao]')) {
+        await confirmarExclusaoComunicado();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !modal.hidden) {
+        fecharModalExclusao();
       }
     });
   }
@@ -637,7 +712,7 @@
       aplicarFiltros();
     } catch (error) {
       console.error('[Listar Comunicados Coordenadora]', error);
-      setFeedback('Nao foi possivel carregar os comunicados salvos.', 'erro');
+      setFeedback('Não foi possível carregar os comunicados salvos.', 'erro');
       aplicarFiltros();
     }
   }
@@ -647,6 +722,7 @@
     configurarFormulario();
     configurarHistorico();
     configurarModal();
+    configurarModalExclusao();
     configurarFiltros();
     configurarToolbar();
     carregarComunicados();
