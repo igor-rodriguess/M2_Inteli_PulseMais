@@ -54,6 +54,99 @@ describe('PsicologoRoutes', () => {
     expect(queryMock).not.toHaveBeenCalled();
   });
 
+  it('deve disponibilizar as telas principais da psicologa para teste', async () => {
+    const [atendimentos, prontuario] = await Promise.all([
+      request(app).get('/psicologa/atendimentos.html'),
+      request(app).get('/psicologa/prontuario.html'),
+    ]);
+
+    expect(atendimentos.status).toBe(200);
+    expect(atendimentos.text).toContain('lista-atendimentos');
+    expect(prontuario.status).toBe(200);
+    expect(prontuario.text).toContain('lista-relatorios');
+  });
+
+  it('deve validar fluxo integrado da psicologa de listagem a atualizacao de status', async () => {
+    const alunos = [
+      {
+        ra: 1,
+        nome: 'Ana Lima',
+        status: 'Em acompanhamento',
+        id_turma: 1,
+      },
+    ];
+    const prontuarios = [
+      {
+        id_relatorio: 1,
+        info_simplificada: 'Acompanhamento inicial.',
+        observacoes: 'Aluno relatou ansiedade na rotina.',
+        data: '2026-05-25',
+      },
+    ];
+    const novoProntuario = {
+      info_simplificada: 'Retorno semanal.',
+      observacoes: 'Mantido acompanhamento.',
+      data: '2026-06-11',
+    };
+    const alunoAtualizado = {
+      ...alunos[0],
+      status: 'Requer atencao',
+    };
+
+    queryMock
+      .mockResolvedValueOnce({ rows: alunos })
+      .mockResolvedValueOnce({ rows: prontuarios })
+      .mockResolvedValueOnce({ rowCount: 1 })
+      .mockResolvedValueOnce({ rowCount: 1 })
+      .mockResolvedValueOnce({ rows: [alunoAtualizado] });
+
+    const listagem = await request(app)
+      .get('/psicologa/1/alunos')
+      .query({ busca: 'Ana', status: 'acompanhamento' });
+
+    expect(listagem.status).toBe(200);
+    expect(listagem.body).toEqual(alunos);
+
+    const detalhes = await request(app).get('/psicologa/1/alunos/1/relatorios');
+
+    expect(detalhes.status).toBe(200);
+    expect(detalhes.body).toEqual(prontuarios);
+
+    const criacao = await request(app)
+      .post('/psicologa/1/alunos/1/relatorios')
+      .send(novoProntuario);
+
+    expect(criacao.status).toBe(201);
+    expect(criacao.body).toEqual({ message: 'Prontuário registrado com sucesso.' });
+
+    const atualizacao = await request(app)
+      .patch('/psicologa/1/alunos/1/relatorios/1')
+      .send({
+        info_simplificada: 'Acompanhamento atualizado.',
+        observacoes: 'Aluno apresentou melhora.',
+      });
+
+    expect(atualizacao.status).toBe(200);
+    expect(atualizacao.body).toEqual({ message: 'Prontuário atualizado com sucesso.' });
+
+    const status = await request(app)
+      .patch('/psicologa/1/alunos/1/status')
+      .send({ status: 'requer atencao' });
+
+    expect(status.status).toBe(200);
+    expect(status.body).toEqual(alunoAtualizado);
+    expect(queryMock).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('aluno.nome ILIKE $2'),
+      [1, '%Ana%', '%acompanhamento%'],
+    );
+    expect(queryMock).toHaveBeenNthCalledWith(
+      5,
+      expect.stringContaining('UPDATE aluno'),
+      [1, 1, 'Requer atencao'],
+    );
+  });
+
   it('POST /psicologa/:rm/alunos/:ra/relatorios deve registrar prontuario com sucesso', async () => {
     const body = {
       info_simplificada: 'Aluno apresenta sinais de ansiedade.',
