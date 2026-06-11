@@ -58,6 +58,7 @@
           </div>
           <select class="filtro-select">
             <option value="">Todos os tipos</option>
+            <option value="Eventos">Eventos</option>
             <option value="Informativo">Informativo</option>
             <option value="Aviso">Aviso</option>
           </select>
@@ -69,6 +70,25 @@
         <h2 class="com-secao-titulo"><i data-lucide="calendar"></i> Hist&oacute;rico</h2>
 
         <div class="com-historico" id="com-historico">
+
+          <article class="com-card com-card--evento"
+                   data-tipo="evento" data-tag="Eventos" data-data="14/05/2026"
+                   data-titulo="Mentoria com Executivos da TechCo" data-dest="Turma 1"
+                   data-local="Audit&oacute;rio Principal &mdash; Sede Pulse Mais, Av. Paulista, 1000"
+                   data-evento-data="20/05/2026, das 19h &agrave;s 21h"
+                   data-conteudo="Confirmem presen&ccedil;a na pr&oacute;xima sess&atilde;o de mentoria com l&iacute;deres da TechCo. O encontro acontecer&aacute; no audit&oacute;rio principal e contar&aacute; com profissionais das &aacute;reas de produto, engenharia e dados.">
+            <button type="button" class="com-card-menu-btn" aria-label="Op&ccedil;&otilde;es do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
+            <div class="com-card-menu">
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
+            </div>
+            <div class="com-card-topo">
+              <span class="com-tag">Eventos</span>
+              <span class="com-data">14/05/2026</span>
+            </div>
+            <h3 class="com-card-titulo">Mentoria com Executivos da TechCo</h3>
+            <p class="com-card-texto">Confirmem presen&ccedil;a na pr&oacute;xima sess&atilde;o de mentoria com l&iacute;deres da TechCo. O encontro acontecer&aacute; no audit&oacute;rio...</p>
+            <div class="com-card-rodape"><i data-lucide="users"></i> Turma 1</div>
+          </article>
 
           <article class="com-card com-card--info"
                    data-tipo="info" data-tag="Informativo" data-data="27/05/2026"
@@ -126,7 +146,7 @@
 
       <!-- Novo comunicado -->
       <section class="com-secao">
-        <h2 class="com-secao-titulo"><i data-lucide="circle-plus" style="color: var(--sucesso)"></i> Novo comunicado</h2>
+        <h2 class="com-secao-titulo">Novo comunicado</h2>
 
         <form class="com-form" id="form-comunicado">
           <div class="com-form-linha">
@@ -138,6 +158,7 @@
               <span class="form-label">Tipo</span>
               <select name="tipo">
                 <option>Informativo</option>
+                <option>Eventos</option>
                 <option>Aviso</option>
               </select>
             </label>
@@ -192,6 +213,12 @@
 
       <div class="modal-dest"><i data-lucide="users"></i> <span id="com-modal-dest"></span></div>
 
+      <!-- Detalhes de evento (so aparecem quando ha local/data) -->
+      <div class="modal-evento" id="com-modal-evento" hidden>
+        <div class="modal-evento-item" id="com-modal-local-item"><i data-lucide="map-pin"></i> <span id="com-modal-local"></span></div>
+        <div class="modal-evento-item" id="com-modal-quando-item"><i data-lucide="calendar"></i> <span id="com-modal-quando"></span></div>
+      </div>
+
       <p class="modal-conteudo" id="com-modal-conteudo"></p>
     </div>
   </div>
@@ -209,7 +236,7 @@
     const filtroSelect = document.querySelector('.filtro-select');
 
     // Mapeia o tipo escolhido para a classe de cor do card e da tag
-    const classePorTipo = { 'Informativo': 'info', 'Aviso': 'aviso' };
+    const classePorTipo = { 'Eventos': 'evento', 'Informativo': 'info', 'Aviso': 'aviso' };
 
     // ===== Busca + filtro por tipo =====
     function aplicarFiltro() {
@@ -332,6 +359,11 @@
     const modalTitulo   = document.getElementById('com-modal-titulo');
     const modalDest     = document.getElementById('com-modal-dest');
     const modalConteudo = document.getElementById('com-modal-conteudo');
+    const modalEvento     = document.getElementById('com-modal-evento');
+    const modalLocalItem  = document.getElementById('com-modal-local-item');
+    const modalQuandoItem = document.getElementById('com-modal-quando-item');
+    const modalLocal      = document.getElementById('com-modal-local');
+    const modalQuando     = document.getElementById('com-modal-quando');
 
     function abrirModalComunicado(card) {
       // TODO (back-end): buscar o comunicado completo na API pelo id (card.dataset.id) ao abrir
@@ -342,6 +374,15 @@
       modalTitulo.textContent = card.dataset.titulo || '';
       modalDest.textContent = card.dataset.dest || '';
       modalConteudo.textContent = card.dataset.conteudo || '';
+
+      // Detalhes de evento (local/endereco e data-hora), se houver
+      const local  = card.dataset.local;
+      const quando = card.dataset.eventoData;
+      modalLocal.textContent = local || '';
+      modalQuando.textContent = quando || '';
+      modalLocalItem.hidden = !local;
+      modalQuandoItem.hidden = !quando;
+      modalEvento.hidden = !(local || quando);
 
       modal.hidden = false;
       lucide.createIcons();   // renderiza os icones dentro do modal

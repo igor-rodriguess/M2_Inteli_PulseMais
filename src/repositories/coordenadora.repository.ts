@@ -302,6 +302,7 @@ export class CoordenadoraRepository {
       data,
       tipo,
       descricao
+      tipo
     )
     SELECT $1, $2, $3, $4, COALESCE($5, '')
     WHERE EXISTS (

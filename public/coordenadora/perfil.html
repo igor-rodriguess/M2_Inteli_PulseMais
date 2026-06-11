@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/perfil.css">
+  <link rel="stylesheet" href="css/fluxos.css">
 </head>
 <body>
 
@@ -31,6 +32,7 @@
       <nav class="nav">
         <a href="dashboard.html" class="nav-link"><i data-lucide="chart-bar"></i> Dashboard</a>
         <a href="turmas.html" class="nav-link ativo"><i data-lucide="users"></i> Turmas</a>
+        <a href="registros.html" class="nav-link"><i data-lucide="clipboard-check"></i> Registros</a>
         <a href="comunicados.html" class="nav-link"><i data-lucide="message-square-dot"></i> Comunicados</a>
       </nav>
     </aside>
@@ -326,6 +328,7 @@
   <script src="js/perfil-jornada.js"></script>
   <script src="js/perfil-relatorios.js"></script>
   <script src="js/perfil-frequencia.js"></script>
+  <script src="js/fluxos.js"></script>
 
   <!-- Modais de edição, jornada e conquista -->
   <script>
@@ -399,7 +402,7 @@
 
     // Salvar: por enquanto só atualiza a tela
     // TODO (back-end): enviar os dados para a API (ex.: PUT /alunos/:id) — os "name" dos campos já batem
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const aluno = window.PerfilAluno?.getAlunoAtual();
       const raEdicao = aluno?.ra || window.PerfilAluno?.getRaAtual();
@@ -437,6 +440,20 @@
         });
 
       return;
+      if (!form.endereco.value.trim() || !form.renda.value.trim()) {
+        await PulseModal.confirm({
+          titulo: 'Revise os dados informados',
+          texto: 'Preencha renda familiar e endereço antes de salvar.',
+          confirmar: 'Entendi'
+        });
+        return;
+      }
+      const confirmado = await PulseModal.confirm({
+        titulo: 'Salvar dados do aluno?',
+        texto: 'Confira os formatos e informações antes de atualizar o cadastro.',
+        confirmar: 'Salvar dados'
+      });
+      if (!confirmado) return;
       document.getElementById('dp-turma').textContent    = form.turma.value;
       document.getElementById('dp-genero').textContent   = form.genero.value;
       document.getElementById('dp-renda').textContent    = form.renda.value;

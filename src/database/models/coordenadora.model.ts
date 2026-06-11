@@ -1,6 +1,8 @@
 export interface Coordenadora {
   rm: number;
   nome: string;
+  cargo?: string | null;
+  setor?: string | null;
   email: string;
   cargo?: string | null;
   setor?: string | null;
