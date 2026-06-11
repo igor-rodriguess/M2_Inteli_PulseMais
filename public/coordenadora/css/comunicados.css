@@ -42,6 +42,16 @@
 .com-historico {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--espaco-5);
 }
+.com-estado-vazio {
+  grid-column: 1 / -1;
+  background-color: var(--branco);
+  border: 1px dashed var(--cinza-borda);
+  border-radius: var(--raio-md);
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  padding: var(--espaco-6);
+  text-align: center;
+}
 .com-card {
   position: relative;
   background-color: var(--branco); border: 1.5px solid var(--cinza-borda);
@@ -50,6 +60,7 @@
   transition: box-shadow var(--transicao), transform var(--transicao);
   cursor: pointer;   /* o card inteiro abre o comunicado */
 }
+.com-card[hidden] { display: none; }
 .com-card:hover { box-shadow: var(--sombra-md); transform: translateY(-2px); }
 
 

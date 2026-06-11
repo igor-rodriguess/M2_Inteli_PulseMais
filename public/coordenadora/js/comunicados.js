@@ -33,6 +33,14 @@
     });
   }
 
+  function normalizarTexto(valor) {
+    return String(valor || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
   function setFeedback(mensagem, tipo) {
     const feedback = document.getElementById('com-feedback');
 
@@ -201,6 +209,7 @@
       if (btnExcluir) {
         event.stopPropagation();
         btnExcluir.closest('.com-card').remove();
+        aplicarFiltros();
         return;
       }
 
@@ -242,20 +251,50 @@
   }
 
   function aplicarFiltros() {
-    const busca = document.querySelector('.busca-input')?.value.trim().toLowerCase() || '';
+    const busca = normalizarTexto(document.querySelector('.busca-input')?.value);
     const filtro = document.querySelector('.filtro-select')?.value || '';
+    const cards = document.querySelectorAll('#com-historico .com-card');
+    let totalVisiveis = 0;
 
-    document.querySelectorAll('#com-historico .com-card').forEach((card) => {
-      const texto = [
+    cards.forEach((card) => {
+      const texto = normalizarTexto([
         card.dataset.titulo,
         card.dataset.conteudo,
         card.dataset.dest,
-      ].join(' ').toLowerCase();
+        card.dataset.tag,
+      ].join(' '));
       const passaBusca = !busca || texto.includes(busca);
       const passaTipo = !filtro || card.dataset.tipo === filtro;
+      const visivel = passaBusca && passaTipo;
 
-      card.hidden = !(passaBusca && passaTipo);
+      card.hidden = !visivel;
+
+      if (visivel) {
+        totalVisiveis += 1;
+      }
     });
+
+    atualizarEstadoVazio(totalVisiveis);
+  }
+
+  function atualizarEstadoVazio(totalVisiveis) {
+    const historico = document.getElementById('com-historico');
+    let estado = document.getElementById('com-estado-vazio');
+
+    if (!historico) return;
+
+    if (totalVisiveis > 0) {
+      estado?.remove();
+      return;
+    }
+
+    if (!estado) {
+      estado = document.createElement('div');
+      estado.id = 'com-estado-vazio';
+      estado.className = 'com-estado-vazio';
+      estado.textContent = 'Nenhum comunicado encontrado para os filtros aplicados.';
+      historico.appendChild(estado);
+    }
   }
 
   function configurarFiltros() {
@@ -284,5 +323,6 @@
     configurarHistorico();
     configurarModal();
     configurarFiltros();
+    aplicarFiltros();
   });
 })(window, document);
