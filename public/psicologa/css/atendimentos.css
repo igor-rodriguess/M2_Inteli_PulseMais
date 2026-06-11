@@ -93,6 +93,32 @@ body {
   gap: 22px;
 }
 
+.atend-status {
+  border: 1.5px solid #d4e2f7;
+  border-radius: 12px;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.atend-status[hidden] {
+  display: none;
+}
+
+.atend-status[data-tipo="erro"] {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+.atend-status[data-tipo="vazio"] {
+  background: #f8fafc;
+  color: #475569;
+}
+
 /* ===== CARD ===== */
 
 .aluno-card {
