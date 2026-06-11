@@ -87,6 +87,7 @@
     const buscaAlunos = document.getElementById('busca-alunos');
     const filtroStatus = document.getElementById('filtro-status');
     let alunosAtendidos = [];
+    let timerBusca = null;
 
     function normalizarTexto(valor) {
       return String(valor || '')
@@ -158,35 +159,44 @@
       lucide.createIcons();
     }
 
-    function aplicarFiltros() {
-      const termoBusca = normalizarTexto(buscaAlunos.value);
-      const statusSelecionado = normalizarTexto(filtroStatus.value);
-      const alunosFiltrados = alunosAtendidos.filter((aluno) => {
-        const textoAluno = normalizarTexto(`${aluno.nome} ${aluno.ra} ${aluno.status}`);
-        const statusAluno = normalizarTexto(aluno.status);
-        return textoAluno.includes(termoBusca) && (!statusSelecionado || statusAluno.includes(statusSelecionado));
-      });
-
-      renderizarAlunos(alunosFiltrados);
+    function obterFiltros() {
+      return {
+        busca: buscaAlunos.value.trim(),
+        status: filtroStatus.value,
+      };
     }
 
-    async function carregarAtendimentos() {
+    async function carregarAtendimentos(filtros = {}) {
       definirEstado('Carregando atendimentos...', 'info');
+      listaAtendimentos.innerHTML = '';
 
       try {
-        alunosAtendidos = await window.PsicologaService.listarAlunosAtendidos(rmPsicologa);
+        alunosAtendidos = await window.PsicologaService.listarAlunosAtendidos(rmPsicologa, filtros);
         atualizarSubtitulo(alunosAtendidos.length);
         renderizarAlunos(alunosAtendidos);
       } catch (erro) {
         alunosAtendidos = [];
         atualizarSubtitulo(0);
+
+        if ((erro.message || '').toLowerCase().includes('nenhum aluno')) {
+          definirEstado('Nenhum atendimento encontrado para os filtros selecionados.', 'vazio');
+          return;
+        }
+
         definirEstado(erro.message || 'Não foi possível carregar os atendimentos.', 'erro');
       }
     }
 
+    function aplicarFiltros() {
+      window.clearTimeout(timerBusca);
+      timerBusca = window.setTimeout(() => {
+        carregarAtendimentos(obterFiltros());
+      }, 300);
+    }
+
     buscaAlunos.addEventListener('input', aplicarFiltros);
-    filtroStatus.addEventListener('change', aplicarFiltros);
-    carregarAtendimentos();
+    filtroStatus.addEventListener('change', () => carregarAtendimentos(obterFiltros()));
+    carregarAtendimentos(obterFiltros());
   </script>
 
 </body>

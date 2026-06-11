@@ -22,8 +22,8 @@ describe('PsicologoController', () => {
         return res
     }
 
-    const makeReq = (params: object, body: object = {}) =>
-        ({ params, body } as unknown as Request)
+    const makeReq = (params: object, body: object = {}, query: object = {}) =>
+        ({ params, body, query } as unknown as Request)
 
     it('Deve retornar 200 com os dados da psicologa', async () => {
         const service = makeService()
@@ -104,7 +104,10 @@ describe('PsicologoController', () => {
 
         await controller.buscarAlunos(makeReq({ rm: '1' }), res);
 
-        expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(1);
+        expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(1, {
+            busca: undefined,
+            status: undefined,
+        });
         expect(res.status).toHaveBeenCalledWith(200);
         expect(res.json).toHaveBeenCalledWith(alunos);
     });
@@ -118,7 +121,10 @@ describe('PsicologoController', () => {
 
         await controller.buscarAlunos(makeReq({ rm: '99' }), res);
 
-        expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(99);
+        expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(99, {
+            busca: undefined,
+            status: undefined,
+        });
         expect(res.status).toHaveBeenCalledWith(404);
         expect(res.json).toHaveBeenCalledWith({ error: 'Nenhum aluno encontrado.' });
     });
@@ -132,9 +138,38 @@ describe('PsicologoController', () => {
 
         await controller.buscarAlunos(makeReq({ rm: '1' }), res);
 
-        expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(1);
+        expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(1, {
+            busca: undefined,
+            status: undefined,
+        });
         expect(res.status).toHaveBeenCalledWith(500);
         expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar alunos.' });
+    });
+
+    it('deve repassar filtros de busca e status ao listar alunos atendidos', async () => {
+        const service = makeService();
+        service.buscarAlunosPorRm.mockResolvedValueOnce([
+            {
+                ra: 2,
+                nome: 'Ana Lima',
+                status: 'Em acompanhamento',
+                id_turma: 1,
+            },
+        ]);
+
+        const controller = new PsicologoController(service);
+        const res = makeRes();
+
+        await controller.buscarAlunos(
+            makeReq({ rm: '1' }, {}, { busca: 'Ana', status: 'Em acompanhamento' }),
+            res,
+        );
+
+        expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(1, {
+            busca: 'Ana',
+            status: 'Em acompanhamento',
+        });
+        expect(res.status).toHaveBeenCalledWith(200);
     });
 
     // POST /psicologa/:rm/alunos/:ra/relatorios
