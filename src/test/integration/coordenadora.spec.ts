@@ -117,6 +117,84 @@ describe('CoordenadoraRoutes', () => {
     expect(response.body).toEqual({ error: 'Erro interno ao buscar alunos.' });
   });
 
+  describe('GET /coordenadora/:rm/alunos/filtros', () => {
+    it('deve retornar alunos filtrados da coordenadora', async () => {
+      queryMock.mockResolvedValueOnce({ rows: [alunos[0]] });
+
+      const response = await request(app)
+        .get('/coordenadora/1011/alunos/filtros')
+        .query({
+          status: 'Capacitado',
+          id_turma: '1',
+        });
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual([alunos[0]]);
+      expect(queryMock).toHaveBeenCalledWith(
+        expect.stringContaining('WHERE coordenador.rm = $1'),
+        expect.arrayContaining([1011, 'Capacitado', 1]),
+      );
+    });
+
+    it('deve retornar 404 quando nenhum aluno corresponder aos filtros', async () => {
+      queryMock.mockResolvedValueOnce({ rows: [] });
+
+      const response = await request(app)
+        .get('/coordenadora/1011/alunos/filtros')
+        .query({ status: 'Inexistente' });
+
+      expect(response.status).toBe(404);
+      expect(response.body).toEqual({ error: 'Nenhum aluno encontrado.' });
+    });
+
+    it('deve retornar 400 quando RM for invalido', async () => {
+      const response = await request(app)
+        .get('/coordenadora/abc/alunos/filtros')
+        .query({ status: 'Capacitado' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({ error: 'RM invalido.' });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('deve retornar 400 quando filtro numerico for invalido', async () => {
+      const response = await request(app)
+        .get('/coordenadora/1011/alunos/filtros')
+        .query({ id_turma: 'abc' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Filtros invalidos.',
+        campos: ['id_turma'],
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('deve retornar 400 quando filtro nao for permitido', async () => {
+      const response = await request(app)
+        .get('/coordenadora/1011/alunos/filtros')
+        .query({ curso: 'Backend' });
+
+      expect(response.status).toBe(400);
+      expect(response.body).toEqual({
+        error: 'Filtros invalidos.',
+        campos: ['curso'],
+      });
+      expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado ao filtrar alunos', async () => {
+      queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const response = await request(app)
+        .get('/coordenadora/1011/alunos/filtros')
+        .query({ status: 'Capacitado' });
+
+      expect(response.status).toBe(500);
+      expect(response.body).toEqual({ error: 'Erro interno ao filtrar alunos.' });
+    });
+  });
+
   it('POST /coordenadora/:rm/eventos deve registrar evento com sucesso', async () => {
     const body = {
       tema: 'Workshop de Empregabilidade',
@@ -133,7 +211,7 @@ describe('CoordenadoraRoutes', () => {
     expect(response.status).toBe(201);
     expect(response.body).toEqual({ message: 'Evento registrado com sucesso.' });
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('INSERT INTO evento'),
+      expect.stringContaining('INSERT INTO comunicado'),
       [
         'Workshop de Empregabilidade',
         'Sede Central',

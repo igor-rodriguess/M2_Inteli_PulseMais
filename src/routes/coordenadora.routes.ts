@@ -14,6 +14,15 @@ router.get('/coordenadora/:rm', (req, res, next) => {
   controller.buscarPorRm(req, res).catch(next);
 });
 
+
+router.get('/coordenadora/:rm/alunos/filtros', (req, res, next) => {
+  console.log('[ROUTE] GET /coordenadora/:rm/alunos/filtros - Requisicao recebida', {
+    rm: req.params.rm,
+    query: req.query,
+  });
+  controller.filtrarAlunos(req, res).catch(next);
+});
+
 router.get('/coordenadora/:rm/alunos', (req, res, next) => {
   console.log('[ROUTE] GET /coordenadora/:rm/alunos - Requisicao recebida', { rm: req.params.rm });
   controller.listarAlunos(req, res).catch(next);
@@ -58,13 +67,13 @@ router.patch('/coordenadora/:rm/alunos/:ra/frequencias/:id_aula', (req, res, nex
   controller.atualizarFrequencia(req, res).catch(next);
 });
 
-router.get('/coordenadora/:rm/alunos/:ra/relatórios', (req,res,next) => {
+router.get('/coordenadora/:rm/alunos/:ra/relatórios', (req, res, next) => {
   console.log('[ROUTE] GET /coordenadora/:rm/alunos/:ra/relatorios - Requisicao recebida', {
-    rm: req.params.rm, 
+    rm: req.params.rm,
     ra: req.params.ra,
   });
   controller.listarRelatorios(req, res).catch(next); 
-})
+});
 
 router.get('/coordenadora/:rm/alunos/:ra/relatorios', (req, res, next) => {
   console.log('[ROUTE] GET /coordenadora/:rm/alunos/:ra/relatorios - Requisicao recebida', {

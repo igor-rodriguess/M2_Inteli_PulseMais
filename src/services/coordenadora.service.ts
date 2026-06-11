@@ -1,6 +1,18 @@
 import { AlunoCoordenadora, AtualizarFrequencia, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, Relatorio } from '../database/models/coordenadora.model';
 import { CoordenadoraRepository } from '../repositories/coordenadora.repository';
 
+interface FiltrosAlunoCoordenadora {
+  idade_min?: number;
+  idade_max?: number;
+  empregabilidade?: string;
+  id_turma?: number;
+  localizacao?: string;
+  eventos_min?: number;
+  eventos_max?: number;
+  genero?: string;
+  status?: string;
+}
+
 export class CoordenadoraService {
   constructor(private readonly coordenadoraRepository: CoordenadoraRepository) { }
 
@@ -46,5 +58,12 @@ export class CoordenadoraService {
 
   async listarRelatorios(rm: number, ra: number): Promise<Relatorio[]> {
     return this.coordenadoraRepository.listarRelatorios(rm, ra);
+  }
+
+  async filtrarAlunos(
+    rm: number,
+    filtros: FiltrosAlunoCoordenadora,
+  ): Promise<AlunoCoordenadora[]> {
+    return this.coordenadoraRepository.filtrarAlunos(rm, filtros);
   }
 }

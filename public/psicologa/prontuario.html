@@ -114,8 +114,11 @@
           <button class="toolbar-btn" aria-label="Imagem"><i data-lucide="image"></i></button>
           <button class="toolbar-btn" aria-label="Emoji"><i data-lucide="smile"></i></button>
         </div>
-        <textarea class="editor-area" placeholder="Escreva o conteúdo do comunicado aqui..."></textarea>
+        <textarea class="editor-area" placeholder="Escreva o conteúdo do registro aqui..."></textarea>
       </div>
+      <button type="button" class="btn-salvar-prontuario" id="btn-salvar-prontuario">
+        <i data-lucide="lock-keyhole"></i> Salvar registro
+      </button>
 
     </div>
 
@@ -141,8 +144,53 @@
 
   </div>
 
+  <div class="psi-modal" id="modal-confirmar-prontuario" hidden>
+    <div class="psi-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar-prontuario">
+      <div class="psi-modal-icone"><i data-lucide="triangle-alert"></i></div>
+      <h2 id="titulo-confirmar-prontuario">Confirmar registro no prontuário?</h2>
+      <p>Este registro não poderá ser editado após salvo.</p>
+      <label class="psi-confirmacao-explicita">
+        <input type="checkbox" id="confirmacao-prontuario">
+        <span>Li e confirmo que as informações estão corretas.</span>
+      </label>
+      <div class="psi-modal-acoes">
+        <button type="button" class="psi-btn psi-btn--ghost" id="cancelar-prontuario">Cancelar</button>
+        <button type="button" class="psi-btn psi-btn--primario" id="confirmar-prontuario" disabled>Salvar definitivamente</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>lucide.createIcons();</script>
+  <script>
+    lucide.createIcons();
+    const modalProntuario = document.getElementById('modal-confirmar-prontuario');
+    const checkProntuario = document.getElementById('confirmacao-prontuario');
+    const confirmarProntuario = document.getElementById('confirmar-prontuario');
+    const editorProntuario = document.querySelector('.editor-area');
+
+    document.getElementById('btn-salvar-prontuario').addEventListener('click', () => {
+      if (!editorProntuario.value.trim()) {
+        editorProntuario.focus();
+        return;
+      }
+      modalProntuario.hidden = false;
+    });
+    checkProntuario.addEventListener('change', () => {
+      confirmarProntuario.disabled = !checkProntuario.checked;
+    });
+    document.getElementById('cancelar-prontuario').addEventListener('click', () => {
+      modalProntuario.hidden = true;
+      checkProntuario.checked = false;
+      confirmarProntuario.disabled = true;
+    });
+    confirmarProntuario.addEventListener('click', () => {
+      modalProntuario.hidden = true;
+      editorProntuario.disabled = true;
+      const botaoSalvar = document.getElementById('btn-salvar-prontuario');
+      botaoSalvar.disabled = true;
+      botaoSalvar.textContent = 'Registro salvo';
+    });
+  </script>
 
 </body>
 </html>

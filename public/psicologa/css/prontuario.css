@@ -224,6 +224,41 @@ body {
 
 .editor-area::placeholder { color: #c0c8d4; }
 
+.btn-salvar-prontuario {
+  align-self: flex-end; display: inline-flex; align-items: center; gap: 8px;
+  border: 0; border-radius: 8px; padding: 10px 18px;
+  background: var(--psi-blue); color: #fff; font-family: inherit;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.btn-salvar-prontuario:disabled { opacity: .65; cursor: not-allowed; }
+.btn-salvar-prontuario .lucide { width: 17px; height: 17px; }
+
+.psi-modal {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+  padding: 20px; background: rgba(12, 37, 61, .55);
+}
+.psi-modal[hidden] { display: none; }
+.psi-modal-caixa {
+  width: min(100%, 500px); padding: 26px; border-radius: 16px;
+  background: #fff; box-shadow: 0 12px 32px rgba(12, 37, 61, .18);
+}
+.psi-modal-icone {
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 50%; color: #b17800; background: #fef3c7; margin-bottom: 14px;
+}
+.psi-modal-caixa h2 { font-size: 20px; margin-bottom: 6px; }
+.psi-modal-caixa p { color: #5a6b7b; font-size: 14px; }
+.psi-confirmacao-explicita {
+  display: flex; align-items: flex-start; gap: 10px; margin-top: 20px;
+  padding: 14px; border-radius: 8px; background: #f5f7fa; font-size: 13px;
+}
+.psi-confirmacao-explicita input { margin-top: 3px; }
+.psi-modal-acoes { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.psi-btn { border: 0; border-radius: 8px; padding: 10px 16px; font-family: inherit; font-weight: 600; cursor: pointer; }
+.psi-btn--ghost { color: #5a6b7b; background: #f5f7fa; }
+.psi-btn--primario { color: #fff; background: var(--psi-blue); }
+.psi-btn:disabled { opacity: .45; cursor: not-allowed; }
+
 /* ===== LINHA INFERIOR ===== */
 
 .caixa-anotacoes {

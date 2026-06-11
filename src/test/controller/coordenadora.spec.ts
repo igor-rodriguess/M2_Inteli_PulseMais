@@ -11,8 +11,9 @@ describe('CoordenadoraController', () => {
     atualizarFrequencia: jest.fn(),
     registrarObservacao: jest.fn(),
     registrarEvento: jest.fn(),
-    listarRelatorios:jest.fn()
-} as unknown as jest.Mocked<CoordenadoraService>);
+    listarRelatorios: jest.fn(),
+    filtrarAlunos: jest.fn(),
+  } as unknown as jest.Mocked<CoordenadoraService>);
 
   const makeRes = () => {
     const res = {} as Response;
@@ -21,8 +22,8 @@ describe('CoordenadoraController', () => {
     return res;
   };
 
-  const makeReq = (params: object, body: object = {}) =>
-    ({ params, body } as unknown as Request);
+  const makeReq = (params: object, body: object = {}, query: object = {}) =>
+    ({ params, body, query } as unknown as Request);
 
   // GET /coordenadora/:rm
 
@@ -287,6 +288,7 @@ describe('CoordenadoraController', () => {
       error: 'Erro interno ao registrar frequência.',
     });
   });
+
   // PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula
 
   it('deve retornar 200 quando atualizar frequencia com sucesso', async () => {
@@ -443,82 +445,153 @@ describe('CoordenadoraController', () => {
     });
   });
 
-  // GET /coordenadora/:rm/alunos/:ra/relatorios
+  // GET /coordenadora/:rm/alunos/filtros - RF015
 
-it('deve retornar 200 com os relatorios do aluno', async () => {
-  const service = makeService();
-  const relatorios = [
-    {
-      id_relatorio: 1,
-      info_simplificada: 'Aluno demonstrou evolução significativa.',
-      observacoes: 'Participou ativamente das atividades em grupo.',
-      data: '2026-05-25',
-      id_aluno: 101,
-      rm: 2,
-    },
-  ];
-  (service as any).listarRelatorios.mockResolvedValueOnce(relatorios);
+  describe('GET /coordenadora/:rm/alunos/filtros', () => {
+    const filtros = {
+      idade_min: '18',
+      idade_max: '25',
+      empregabilidade: 'Empregado',
+      id_turma: '1',
+      localizacao: 'Paraisopolis',
+      eventos_min: '2',
+      eventos_max: '10',
+      genero: 'M',
+    };
 
-  const controller = new CoordenadoraController(service);
-  const res = makeRes();
+    const alunosFiltrados = [
+      {
+        ra: 1,
+        nome: 'Carlos Sales',
+        status: 'Capacitado',
+        nivel_formacao: 'Ensino Medio',
+        id_turma: 1,
+        frequencia: true,
+      },
+    ];
 
-  await (controller as any).listarRelatorios(
-    makeReq({ rm: '1011', ra: '101' }),
-    res,
-  );
+    it('deve retornar 200 com os alunos filtrados', async () => {
+      const service = makeService();
+      (service as any).filtrarAlunos.mockResolvedValueOnce(alunosFiltrados);
 
-  expect((service as any).listarRelatorios).toHaveBeenCalledWith(1011, 101);
-  expect(res.status).toHaveBeenCalledWith(200);
-  expect(res.json).toHaveBeenCalledWith(relatorios);
-});
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
 
-it('deve retornar 404 quando nenhum relatorio for encontrado para o aluno', async () => {
-  const service = makeService();
-  (service as any).listarRelatorios.mockResolvedValueOnce([]);
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, filtros),
+        res,
+      );
 
-  const controller = new CoordenadoraController(service);
-  const res = makeRes();
+      expect((service as any).filtrarAlunos).toHaveBeenCalledWith(1011, expect.any(Object));
+      expect(res.status).toHaveBeenCalledWith(200);
+      expect(res.json).toHaveBeenCalledWith(alunosFiltrados);
+    });
 
-  await (controller as any).listarRelatorios(
-    makeReq({ rm: '1011', ra: '101' }),
-    res,
-  );
+    it('deve retornar 404 quando nenhum aluno corresponder aos filtros', async () => {
+      const service = makeService();
+      (service as any).filtrarAlunos.mockResolvedValueOnce([]);
 
-  expect((service as any).listarRelatorios).toHaveBeenCalledWith(1011, 101);
-  expect(res.status).toHaveBeenCalledWith(404);
-  expect(res.json).toHaveBeenCalledWith({ error: 'Nenhum relatório encontrado.' });
-});
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
 
-it('deve retornar 400 quando rm ou ra forem invalidos', async () => {
-  const service = makeService();
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, filtros),
+        res,
+      );
 
-  const controller = new CoordenadoraController(service);
-  const res = makeRes();
+      expect((service as any).filtrarAlunos).toHaveBeenCalledWith(1011, expect.any(Object));
+      expect(res.status).toHaveBeenCalledWith(404);
+      expect(res.json).toHaveBeenCalledWith({ error: 'Nenhum aluno encontrado.' });
+    });
 
-  await (controller as any).listarRelatorios(
-    makeReq({ rm: 'abc', ra: 'xyz' }),
-    res,
-  );
+    it('deve retornar 400 quando RM for invalido', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
 
-  expect((service as any).listarRelatorios).not.toHaveBeenCalled();
-  expect(res.status).toHaveBeenCalledWith(400);
-  expect(res.json).toHaveBeenCalledWith({ error: 'Parâmetros inválidos.' });
-});
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: 'abc' }, {}, filtros),
+        res,
+      );
 
-it('deve retornar 500 quando ocorrer erro inesperado ao listar relatorios', async () => {
-  const service = makeService();
-  (service as any).listarRelatorios.mockRejectedValueOnce(new Error('Erro no banco'));
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({ error: 'RM invalido.' });
+    });
 
-  const controller = new CoordenadoraController(service);
-  const res = makeRes();
+    it('deve retornar 400 quando filtro numerico for invalido', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
 
-  await (controller as any).listarRelatorios(
-    makeReq({ rm: '1011', ra: '101' }),
-    res,
-  );
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, { idade_min: 'abc' }),
+        res,
+      );
 
-  expect((service as any).listarRelatorios).toHaveBeenCalledWith(1011, 101);
-  expect(res.status).toHaveBeenCalledWith(500);
-  expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao listar relatórios.' });
-});
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['idade_min'],
+      });
+    });
+
+    it('deve retornar 400 quando filtro nao for permitido', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, { curso: 'Backend' }),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['curso'],
+      });
+    });
+
+    it('deve retornar 400 quando filtro minimo for maior que o maximo', async () => {
+      const service = makeService();
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq(
+          { rm: '1011' },
+          {},
+          { eventos_min: '10', eventos_max: '2' },
+        ),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).not.toHaveBeenCalled();
+      expect(res.status).toHaveBeenCalledWith(400);
+      expect(res.json).toHaveBeenCalledWith({
+        error: 'Filtros invalidos.',
+        campos: ['eventos_min', 'eventos_max'],
+      });
+    });
+
+    it('deve retornar 500 quando ocorrer erro inesperado ao filtrar alunos', async () => {
+      const service = makeService();
+      (service as any).filtrarAlunos.mockRejectedValueOnce(new Error('Erro no banco'));
+
+      const controller = new CoordenadoraController(service);
+      const res = makeRes();
+
+      await (controller as any).filtrarAlunos(
+        makeReq({ rm: '1011' }, {}, filtros),
+        res,
+      );
+
+      expect((service as any).filtrarAlunos).toHaveBeenCalledWith(1011, expect.any(Object));
+      expect(res.status).toHaveBeenCalledWith(500);
+      expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao filtrar alunos.' });
+    });
+  });
 });

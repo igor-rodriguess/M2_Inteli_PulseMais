@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor | Comunicados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../globalStyle/tokens.css">
+  <link rel="stylesheet" href="../styles/comunicados.css">
+</head>
+<body>
+  <!-- Layout principal da pagina Comunicados -->
+  <div class="layout-gestor app-shell">
+    <!-- Sidebar: Logo, CardPerfil, Menu -->
+    <aside class="sidebar" aria-label="Menu do gestor">
+      <a class="brand" href="./dashboard.html" aria-label="Pulse Mais">
+        <img class="brand-logo" src="../../assets/imagemPulse.png" alt="Pulse Mais">
+      </a>
+
+      <section class="manager-card" aria-label="Usu&aacute;rio logado">
+        <span class="manager-avatar">
+          <i data-lucide="circle-user" aria-hidden="true"></i>
+        </span>
+        <p>Ol&aacute;, Gestor<br>Rafael</p>
+      </section>
+
+      <nav class="sidebar-nav" aria-label="Navega&ccedil;&atilde;o principal">
+        <a class="nav-item" href="./dashboard.html">
+          <i data-lucide="chart-bar" aria-hidden="true"></i>
+          Dashboard
+        </a>
+        <a class="nav-item" href="./turmas.html">
+          <i data-lucide="users" aria-hidden="true"></i>
+          Turmas
+        </a>
+        <a class="nav-item active" href="./comunicados.html" aria-current="page">
+          <i data-lucide="message-square-dot" aria-hidden="true"></i>
+          Comunicados
+        </a>
+      </nav>
+    </aside>
+
+    <main class="pagina-comunicados">
+
+      <!-- Topo: titulo + busca + filtro -->
+      <div class="com-topo">
+        <div>
+          <h1 class="com-titulo">Comunicados</h1>
+          <p class="com-subtitulo">Envie avisos para alunos, mentores e equipe</p>
+        </div>
+        <div class="com-topo-acoes">
+          <div class="busca">
+            <input type="text" class="busca-input" placeholder="Buscar comunicado...">
+            <i data-lucide="search"></i>
+          </div>
+          <select class="filtro-select">
+            <option value="">Todos os tipos</option>
+            <option value="Eventos">Eventos</option>
+            <option value="Informativo">Informativo</option>
+            <option value="Aviso">Aviso</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Historico -->
+      <section class="com-secao">
+        <h2 class="com-secao-titulo"><i data-lucide="calendar"></i> Hist&oacute;rico</h2>
+
+        <div class="com-historico" id="com-historico">
+
+          <article class="com-card com-card--evento"
+                   data-tipo="evento" data-tag="Eventos" data-data="14/05/2026"
+                   data-titulo="Mentoria com Executivos da TechCo" data-dest="Turma 1"
+                   data-local="Audit&oacute;rio Principal &mdash; Sede Pulse Mais, Av. Paulista, 1000"
+                   data-evento-data="20/05/2026, das 19h &agrave;s 21h"
+                   data-conteudo="Confirmem presen&ccedil;a na pr&oacute;xima sess&atilde;o de mentoria com l&iacute;deres da TechCo. O encontro acontecer&aacute; no audit&oacute;rio principal e contar&aacute; com profissionais das &aacute;reas de produto, engenharia e dados.">
+            <button type="button" class="com-card-menu-btn" aria-label="Op&ccedil;&otilde;es do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
+            <div class="com-card-menu">
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
+            </div>
+            <div class="com-card-topo">
+              <span class="com-tag">Eventos</span>
+              <span class="com-data">14/05/2026</span>
+            </div>
+            <h3 class="com-card-titulo">Mentoria com Executivos da TechCo</h3>
+            <p class="com-card-texto">Confirmem presen&ccedil;a na pr&oacute;xima sess&atilde;o de mentoria com l&iacute;deres da TechCo. O encontro acontecer&aacute; no audit&oacute;rio...</p>
+            <div class="com-card-rodape"><i data-lucide="users"></i> Turma 1</div>
+          </article>
+
+          <article class="com-card com-card--info"
+                   data-tipo="info" data-tag="Informativo" data-data="27/05/2026"
+                   data-titulo="Libera&ccedil;&atilde;o das Grava&ccedil;&otilde;es e C&oacute;digos das Aulas" data-dest="Todas as turmas"
+                   data-conteudo="As grava&ccedil;&otilde;es e os c&oacute;digos das aulas j&aacute; est&atilde;o dispon&iacute;veis na plataforma.">
+            <button type="button" class="com-card-menu-btn" aria-label="Op&ccedil;&otilde;es do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
+            <div class="com-card-menu">
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
+            </div>
+            <div class="com-card-topo">
+              <span class="com-tag">Informativo</span>
+              <span class="com-data">27/05/2026</span>
+            </div>
+            <h3 class="com-card-titulo">Libera&ccedil;&atilde;o das Grava&ccedil;&otilde;es e C&oacute;digos das Aulas</h3>
+            <p class="com-card-texto">As grava&ccedil;&otilde;es e os c&oacute;digos das aulas j&aacute; est&atilde;o dispon&iacute;veis na plataforma.</p>
+            <div class="com-card-rodape"><i data-lucide="users"></i> Todas as turmas</div>
+          </article>
+
+          <article class="com-card com-card--info"
+                   data-tipo="info" data-tag="Informativo" data-data="26/05/2026"
+                   data-titulo="Nova Agenda de Plant&atilde;o de D&uacute;vidas Aberta" data-dest="Todas as turmas"
+                   data-conteudo="A grade de hor&aacute;rios com os nossos monitores para a pr&oacute;xima semana j&aacute; est&aacute; dispon&iacute;vel.">
+            <button type="button" class="com-card-menu-btn" aria-label="Op&ccedil;&otilde;es do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
+            <div class="com-card-menu">
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
+            </div>
+            <div class="com-card-topo">
+              <span class="com-tag">Informativo</span>
+              <span class="com-data">26/05/2026</span>
+            </div>
+            <h3 class="com-card-titulo">Nova Agenda de Plant&atilde;o de D&uacute;vidas Aberta</h3>
+            <p class="com-card-texto">A grade de hor&aacute;rios com os nossos monitores para a pr&oacute;xima semana j&aacute; est&aacute; dispon&iacute;vel.</p>
+            <div class="com-card-rodape"><i data-lucide="users"></i> Todas as turmas</div>
+          </article>
+
+          <article class="com-card com-card--aviso"
+                   data-tipo="aviso" data-tag="Aviso" data-data="25/05/2026"
+                   data-titulo="Manuten&ccedil;&atilde;o Programada na Plataforma" data-dest="Todas as turmas"
+                   data-conteudo="Aten&ccedil;&atilde;o! No pr&oacute;ximo domingo, o nosso ambiente virtual de aprendizagem passar&aacute; por uma atualiza&ccedil;&atilde;o de infraestrutura e ficar&aacute; fora do ar das 02h &agrave;s 06h.">
+            <button type="button" class="com-card-menu-btn" aria-label="Op&ccedil;&otilde;es do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
+            <div class="com-card-menu">
+              <button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>
+            </div>
+            <div class="com-card-topo">
+              <span class="com-tag"><i data-lucide="triangle-alert"></i> Aviso</span>
+              <span class="com-data">25/05/2026</span>
+            </div>
+            <h3 class="com-card-titulo">Manuten&ccedil;&atilde;o Programada na Plataforma</h3>
+            <p class="com-card-texto">Aten&ccedil;&atilde;o! No pr&oacute;ximo domingo, o nosso ambiente virtual de aprendizagem passar&aacute; por uma atualiza&ccedil;&atilde;o de infraestrutura e ficar&aacute; fora do ar das 02h &agrave;s 06h.</p>
+            <div class="com-card-rodape"><i data-lucide="users"></i> Todas as turmas</div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Novo comunicado -->
+      <section class="com-secao">
+        <h2 class="com-secao-titulo">Novo comunicado</h2>
+
+        <form class="com-form" id="form-comunicado">
+          <div class="com-form-linha">
+            <label class="form-campo">
+              <span class="form-label">T&iacute;tulo</span>
+              <input type="text" name="titulo" placeholder="T&iacute;tulo do comunicado">
+            </label>
+            <label class="form-campo">
+              <span class="form-label">Tipo</span>
+              <select name="tipo">
+                <option>Informativo</option>
+                <option>Eventos</option>
+                <option>Aviso</option>
+              </select>
+            </label>
+            <label class="form-campo">
+              <span class="form-label">Destinat&aacute;rio</span>
+              <select name="destinatario">
+                <option>Todas as turmas</option>
+                <option>Turma 1</option>
+                <option>Turma 2</option>
+                <option>Turma 3</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="com-editor">
+            <!-- Barra de formatacao: visual por enquanto (editor rico fica fora do escopo) -->
+            <div class="com-toolbar">
+              <button type="button" aria-label="Negrito"><i data-lucide="bold"></i></button>
+              <button type="button" aria-label="It&aacute;lico"><i data-lucide="italic"></i></button>
+              <button type="button" aria-label="Sublinhado"><i data-lucide="underline"></i></button>
+              <button type="button" aria-label="Lista"><i data-lucide="list"></i></button>
+              <button type="button" aria-label="Link"><i data-lucide="link"></i></button>
+              <button type="button" aria-label="Anexar"><i data-lucide="paperclip"></i></button>
+              <button type="button" aria-label="Imagem"><i data-lucide="image"></i></button>
+              <button type="button" aria-label="Emoji"><i data-lucide="smile"></i></button>
+            </div>
+            <textarea name="conteudo" placeholder="Escreva o conte&uacute;do do comunicado aqui..."></textarea>
+          </div>
+
+          <div class="com-form-acoes">
+            <button type="submit" class="btn-publicar">Publicar comunicado</button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- Modal: comunicado completo -->
+  <div class="modal" id="com-modal" hidden>
+    <div class="modal-overlay" data-fechar></div>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="com-modal-titulo">
+      <button type="button" class="modal-fechar" aria-label="Fechar" data-fechar><i data-lucide="x"></i></button>
+
+      <div class="modal-cabecalho">
+        <span class="com-tag" id="com-modal-tag"></span>
+        <span class="com-data" id="com-modal-data"></span>
+      </div>
+
+      <h3 class="modal-titulo" id="com-modal-titulo"></h3>
+
+      <div class="modal-dest"><i data-lucide="users"></i> <span id="com-modal-dest"></span></div>
+
+      <!-- Detalhes de evento (so aparecem quando ha local/data) -->
+      <div class="modal-evento" id="com-modal-evento" hidden>
+        <div class="modal-evento-item" id="com-modal-local-item"><i data-lucide="map-pin"></i> <span id="com-modal-local"></span></div>
+        <div class="modal-evento-item" id="com-modal-quando-item"><i data-lucide="calendar"></i> <span id="com-modal-quando"></span></div>
+      </div>
+
+      <p class="modal-conteudo" id="com-modal-conteudo"></p>
+    </div>
+  </div>
+
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Publicar comunicado, busca/filtro, menu dos cards e modal -->
+  <script>
+    lucide.createIcons();
+
+    const formCom = document.getElementById('form-comunicado');
+    const historico = document.getElementById('com-historico');
+    const buscaInput = document.querySelector('.busca-input');
+    const filtroSelect = document.querySelector('.filtro-select');
+
+    // Mapeia o tipo escolhido para a classe de cor do card e da tag
+    const classePorTipo = { 'Eventos': 'evento', 'Informativo': 'info', 'Aviso': 'aviso' };
+
+    // ===== Busca + filtro por tipo =====
+    function aplicarFiltro() {
+      const termo = (buscaInput.value || '').trim().toLowerCase();
+      const tipo = filtroSelect.value;   // '', 'Informativo' ou 'Aviso'
+      historico.querySelectorAll('.com-card').forEach((card) => {
+        const titulo = (card.dataset.titulo || '').toLowerCase();
+        const tag = card.dataset.tag || '';
+        const casaBusca = titulo.includes(termo);
+        const casaTipo = !tipo || tag === tipo;
+        card.style.display = (casaBusca && casaTipo) ? '' : 'none';
+      });
+    }
+    buscaInput.addEventListener('input', aplicarFiltro);
+    filtroSelect.addEventListener('change', aplicarFiltro);
+
+    // ===== Publicar: adiciona um card no historico =====
+    formCom.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const titulo   = formCom.titulo.value.trim();
+      const tipo     = formCom.tipo.value;
+      const dest     = formCom.destinatario.value;
+      const conteudo = formCom.conteudo.value.trim();
+
+      if (!titulo || !conteudo) {
+        alert('Preencha o titulo e o conteudo do comunicado.');
+        return;
+      }
+
+      const classe = classePorTipo[tipo] || 'info';
+      const hoje = new Date().toLocaleDateString('pt-BR');
+
+      const card = document.createElement('article');
+      card.className = 'com-card com-card--' + classe;
+      card.innerHTML =
+        '<button type="button" class="com-card-menu-btn" aria-label="Opcoes do comunicado"><i data-lucide="ellipsis-vertical"></i></button>' +
+        '<div class="com-card-menu">' +
+          '<button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>' +
+        '</div>' +
+        '<div class="com-card-topo">' +
+          '<span class="com-tag"></span>' +
+          '<span class="com-data"></span>' +
+        '</div>' +
+        '<h3 class="com-card-titulo"></h3>' +
+        '<p class="com-card-texto"></p>' +
+        '<div class="com-card-rodape"><i data-lucide="users"></i> <span class="com-dest"></span></div>';
+
+      // textContent e seguro contra HTML colado pelo usuario
+      card.querySelector('.com-tag').textContent = tipo;
+      card.querySelector('.com-data').textContent = hoje;
+      card.querySelector('.com-card-titulo').textContent = titulo;
+      card.querySelector('.com-card-texto').textContent = conteudo;
+      card.querySelector('.com-dest').textContent = dest;
+
+      // Guarda o conteudo completo nos data-* (o modal e o filtro leem daqui)
+      card.dataset.tipo = classe;
+      card.dataset.tag = tipo;
+      card.dataset.data = hoje;
+      card.dataset.titulo = titulo;
+      card.dataset.dest = dest;
+      card.dataset.conteudo = conteudo;
+
+      historico.prepend(card);
+
+      lucide.createIcons();   // renderiza os icones do card recem-criado
+      aplicarFiltro();        // respeita a busca/filtro ativos
+      // TODO (back-end): enviar o comunicado para a API (ex.: POST /comunicados) em vez de so exibir na tela
+      formCom.reset();
+    });
+
+    // ===== Menu de opcoes dos cards (tres pontinhos) =====
+    function fecharMenusCom() {
+      historico.querySelectorAll('.com-card-menu.aberto')
+        .forEach((menu) => menu.classList.remove('aberto'));
+    }
+
+    // Delegacao: vale para os cards de exemplo e para os criados ao publicar
+    historico.addEventListener('click', (e) => {
+      const btnMenu = e.target.closest('.com-card-menu-btn');
+      const btnExcluir = e.target.closest('.com-card-menu-item--excluir');
+      const dentroMenu = e.target.closest('.com-card-menu');
+
+      // Tres pontinhos: alterna o menu daquele card (so um aberto por vez); nao abre o modal
+      if (btnMenu) {
+        e.stopPropagation();
+        const menu = btnMenu.parentElement.querySelector('.com-card-menu');
+        const jaAberto = menu.classList.contains('aberto');
+        fecharMenusCom();
+        if (!jaAberto) menu.classList.add('aberto');
+        return;
+      }
+
+      if (btnExcluir) {
+        e.stopPropagation();
+        const card = btnExcluir.closest('.com-card');
+        // TODO (back-end): ao excluir, chamar a API (ex.: DELETE /comunicados/:id) alem de remover da tela
+        card.remove();
+        return;
+      }
+
+      // Clique em outra parte do menu aberto: ignora
+      if (dentroMenu) return;
+
+      // Clique no corpo do card: abre o modal com o comunicado completo
+      const card = e.target.closest('.com-card');
+      if (card) abrirModalComunicado(card);
+    });
+
+    // Clicar fora de qualquer menu fecha tudo
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.com-card-menu-btn') && !e.target.closest('.com-card-menu')) {
+        fecharMenusCom();
+      }
+    });
+
+    // ===== Modal: comunicado completo =====
+    const modal         = document.getElementById('com-modal');
+    const modalTag      = document.getElementById('com-modal-tag');
+    const modalData     = document.getElementById('com-modal-data');
+    const modalTitulo   = document.getElementById('com-modal-titulo');
+    const modalDest     = document.getElementById('com-modal-dest');
+    const modalConteudo = document.getElementById('com-modal-conteudo');
+    const modalEvento     = document.getElementById('com-modal-evento');
+    const modalLocalItem  = document.getElementById('com-modal-local-item');
+    const modalQuandoItem = document.getElementById('com-modal-quando-item');
+    const modalLocal      = document.getElementById('com-modal-local');
+    const modalQuando     = document.getElementById('com-modal-quando');
+
+    function abrirModalComunicado(card) {
+      // TODO (back-end): buscar o comunicado completo na API pelo id (card.dataset.id) ao abrir
+      const tipo = card.dataset.tipo || 'info';
+      modalTag.textContent = card.dataset.tag || '';
+      modalTag.className = 'com-tag com-tag--' + tipo;   // cor da tag conforme o tipo
+      modalData.textContent = card.dataset.data || '';
+      modalTitulo.textContent = card.dataset.titulo || '';
+      modalDest.textContent = card.dataset.dest || '';
+      modalConteudo.textContent = card.dataset.conteudo || '';
+
+      // Detalhes de evento (local/endereco e data-hora), se houver
+      const local  = card.dataset.local;
+      const quando = card.dataset.eventoData;
+      modalLocal.textContent = local || '';
+      modalQuando.textContent = quando || '';
+      modalLocalItem.hidden = !local;
+      modalQuandoItem.hidden = !quando;
+      modalEvento.hidden = !(local || quando);
+
+      modal.hidden = false;
+      lucide.createIcons();   // renderiza os icones dentro do modal
+    }
+
+    function fecharModalComunicado() {
+      modal.hidden = true;
+    }
+
+    // Fecha no X e ao clicar no overlay (ambos com data-fechar)
+    modal.addEventListener('click', (e) => {
+      if (e.target.closest('[data-fechar]')) fecharModalComunicado();
+    });
+    // Fecha no Esc
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) fecharModalComunicado();
+    });
+  </script>
+
+</body>
+</html>
