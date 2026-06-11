@@ -1,0 +1,79 @@
+(function () {
+  const API_BASE_URL = window.PULSE_API_BASE_URL || '';
+
+  function montarQueryString(params = {}) {
+    const query = new URLSearchParams();
+
+    Object.entries(params).forEach(([chave, valor]) => {
+      if (valor !== undefined && valor !== null && valor !== '') {
+        query.append(chave, valor);
+      }
+    });
+
+    const queryString = query.toString();
+    return queryString ? `?${queryString}` : '';
+  }
+
+  async function request(endpoint, options = {}) {
+    const { params, headers, ...fetchOptions } = options;
+    const url = `${API_BASE_URL}${endpoint}${montarQueryString(params)}`;
+
+    const response = await fetch(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...headers,
+      },
+      ...fetchOptions,
+    });
+
+    let data = null;
+    const contentType = response.headers.get('content-type') || '';
+
+    if (contentType.includes('application/json')) {
+      data = await response.json();
+    }
+
+    if (!response.ok) {
+      const mensagem = data?.error || data?.message || 'Erro ao comunicar com o backend.';
+      throw new Error(mensagem);
+    }
+
+    return data;
+  }
+
+  function buscarPsicologaPorRm(rm) {
+    return request(`/psicologa/${rm}`);
+  }
+
+  function listarAlunosAtendidos(rm, filtros = {}) {
+    return request(`/psicologa/${rm}/alunos`, {
+      params: filtros,
+    });
+  }
+
+  function listarRelatoriosAluno(rm, ra) {
+    return request(`/psicologa/${rm}/alunos/${ra}/relatorios`);
+  }
+
+  function criarRelatorioAluno(rm, ra, dadosRelatorio) {
+    return request(`/psicologa/${rm}/alunos/${ra}/relatorios`, {
+      method: 'POST',
+      body: JSON.stringify(dadosRelatorio),
+    });
+  }
+
+  function atualizarRelatorioAluno(rm, ra, idRelatorio, dadosRelatorio) {
+    return request(`/psicologa/${rm}/alunos/${ra}/relatorios/${idRelatorio}`, {
+      method: 'PATCH',
+      body: JSON.stringify(dadosRelatorio),
+    });
+  }
+
+  window.PsicologaService = {
+    buscarPsicologaPorRm,
+    listarAlunosAtendidos,
+    listarRelatoriosAluno,
+    criarRelatorioAluno,
+    atualizarRelatorioAluno,
+  };
+})();
