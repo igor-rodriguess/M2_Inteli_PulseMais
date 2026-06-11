@@ -3810,7 +3810,7 @@ As parcerias associadas à Nexus abrangem tanto aspectos tecnológicos quanto in
 
 ### 6.7.9. Estrutura de Custos
 
-A estrutura de custos é composta pelos investimentos necessários para desenvolvimento e manutenção da plataforma, infraestrutura de hospedagem, licenciamento de ferramentas tecnológicas, suporte operacional e capacitação dos usuários. Também são considerados custos relacionados às atividades pedagógicas, acompanhamento psicossocial, eventos e ações de relacionamento com alunos e parceiros.
+A estrutura de custos da Nexus é orientada à manutenção da qualidade, confiabilidade e disponibilidade da solução. Os custos tecnológicos incluem hospedagem em nuvem, banco de dados, ferramentas de desenvolvimento, monitoramento e mecanismos de segurança da informação. Os custos operacionais abrangem manutenção evolutiva da plataforma, suporte aos usuários, gestão da qualidade dos dados e atividades relacionadas ao desenvolvimento contínuo da solução. Já os custos administrativos envolvem treinamentos, documentação técnica, governança das informações institucionais e adequação às exigências da LGPD. Essa estrutura garante a continuidade operacional da plataforma e assegura seu alinhamento às necessidades estratégicas da Pulse Mais, permitindo que a organização utilize dados confiáveis para potencializar seu impacto social.
 
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
