@@ -124,6 +124,53 @@ button { cursor: pointer; background: none; border: none; }
 .screen { display: none; }
 .screen.active { display: block; }
 
+.profile-feedback {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  background: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  box-shadow: var(--sombra-sm);
+  color: var(--texto-principal);
+  font-size: var(--texto-sm);
+  margin-bottom: var(--espaco-6);
+  padding: var(--espaco-3) var(--espaco-4);
+}
+.profile-feedback[hidden] { display: none; }
+.profile-feedback::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor-secundaria);
+  flex: 0 0 auto;
+}
+.profile-feedback--loading::before {
+  width: 14px;
+  height: 14px;
+  background: transparent;
+  border: 2px solid var(--cor-secundaria-clara);
+  border-top-color: var(--cor-secundaria);
+  animation: profile-spin 0.8s linear infinite;
+}
+.profile-feedback--error {
+  border-color: var(--erro);
+  background: var(--erro-fundo);
+  color: var(--erro);
+}
+.profile-feedback--error::before { background: var(--erro); }
+.profile-feedback--success {
+  border-color: var(--sucesso);
+  background: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+.profile-feedback--success::before { background: var(--sucesso); }
+
+@keyframes profile-spin {
+  to { transform: rotate(360deg); }
+}
+
 .page-header {
   display: flex;
   justify-content: space-between;
@@ -198,6 +245,11 @@ button { cursor: pointer; background: none; border: none; }
   font-weight: var(--peso-medio);
 }
 .perfil-status .ponto { width: 8px; height: 8px; border-radius: 50%; background-color: var(--sucesso); }
+.perfil-status--inactive {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+.perfil-status--inactive .ponto { background-color: var(--erro); }
 .perfil-ra {
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--raio-full);
@@ -240,6 +292,11 @@ button { cursor: pointer; background: none; border: none; }
 }
 .perfil-acao:hover { color: var(--cor-primaria); }
 .perfil-acao .lucide { width: 18px; height: 18px; }
+.perfil-acao:disabled,
+.btn-form:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
 
 /* Campo: rótulo + valor numa caixinha cinza */
 .campos { display: flex; flex-direction: column; gap: var(--espaco-3); }

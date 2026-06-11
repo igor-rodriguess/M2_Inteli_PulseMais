@@ -28,7 +28,7 @@
         <form id="form-login">
           <label class="campo-form">
             <span>E-mail ou RA</span>
-            <input name="usuario" autocomplete="username" placeholder="nome@pulsemais.org.br" required>
+            <input id="usuario" name="usuario" autocomplete="username" placeholder="nome@pulsemais.org.br" required>
           </label>
           <label class="campo-form">
             <span>Senha</span>
@@ -54,7 +54,10 @@
     document.getElementById('form-login').addEventListener('submit', function (event) {
       event.preventDefault();
       const perfil = this.perfil.value;
+      const usuario = document.getElementById('usuario').value.trim();
+
       if (perfil === 'psicologa') window.location.href = '../psicologa/atendimentos.html';
+      else if (perfil === 'aluno') window.location.href = `../aluno/index.html?ra=${encodeURIComponent(usuario)}`;
       else window.location.href = 'dashboard.html';
     });
   </script>

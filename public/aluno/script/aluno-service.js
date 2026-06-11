@@ -75,7 +75,11 @@
     const url = montarUrl(path, query);
     const requestOptions = {
       method,
-      headers: { ...headers },
+      credentials: 'include',
+      headers: {
+        Accept: 'application/json',
+        ...headers,
+      },
     };
 
     if (body !== undefined) {
