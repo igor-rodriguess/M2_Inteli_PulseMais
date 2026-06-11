@@ -165,6 +165,7 @@
 /* Editor: barra de formatação + área de texto */
 .com-editor { border: 1px solid var(--cinza-borda); border-radius: var(--raio-sm); overflow: hidden; }
 .com-toolbar {
+  position: relative;
   display: flex; align-items: center; gap: var(--espaco-1); flex-wrap: wrap;
   padding: var(--espaco-2) var(--espaco-3);
   background-color: var(--cinza-fundo); border-bottom: 1px solid var(--cinza-borda);
@@ -174,11 +175,77 @@
   padding: 6px; border-radius: var(--raio-sm); display: grid; place-items: center; min-width: 30px;
 }
 .com-toolbar button:hover { background-color: var(--cinza-borda); }
+.com-toolbar button.ativo { color: var(--cor-primaria); background-color: var(--cor-secundaria-clara); }
 .com-toolbar .lucide { width: 18px; height: 18px; }
-.com-editor textarea {
+.com-editor-area {
   border: none; width: 100%; padding: var(--espaco-4);
   font-family: var(--fonte); font-size: var(--texto-sm); color: var(--texto-principal);
-  resize: vertical; min-height: 200px; outline: none;
+  min-height: 200px; outline: none; line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.com-editor-area:empty::before {
+  content: attr(data-placeholder);
+  color: var(--texto-secundario);
+  pointer-events: none;
+}
+.com-editor-area ul,
+.modal-conteudo ul {
+  margin: var(--espaco-2) 0;
+  padding-left: var(--espaco-6);
+  list-style: disc outside;
+}
+.com-editor-area ol,
+.modal-conteudo ol {
+  margin: var(--espaco-2) 0;
+  padding-left: var(--espaco-6);
+  list-style: decimal outside;
+}
+.com-editor-area li::marker,
+.modal-conteudo li::marker {
+  color: #000;
+}
+.com-editor-area a,
+.modal-conteudo a {
+  color: var(--cor-primaria);
+  text-decoration: underline;
+}
+.com-editor-area img,
+.modal-conteudo img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  margin: var(--espaco-3) 0;
+  border-radius: var(--raio-sm);
+  object-fit: contain;
+}
+.com-anexo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin: var(--espaco-2) 0;
+}
+.com-emoji-menu {
+  position: absolute;
+  top: calc(100% + var(--espaco-2));
+  left: var(--espaco-3);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(4, 36px);
+  gap: var(--espaco-1);
+  padding: var(--espaco-2);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  background-color: var(--branco);
+  box-shadow: var(--sombra-md);
+}
+.com-emoji-menu[hidden] {
+  display: none;
+}
+.com-emoji-menu button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1.25rem;
 }
 
 .com-form-acoes {

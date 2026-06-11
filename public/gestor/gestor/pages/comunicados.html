@@ -173,18 +173,37 @@
           </div>
 
           <div class="com-editor">
-            <!-- Barra de formatacao: visual por enquanto (editor rico fica fora do escopo) -->
             <div class="com-toolbar">
-              <button type="button" aria-label="Negrito"><i data-lucide="bold"></i></button>
-              <button type="button" aria-label="It&aacute;lico"><i data-lucide="italic"></i></button>
-              <button type="button" aria-label="Sublinhado"><i data-lucide="underline"></i></button>
-              <button type="button" aria-label="Lista"><i data-lucide="list"></i></button>
-              <button type="button" aria-label="Link"><i data-lucide="link"></i></button>
-              <button type="button" aria-label="Anexar"><i data-lucide="paperclip"></i></button>
-              <button type="button" aria-label="Imagem"><i data-lucide="image"></i></button>
-              <button type="button" aria-label="Emoji"><i data-lucide="smile"></i></button>
+              <button type="button" data-comando="bold" aria-label="Negrito" title="Negrito"><i data-lucide="bold"></i></button>
+              <button type="button" data-comando="italic" aria-label="It&aacute;lico" title="It&aacute;lico"><i data-lucide="italic"></i></button>
+              <button type="button" data-comando="underline" aria-label="Sublinhado" title="Sublinhado"><i data-lucide="underline"></i></button>
+              <button type="button" data-comando="insertUnorderedList" aria-label="Lista" title="Lista"><i data-lucide="list"></i></button>
+              <button type="button" data-acao-editor="link" aria-label="Link" title="Adicionar link"><i data-lucide="link"></i></button>
+              <button type="button" data-acao-editor="anexo" aria-label="Anexar" title="Anexar arquivo"><i data-lucide="paperclip"></i></button>
+              <button type="button" data-acao-editor="imagem" aria-label="Imagem" title="Adicionar imagem"><i data-lucide="image"></i></button>
+              <button type="button" data-acao-editor="emoji" aria-label="Emoji" title="Adicionar emoji"><i data-lucide="smile"></i></button>
+              <div class="com-emoji-menu" id="com-emoji-menu" hidden>
+                <button type="button" data-emoji="😀" aria-label="Sorriso">😀</button>
+                <button type="button" data-emoji="👏" aria-label="Palmas">👏</button>
+                <button type="button" data-emoji="🎉" aria-label="Celebra&ccedil;&atilde;o">🎉</button>
+                <button type="button" data-emoji="📢" aria-label="Comunicado">📢</button>
+                <button type="button" data-emoji="📅" aria-label="Calend&aacute;rio">📅</button>
+                <button type="button" data-emoji="✅" aria-label="Confirma&ccedil;&atilde;o">✅</button>
+                <button type="button" data-emoji="⚠️" aria-label="Aten&ccedil;&atilde;o">⚠️</button>
+                <button type="button" data-emoji="💼" aria-label="Trabalho">💼</button>
+              </div>
             </div>
-            <textarea name="conteudo" placeholder="Escreva o conte&uacute;do do comunicado aqui..."></textarea>
+            <div
+              class="com-editor-area"
+              id="com-editor-area"
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="true"
+              data-placeholder="Escreva o conte&uacute;do do comunicado aqui..."
+            ></div>
+            <textarea name="conteudo" id="com-conteudo" hidden></textarea>
+            <input type="file" id="com-anexo-input" hidden>
+            <input type="file" id="com-imagem-input" accept="image/*" hidden>
           </div>
 
           <div class="com-form-acoes">

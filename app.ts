@@ -30,7 +30,7 @@ app.use(cors({
         callback(new Error('Origem nao permitida pelo CORS.'));
     },
 }));
-app.use(express.json());
+app.use(express.json({ limit: '5mb' }));
 app.use(express.static('public'));
 app.get('/', (_req: Request, res: Response) => {
     res.redirect('/coordenadora/login.html');

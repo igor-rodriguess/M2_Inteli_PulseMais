@@ -13,6 +13,66 @@
     return document.getElementById('com-historico');
   }
 
+  function getEditor() {
+    return document.getElementById('com-editor-area');
+  }
+
+  function sanitizarHtml(html) {
+    const template = document.createElement('template');
+    const tagsPermitidas = new Set([
+      'A', 'B', 'BR', 'DIV', 'EM', 'I', 'IMG', 'LI', 'OL', 'P', 'SPAN',
+      'STRONG', 'U', 'UL',
+    ]);
+    const tagsRemovidas = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED']);
+
+    template.innerHTML = String(html || '');
+
+    Array.from(template.content.querySelectorAll('*')).forEach((elemento) => {
+      if (tagsRemovidas.has(elemento.tagName)) {
+        elemento.remove();
+        return;
+      }
+
+      if (!tagsPermitidas.has(elemento.tagName)) {
+        elemento.replaceWith(...elemento.childNodes);
+        return;
+      }
+
+      Array.from(elemento.attributes).forEach((atributo) => {
+        const permitido =
+          (elemento.tagName === 'A' && ['href', 'target', 'rel', 'download', 'class'].includes(atributo.name))
+          || (elemento.tagName === 'IMG' && ['src', 'alt'].includes(atributo.name))
+          || (elemento.tagName === 'SPAN' && atributo.name === 'class');
+
+        if (!permitido) elemento.removeAttribute(atributo.name);
+      });
+
+      if (elemento.tagName === 'A') {
+        const href = elemento.getAttribute('href') || '';
+        const urlPermitida = /^(https?:|mailto:|data:)/i.test(href);
+
+        if (!urlPermitida) elemento.removeAttribute('href');
+        if (/^https?:/i.test(href)) {
+          elemento.setAttribute('target', '_blank');
+          elemento.setAttribute('rel', 'noopener noreferrer');
+        }
+      }
+
+      if (elemento.tagName === 'IMG') {
+        const src = elemento.getAttribute('src') || '';
+        if (!/^(https?:|data:image\/)/i.test(src)) elemento.remove();
+      }
+    });
+
+    return template.innerHTML;
+  }
+
+  function extrairTexto(html) {
+    const elemento = document.createElement('div');
+    elemento.innerHTML = sanitizarHtml(html);
+    return (elemento.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
   function normalizarTipo(tipo) {
     const valor = window.GestorApp.normalizarTexto(tipo);
 
@@ -73,7 +133,7 @@
     card.dataset.data = data;
     card.dataset.titulo = titulo;
     card.dataset.dest = rotuloDestinatario[destinatarios] || destinatarios || 'Todos os alunos';
-    card.dataset.conteudo = conteudo;
+    card.dataset.conteudo = sanitizarHtml(conteudo);
     card.innerHTML = `
       <button type="button" class="com-card-menu-btn" aria-label="Opcoes do comunicado"><i data-lucide="ellipsis-vertical"></i></button>
       <div class="com-card-menu">
@@ -90,7 +150,7 @@
     card.querySelector('.com-tag').textContent = tipo;
     card.querySelector('.com-data').textContent = data;
     card.querySelector('.com-card-titulo').textContent = titulo;
-    card.querySelector('.com-card-texto').textContent = conteudo;
+    card.querySelector('.com-card-texto').textContent = extrairTexto(conteudo);
     card.querySelector('.com-dest').textContent = totalDestinatarios > 0
       ? `${card.dataset.dest} (${totalDestinatarios})`
       : card.dataset.dest;
@@ -140,7 +200,8 @@
     document.getElementById('com-modal-data').textContent = card.dataset.data || '';
     document.getElementById('com-modal-titulo').textContent = card.dataset.titulo || '';
     document.getElementById('com-modal-dest').textContent = card.dataset.dest || '';
-    document.getElementById('com-modal-conteudo').textContent = card.dataset.conteudo || '';
+    document.getElementById('com-modal-conteudo').innerHTML =
+      sanitizarHtml(card.dataset.conteudo || '');
     document.getElementById('com-modal-evento').hidden = true;
     modal.hidden = false;
     window.GestorApp.recriarIcones();
@@ -149,17 +210,20 @@
   async function publicarComunicado(event) {
     event.preventDefault();
     const form = event.currentTarget;
+    const editor = getEditor();
+    const campoConteudo = document.getElementById('com-conteudo');
     const titulo = form.titulo.value.trim();
     const tipo = form.tipo.value;
     const destinatarios = form.destinatarios.value;
-    const conteudo = form.conteudo.value.trim();
+    const conteudo = sanitizarHtml(editor.innerHTML).trim();
     const botao = form.querySelector('.btn-publicar');
 
-    if (!titulo || !conteudo || !destinatarios) {
+    if (!titulo || !extrairTexto(conteudo) || !destinatarios) {
       alert('Preencha titulo, destinatarios e conteudo do comunicado.');
       return;
     }
 
+    campoConteudo.value = conteudo;
     botao.disabled = true;
     botao.textContent = 'Publicando...';
 
@@ -179,6 +243,7 @@
         await carregarComunicados();
       }
       form.reset();
+      editor.innerHTML = '';
       alert('Comunicado enviado e registrado com sucesso.');
     } catch (error) {
       console.error('[Comunicados Gestor]', error);
@@ -215,6 +280,151 @@
     } finally {
       botao.disabled = false;
     }
+  }
+
+  function configurarEditor() {
+    const editor = getEditor();
+    const toolbar = document.querySelector('.com-toolbar');
+    const menuEmoji = document.getElementById('com-emoji-menu');
+    const inputAnexo = document.getElementById('com-anexo-input');
+    const inputImagem = document.getElementById('com-imagem-input');
+    let selecaoSalva = null;
+
+    function salvarSelecao() {
+      const selecao = window.getSelection();
+
+      if (selecao.rangeCount && editor.contains(selecao.anchorNode)) {
+        selecaoSalva = selecao.getRangeAt(0).cloneRange();
+      }
+    }
+
+    function restaurarSelecao() {
+      editor.focus();
+      if (!selecaoSalva) return;
+
+      const selecao = window.getSelection();
+      selecao.removeAllRanges();
+      selecao.addRange(selecaoSalva);
+    }
+
+    function executarComando(comando, valor) {
+      restaurarSelecao();
+      document.execCommand(comando, false, valor);
+      salvarSelecao();
+      atualizarBotoes();
+    }
+
+    function inserirHtml(html) {
+      executarComando('insertHTML', sanitizarHtml(html));
+    }
+
+    function atualizarBotoes() {
+      toolbar.querySelectorAll('[data-comando]').forEach((botao) => {
+        botao.classList.toggle('ativo', document.queryCommandState(botao.dataset.comando));
+      });
+    }
+
+    function lerArquivo(arquivo, callback) {
+      const limite = 2 * 1024 * 1024;
+
+      if (arquivo.size > limite) {
+        alert('O arquivo deve ter no maximo 2 MB.');
+        return;
+      }
+
+      const leitor = new FileReader();
+      leitor.addEventListener('load', () => callback(String(leitor.result || '')));
+      leitor.readAsDataURL(arquivo);
+    }
+
+    toolbar.addEventListener('mousedown', (event) => {
+      if (event.target.closest('button')) event.preventDefault();
+    });
+
+    toolbar.addEventListener('click', (event) => {
+      const botao = event.target.closest('button');
+      if (!botao) return;
+
+      const comando = botao.dataset.comando;
+      const acao = botao.dataset.acaoEditor;
+
+      if (comando) {
+        executarComando(comando);
+        return;
+      }
+
+      if (acao === 'link') {
+        restaurarSelecao();
+        const selecao = window.getSelection();
+        const textoSelecionado = selecao.toString().trim();
+        const urlInformada = window.prompt('Informe o endereco do link:');
+
+        if (!urlInformada) return;
+
+        const url = /^(https?:|mailto:)/i.test(urlInformada)
+          ? urlInformada
+          : `https://${urlInformada}`;
+
+        if (textoSelecionado) {
+          executarComando('createLink', url);
+        } else {
+          inserirHtml(`<a href="${url}">${url}</a>`);
+        }
+        return;
+      }
+
+      if (acao === 'anexo') inputAnexo.click();
+      if (acao === 'imagem') inputImagem.click();
+      if (acao === 'emoji') menuEmoji.hidden = !menuEmoji.hidden;
+    });
+
+    menuEmoji.addEventListener('click', (event) => {
+      const botao = event.target.closest('[data-emoji]');
+      if (!botao) return;
+      inserirHtml(botao.dataset.emoji);
+      menuEmoji.hidden = true;
+    });
+
+    inputImagem.addEventListener('change', () => {
+      const arquivo = inputImagem.files[0];
+      if (!arquivo) return;
+
+      lerArquivo(arquivo, (src) => {
+        inserirHtml(`<img src="${src}" alt="${arquivo.name}">`);
+        inputImagem.value = '';
+      });
+    });
+
+    inputAnexo.addEventListener('change', () => {
+      const arquivo = inputAnexo.files[0];
+      if (!arquivo) return;
+
+      lerArquivo(arquivo, (href) => {
+        inserirHtml(
+          `<a class="com-anexo" href="${href}" download="${arquivo.name}">📎 ${arquivo.name}</a>`,
+        );
+        inputAnexo.value = '';
+      });
+    });
+
+    ['keyup', 'mouseup', 'input', 'focus'].forEach((evento) => {
+      editor.addEventListener(evento, () => {
+        salvarSelecao();
+        atualizarBotoes();
+      });
+    });
+
+    editor.addEventListener('paste', (event) => {
+      event.preventDefault();
+      const texto = event.clipboardData.getData('text/plain');
+      executarComando('insertText', texto);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('[data-acao-editor="emoji"]') && !event.target.closest('#com-emoji-menu')) {
+        menuEmoji.hidden = true;
+      }
+    });
   }
 
   function configurarEventos() {
@@ -289,6 +499,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     configurarEventos();
+    configurarEditor();
     carregarComunicados();
   });
 })(window, document);
