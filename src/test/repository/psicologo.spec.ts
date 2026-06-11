@@ -49,6 +49,34 @@ describe('PsicologoRepository', () => {
     expect(resultado).toBeNull();
   });
 
+  it('deve buscar alunos atendidos com filtros parametrizados', async () => {
+    const alunos = [
+      {
+        ra: 2,
+        nome: 'Ana Lima',
+        status: 'Em acompanhamento',
+        id_turma: 1,
+      },
+    ];
+    queryMock.mockResolvedValueOnce({ rows: alunos });
+    const repository = new PsicologoRepository();
+
+    const resultado = await repository.buscarAlunosPorRm(1, {
+      busca: 'Ana',
+      status: 'acompanhamento',
+    });
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('aluno.nome ILIKE $2'),
+      [1, '%Ana%', '%acompanhamento%'],
+    );
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('aluno.status ILIKE $3'),
+      [1, '%Ana%', '%acompanhamento%'],
+    );
+    expect(resultado).toEqual(alunos);
+  });
+
   it('deve registrar prontuario usando query parametrizada', async () => {
     queryMock.mockResolvedValueOnce({ rowCount: 1 });
     const repository = new PsicologoRepository();

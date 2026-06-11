@@ -32,7 +32,12 @@ export class PsicologoController {
                 return res.status(400).json({ error: 'RM invalido.' })
             }
 
-            const alunos = await this.psicologoService.buscarAlunosPorRm(rm)
+            const filtros = {
+                busca: typeof req.query.busca === 'string' ? req.query.busca : undefined,
+                status: typeof req.query.status === 'string' ? req.query.status : undefined,
+            }
+
+            const alunos = await this.psicologoService.buscarAlunosPorRm(rm, filtros)
 
             if (alunos.length === 0) {
                 return res.status(404).json({ error: 'Nenhum aluno encontrado.' })
