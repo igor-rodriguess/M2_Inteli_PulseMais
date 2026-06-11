@@ -3797,7 +3797,7 @@ Por se tratar de uma solução desenvolvida para uso interno da Pulse Mais, a Ne
 
 ### 6.7.6. Recursos Principais
 
-Os recursos principais incluem a plataforma web desenvolvida como Single Source of Truth (SSOT), o banco de dados centralizado, a infraestrutura tecnológica necessária para hospedagem do sistema, além da equipe técnica, pedagógica e psicossocial da Pulse Mais. Também fazem parte dos recursos essenciais os dados históricos dos alunos, a metodologia de acompanhamento utilizada pela organização e sua rede de parceiros e mentores.
+Os recursos essenciais para o funcionamento da Nexus incluem a própria aplicação web, o banco de dados centralizado, o Portal do Aluno e a infraestrutura de hospedagem em nuvem responsável por garantir disponibilidade, desempenho e segurança da informação. Também constituem recursos estratégicos os dados históricos dos participantes, as regras de negócio relacionadas ao acompanhamento da jornada dos jovens e o conhecimento operacional acumulado pela equipe da Pulse Mais ao longo dos anos de atuação. Além disso, a equipe técnica responsável pelo desenvolvimento, manutenção e evolução da plataforma desempenha papel fundamental para assegurar a continuidade e a adequação da solução às necessidades da organização.
 
 ### 6.7.7. Atividades Principais
 
