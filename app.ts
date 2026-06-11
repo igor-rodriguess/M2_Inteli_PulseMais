@@ -23,7 +23,6 @@ app.use('/', alunoRoutes);
 app.use('/', turmasRoutes);
 app.use('/', jornadaRoutes);
 app.use('/', frequenciaRoutes);
-app.use('/', alunoRoutes); 
 app.use('/', psicologoRoutes);
 app.use('/', coordenadoraRoutes);
 app.use('/', gestorRoutes); // GET /gestor/:rm - RF002

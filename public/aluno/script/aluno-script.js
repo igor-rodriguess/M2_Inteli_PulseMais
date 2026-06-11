@@ -45,8 +45,57 @@ const notices = [
   },
 ];
 
+const DEFAULT_STUDENT_RA = 101;
+let currentStudentRa = getCurrentStudentRa();
+
 function byId(id) {
   return document.getElementById(id);
+}
+
+function getCurrentStudentRa() {
+  const queryRa = new URLSearchParams(window.location.search).get('ra');
+  let storedRa = null;
+
+  try {
+    storedRa = window.localStorage.getItem('alunoRa');
+  } catch {
+    storedRa = null;
+  }
+
+  const ra = [queryRa, storedRa, DEFAULT_STUDENT_RA]
+    .map(Number)
+    .find(value => Number.isInteger(value) && value > 0);
+
+  return ra || DEFAULT_STUDENT_RA;
+}
+
+function getAlunoService() {
+  if (!window.AlunoPortalService) {
+    throw new Error('Servico do Portal do Aluno indisponivel.');
+  }
+
+  return window.AlunoPortalService;
+}
+
+function formatDate(value) {
+  if (!value) return '';
+
+  const [year, month, day] = String(value).slice(0, 10).split('-');
+
+  if (!year || !month || !day) {
+    return value;
+  }
+
+  return `${day}/${month}/${year}`;
+}
+
+function normalizeStudentFromApi(student) {
+  return {
+    ...student,
+    ra: student.ra || currentStudentRa,
+    data_nascimento: formatDate(student.data_nasc),
+    status: student.status === true ? 'Ativo' : student.status === false ? 'Inativo' : student.status,
+  };
 }
 
 function setText(id, value) {
@@ -110,11 +159,11 @@ function renderNotices(items = notices) {
 
 async function loadStudent() {
   try {
-    const response = await fetch('/alunos/101');
-    if (!response.ok) throw new Error('API indisponível');
-    const student = await response.json();
-    renderStudent({ ...prototypeStudent, ...student, ra: prototypeStudent.ra, nome: prototypeStudent.nome });
+    const student = await getAlunoService().buscarAluno(currentStudentRa);
+    currentStudentRa = student.ra || currentStudentRa;
+    renderStudent({ ...prototypeStudent, ...normalizeStudentFromApi(student) });
   } catch (error) {
+    console.error(error);
     renderStudent(prototypeStudent);
   }
 }
@@ -125,12 +174,27 @@ document.querySelectorAll('.nav-item').forEach(button => {
 
 byId('editProfileButton').addEventListener('click', () => selectScreen('editar'));
 byId('cancelEditButton').addEventListener('click', () => selectScreen('dados'));
-byId('saveEditButton').addEventListener('click', () => {
-  setText('studentEmail', byId('editEmail').value);
-  setText('studentEmail2', byId('editEmail2').value);
-  setText('studentPhone', byId('editPhone').value);
-  setText('studentPhone2', byId('editPhone2').value);
-  selectScreen('dados');
+byId('saveEditButton').addEventListener('click', async () => {
+  const saveButton = byId('saveEditButton');
+  const payload = {
+    email_primario: byId('editEmail').value,
+    email_secundario: byId('editEmail2').value,
+    tel_primario: byId('editPhone').value,
+    tel_secundario: byId('editPhone2').value,
+  };
+
+  try {
+    saveButton.disabled = true;
+    await getAlunoService().atualizarAluno(currentStudentRa, payload);
+    renderStudent({ ...prototypeStudent, ...payload, ra: currentStudentRa });
+    await loadStudent();
+    selectScreen('dados');
+  } catch (error) {
+    console.error(error);
+    alert(error.message || 'Nao foi possivel salvar os dados do aluno.');
+  } finally {
+    saveButton.disabled = false;
+  }
 });
 
 byId('searchNotice').addEventListener('input', event => {
