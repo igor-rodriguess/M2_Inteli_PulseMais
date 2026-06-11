@@ -3801,7 +3801,8 @@ Os recursos essenciais para o funcionamento da Nexus incluem a própria aplicaç
 
 ### 6.7.7. Atividades Principais
 
-As atividades principais envolvem o registro e acompanhamento da jornada dos alunos, o monitoramento de frequência, participação em eventos, mentorias e indicadores de empregabilidade. Também são realizadas atividades relacionadas à geração de relatórios, análise de indicadores de impacto, manutenção da plataforma e suporte aos usuários. Essas ações garantem a atualização contínua dos dados e o funcionamento adequado da solução.
+As atividades-chave da Nexus estão diretamente relacionadas à geração de valor para a gestão institucional da Pulse Mais. Entre elas destacam-se o acompanhamento da jornada dos alunos, o monitoramento de frequência e participação em atividades, o registro de mentorias e atendimentos realizados pela equipe multidisciplinar e a geração de indicadores de impacto social. A plataforma também apoia a identificação preventiva de situações que demandem intervenção, como riscos de evasão ou baixa participação, permitindo ações mais rápidas e assertivas. Essas atividades transformam dados operacionais em informações estratégicas capazes de apoiar a tomada de decisão e a melhoria contínua dos programas oferecidos pela organização.
+
 
 ### 6.7.8. Parcerias Principais
 
