@@ -194,6 +194,16 @@
     const confirmarProntuario = document.getElementById('confirmar-prontuario');
     const tituloConfirmarProntuario = document.getElementById('titulo-confirmar-prontuario');
     const textoConfirmarProntuario = document.getElementById('texto-confirmar-prontuario');
+    const controlesProntuario = [
+      buscaAtendimentos,
+      ordenacaoAtendimentos,
+      resumoProntuario,
+      editorProntuario,
+      document.getElementById('btn-novo-registro'),
+      botaoSalvarProntuario,
+      botaoCancelarEdicao,
+      botaoEditarRelatorio,
+    ];
     let relatoriosAluno = [];
     let relatorioSelecionadoId = null;
     let relatorioEmEdicaoId = null;
@@ -218,10 +228,61 @@
       return dataObj.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
     }
 
-    function definirEstado(mensagem, tipo = 'info') {
-      statusProntuario.textContent = mensagem;
+    function definirEstado(mensagem, tipo = 'info', acao = null) {
+      statusProntuario.replaceChildren();
       statusProntuario.dataset.tipo = tipo;
       statusProntuario.hidden = !mensagem;
+
+      if (!mensagem) {
+        return;
+      }
+
+      const texto = document.createElement('span');
+      texto.textContent = mensagem;
+      statusProntuario.appendChild(texto);
+
+      if (acao) {
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = 'prontuario-status-acao';
+        botao.textContent = acao.texto;
+        botao.addEventListener('click', acao.onClick);
+        statusProntuario.appendChild(botao);
+      }
+    }
+
+    function definirControlesCarregando(carregando) {
+      controlesProntuario.forEach((controle) => {
+        controle.disabled = carregando;
+      });
+
+      if (!carregando) {
+        botaoEditarRelatorio.disabled = !relatorioSelecionadoId;
+      }
+    }
+
+    function renderizarSkeletonRelatorios() {
+      listaRelatorios.innerHTML = '';
+
+      for (let index = 0; index < 3; index += 1) {
+        const item = document.createElement('div');
+        item.className = 'relatorio-item relatorio-item--loading';
+        item.innerHTML = `
+          <span class="skeleton skeleton-relatorio-data"></span>
+          <span class="skeleton skeleton-relatorio-titulo"></span>
+          <span class="skeleton skeleton-relatorio-texto"></span>
+        `;
+        listaRelatorios.appendChild(item);
+      }
+    }
+
+    function limparDetalheRelatorio(mensagem = 'Selecione um atendimento da lista para visualizar as informações registradas.') {
+      relatorioSelecionadoId = null;
+      document.getElementById('detalhe-titulo').textContent = 'Selecione um atendimento';
+      document.getElementById('detalhe-data').textContent = '-';
+      document.getElementById('detalhe-resumo').textContent = 'Os dados do atendimento aparecerão aqui.';
+      document.getElementById('detalhe-observacoes').textContent = mensagem;
+      botaoEditarRelatorio.disabled = true;
     }
 
     function preencherAluno(aluno) {
@@ -305,6 +366,7 @@
       if (relatoriosFiltrados.length === 0) {
         botaoEditarRelatorio.disabled = true;
         listaRelatorios.innerHTML = '<p class="lista-vazia">Nenhum atendimento encontrado para este aluno.</p>';
+        limparDetalheRelatorio('Nenhum atendimento disponível para exibição.');
         return;
       }
 
@@ -338,6 +400,8 @@
       }
 
       definirEstado('Carregando atendimento...', 'info');
+      definirControlesCarregando(true);
+      renderizarSkeletonRelatorios();
 
       try {
         const [resultadoAlunos, resultadoRelatorios] = await Promise.allSettled([
@@ -367,7 +431,12 @@
         preencherAluno(null);
         relatoriosAluno = [];
         renderizarRelatorios();
-        definirEstado(erro.message || 'Não foi possível carregar os detalhes do atendimento.', 'erro');
+        definirEstado(erro.message || 'Não foi possível carregar os detalhes do atendimento.', 'erro', {
+          texto: 'Tentar novamente',
+          onClick: carregarDetalhes,
+        });
+      } finally {
+        definirControlesCarregando(false);
       }
     }
 
@@ -417,6 +486,8 @@
       const observacoesRegistro = editorProntuario.value.trim();
 
       try {
+        definirEstado(relatorioEmEdicaoId ? 'Atualizando registro...' : 'Salvando registro...', 'info');
+        botaoSalvarProntuario.disabled = true;
         confirmarProntuario.disabled = true;
 
         if (relatorioEmEdicaoId) {
@@ -450,6 +521,7 @@
         definirEstado(erro.message || 'Não foi possível salvar o atendimento.', 'erro');
       } finally {
         confirmarProntuario.disabled = !checkProntuario.checked;
+        botaoSalvarProntuario.disabled = false;
       }
     });
 
