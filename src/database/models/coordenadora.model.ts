@@ -1,6 +1,8 @@
 export interface Coordenadora {
   rm: number;
   nome: string;
+  cargo?: string | null;
+  setor?: string | null;
   email: string;
   cargo?: string | null;
   setor?: string | null;
@@ -23,15 +25,14 @@ export interface AlunoCoordenadora {
   categoria?: string;
   nivel_formacao: string;
   ex_aluno?: boolean;
-  idTurma?: number;
-  id_turma?: number;
-  frequencia?: boolean;
+  id_turma: number;
+  frequencia?: boolean; 
 }
 
 
 export interface AlunosFiltros {
   status?: string;
-  idTurma?: number;
+  id_turma?: number;
   genero?: string;
   categoria?: string;
   nivel_formacao?: string;
