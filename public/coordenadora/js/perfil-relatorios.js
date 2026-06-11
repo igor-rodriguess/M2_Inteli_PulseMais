@@ -24,7 +24,7 @@
 
   function formatarData(valor) {
     if (!valor) {
-      return 'Data nao informada';
+      return 'Data não informada';
     }
 
     const data = new Date(valor);
@@ -103,13 +103,18 @@
 
     const resumo = document.createElement('p');
     resumo.className = 'relatorio-resumo';
-    resumo.textContent = relatorio.info_simplificada || 'Relatorio sem resumo disponivel.';
+    resumo.textContent = relatorio.info_simplificada || 'Relatório sem resumo disponível.';
+
+    const observacoes = document.createElement('p');
+    observacoes.className = 'relatorio-observacoes';
+    observacoes.textContent = relatorio.observacoes || 'Sem observações completas registradas.';
 
     const meta = document.createElement('span');
     meta.className = 'relatorio-meta';
     meta.textContent = `Data: ${formatarData(relatorio.data)}`;
 
     conteudo.appendChild(resumo);
+    conteudo.appendChild(observacoes);
     conteudo.appendChild(meta);
     item.appendChild(bolinha);
     item.appendChild(conteudo);
@@ -123,7 +128,7 @@
 
     if (!relatorios.length) {
       atualizarContagem(0);
-      lista.appendChild(criarEstado('Nenhum relatorio encontrado para este aluno.'));
+      lista.appendChild(criarEstado('Nenhum relatório encontrado para este aluno.'));
       return;
     }
 
@@ -146,13 +151,13 @@
     if (!ra) {
       atualizarContagem(0);
       lista.innerHTML = '';
-      lista.appendChild(criarEstado('Selecione um aluno para visualizar os relatorios.', 'erro'));
+      lista.appendChild(criarEstado('Selecione um aluno para visualizar os relatórios.', 'erro'));
       return;
     }
 
     setTextoContagem('Carregando');
     lista.innerHTML = '';
-    lista.appendChild(criarEstado('Carregando relatorios...', 'carregando'));
+    lista.appendChild(criarEstado('Carregando relatórios...', 'carregando'));
 
     try {
       const relatorios = await window.CoordenadoraAPI.listarRelatorios(rm, ra);
@@ -166,7 +171,7 @@
       console.error('[Relatorios Coordenadora]', error);
       atualizarContagem(0);
       lista.innerHTML = '';
-      lista.appendChild(criarEstado('Nao foi possivel carregar os relatorios.', 'erro', {
+      lista.appendChild(criarEstado('Não foi possível carregar os relatórios.', 'erro', {
         rotulo: 'Tentar novamente',
         onClick: carregarRelatorios,
       }));

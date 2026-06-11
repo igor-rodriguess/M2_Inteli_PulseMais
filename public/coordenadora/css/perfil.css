@@ -120,6 +120,12 @@
 .relatorio-item { align-items: flex-start; }
 .relatorio-conteudo { display: flex; flex-direction: column; gap: 4px; }
 .relatorio-resumo { font-size: var(--texto-sm); color: var(--texto-principal); }
+.relatorio-observacoes {
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  line-height: var(--altura-linha);
+  margin: 0;
+}
 .relatorio-meta {
   font-size: var(--texto-xs);
   color: var(--texto-secundario);
