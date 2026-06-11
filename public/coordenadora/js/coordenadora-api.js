@@ -113,6 +113,10 @@
       return get(`/coordenadora/${rm}/alunos/filtros`, filtros);
     },
 
+    listarTurmas(query) {
+      return get('/gestao/turmas', query);
+    },
+
     buscarAlunoPorRa(ra) {
       return get(`/alunos/${ra}`);
     },
