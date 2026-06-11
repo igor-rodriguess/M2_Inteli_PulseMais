@@ -121,6 +121,18 @@
       return patch(`/alunos/${ra}`, dados);
     },
 
+    buscarJornadaAluno(ra) {
+      return get(`/aluno/${ra}/jornada`);
+    },
+
+    concluirModuloAluno(rm, ra, modulo, dados) {
+      return post(`/coordenadora/${rm}/alunos/${ra}/modulos/${modulo}/conclusao`, dados);
+    },
+
+    desfazerConclusaoModuloAluno(rm, ra, modulo) {
+      return del(`/coordenadora/${rm}/alunos/${ra}/modulos/${modulo}/conclusao`);
+    },
+
     listarRelatorios(rm, ra) {
       return get(`/coordenadora/${rm}/alunos/${ra}/relatorios`);
     },

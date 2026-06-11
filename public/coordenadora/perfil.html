@@ -121,10 +121,7 @@
               <a href="#" class="perfil-acao" id="btn-editar-jornada"><i data-lucide="square-pen"></i> Editar</a>
             </div>
             <ul class="trilha" id="trilha-jornada">
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 1</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 2</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 3</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 4</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
+              <li class="trilha-item trilha-item--pendente"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="info"></i></span></span><div class="trilha-modulo"><div class="trilha-modulo-info"><span class="trilha-modulo-nome">Carregando jornada acadêmica...</span><span class="trilha-modulo-detalhe"></span></div><span class="pill-status pill-status--pendente">Carregando</span></div></li>
             </ul>
             <button type="button" class="trilha-adicionar" id="btn-add-modulo"><i data-lucide="plus"></i> Adicionar módulo</button>
             <a href="#" class="trilha-link">Ver histórico completo ›</a>
@@ -326,6 +323,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/coordenadora-api.js"></script>
   <script src="js/perfil-aluno.js"></script>
+  <script src="js/perfil-jornada.js"></script>
   <script src="js/perfil-relatorios.js"></script>
   <script src="js/perfil-frequencia.js"></script>
 
@@ -459,11 +457,11 @@
     // Cria um <li> de módulo com a mesma estrutura dos já existentes
     function criarModulo(nome) {
       const li = document.createElement('li');
-      li.className = 'trilha-item';
+      li.className = 'trilha-item trilha-item--andamento';
       li.innerHTML =
         '<span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>' +
         '<div class="trilha-modulo"><span class="trilha-modulo-nome"></span>' +
-        '<span class="pill-status">Concluído</span>' +
+        '<span class="pill-status pill-status--andamento">Em andamento</span>' +
         '<button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div>';
       // textContent evita injeção de HTML pelo nome digitado
       li.querySelector('.trilha-modulo-nome').textContent = nome;

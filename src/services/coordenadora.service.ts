@@ -64,6 +64,23 @@ export class CoordenadoraService {
     return this.coordenadoraRepository.excluirComunicado(rm, idComunicado);
   }
 
+  async concluirModuloAluno(
+    rm: number,
+    ra: number,
+    modulo: number,
+    data: string,
+  ): Promise<boolean> {
+    return this.coordenadoraRepository.concluirModuloAluno(rm, ra, modulo, data);
+  }
+
+  async desfazerConclusaoModuloAluno(
+    rm: number,
+    ra: number,
+    modulo: number,
+  ): Promise<boolean> {
+    return this.coordenadoraRepository.desfazerConclusaoModuloAluno(rm, ra, modulo);
+  }
+
   async listarRelatorios(rm: number, ra: number): Promise<Relatorio[]> {
     return this.coordenadoraRepository.listarRelatorios(rm, ra);
   }

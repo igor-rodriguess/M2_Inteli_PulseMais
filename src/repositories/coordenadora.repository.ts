@@ -357,6 +357,93 @@ export class CoordenadoraRepository {
     return (result.rowCount ?? 0) > 0;
   }
 
+  async concluirModuloAluno(
+    rm: number,
+    ra: number,
+    modulo: number,
+    data: string,
+  ): Promise<boolean> {
+    const nomeCertificado = `Certificado de Conclusao - Modulo ${modulo}`;
+    const padraoModuloAcentuado = `%Módulo ${modulo}%`;
+    const padraoModuloSemAcento = `%Modulo ${modulo}%`;
+    const result = await pool.query<{ autorizado: boolean }>(
+      `WITH autorizado AS (
+        SELECT EXISTS (
+          SELECT 1
+          FROM coordenador
+          WHERE coordenador.rm = $1
+        )
+        AND EXISTS (
+          SELECT 1
+          FROM aluno
+          WHERE aluno.ra = $2
+        ) AS autorizado
+       ),
+       certificado_existente AS (
+        SELECT 1
+        FROM certificado
+        WHERE id_aluno = $2
+        AND (
+          nome ILIKE $3
+          OR nome ILIKE $4
+        )
+        LIMIT 1
+       ),
+       certificado_inserido AS (
+        INSERT INTO certificado (id_certificado, nome, data, id_aluno)
+        SELECT (
+          SELECT COALESCE(MAX(id_certificado), 0) + 1
+          FROM certificado
+        ), $5, $6, $2
+        FROM autorizado
+        WHERE autorizado.autorizado
+        AND NOT EXISTS (SELECT 1 FROM certificado_existente)
+        RETURNING id_certificado
+       )
+       SELECT autorizado FROM autorizado`,
+      [
+        rm,
+        ra,
+        padraoModuloAcentuado,
+        padraoModuloSemAcento,
+        nomeCertificado,
+        data,
+      ],
+    );
+
+    return result.rows[0]?.autorizado ?? false;
+  }
+
+  async desfazerConclusaoModuloAluno(
+    rm: number,
+    ra: number,
+    modulo: number,
+  ): Promise<boolean> {
+    const padraoModuloAcentuado = `%Módulo ${modulo}%`;
+    const padraoModuloSemAcento = `%Modulo ${modulo}%`;
+    const result = await pool.query(
+      `DELETE FROM certificado
+       WHERE id_aluno = $1
+       AND (
+        nome ILIKE $2
+        OR nome ILIKE $3
+       )
+       AND EXISTS (
+        SELECT 1
+        FROM coordenador
+        WHERE coordenador.rm = $4
+       )`,
+      [
+        ra,
+        padraoModuloAcentuado,
+        padraoModuloSemAcento,
+        rm,
+      ],
+    );
+
+    return (result.rowCount ?? 0) > 0;
+  }
+
   async listarRelatorios(rm: number, ra: number): Promise<Relatorio[]> {
     const result = await pool.query<Relatorio>(
       `SELECT
