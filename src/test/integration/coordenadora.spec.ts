@@ -201,6 +201,7 @@ describe('CoordenadoraRoutes', () => {
       sede: 'Sede Central',
       data: '2026-06-10',
       categoria: 'Alto Planejado',
+      descricao: 'Comunicado sobre empregabilidade.',
     };
     queryMock.mockResolvedValueOnce({ rowCount: 1 });
 
@@ -211,12 +212,13 @@ describe('CoordenadoraRoutes', () => {
     expect(response.status).toBe(201);
     expect(response.body).toEqual({ message: 'Evento registrado com sucesso.' });
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('INSERT INTO evento'),
+      expect.stringContaining('INSERT INTO comunicado'),
       [
         'Workshop de Empregabilidade',
         'Sede Central',
         '2026-06-10',
         'Alto Planejado',
+        'Comunicado sobre empregabilidade.',
         1011,
       ],
     );

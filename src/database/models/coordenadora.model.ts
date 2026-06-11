@@ -58,6 +58,7 @@ export interface RegistrarEvento {
   sede: string;
   data: string;
   categoria: string;
+  descricao?: string;
 }
 
 export interface Relatorio {

@@ -296,23 +296,25 @@ export class CoordenadoraRepository {
     dados: RegistrarEvento,
   ): Promise<void> {
     await pool.query(
-      `INSERT INTO evento (
+      `INSERT INTO comunicado (
       tema,
       sede,
       data,
-      categoria
+      tipo,
+      descricao
     )
-    SELECT $1, $2, $3, $4
+    SELECT $1, $2, $3, $4, COALESCE($5, '')
     WHERE EXISTS (
       SELECT 1
       FROM coordenador
-      WHERE coordenador.rm = $5
+      WHERE coordenador.rm = $6
     )`,
       [
         dados.tema,
         dados.sede,
         dados.data,
         dados.categoria,
+        dados.descricao,
         rm,
       ],
     );

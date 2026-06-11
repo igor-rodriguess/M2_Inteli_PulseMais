@@ -167,17 +167,19 @@ describe('CoordenadoraRepository', () => {
       sede: 'Sede Central',
       data: '2026-06-10',
       categoria: 'Alto Planejado',
+      descricao: 'Comunicado sobre empregabilidade.',
     };
 
     await (repository as any).registrarEvento(1011, dados);
 
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('INSERT INTO evento'),
+      expect.stringContaining('INSERT INTO comunicado'),
       [
         'Workshop de Empregabilidade',
         'Sede Central',
         '2026-06-10',
         'Alto Planejado',
+        'Comunicado sobre empregabilidade.',
         1011,
       ],
     );

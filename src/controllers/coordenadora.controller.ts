@@ -126,6 +126,7 @@ export class CoordenadoraController {
         sede,
         data,
         categoria,
+        descricao,
       } = req.body ?? {};
 
       if (!tema || !sede || !data || !categoria) {
@@ -139,6 +140,7 @@ export class CoordenadoraController {
         sede,
         data,
         categoria,
+        descricao,
       });
 
       return res.status(201).json({
