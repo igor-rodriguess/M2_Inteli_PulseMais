@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Pulse Mais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/fluxos.css">
+</head>
+<body>
+  <main class="login-pagina">
+    <section class="login-marca">
+      <img src="img/logo-pulse.svg" alt="Pulse Mais">
+      <div>
+        <h1>Dados que acompanham cada jornada.</h1>
+        <p>Acesse indicadores, registros e informações dos alunos em um único lugar.</p>
+      </div>
+      <small>Plataforma de gestão de impacto social</small>
+    </section>
+    <section class="login-form-area">
+      <div class="login-card">
+        <h2>Boas-vindas</h2>
+        <p>Entre com suas credenciais para acessar a plataforma.</p>
+        <form id="form-login">
+          <label class="campo-form">
+            <span>E-mail ou RA</span>
+            <input name="usuario" autocomplete="username" placeholder="nome@pulsemais.org.br" required>
+          </label>
+          <label class="campo-form">
+            <span>Senha</span>
+            <input type="password" name="senha" autocomplete="current-password" placeholder="Digite sua senha" required minlength="6">
+          </label>
+          <label class="campo-form">
+            <span>Perfil de acesso</span>
+            <select name="perfil">
+              <option value="coordenadora">Coordenadora pedagógica</option>
+              <option value="gestor">Gestor</option>
+              <option value="psicologa">Psicóloga</option>
+              <option value="aluno">Aluno</option>
+            </select>
+          </label>
+          <button class="btn-fluxo btn-fluxo--primario" type="submit">Entrar <i data-lucide="arrow-right"></i></button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+    document.getElementById('form-login').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const perfil = this.perfil.value;
+      if (perfil === 'psicologa') window.location.href = '../psicologa/atendimentos.html';
+      else window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

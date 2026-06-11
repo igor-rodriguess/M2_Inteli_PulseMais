@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/comunicados.css">
+  <link rel="stylesheet" href="css/fluxos.css">
 </head>
 <body>
 
@@ -31,6 +32,7 @@
       <nav class="nav">
         <a href="dashboard.html" class="nav-link"><i data-lucide="chart-bar"></i> Dashboard</a>
         <a href="turmas.html" class="nav-link"><i data-lucide="users"></i> Turmas</a>
+        <a href="registros.html" class="nav-link"><i data-lucide="clipboard-check"></i> Registros</a>
         <a href="comunicados.html" class="nav-link ativo"><i data-lucide="message-square-dot"></i> Comunicados</a>
       </nav>
     </aside>
@@ -124,7 +126,7 @@
 
       <!-- Novo comunicado -->
       <section class="com-secao">
-        <h2 class="com-secao-titulo"><i data-lucide="circle-plus" style="color: var(--sucesso)"></i> Novo comunicado</h2>
+        <h2 class="com-secao-titulo">Novo comunicado</h2>
 
         <form class="com-form" id="form-comunicado">
           <div class="com-form-linha">
@@ -202,6 +204,7 @@
   </div>
 
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/fluxos.js"></script>
 
   <!-- Publicar comunicado, menu dos cards e modal -->
   <script>
@@ -213,7 +216,7 @@
     // Mapeia o tipo escolhido para a classe de cor do card e da tag
     const classePorTipo = { 'Informativo': 'info', 'Eventos': 'evento', 'Aviso': 'aviso' };
 
-    formCom.addEventListener('submit', (e) => {
+    formCom.addEventListener('submit', async (e) => {
       e.preventDefault();
       const titulo   = formCom.titulo.value.trim();
       const tipo     = formCom.tipo.value;
@@ -221,9 +224,16 @@
       const conteudo = formCom.conteudo.value.trim();
 
       if (!titulo || !conteudo) {
-        alert('Preencha o título e o conteúdo do comunicado.');
+        await PulseModal.confirm({ titulo: 'Revise o comunicado', texto: 'Preencha o título e o conteúdo antes de publicar.', confirmar: 'Entendi' });
         return;
       }
+
+      const confirmado = await PulseModal.confirm({
+        titulo: 'Confirmar envio do comunicado?',
+        texto: 'O comunicado será enviado aos destinatários selecionados e ficará registrado no histórico.',
+        confirmar: 'Enviar comunicado'
+      });
+      if (!confirmado) return;
 
       const classe = classePorTipo[tipo] || 'info';
       const hoje = new Date().toLocaleDateString('pt-BR');

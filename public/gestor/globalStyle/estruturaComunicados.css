@@ -119,6 +119,9 @@
 
 
 /* Cor da borda e da tag por tipo (Informativo / Aviso) — só com tokens */
+.com-card--evento { border-color: var(--sucesso); }
+.com-card--evento .com-tag,
+.com-tag--evento { background-color: var(--sucesso-fundo); color: var(--sucesso); }
 .com-card--info { border-color: var(--cor-secundaria); }
 .com-card--info .com-tag,
 .com-tag--info { background-color: rgba(86, 150, 214, 0.12); color: var(--cor-secundaria); }

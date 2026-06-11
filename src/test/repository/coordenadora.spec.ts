@@ -172,7 +172,7 @@ describe('CoordenadoraRepository', () => {
     await (repository as any).registrarEvento(1011, dados);
 
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('INSERT INTO evento'),
+      expect.stringContaining('INSERT INTO comunicado'),
       [
         'Workshop de Empregabilidade',
         'Sede Central',
