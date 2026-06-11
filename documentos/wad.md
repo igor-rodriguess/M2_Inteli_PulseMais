@@ -467,13 +467,6 @@ A arquitetura da plataforma Pulse Mais foi desenvolvida seguindo o padrão de Ar
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-<div align="center">
-  <sub>Figura 11 — Diagrama de Arquitetura em Camadas Detalhado</sub><br>
-  <img src="./assets/ArquiteturaEmCamadasDetalhado.png" width="70%" alt="Diagrama de Arquitetura em Camadas Detalhado"><br>
-  <sup>Fonte: Autores, 2026.</sup>
-</div>
-
-A arquitetura da plataforma Pulse Mais foi desenvolvida com base no padrão MVC (Model-View-Controller), complementado pelas camadas Service e Repository, seguindo os princípios de separação de responsabilidades, modularidade e baixo acoplamento. Essa abordagem organiza a aplicação em componentes especializados, facilitando a manutenção, evolução e escalabilidade do sistema.
 
 A camada View é responsável pelas interfaces apresentadas aos diferentes perfis de usuário da plataforma, incluindo aluno, coordenador, gestor e psicólogo, além dos dashboards gerenciais e do módulo de prontuário. Essas interfaces realizam requisições HTTP para os endpoints REST disponibilizados pela aplicação, permitindo operações como autenticação, cadastro de usuários, registro de frequência, acompanhamento da empregabilidade, visualização de indicadores e gerenciamento de prontuários.
 
@@ -483,13 +476,9 @@ A camada Service concentra as regras de negócio da plataforma, promovendo o des
 
 A camada Repository é responsável pelo acesso aos dados persistidos, implementando o padrão Repository para abstrair operações de consulta, inserção, atualização e remoção. Cada entidade do domínio possui seu respectivo repositório, permitindo que alterações na tecnologia ou estrutura de persistência sejam realizadas sem impactar as regras de negócio da aplicação.
 
-A camada Model representa as entidades de domínio e seus relacionamentos, modelando os principais conceitos da plataforma. Entre as entidades implementadas destacam-se AlunoModel, CoordenadorModel, PsicologoModel, GestorModel, TurmasModel, FrequenciaModel, DashboardModel, EmpregoModel e ProntuarioModel.
+A camada Model concentra os componentes responsáveis pela representação e manipulação dos dados da aplicação. Nela estão agrupadas as entidades de domínio, os serviços de negócio e os repositórios de acesso a dados. As entidades modelam os principais conceitos da plataforma, incluindo Aluno, Coordenador, Psicólogo, Gestor, Turma, Frequência, Dashboard, Emprego e Prontuário. Os serviços implementam as regras de negócio relacionadas a essas entidades, enquanto os repositórios realizam as operações de persistência e consulta no banco de dados PostgreSQL.
 
 O banco de dados PostgreSQL atua como repositório central das informações da plataforma, armazenando dados acadêmicos, administrativos e de acompanhamento dos usuários. Dessa forma, o sistema estabelece uma única fonte confiável de dados (Single Source of Truth, SSOT), garantindo consistência e integridade das informações utilizadas pelos diferentes módulos da aplicação.
-
-O fluxo arquitetural da plataforma ocorre da seguinte forma: o usuário interage com a interface na camada View, que envia requisições aos Controllers. Os Controllers encaminham essas solicitações para os Services, onde são aplicadas as regras de negócio. Quando necessário, os Services utilizam os Repositories para acessar ou persistir dados no banco PostgreSQL. Por fim, os resultados retornam pelo mesmo caminho até serem apresentados ao usuário.
-
-Esse modelo arquitetural favorece a manutenção do sistema, melhora sua escalabilidade e permite que diferentes equipes trabalhem simultaneamente nas interfaces, regras de negócio e persistência de dados, reduzindo o acoplamento entre componentes e aumentando a organização do código-fonte.
 
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
