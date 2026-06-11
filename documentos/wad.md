@@ -325,6 +325,7 @@ Persona | Denise Soares
 User Story | “Eu, como coordenadora pedagógica, quero registrar e visualizar alertas de risco de evasão de um aluno com base em critérios como faltas consecutivas ou baixo engajamento, para agir preventivamente antes que o jovem abandone o programa.”
 Critério de aceite 1 | CR1: Dado que um aluno atinge mais de 5% de faltas ou deixa de entregar duas ou mais atividades consecutivas, quando o sistema processa os registros de frequência, então um alerta de risco de evasão é gerado automaticamente e exibido para a coordenadora administrativa.
 Critério de aceite 2 | CR2: Dado que uma gestora acesse a plataforma, quando for verificar a presença dos alunos para uma atividade, então o sistema destacará os alunos que não a realizaram.
+Critério de aceite 3 | CR3: Dado que a equipe gestora concluiu o acompanhamento de um alerta, quando o alerta for marcado como resolvido, então o sistema registra a data de resolução e deixa de considerá-lo ativo.
 Critérios INVEST |<ul><li>I: Esta US pode ser construída e testada de forma isolada, consumindo dados de frequência e atividades já estruturados no sistema, sem depender de outros módulos em desenvolvimento.</li><li>N: Os limiares de disparo (5% de faltas e 2 atividades consecutivas não entregues) são parâmetros negociáveis. A forma de exibição dos alertas também pode ser ajustada conforme a realidade do programa sem invalidar a essência da história.</li><li>V: Permite que a coordenadora aja preventivamente antes que o jovem abandone o programa, reduzindo a evasão, indicador crítico para prestação de contas a doadores e para a sustentabilidade do programa.</li><li>E: O escopo é claro e delimitado, com critérios de disparo objetivos e uma tela de visualização bem definida.</li><li>S: Focada na geração automática de alertas por faltas ou baixo engajamento e na visualização consolidada desses alertas. Não inclui ações pós-alerta, histórico de intervenções realizadas nem integração com canais de comunicação com o aluno.</li><li>T: É possível verificar se o sistema gera o alerta ao atingir 5% de faltas, se gera o alerta após 2 atividades consecutivas não entregues e se a coordenadora visualiza a lista de alunos em risco com o motivo e a data do alerta.</li></ul>
 
 Identificação | US10
@@ -371,29 +372,8 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF015 | O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero | Média | Planejado |
 | RF016 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
 | RF017 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
-
-### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
-
-
-| ID    | Descrição | Prioridade | Status |
-|-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------------|
-| RF001 | O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | Alto | Planejado |
-| RF002 | O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | Alto | Planejado |
-| RF003 | O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos | Alto | Planejado |
-| RF004 | O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos | Alto | Planejado |
-| RF005 | O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil | Alto | Planejado |
-| RF006 | O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e professores a cada turma e definindo o período de início e encerramento | Alto | Planejado |
-| RF007 | O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade registrada pela equipe | Alto | Planejado |
-| RF008 | O sistema deve permitir que coordenadores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade | Alto | Planejado |
-| RF009 | O sistema deve permitir que coordenadores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez | Alto | Planejado |
-| RF010 | O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período | Alto | Planejado |
-| RF011 | O sistema deve gerar um alerta para a equipe gestora quando um aluno atingir 1 falta no módulo em uma turma ou deixar de entregar duas ou mais atividades consecutivas, sinalizando risco de evasão | Média | Planejado |
-| RF012 | O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal | Média | Planejado |
-| RF013 | O sistema deve permitir que o psicólogo registre observações individuais sobre o aluno no prontuário de saúde mental, com data e identificação do profissional. | Média | Planejado |
-| RF014 | O sistema deve tornar o prontuário de saúde mental acessível apenas ao psicólogo, exibindo para os gestores somente a informação de dados gerais de condição de estabilidade emocional, sem acesso ao conteúdo das observações | Média | Planejado |
-| RF015 | O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero | Média | Planejado |
-| RF016 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
-| RF017 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
+| RF018 | O sistema deve permitir que integrantes autorizados da equipe visualizem, registrem, atualizem e removam anotações qualitativas associadas a um aluno, mantendo a identificação do autor e a data do registro | Média | Parcialmente implementado |
+| RF019 | O sistema deve permitir que gestores e coordenadores marquem alertas de evasão como resolvidos, registrando a data da resolução | Média | Parcialmente implementado |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -418,6 +398,12 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RN017 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico | RF009 | 
 | RN018 | Alunos que evadem deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão. | RF009 |
 | RN019 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida. | RF008 |
+| RN020 | Uma anotação deve estar associada a um aluno existente e possuir autor e conteúdo não vazios. Quando a data não for informada, deve ser utilizada a data atual. | RF018 |
+| RN021 | As anotações da equipe são registros qualitativos gerais e não podem conter ou expor informações do prontuário psicológico. | RF018 |
+| RN022 | Somente integrantes autorizados da equipe podem consultar, criar, alterar ou excluir anotações. | RF018 |
+| RN023 | Somente alertas ativos podem ser resolvidos. Ao resolver um alerta, o sistema deve alterar seu status e registrar a data de resolução. | RF019 |
+
+> **Pendências de implementação:** os endpoints de anotações e resolução de alertas já estão implementados e testados, porém ainda precisam aplicar autorização por perfil para atender integralmente à RN022. O endpoint de resolução também deve bloquear alertas já resolvidos para atender integralmente à RN023.
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
@@ -437,23 +423,26 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 | RF | RN associadas | Endpoint | Método |
 |---|---|---|---|
-| RF001 | RN001, RN002, RN007 | `/aluno` | GET |
-| RF002 | RN001 | `/gestao/alunos` | GET, POST |
-| RF003 | RN001, RN003 | `/psicologo` | GET |
-| RF004 | RN007 | `/aluno` | PATCH |
-| RF005 | — | `/gestao/turmas` | GET, POST |
-| RF005 | — | `/gestao/turmas/:id` | GET, PUT |
-| RF006 | RN002 | `/aluno` | GET |
-| RF007 | RN004 | `/gestao/alunos/:id/frequencia` | POST |
-| RF008 | RN005, RN006, RN012 | `/gestao/alunos/:id/emprego` | POST, PATCH |
-| RF009 | RN006, RN011 | `/dashboard` | GET |
-| RF010 | RN008, RN010 | `/gestao/alertas` | GET |
-| RF011 | RN008 | `/aluno` | GET |
-| RF012 | RN003, RN009 | `/psicologo/alunos/:id/prontuario` | POST |
-| RF013 | RN003 | `/psicologo/alunos/:id/prontuario` | GET |
-| RF014 | — | `/gestao/alunos` | GET |
-| RF015 | — | `/gestao/comunicados` | POST |
-| RF016 | — | `/gestao/importacao` | POST |
+| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH |
+| RF002, RF003 | RN001, RN003, RN004 | `/gestao/alunos` e `/gestao/alunos/:id` | GET, POST, PATCH |
+| RF004 | RN001, RN003 | `/auth/login`, `/auth/logout` e `/auth/me` | POST, GET |
+| RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT |
+| RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST |
+| RF007 | — | `/aluno/:ra/jornada` e `/aluno/:ra/certificados` | GET |
+| RF008 | RN006, RN012, RN013 | `/gestao/alunos/:ra/frequencia/aulas` | GET, POST |
+| RF008 | RN006 | `/gestao/alunos/:ra/frequencia/eventos` | POST |
+| RF008 | RN012 | `/gestao/turmas/:id/frequencia` | GET |
+| RF009 | RN007, RN008, RN009, RN017, RN019 | `/gestao/alunos/:ra/emprego` e `/gestao/alunos/:ra/emprego/:id_emprego` | GET, POST, PATCH |
+| RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET |
+| RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET |
+| RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET |
+| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologo/alunos/:id/prontuario` | GET, POST |
+| RF015 | — | `/gestao/alunos?filtros` | GET |
+| RF016 | RN003 | `/gestao/comunicados` | POST |
+| RF017 | RN003 | `/gestao/importacao` | POST |
+| RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST |
+| RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE |
+| RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -1701,8 +1690,7 @@ A Web API (Application Programming Interface) é um conjunto de regras e protoco
 
 Os endpoints são os pontos de acesso disponibilizados pela API, cada um representa uma URL específica que o sistema expõe para receber requisições e retornar respostas, mapeando as operações que o usuário pode realizar, como consultar, registrar ou atualizar dados (Richardson; Ruby, 2007).
 
-Neste primeiro momento, foram mapeados os endpoints referentes aos requisitos funcionais prioritários RF001 a RF012, que serão fundamentais para a arquitetura e o desenvolvimento da solução.
-
+Foram mapeados os endpoints referentes aos requisitos funcionais RF001 a RF019, mantendo cada operação vinculada às regras de negócio e aos casos de teste correspondentes.
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
 # RF001 - Perfil do Aluno (Visualização e edição dos próprios dados)
@@ -3659,6 +3647,32 @@ Authorization: Bearer <token>
 
 ---
 
+### `PATCH /gestao/alertas/:id/resolver`
+
+**Descrição:** Marca um alerta de evasão como resolvido, altera seu status para inativo e registra a data de resolução (RF019 e RN023).
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | Identificador do alerta |
+
+**Body opcional:**
+```json
+{ "data_resolucao": "2026-06-11" }
+```
+
+Quando `data_resolucao` não for informada, o sistema utiliza a data atual.
+
+**Responses:**
+
+- `200 OK`: `{ "message": "Alerta resolvido com sucesso." }`
+- `400 Bad Request`: identificador ou data de resolução inválidos.
+- `404 Not Found`: alerta não encontrado.
+- `500 Internal Server Error`: falha interna ao resolver o alerta.
+
+---
+
 ## RF012 — Alertas de Frequência no Portal do Aluno
 
 > **RF012:** O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal.
@@ -4275,8 +4289,230 @@ file: historico_alunos.csv
 
 ---
 
+## RF018 — Anotações Qualitativas da Equipe
 
-## Resumo dos endpoints RF006–RF012
+> **RF018:** O sistema deve permitir que integrantes autorizados da equipe visualizem, registrem, atualizem e removam anotações qualitativas associadas a um aluno.
+
+As anotações da equipe são registros gerais de acompanhamento e não substituem nem podem expor informações do prontuário psicológico (RN021).
+
+---
+
+### `GET /alunos/:ra/anotacoes`
+
+**Descrição:** Lista todas as anotações qualitativas vinculadas ao aluno informado, incluindo autor, data e conteúdo.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "anotacoes": [
+    {
+      "id_anotacoes": 1,
+      "id_aluno": 101,
+      "nome_autor": "Gabriela Ferreira - Psicóloga",
+      "data": "2026-06-11",
+      "conteudo": "Aluno participou do acompanhamento semanal."
+    }
+  ],
+  "total": 1
+}
+```
+
+`400 Bad Request`
+```json
+{ "error": "RA inválido." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar anotações." }
+```
+
+---
+
+### `POST /alunos/:ra/anotacoes`
+
+**Descrição:** Registra uma nova anotação qualitativa para um aluno existente. O autor e o conteúdo são obrigatórios; quando a data não for informada, o sistema utiliza a data atual (RN020).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "nome_autor": "Rafael Santana - Mentor",
+  "data": "2026-06-11",
+  "conteudo": "Aluno demonstrou evolução durante a mentoria."
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `nome_autor` | string | ✅ | Nome e função do integrante responsável pela anotação |
+| `data` | string (date) | Não | Data da anotação no formato `YYYY-MM-DD`; assume a data atual quando omitida |
+| `conteudo` | string | ✅ | Conteúdo da anotação qualitativa |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "id_anotacoes": 2,
+  "id_aluno": 101,
+  "nome_autor": "Rafael Santana - Mentor",
+  "data": "2026-06-11",
+  "conteudo": "Aluno demonstrou evolução durante a mentoria."
+}
+```
+
+`400 Bad Request`
+```json
+{ "error": "nome_autor e conteudo são obrigatórios." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar anotação." }
+```
+
+---
+
+### `PATCH /anotacoes/:id`
+
+**Descrição:** Atualiza os campos informados de uma anotação existente. A requisição deve conter ao menos um campo atualizável.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da anotação |
+
+**Body:**
+```json
+{
+  "conteudo": "Conteúdo atualizado pela equipe."
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `nome_autor` | string | Não | Nome e função do autor |
+| `data` | string (date) | Não | Data da anotação no formato `YYYY-MM-DD` |
+| `conteudo` | string | Não | Conteúdo atualizado da anotação |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "id_anotacoes": 2,
+  "id_aluno": 101,
+  "nome_autor": "Rafael Santana - Mentor",
+  "data": "2026-06-11",
+  "conteudo": "Conteúdo atualizado pela equipe."
+}
+```
+
+`400 Bad Request`
+```json
+{ "error": "Informe ao menos um campo para atualização." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Anotação não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar anotação." }
+```
+
+---
+
+### `DELETE /anotacoes/:id`
+
+**Descrição:** Remove uma anotação qualitativa existente.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da anotação |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`204 No Content`
+
+`400 Bad Request`
+```json
+{ "error": "ID da anotação inválido." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Anotação não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao remover anotação." }
+```
+
+---
+
+## RF019 — Resolução de Alertas de Evasão
+
+O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gestao/alertas/:id/resolver`, pois complementa o fluxo de acompanhamento dos alertas de evasão.
+
+---
+
+
+## Resumo dos endpoints RF001–RF019
 
 | RF | Endpoint | Método | Descrição resumida |
 |---|---|---|---|
@@ -4318,6 +4554,11 @@ file: historico_alunos.csv
 | RF015 | `/gestor/alunos?filtros` | GET | Retorna alunos de acordo com critério |
 | RF016 | `/gestor/comunicados` | POST | Resgistra comunicados |
 | RF017 | `/gestor/importacao` | POST | Importa CSV |
+| RF018 | `/alunos/:ra/anotacoes` | GET | Lista anotações qualitativas do aluno |
+| RF018 | `/alunos/:ra/anotacoes` | POST | Registra anotação qualitativa |
+| RF018 | `/anotacoes/:id` | PATCH | Atualiza anotação qualitativa |
+| RF018 | `/anotacoes/:id` | DELETE | Remove anotação qualitativa |
+| RF019 | `/gestao/alertas/:id/resolver` | PATCH | Marca alerta de evasão como resolvido |
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
@@ -4336,8 +4577,6 @@ file: historico_alunos.csv
 ### 3.8.4. Estratégias de Resiliência
 
 *Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.).*
-
-## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
@@ -4372,6 +4611,11 @@ file: historico_alunos.csv
 | Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
 | Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
 | Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do coordenador necessária para salvar |
+| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Listar anotações do aluno; 404 para RA inexistente |
+| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Criar anotação com autor e conteúdo; rejeitar campos obrigatórios ausentes |
+| Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Atualizar anotação existente; rejeitar corpo vazio |
+| Gestor, Coordenador | RF018 | RN022 | `DELETE` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G26 | Remover anotação; 404 para anotação inexistente |
+| Gestor, Coordenador | RF011, RF019 | RN023 | `PATCH` | `/gestao/alertas/:id/resolver` | Alertas de Evasão | US09 | CT-G27 | Resolver alerta e registrar a data de resolução |
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
@@ -4910,6 +5154,33 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 
 ---
 
+#### RF018 — Anotações Qualitativas da Equipe
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-G23-OK | `/alunos/:ra/anotacoes` | GET | Anotações e total retornados | 200 | RF018, RN020 |
+| CT-G23-404 | `/alunos/:ra/anotacoes` | GET | Aluno não encontrado | 404 | RF018, RN020 |
+| CT-G24-OK | `/alunos/:ra/anotacoes` | POST | Anotação registrada com autor, conteúdo e data | 201 | RF018, RN020 |
+| CT-G24-400 | `/alunos/:ra/anotacoes` | POST | Autor ou conteúdo ausente | 400 | RN020 |
+| CT-G25-OK | `/anotacoes/:id` | PATCH | Anotação atualizada | 200 | RF018 |
+| CT-G25-400 | `/anotacoes/:id` | PATCH | Corpo sem campos atualizáveis | 400 | RF018 |
+| CT-G26-OK | `/anotacoes/:id` | DELETE | Anotação removida | 204 | RF018 |
+| CT-G26-404 | `/anotacoes/:id` | DELETE | Anotação não encontrada | 404 | RF018 |
+
+---
+
+#### RF019 — Resolução de Alertas de Evasão
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-G27-OK | `/gestao/alertas/:id/resolver` | PATCH | Alerta resolvido e data de resolução registrada | 200 | RF019, RN023 |
+| CT-G27-400 | `/gestao/alertas/:id/resolver` | PATCH | Identificador ou data inválidos | 400 | RF019 |
+| CT-G27-404 | `/gestao/alertas/:id/resolver` | PATCH | Alerta não encontrado | 404 | RF019 |
+
+Os endpoints acima possuem testes unitários nas camadas Controller, Service e Repository, testes de integração das rotas e testes end-to-end em `src/test/e2e/novos-endpoints.e2e.spec.ts`.
+
+---
+
 ### 5.1.4. Evidências de Execução
 
 #### Output de `npm run test`
@@ -4926,7 +5197,7 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
 
 #### Relatório de cobertura — `npm test -- --coverage`
 
-Foram executados 273 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (27 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. A execução dos testes resultou em uma cobertura global de 70,01% de statements, 60,68% de branches, 76,39% de funções e 70,61% de linhas de código, evidenciando uma ampla validação dos componentes da aplicação.
+Foram executados 316 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (36 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. Os percentuais de cobertura devem ser atualizados sempre que o comando `npm test -- --coverage` for executado novamente.
 
 <div align="center">
   <sub>Figura 83 — Print do terminal de npm -- --coverage</sub><br>
@@ -4997,6 +5268,11 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 | RF017 | CT-G22-403 | RN003 | `POST /gestor/importacao` | Integration |
 | RF017 | CT-G22-422 | — | `POST /gestor/importacao` | Integration |
 | RF017 | CT-G22-500 | — | `POST /gestor/importacao` | Integration |
+| RF018 | CT-G23-OK, CT-G23-404 | RN020 | `GET /alunos/:ra/anotacoes` | Integration/E2E |
+| RF018 | CT-G24-OK, CT-G24-400 | RN020 | `POST /alunos/:ra/anotacoes` | Integration/E2E |
+| RF018 | CT-G25-OK, CT-G25-400 | RN020 | `PATCH /anotacoes/:id` | Integration/E2E |
+| RF018 | CT-G26-OK, CT-G26-404 | — | `DELETE /anotacoes/:id` | Integration/E2E |
+| RF019 | CT-G27-OK, CT-G27-400, CT-G27-404 | RN023 | `PATCH /gestao/alertas/:id/resolver` | Integration/E2E |
 
 ## 5.2. Testes de usabilidade (sprint 5)
 

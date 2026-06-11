@@ -710,10 +710,14 @@
   </div>
 
   <div class="sidebar-section">
-    <div class="sidebar-section-title">RF011–014 · Alertas &amp; Saúde</div>
+    <div class="sidebar-section-title">RF011–014 / RF019 · Alertas &amp; Saúde</div>
     <a class="nav-item" href="#get-alertas">
       <span class="nav-method get">GET</span>
-      <span class="nav-path">/gestor/alertas</span>
+      <span class="nav-path">/gestao/alertas</span>
+    </a>
+    <a class="nav-item" href="#patch-resolver-alerta">
+      <span class="nav-method patch">PATCH</span>
+      <span class="nav-path">…/alertas/:id/resolver</span>
     </a>
     <a class="nav-item" href="#post-prontuario">
       <span class="nav-method post">POST</span>
@@ -739,6 +743,14 @@
       <span class="nav-method post">POST</span>
       <span class="nav-path">/gestor/importacao</span>
     </a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">RF018–019 · Acompanhamento</div>
+    <a class="nav-item" href="#get-anotacoes"><span class="nav-method get">GET</span><span class="nav-path">/alunos/:ra/anotacoes</span></a>
+    <a class="nav-item" href="#post-anotacoes"><span class="nav-method post">POST</span><span class="nav-path">/alunos/:ra/anotacoes</span></a>
+    <a class="nav-item" href="#patch-anotacoes"><span class="nav-method patch">PATCH</span><span class="nav-path">/anotacoes/:id</span></a>
+    <a class="nav-item" href="#delete-anotacoes"><span class="nav-method delete">DELETE</span><span class="nav-path">/anotacoes/:id</span></a>
   </div>
 </aside>
 
@@ -775,9 +787,9 @@
 
     <!-- OVERVIEW — atualizado com novos endpoints -->
     <div class="overview-grid">
-      <div class="overview-card"><div class="ov-num">22</div><div class="ov-label">Endpoints</div></div>
-      <div class="overview-card"><div class="ov-num">17</div><div class="ov-label">Req. Funcionais</div></div>
-      <div class="overview-card"><div class="ov-num">19</div><div class="ov-label">Regras de Negócio</div></div>
+      <div class="overview-card"><div class="ov-num">38</div><div class="ov-label">Endpoints</div></div>
+      <div class="overview-card"><div class="ov-num">19</div><div class="ov-label">Req. Funcionais</div></div>
+      <div class="overview-card"><div class="ov-num">23</div><div class="ov-label">Regras de Negócio</div></div>
     </div>
 
 
@@ -2003,11 +2015,11 @@
     <!-- ════════════════════════════════════════ -->
     <!-- RF011–014  ALERTAS & SAÚDE MENTAL        -->
     <!-- ════════════════════════════════════════ -->
-    <div class="section-divider">Alertas &amp; Saúde Mental · RF011–014</div>
+    <div class="section-divider">Alertas &amp; Saúde Mental · RF011–014 / RF019</div>
 
     <div class="rf-section" id="rf011-014">
       <div class="rf-header">
-        <div class="rf-badge">RF011 / RF012 / RF013 / RF014</div>
+        <div class="rf-badge">RF011 / RF012 / RF013 / RF014 / RF019</div>
         <div>
           <div class="rf-title">Alertas de Evasão e Prontuário Psicológico</div>
           <div class="rf-desc">Alertas automáticos (RN016) e prontuário restrito ao psicólogo (RN003, RN005, RN014)</div>
@@ -2017,7 +2029,7 @@
       <div class="endpoint-card" id="get-alertas">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/gestor/alertas</span>
+          <span class="endpoint-path">/gestao/alertas</span>
           <span class="endpoint-summary">Listar alertas de evasão</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -2063,6 +2075,21 @@
             <div class="ep-value"><span class="rf-link">RF011</span> <span class="rf-link">RN012</span> <span class="rf-link">RN013</span> <span class="rf-link">RN016</span></div>
           </div>
         </div>
+      </div>
+
+      <div class="endpoint-card" id="patch-resolver-alerta">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge patch">PATCH</span>
+          <span class="endpoint-path">/gestao/alertas/:id/resolver</span>
+          <span class="endpoint-summary">Resolver alerta de evasão</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body"><div class="ep-grid">
+          <span class="ep-label">Descrição</span><div class="ep-value">Marca o alerta como resolvido e registra a data de resolução.</div>
+          <span class="ep-label">Body opcional</span><div class="ep-value"><pre>{ <span class="json-key">"data_resolucao"</span>: <span class="json-str">"2026-06-11"</span> }</pre></div>
+          <span class="ep-label">Status codes</span><div class="ep-value">200 · 400 · 404 · 500</div>
+          <span class="ep-label">Vinculações</span><div class="ep-value"><span class="rf-link">RF019</span> <span class="rf-link">RN023</span></div>
+        </div></div>
       </div>
 
       <div class="endpoint-card" id="post-prontuario">
@@ -2257,6 +2284,42 @@
             <div class="ep-value"><span class="rf-link">RF017</span></div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="section-divider">Anotações da Equipe · RF018</div>
+
+    <div class="rf-section" id="rf018">
+      <div class="rf-header">
+        <div class="rf-badge">RF018</div>
+        <div>
+          <div class="rf-title">Anotações qualitativas da equipe</div>
+          <div class="rf-desc">Registros gerais de acompanhamento separados do prontuário psicológico (RN020–RN022)</div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="get-anotacoes">
+        <div class="endpoint-head" onclick="toggle(this)"><span class="method-badge get">GET</span><span class="endpoint-path">/alunos/:ra/anotacoes</span><span class="endpoint-summary">Listar anotações do aluno</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <div class="endpoint-body"><div class="ep-grid"><span class="ep-label">Descrição</span><div class="ep-value">Retorna as anotações e o total de registros associados ao aluno.</div><span class="ep-label">Status codes</span><div class="ep-value">200 · 400 · 404 · 500</div><span class="ep-label">Vinculações</span><div class="ep-value"><span class="rf-link">RF018</span> <span class="rf-link">RN020</span> <span class="rf-link">RN021</span></div></div></div>
+      </div>
+
+      <div class="endpoint-card" id="post-anotacoes">
+        <div class="endpoint-head" onclick="toggle(this)"><span class="method-badge post">POST</span><span class="endpoint-path">/alunos/:ra/anotacoes</span><span class="endpoint-summary">Registrar anotação</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <div class="endpoint-body"><div class="ep-grid"><span class="ep-label">Body</span><div class="ep-value"><pre>{
+  <span class="json-key">"nome_autor"</span>: <span class="json-str">"Gabriela Ferreira"</span>,
+  <span class="json-key">"data"</span>: <span class="json-str">"2026-06-11"</span>,
+  <span class="json-key">"conteudo"</span>: <span class="json-str">"Acompanhamento semanal."</span>
+}</pre></div><span class="ep-label">Status codes</span><div class="ep-value">201 · 400 · 404 · 500</div><span class="ep-label">Vinculações</span><div class="ep-value"><span class="rf-link">RF018</span> <span class="rf-link">RN020</span></div></div></div>
+      </div>
+
+      <div class="endpoint-card" id="patch-anotacoes">
+        <div class="endpoint-head" onclick="toggle(this)"><span class="method-badge patch">PATCH</span><span class="endpoint-path">/anotacoes/:id</span><span class="endpoint-summary">Atualizar anotação</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <div class="endpoint-body"><div class="ep-grid"><span class="ep-label">Descrição</span><div class="ep-value">Atualiza ao menos um dos campos: nome_autor, data ou conteudo.</div><span class="ep-label">Status codes</span><div class="ep-value">200 · 400 · 404 · 500</div><span class="ep-label">Vinculações</span><div class="ep-value"><span class="rf-link">RF018</span> <span class="rf-link">RN020</span></div></div></div>
+      </div>
+
+      <div class="endpoint-card" id="delete-anotacoes">
+        <div class="endpoint-head" onclick="toggle(this)"><span class="method-badge delete">DELETE</span><span class="endpoint-path">/anotacoes/:id</span><span class="endpoint-summary">Remover anotação</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+        <div class="endpoint-body"><div class="ep-grid"><span class="ep-label">Descrição</span><div class="ep-value">Remove uma anotação existente.</div><span class="ep-label">Status codes</span><div class="ep-value">204 · 400 · 404 · 500</div><span class="ep-label">Vinculações</span><div class="ep-value"><span class="rf-link">RF018</span> <span class="rf-link">RN022</span></div></div></div>
       </div>
     </div>
 
