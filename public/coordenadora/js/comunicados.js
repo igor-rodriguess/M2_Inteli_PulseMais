@@ -322,7 +322,7 @@
     });
   }
 
-  function criarCard({ titulo, tipo, destinatario, conteudo, data }) {
+  function criarCard({ id, titulo, tipo, destinatario, conteudo, data }) {
     const tipoNormalizado = normalizarTipo(tipo);
     const classe = classePorTipo[tipoNormalizado] || 'info';
     const dataFormatada = formatarData(data);
@@ -339,6 +339,7 @@
     card.dataset.textoBusca = textoPreview;
     card.dataset.local = destinatario;
     card.dataset.eventoData = dataFormatada;
+    card.dataset.idComunicado = id || '';
 
     card.innerHTML = [
       '<button type="button" class="com-card-menu-btn" aria-label="Opcoes do comunicado"><i data-lucide="ellipsis-vertical"></i></button>',
@@ -409,21 +410,12 @@
         descricao: conteudo,
       });
 
-      historico.prepend(criarCard({
-        titulo,
-        tipo,
-        destinatario,
-        conteudo,
-        data,
-      }));
-
       form.reset();
       getEditorConteudo().innerHTML = '';
       sincronizarConteudo();
       preencherDataPadrao();
       setFeedback('Comunicado publicado e registrado no backend.', 'sucesso');
-      window.lucide?.createIcons();
-      aplicarFiltros();
+      await carregarComunicados();
     } catch (error) {
       console.error('[Comunicados Coordenadora]', error);
       setFeedback(error.message || 'Nao foi possivel publicar o comunicado.', 'erro');
@@ -471,7 +463,7 @@
   function configurarHistorico() {
     const historico = document.getElementById('com-historico');
 
-    historico.addEventListener('click', (event) => {
+    historico.addEventListener('click', async (event) => {
       const btnMenu = event.target.closest('.com-card-menu-btn');
       const btnExcluir = event.target.closest('.com-card-menu-item--excluir');
       const dentroMenu = event.target.closest('.com-card-menu');
@@ -487,8 +479,31 @@
 
       if (btnExcluir) {
         event.stopPropagation();
-        btnExcluir.closest('.com-card').remove();
-        aplicarFiltros();
+        const card = btnExcluir.closest('.com-card');
+        const idComunicado = card?.dataset.idComunicado;
+
+        if (!idComunicado) {
+          setFeedback('Recarregue os comunicados antes de excluir este item.', 'erro');
+          return;
+        }
+
+        if (!window.confirm('Excluir este comunicado?')) {
+          return;
+        }
+
+        btnExcluir.disabled = true;
+        setFeedback('Excluindo comunicado...', 'carregando');
+
+        try {
+          await window.CoordenadoraAPI.excluirComunicado(getRmCoordenadora(), idComunicado);
+          card.remove();
+          aplicarFiltros();
+          setFeedback('Comunicado excluido com sucesso.', 'sucesso');
+        } catch (error) {
+          console.error('[Excluir Comunicado Coordenadora]', error);
+          btnExcluir.disabled = false;
+          setFeedback(error.message || 'Nao foi possivel excluir o comunicado.', 'erro');
+        }
         return;
       }
 
@@ -609,6 +624,7 @@
 
       comunicados.forEach((comunicado) => {
         historico.appendChild(criarCard({
+          id: comunicado.id_comunicado,
           titulo: comunicado.tema,
           tipo: comunicado.tipo,
           destinatario: comunicado.sede,

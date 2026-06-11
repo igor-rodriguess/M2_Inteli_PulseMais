@@ -60,6 +60,10 @@ export class CoordenadoraService {
     return this.coordenadoraRepository.listarComunicados(rm);
   }
 
+  async excluirComunicado(rm: number, idComunicado: number): Promise<boolean> {
+    return this.coordenadoraRepository.excluirComunicado(rm, idComunicado);
+  }
+
   async listarRelatorios(rm: number, ra: number): Promise<Relatorio[]> {
     return this.coordenadoraRepository.listarRelatorios(rm, ra);
   }

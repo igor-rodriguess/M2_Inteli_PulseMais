@@ -92,6 +92,12 @@
     });
   }
 
+  function del(endpoint) {
+    return request(endpoint, {
+      method: 'DELETE',
+    });
+  }
+
   const CoordenadoraAPI = {
     setBaseUrl,
 
@@ -143,6 +149,10 @@
 
     registrarEvento(rm, dados) {
       return post(`/coordenadora/${rm}/eventos`, dados);
+    },
+
+    excluirComunicado(rm, idComunicado) {
+      return del(`/coordenadora/${rm}/eventos/${idComunicado}`);
     },
   };
 

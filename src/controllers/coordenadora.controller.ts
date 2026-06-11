@@ -171,6 +171,36 @@ export class CoordenadoraController {
     }
   }
 
+  async excluirComunicado(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+      const idComunicado = Number(req.params.id_comunicado);
+
+      if (
+        !Number.isInteger(rm) ||
+        rm <= 0 ||
+        !Number.isInteger(idComunicado) ||
+        idComunicado <= 0
+      ) {
+        return res.status(400).json({ error: 'Parametros invalidos.' });
+      }
+
+      const excluido = await this.coordenadoraService.excluirComunicado(rm, idComunicado);
+
+      if (!excluido) {
+        return res.status(404).json({ error: 'Comunicado nao encontrado.' });
+      }
+
+      return res.status(200).json({
+        message: 'Comunicado excluido com sucesso.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao excluir comunicado.',
+      });
+    }
+  }
+
   async listarRelatorios(req: Request, res: Response): Promise<Response> {
     try {
       const rm = Number(req.params.rm);

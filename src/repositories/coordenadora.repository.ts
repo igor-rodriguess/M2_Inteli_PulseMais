@@ -342,6 +342,21 @@ export class CoordenadoraRepository {
     return result.rows;
   }
 
+  async excluirComunicado(rm: number, idComunicado: number): Promise<boolean> {
+    const result = await pool.query(
+      `DELETE FROM comunicado
+       WHERE id_comunicado = $1
+       AND EXISTS (
+        SELECT 1
+        FROM coordenador
+        WHERE coordenador.rm = $2
+       )`,
+      [idComunicado, rm],
+    );
+
+    return (result.rowCount ?? 0) > 0;
+  }
+
   async listarRelatorios(rm: number, ra: number): Promise<Relatorio[]> {
     const result = await pool.query<Relatorio>(
       `SELECT

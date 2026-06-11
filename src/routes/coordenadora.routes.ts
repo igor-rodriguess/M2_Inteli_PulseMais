@@ -41,6 +41,14 @@ router.post('/coordenadora/:rm/eventos', (req, res, next) => {
   controller.registrarEvento(req, res).catch(next);
 });
 
+router.delete('/coordenadora/:rm/eventos/:id_comunicado', (req, res, next) => {
+  console.log('[ROUTE] DELETE /coordenadora/:rm/eventos/:id_comunicado - Requisicao recebida', {
+    rm: req.params.rm,
+    id_comunicado: req.params.id_comunicado,
+  });
+  controller.excluirComunicado(req, res).catch(next);
+});
+
 router.post('/coordenadora/:rm/alunos/:ra/frequencias', (req, res, next) => {
   console.log('[ROUTE] POST /coordenadora/:rm/alunos/:ra/frequencias - Requisicao recebida', {
     rm: req.params.rm,
