@@ -69,11 +69,19 @@
     });
   }
 
+  function atualizarStatusAtendimento(rm, ra, status) {
+    return request(`/psicologa/${rm}/alunos/${ra}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
+  }
+
   window.PsicologaService = {
     buscarPsicologaPorRm,
     listarAlunosAtendidos,
     listarRelatoriosAluno,
     criarRelatorioAluno,
     atualizarRelatorioAluno,
+    atualizarStatusAtendimento,
   };
 })();

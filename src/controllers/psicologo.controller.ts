@@ -1,6 +1,27 @@
 import { Request, Response } from 'express'
 import { PsicologoService } from '../services/psicologo.service'
 
+const STATUS_ATENDIMENTO: Record<string, string> = {
+    ativo: 'Ativo',
+    'em acompanhamento': 'Em acompanhamento',
+    'requer atencao': 'Requer atencao',
+    estavel: 'Estavel',
+}
+
+function normalizarStatus(status: unknown): string | null {
+    if (typeof status !== 'string') {
+        return null
+    }
+
+    const chave = status
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim()
+
+    return STATUS_ATENDIMENTO[chave] ?? null
+}
+
 export class PsicologoController {
     constructor(private readonly psicologoService: PsicologoService) { }
     async buscarRmPsi(req: Request, res: Response): Promise<Response> {
@@ -127,6 +148,35 @@ export class PsicologoController {
         catch {
             return res.status(500).json({
                 error: 'Erro interno ao atualizar prontuário.',
+            })
+        }
+    }
+
+    async atualizarStatusAtendimento(req: Request, res: Response): Promise<Response> {
+        try {
+            const rm = Number(req.params.rm)
+            const ra = Number(req.params.ra)
+            const status = normalizarStatus(req.body?.status)
+
+            if (!Number.isInteger(rm) || rm <= 0 || !Number.isInteger(ra) || ra <= 0) {
+                return res.status(400).json({ error: 'Parametros invalidos.' })
+            }
+
+            if (!status) {
+                return res.status(400).json({ error: 'Status invalido.' })
+            }
+
+            const aluno = await this.psicologoService.atualizarStatusAtendimento(rm, ra, status)
+
+            if (!aluno) {
+                return res.status(404).json({ error: 'Atendimento nao encontrado para esta psicologa.' })
+            }
+
+            return res.status(200).json(aluno)
+        }
+        catch {
+            return res.status(500).json({
+                error: 'Erro interno ao atualizar status do atendimento.',
             })
         }
     }

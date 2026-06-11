@@ -86,6 +86,12 @@
     const statusAtendimentos = document.getElementById('atend-status');
     const buscaAlunos = document.getElementById('busca-alunos');
     const filtroStatus = document.getElementById('filtro-status');
+    const statusPermitidos = [
+      { valor: 'Ativo', texto: 'Ativo' },
+      { valor: 'Em acompanhamento', texto: 'Em acompanhamento' },
+      { valor: 'Requer atencao', texto: 'Requer atenção' },
+      { valor: 'Estavel', texto: 'Estável' },
+    ];
     let alunosAtendidos = [];
     let timerBusca = null;
 
@@ -133,6 +139,10 @@
         <span class="card-nome"></span>
         <span class="card-matricula"></span>
         <span class="badge ${statusVisual.classe}"></span>
+        <label class="status-atendimento">
+          <span>Status</span>
+          <select></select>
+        </label>
         <a class="btn-info">Mais informações</a>
       `;
 
@@ -140,10 +150,39 @@
       card.querySelector('.card-matricula').textContent = `Matrícula: ${aluno.ra || '-'}`;
       card.querySelector('.badge').textContent = statusVisual.texto;
 
+      const seletorStatus = card.querySelector('.status-atendimento select');
+      statusPermitidos.forEach((status) => {
+        const option = document.createElement('option');
+        option.value = status.valor;
+        option.textContent = status.texto;
+        option.selected = normalizarTexto(aluno.status) === normalizarTexto(status.valor);
+        seletorStatus.appendChild(option);
+      });
+
+      seletorStatus.addEventListener('change', () => atualizarStatusAluno(aluno, seletorStatus));
+
       const linkProntuario = card.querySelector('.btn-info');
       linkProntuario.href = `prontuario.html?rm=${encodeURIComponent(rmPsicologa)}&ra=${encodeURIComponent(aluno.ra)}`;
 
       return card;
+    }
+
+    async function atualizarStatusAluno(aluno, seletorStatus) {
+      const statusAnterior = aluno.status;
+      const novoStatus = seletorStatus.value;
+
+      seletorStatus.disabled = true;
+      definirEstado('Atualizando status do atendimento...', 'info');
+
+      try {
+        await window.PsicologaService.atualizarStatusAtendimento(rmPsicologa, aluno.ra, novoStatus);
+        await carregarAtendimentos(obterFiltros(), { manterMensagem: true });
+      } catch (erro) {
+        aluno.status = statusAnterior;
+        seletorStatus.value = statusAnterior;
+        seletorStatus.disabled = false;
+        definirEstado(erro.message || 'Não foi possível atualizar o status.', 'erro');
+      }
     }
 
     function renderizarAlunos(alunos) {
@@ -166,20 +205,30 @@
       };
     }
 
-    async function carregarAtendimentos(filtros = {}) {
-      definirEstado('Carregando atendimentos...', 'info');
+    async function carregarAtendimentos(filtros = {}, opcoes = {}) {
+      if (!opcoes.manterMensagem) {
+        definirEstado('Carregando atendimentos...', 'info');
+      }
       listaAtendimentos.innerHTML = '';
 
       try {
         alunosAtendidos = await window.PsicologaService.listarAlunosAtendidos(rmPsicologa, filtros);
         atualizarSubtitulo(alunosAtendidos.length);
         renderizarAlunos(alunosAtendidos);
+        if (opcoes.manterMensagem) {
+          definirEstado('Status atualizado com sucesso.', 'sucesso');
+        }
       } catch (erro) {
         alunosAtendidos = [];
         atualizarSubtitulo(0);
 
         if ((erro.message || '').toLowerCase().includes('nenhum aluno')) {
-          definirEstado('Nenhum atendimento encontrado para os filtros selecionados.', 'vazio');
+          definirEstado(
+            opcoes.manterMensagem
+              ? 'Status atualizado com sucesso. Nenhum atendimento encontrado para os filtros selecionados.'
+              : 'Nenhum atendimento encontrado para os filtros selecionados.',
+            opcoes.manterMensagem ? 'sucesso' : 'vazio',
+          );
           return;
         }
 

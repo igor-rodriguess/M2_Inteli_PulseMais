@@ -34,3 +34,7 @@ export interface AtualizarProntuario {
   info_simplificada?: string;
   observacoes?: string;
 }
+
+export interface AtualizarStatusAtendimento {
+  status: string;
+}

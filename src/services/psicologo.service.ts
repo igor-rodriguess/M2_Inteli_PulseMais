@@ -32,4 +32,12 @@ export class PsicologoService {
   ): Promise<boolean> {
     return this.psicologoRepository.atualizarProntuario(rm, ra, idRelatorio, dados);
   }
+
+  async atualizarStatusAtendimento(
+    rm: number,
+    ra: number,
+    status: string,
+  ): Promise<AlunoAtendido | null> {
+    return this.psicologoRepository.atualizarStatusAtendimento(rm, ra, status);
+  }
 }
