@@ -5035,7 +5035,24 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 ## 6.4 Público-Alvo
 
 *a) Segmentação de Mercado (até 250 palavras)*
-Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.*
+A segmentação parte do mercado em que a aplicação se insere: o terceiro setor brasileiro
+de capacitação tecnológica de jovens. O problema social que delimita esse mercado é
+dimensionado por fontes oficiais: segundo o IBGE (2025), 8,9 milhões de jovens estão sem
+estudo e trabalho no Brasil, enquanto o Fórum Econômico Mundial (2025) estima que 39%
+das habilidades profissionais precisarão de atualização até 2030 com o avanço da
+inteligência artificial. Nesse mercado, levantamento da Endeavor (2025) identifica 154
+iniciativas sociais de formação em tecnologia no país, das quais 80% oferecem apenas
+cursos de curta duração; a Pulse Mais ocupa o subsegmento minoritário de jornada
+completa, que combina formação, mentoria e apoio psicológico, e é esse acompanhamento
+longitudinal que a plataforma atende.
+
+A aplicação serve a dois segmentos de usuários. O principal é o institucional: a equipe da Pulse Mais, que em 2025 atingiu 605 jovens e acompanha o ciclo de conexão, capacitação
+e transformação de cada um, prestando contas a financiadores que, segundo o Relatório
+BISC 2024, tendem a reduzir aportes, com 62% dos investidores sociais prevendo cortes. O
+segundo é o de usuários finais: jovens de 17 a 26 anos, de baixa renda, de regiões
+periféricas de São Paulo, que acessam o Portal do Aluno. Como segmento potencial futuro,
+destacam-se ONGs de perfil semelhante, que enfrentam a mesma fragmentação de dados
+e poderiam adotar a plataforma em uma eventual expansão.
 
 *b) Perfil do Público-Alvo (até 250 palavras)*
 *Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias.*
