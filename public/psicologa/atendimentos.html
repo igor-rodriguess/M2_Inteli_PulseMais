@@ -92,6 +92,7 @@
       { valor: 'Requer atencao', texto: 'Requer atenção' },
       { valor: 'Estavel', texto: 'Estável' },
     ];
+    const controlesAtendimentos = [buscaAlunos, filtroStatus];
     let alunosAtendidos = [];
     let timerBusca = null;
 
@@ -122,10 +123,50 @@
       subtituloAtendimentos.textContent = `Acompanhamento psicológico de ${quantidade} ${termo}.`;
     }
 
-    function definirEstado(mensagem, tipo = 'info') {
-      statusAtendimentos.textContent = mensagem;
+    function definirEstado(mensagem, tipo = 'info', acao = null) {
+      statusAtendimentos.replaceChildren();
       statusAtendimentos.dataset.tipo = tipo;
       statusAtendimentos.hidden = !mensagem;
+
+      if (!mensagem) {
+        return;
+      }
+
+      const texto = document.createElement('span');
+      texto.textContent = mensagem;
+      statusAtendimentos.appendChild(texto);
+
+      if (acao) {
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = 'atend-status-acao';
+        botao.textContent = acao.texto;
+        botao.addEventListener('click', acao.onClick);
+        statusAtendimentos.appendChild(botao);
+      }
+    }
+
+    function definirControlesCarregando(carregando) {
+      controlesAtendimentos.forEach((controle) => {
+        controle.disabled = carregando;
+      });
+    }
+
+    function renderizarSkeletonAtendimentos() {
+      listaAtendimentos.innerHTML = '';
+
+      for (let index = 0; index < 5; index += 1) {
+        const skeleton = document.createElement('div');
+        skeleton.className = 'aluno-card aluno-card--loading';
+        skeleton.innerHTML = `
+          <span class="skeleton skeleton-avatar"></span>
+          <span class="skeleton skeleton-linha skeleton-linha--nome"></span>
+          <span class="skeleton skeleton-linha"></span>
+          <span class="skeleton skeleton-badge"></span>
+          <span class="skeleton skeleton-botao"></span>
+        `;
+        listaAtendimentos.appendChild(skeleton);
+      }
     }
 
     function criarCardAluno(aluno) {
@@ -209,7 +250,8 @@
       if (!opcoes.manterMensagem) {
         definirEstado('Carregando atendimentos...', 'info');
       }
-      listaAtendimentos.innerHTML = '';
+      definirControlesCarregando(true);
+      renderizarSkeletonAtendimentos();
 
       try {
         alunosAtendidos = await window.PsicologaService.listarAlunosAtendidos(rmPsicologa, filtros);
@@ -221,6 +263,7 @@
       } catch (erro) {
         alunosAtendidos = [];
         atualizarSubtitulo(0);
+        listaAtendimentos.innerHTML = '';
 
         if ((erro.message || '').toLowerCase().includes('nenhum aluno')) {
           definirEstado(
@@ -232,7 +275,12 @@
           return;
         }
 
-        definirEstado(erro.message || 'Não foi possível carregar os atendimentos.', 'erro');
+        definirEstado(erro.message || 'Não foi possível carregar os atendimentos.', 'erro', {
+          texto: 'Tentar novamente',
+          onClick: () => carregarAtendimentos(obterFiltros()),
+        });
+      } finally {
+        definirControlesCarregando(false);
       }
     }
 

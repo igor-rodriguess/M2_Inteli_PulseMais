@@ -94,9 +94,13 @@ body {
 }
 
 .atend-status {
+  align-items: center;
   border: 1.5px solid #d4e2f7;
   border-radius: 12px;
   color: #2563eb;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 18px;
@@ -123,6 +127,18 @@ body {
   background: #ecfdf3;
   border-color: #bbf7d0;
   color: #15803d;
+}
+
+.atend-status-acao {
+  background: #fff;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 12px;
 }
 
 /* ===== CARD ===== */
@@ -192,6 +208,51 @@ body {
   flex-direction: column;
   gap: 4px;
   width: 100%;
+}
+
+.aluno-card--loading {
+  min-height: 262px;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.skeleton {
+  animation: pulse-loading 1.2s ease-in-out infinite;
+  background: linear-gradient(90deg, #eef2f7 25%, #dde6f0 37%, #eef2f7 63%);
+  background-size: 400% 100%;
+  border-radius: 999px;
+  display: block;
+}
+
+.skeleton-avatar {
+  border-radius: 50%;
+  height: 90px;
+  width: 90px;
+}
+
+.skeleton-linha {
+  height: 12px;
+  width: 78%;
+}
+
+.skeleton-linha--nome {
+  height: 16px;
+  width: 88%;
+}
+
+.skeleton-badge {
+  height: 22px;
+  width: 70%;
+}
+
+.skeleton-botao {
+  height: 34px;
+  width: 100%;
+}
+
+@keyframes pulse-loading {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
 }
 
 .status-atendimento span {

@@ -73,10 +73,14 @@ body {
 .btn-novo-registro:hover { background: #eef4ff; }
 
 .prontuario-status {
+  align-items: center;
   background: #fff;
   border: 1.5px solid #d4e2f7;
   border-radius: 12px;
   color: var(--blue);
+  display: flex;
+  gap: 12px;
+  justify-content: center;
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 16px;
@@ -103,6 +107,18 @@ body {
   background: #ecfdf3;
   border-color: #bbf7d0;
   color: #15803d;
+}
+
+.prontuario-status-acao {
+  background: #fff;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 12px;
 }
 
 /* ===== GRID (compartilhado pelas duas linhas) ===== */
@@ -481,6 +497,39 @@ body {
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+}
+
+.relatorio-item--loading {
+  cursor: default;
+  pointer-events: none;
+}
+
+.skeleton {
+  animation: pulse-loading 1.2s ease-in-out infinite;
+  background: linear-gradient(90deg, #eef2f7 25%, #dde6f0 37%, #eef2f7 63%);
+  background-size: 400% 100%;
+  border-radius: 999px;
+  display: block;
+}
+
+.skeleton-relatorio-data {
+  height: 12px;
+  width: 82px;
+}
+
+.skeleton-relatorio-titulo {
+  height: 16px;
+  width: 60%;
+}
+
+.skeleton-relatorio-texto {
+  height: 13px;
+  width: 92%;
+}
+
+@keyframes pulse-loading {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
 }
 
 .lista-vazia {
