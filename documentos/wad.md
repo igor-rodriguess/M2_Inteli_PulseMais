@@ -5052,16 +5052,35 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 ## 6.6 Estratégia de Marketing 
 
 *a) Produto/Serviço (até 200 palavras)*
-*Descreva as funcionalidades, benefícios e diferenciais da aplicação*
+
+O produto consiste em uma plataforma web que centraliza os dados da jornada dos jovens atendidos pela Pulse Mais, do ingresso na formação ao acompanhamento após a conclusão, substituindo as planilhas atuais e atuando como fonte única de dados da instituição (Single Source of Truth). A plataforma reúne quatro funcionalidades principais: dashboard de métricas de impacto social, com totais de alunos ativos, formados, empregados e em risco de evasão; módulo de registro de jornada, no qual coordenadores lançam frequência, desempenho e empregabilidade; Portal do Aluno, em que o jovem atualiza seus dados, acompanha sua trajetória e mantém vínculo com a rede após a formação, operacionalizando a cultura de give back da Pulse Mais; e prontuário digital sigiloso, restrito ao psicólogo.
+
+Diferentemente das planilhas e de ferramentas genéricas de gestão, que não distinguem perfis de usuário nem protegem informações sensíveis, a plataforma combina controle de acesso por papel, sigilo clínico e indicadores automatizados voltados à prestação de contas do terceiro setor. O principal benefício é a eliminação da fragmentação de dados, que reduz retrabalho e perda de informações, com meta mensurável de diminuir em pelo menos 45% o tempo de geração do relatório mensal de impacto para financiadores.
+
 
 *b) Preço (até 200 palavras)*
 *Explique o modelo de precificação adotado e justifique com base nas análises anteriores.*
 
+A plataforma adota um modelo de custo zero de licenciamento: por se tratar de um projeto acadêmico desenvolvido para uma organização sem fins lucrativos, não há cobrança pela aplicação, e os custos operacionais se restringem à hospedagem em nuvem e ao banco de dados PostgreSQL, mantidos em planos gratuitos ou de baixo custo.
+
+Essa escolha se justifica pelas análises anteriores. A análise das Cinco Forças de Porter (seção 2.1.1) evidenciou o alto poder de barganha dos financiadores, agravado pela previsão de redução de aportes apontada no Relatório BISC 2024; nesse cenário, qualquer mensalidade de software comprometeria a sustentabilidade da ONG. Além disso, o público atendido depende de iniciativas gratuitas, o que inviabiliza repassar custos aos usuários finais. Na prática, o preço pago pela Pulse Mais é o custo de adoção: o esforço de migração das planilhas e de treinamento da equipe, mitigado pelos scripts de importação e pela interface construída a partir do fluxo de trabalho real da instituição. Como retorno, a economia de horas na geração de relatórios e a maior capacidade de comprovar impacto fortalecem a captação de recursos.
+
+
 *c) Praça (Distribuição) (até 200 palavras)*
 *Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público.*
 
+A distribuição da aplicação é integralmente digital. O canal principal é a própria plataforma web, hospedada em nuvem e acessível por navegador, sem necessidade de instalação, com interface responsiva que se adapta a desktop e dispositivos móveis. Essa escolha reflete o perfil dos usuários: a equipe da Pulse Mais acessa o sistema pelos computadores da instituição durante a rotina de trabalho, enquanto alunos e ex-alunos, majoritariamente usuários de smartphone, acessam o Portal do Aluno pelo celular.
+
+A entrega ocorre em camadas. Para gestores, coordenadores e psicólogo, o acesso se dá por login com permissões diferenciadas por papel, garantindo que cada usuário visualize apenas as informações pertinentes à sua função. Para os jovens, o link do Portal é divulgado nos canais já consolidados da ONG, como o WhatsApp institucional e os comunicados em aula, o que reduz a barreira de adoção ao aproveitar hábitos digitais existentes. Complementarmente, o repositório no GitHub, com código documentado, funciona como canal de distribuição técnica, permitindo que a instituição mantenha e evolua a plataforma com autonomia. A hospedagem em nuvem assegura disponibilidade contínua e escalabilidade conforme o crescimento da base de alunos.
+
+
 *d) Promoção (até 200 palavras)*
 *Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas.*
+
+Como a plataforma é de uso interno e direcionado, a estratégia de promoção prioriza a adoção pelos usuários e o fortalecimento institucional da Pulse Mais, em vez de aquisição massiva de público. Internamente, o lançamento será apoiado por sessões de onboarding com a equipe, tutoriais curtos em vídeo e guias rápidos de uso, mitigando o risco de baixo engajamento identificado na matriz de riscos. Para os alunos, a divulgação do Portal ocorrerá nos canais já ativos da ONG, como grupos de WhatsApp e comunicados em aula, com mensagens centradas no benefício de acompanhar a própria trajetória.
+
+Externamente, a plataforma alimenta o marketing de conteúdo da instituição: os indicadores do dashboard geram publicações para o LinkedIn e o Instagram institucionais, relatórios para financiadores e apresentações em eventos do terceiro setor, transformando dados de impacto em narrativa de captação de recursos. Práticas de SEO no site da ONG, com palavras-chave como capacitação gratuita de jovens em tecnologia, ampliam a visibilidade orgânica para potenciais doadores e parceiros. Campanhas pagas não são prioritárias dado o orçamento restrito; caso adotadas, o canal indicado é o Google Ad Grants, que oferece crédito gratuito de anúncios para organizações sem fins lucrativos.
+
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
 
