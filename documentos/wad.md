@@ -5070,8 +5070,24 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 *a) Proposta de Valor Única (até 250 palavras)*
 *Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado.*
 
+A plataforma desenvolvida para a Pulse Mais entrega, em um único ambiente centralizado, a capacidade de acompanhar toda a trajetória do jovem atendido pela ONG — do primeiro cadastro até a inserção no mercado de trabalho —, eliminando a dependência de planilhas fragmentadas que hoje comprometem a agilidade operacional e a credibilidade institucional da organização.
+ 
+O principal valor gerado pela solução é a transformação de dados dispersos em inteligência acionável. Identificou-se que a equipe da Pulse Mais perde tempo considerável consolidando informações distribuídas em arquivos isolados, sem histórico integrado e sem indicadores automáticos de impacto. A plataforma resolve esse gargalo ao oferecer uma fonte única de verdade (SSOT) que reúne frequência, jornada acadêmica, saúde mental, empregabilidade e comunicados em um só lugar, com controle de acesso por perfil que protege dados sensíveis.
+ 
+Para os gestores, o valor está nos dashboards de impacto social que tornam a prestação de contas a financiadores mais rápida e mais robusta. Para a coordenação pedagógica, o valor está na identificação precoce de riscos de evasão e na agilidade para agir antes que o jovem abandone o programa. Para o psicólogo, o valor está em um prontuário digital seguro e exclusivo. Para o aluno, o valor está em enxergar sua própria jornada e sentir-se acompanhado de forma personalizada ao longo de toda a formação.
+ 
+Concluiu-se que a proposta de valor central da plataforma é: transformar a gestão da Pulse Mais de reativa e fragmentada em proativa e baseada em dados, fortalecendo tanto a eficiência interna quanto a capacidade de captação de recursos da organização.
+
 *b) Estratégia de Diferenciação (até 250 palavras)*
 *Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
+
+A plataforma posiciona-se como a espinha dorsal operacional da Pulse Mais: uma solução de gestão de impacto social desenvolvida sob medida para ONGs de capacitação tecnológica que precisam comprovar resultados mensuráveis para financiadores exigentes e que não dispõem de equipe técnica para manter sistemas de alta complexidade.
+ 
+Identificou-se que os concorrentes diretos são sistemas genéricos de gestão de alunos, como o Classapp e o Escola Digital, que oferecem funcionalidades educacionais básicas mas não foram projetados para o contexto específico de ONGs com múltiplos perfis de acesso, prontuários psicológicos sigilosos e dashboards de impacto social voltados à captação de doadores. Como concorrentes indiretos, situam-se planilhas no Google Sheets e no Excel — solução atualmente adotada pela própria Pulse Mais — e plataformas de CRM social como o Salesforce Nonprofit, que demandam alto custo de implantação e licenciamento incompatível com a realidade financeira de organizações do terceiro setor.
+ 
+Os atributos centrais da marca são confiabilidade, acessibilidade e orientação ao impacto. A identidade visual em tons de azul institucional reforça credibilidade e seriedade, enquanto a interface responsiva — projetada também para dispositivos móveis — garante que os jovens atendidos, muitos sem acesso a computadores, consigam interagir com o portal do aluno.
+ 
+Almeja-se que gestores, coordenadores e financiadores percebam a plataforma como um ativo estratégico da Pulse Mais — e não apenas como uma ferramenta operacional —, associando sua existência diretamente à transparência institucional e à ampliação do impacto social gerado pela organização.
 
 ## 6.6 Estratégia de Marketing 
 
