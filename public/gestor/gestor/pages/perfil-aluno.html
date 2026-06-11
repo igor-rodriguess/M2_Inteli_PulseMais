@@ -57,13 +57,13 @@
           <div>
             <h1 class="perfil-nome">Sofia Farias</h1>
             <div class="perfil-tags">
-              <span class="perfil-tag"><i data-lucide="users"></i> Turma 2</span>
+              <span class="perfil-tag"><i data-lucide="users"></i> <span data-perfil="turma">Carregando turma</span></span>
               <span class="perfil-tag"><i data-lucide="calendar"></i> Ingresso: 2024</span>
             </div>
           </div>
         </div>
         <div class="perfil-cabecalho-status">
-          <span class="perfil-status"><span class="ponto"></span> Capacitado</span>
+          <span class="perfil-status"><span class="ponto"></span> <span data-perfil="status">Carregando</span></span>
           <span class="perfil-ra">RA: 2400412</span>
         </div>
       </header>
@@ -79,11 +79,11 @@
               <h2 class="perfil-card-titulo"><i data-lucide="mail"></i> Informa&ccedil;&otilde;es de Contato</h2>
             </div>
             <div class="campos">
-              <div class="campo"><span class="campo-label">E-mail prim&aacute;rio*</span><span class="campo-valor">sofia.farias@email.com</span></div>
-              <div class="campo"><span class="campo-label">E-mail secund&aacute;rio</span><span class="campo-valor">sofiafarias26@email.com</span></div>
+              <div class="campo"><span class="campo-label">E-mail prim&aacute;rio*</span><span class="campo-valor" data-campo="email_primario">Carregando...</span></div>
+              <div class="campo"><span class="campo-label">E-mail secund&aacute;rio</span><span class="campo-valor" data-campo="email_secundario">Carregando...</span></div>
               <div class="campos-linha">
-                <div class="campo"><span class="campo-label">Telefone prim&aacute;rio*</span><span class="campo-valor">(11) 99143-5127</span></div>
-                <div class="campo"><span class="campo-label">Telefone secund&aacute;rio</span><span class="campo-valor">(11) 9875-3000</span></div>
+                <div class="campo"><span class="campo-label">Telefone prim&aacute;rio*</span><span class="campo-valor" data-campo="tel_primario">Carregando...</span></div>
+                <div class="campo"><span class="campo-label">Telefone secund&aacute;rio</span><span class="campo-valor" data-campo="tel_secundario">Carregando...</span></div>
               </div>
             </div>
           </section>
@@ -94,16 +94,16 @@
               <h2 class="perfil-card-titulo"><i data-lucide="user"></i> Dados Pessoais</h2>
             </div>
             <div class="campos">
-              <div class="campo"><span class="campo-label">Turma - Jornada</span><span class="campo-valor">02</span></div>
+              <div class="campo"><span class="campo-label">Turma - Jornada</span><span class="campo-valor" data-campo="turma">Carregando...</span></div>
               <div class="campos-linha">
-                <div class="campo"><span class="campo-label">G&ecirc;nero</span><span class="campo-valor">Feminino</span></div>
+                <div class="campo"><span class="campo-label">G&ecirc;nero</span><span class="campo-valor" data-campo="genero">Carregando...</span></div>
                 <div class="campo"><span class="campo-label">Obs</span><span class="campo-valor">&mdash;</span></div>
               </div>
               <div class="campos-linha">
-                <div class="campo"><span class="campo-label">Renda familiar</span><span class="campo-valor">R$ 3.000,00</span></div>
+                <div class="campo"><span class="campo-label">Renda familiar</span><span class="campo-valor" data-campo="renda_familiar">Carregando...</span></div>
                 <div class="campo"><span class="campo-label">&nbsp;</span></div>
               </div>
-              <div class="campo"><span class="campo-label">Endere&ccedil;o</span><span class="campo-valor">Rua torres, 73 - S&atilde;o Paulo, SP</span></div>
+              <div class="campo"><span class="campo-label">Endere&ccedil;o</span><span class="campo-valor" data-campo="endereco">Carregando...</span></div>
             </div>
           </section>
 
@@ -145,10 +145,10 @@
               <h2 class="perfil-card-titulo"><i data-lucide="building" style="color: var(--erro)"></i> Empregabilidade &amp; Ensino Superior</h2>
             </div>
             <div class="emp-grade">
-              <div class="emp-box emp-box--azul"><i data-lucide="building"></i><span class="emp-label">Status profissional</span><span class="emp-valor">Empregado</span></div>
-              <div class="emp-box emp-box--verde"><i data-lucide="square-check"></i><span class="emp-label">Programas conclu&iacute;dos</span><span class="emp-valor">Finalizado</span></div>
-              <div class="emp-box emp-box--amarelo"><i data-lucide="list"></i><span class="emp-label">Ensino superior</span><span class="emp-valor">Engenharia de Software</span></div>
-              <div class="emp-box emp-box--rosa"><i data-lucide="briefcase"></i><span class="emp-label">Engajamento</span><span class="emp-valor">75%</span></div>
+              <div class="emp-box emp-box--azul"><i data-lucide="building"></i><span class="emp-label">Status profissional</span><span class="emp-valor" data-emp="status">Carregando...</span></div>
+              <div class="emp-box emp-box--verde"><i data-lucide="square-check"></i><span class="emp-label">Programas conclu&iacute;dos</span><span class="emp-valor" data-emp="programas">Carregando...</span></div>
+              <div class="emp-box emp-box--amarelo"><i data-lucide="list"></i><span class="emp-label">Ensino superior</span><span class="emp-valor" data-emp="formacao">Carregando...</span></div>
+              <div class="emp-box emp-box--rosa"><i data-lucide="briefcase"></i><span class="emp-label">Empresa</span><span class="emp-valor" data-emp="engajamento">Carregando...</span></div>
             </div>
           </section>
 
@@ -159,16 +159,8 @@
   </div>
 
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    lucide.createIcons();
-
-    // Le nome e RA da URL (vindos da lista de alunos) e ajusta o cabecalho.
-    // O restante dos dados permanece fixo (perfil somente leitura para o gestor).
-    const paramsPerfil = new URLSearchParams(window.location.search);
-    const nomeAluno = paramsPerfil.get('nome');
-    const raAluno = paramsPerfil.get('ra');
-    if (nomeAluno) document.querySelector('.perfil-nome').textContent = nomeAluno;
-    if (raAluno) document.querySelector('.perfil-ra').textContent = 'RA: ' + raAluno;
-  </script>
+  <script src="../js/gestor-api.js"></script>
+  <script src="../js/gestor.js"></script>
+  <script src="../js/perfil-aluno.js"></script>
 </body>
 </html>

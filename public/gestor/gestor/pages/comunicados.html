@@ -164,11 +164,10 @@
             </label>
             <label class="form-campo">
               <span class="form-label">Destinat&aacute;rio</span>
-              <select name="destinatario">
-                <option>Todas as turmas</option>
-                <option>Turma 1</option>
-                <option>Turma 2</option>
-                <option>Turma 3</option>
+              <select name="destinatarios">
+                <option value="todos">Todos os alunos</option>
+                <option value="ativos">Alunos ativos</option>
+                <option value="ex-alunos">Ex-alunos</option>
               </select>
             </label>
           </div>
@@ -190,6 +189,21 @@
 
           <div class="com-form-acoes">
             <button type="submit" class="btn-publicar">Publicar comunicado</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="com-secao">
+        <h2 class="com-secao-titulo"><i data-lucide="upload"></i> Importar hist&oacute;rico</h2>
+
+        <form class="com-form importacao-form" id="form-importacao">
+          <label class="form-campo">
+            <span class="form-label">Arquivo CSV</span>
+            <input type="file" name="file" accept=".csv,text/csv">
+          </label>
+          <div class="com-form-acoes">
+            <span class="importacao-resultado" id="importacao-resultado" aria-live="polite"></span>
+            <button type="submit" class="btn-publicar">Importar CSV</button>
           </div>
         </form>
       </section>
@@ -225,182 +239,9 @@
 
 
   <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Publicar comunicado, busca/filtro, menu dos cards e modal -->
-  <script>
-    lucide.createIcons();
-
-    const formCom = document.getElementById('form-comunicado');
-    const historico = document.getElementById('com-historico');
-    const buscaInput = document.querySelector('.busca-input');
-    const filtroSelect = document.querySelector('.filtro-select');
-
-    // Mapeia o tipo escolhido para a classe de cor do card e da tag
-    const classePorTipo = { 'Eventos': 'evento', 'Informativo': 'info', 'Aviso': 'aviso' };
-
-    // ===== Busca + filtro por tipo =====
-    function aplicarFiltro() {
-      const termo = (buscaInput.value || '').trim().toLowerCase();
-      const tipo = filtroSelect.value;   // '', 'Informativo' ou 'Aviso'
-      historico.querySelectorAll('.com-card').forEach((card) => {
-        const titulo = (card.dataset.titulo || '').toLowerCase();
-        const tag = card.dataset.tag || '';
-        const casaBusca = titulo.includes(termo);
-        const casaTipo = !tipo || tag === tipo;
-        card.style.display = (casaBusca && casaTipo) ? '' : 'none';
-      });
-    }
-    buscaInput.addEventListener('input', aplicarFiltro);
-    filtroSelect.addEventListener('change', aplicarFiltro);
-
-    // ===== Publicar: adiciona um card no historico =====
-    formCom.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const titulo   = formCom.titulo.value.trim();
-      const tipo     = formCom.tipo.value;
-      const dest     = formCom.destinatario.value;
-      const conteudo = formCom.conteudo.value.trim();
-
-      if (!titulo || !conteudo) {
-        alert('Preencha o titulo e o conteudo do comunicado.');
-        return;
-      }
-
-      const classe = classePorTipo[tipo] || 'info';
-      const hoje = new Date().toLocaleDateString('pt-BR');
-
-      const card = document.createElement('article');
-      card.className = 'com-card com-card--' + classe;
-      card.innerHTML =
-        '<button type="button" class="com-card-menu-btn" aria-label="Opcoes do comunicado"><i data-lucide="ellipsis-vertical"></i></button>' +
-        '<div class="com-card-menu">' +
-          '<button type="button" class="com-card-menu-item com-card-menu-item--excluir"><i data-lucide="trash-2"></i> Excluir</button>' +
-        '</div>' +
-        '<div class="com-card-topo">' +
-          '<span class="com-tag"></span>' +
-          '<span class="com-data"></span>' +
-        '</div>' +
-        '<h3 class="com-card-titulo"></h3>' +
-        '<p class="com-card-texto"></p>' +
-        '<div class="com-card-rodape"><i data-lucide="users"></i> <span class="com-dest"></span></div>';
-
-      // textContent e seguro contra HTML colado pelo usuario
-      card.querySelector('.com-tag').textContent = tipo;
-      card.querySelector('.com-data').textContent = hoje;
-      card.querySelector('.com-card-titulo').textContent = titulo;
-      card.querySelector('.com-card-texto').textContent = conteudo;
-      card.querySelector('.com-dest').textContent = dest;
-
-      // Guarda o conteudo completo nos data-* (o modal e o filtro leem daqui)
-      card.dataset.tipo = classe;
-      card.dataset.tag = tipo;
-      card.dataset.data = hoje;
-      card.dataset.titulo = titulo;
-      card.dataset.dest = dest;
-      card.dataset.conteudo = conteudo;
-
-      historico.prepend(card);
-
-      lucide.createIcons();   // renderiza os icones do card recem-criado
-      aplicarFiltro();        // respeita a busca/filtro ativos
-      // TODO (back-end): enviar o comunicado para a API (ex.: POST /comunicados) em vez de so exibir na tela
-      formCom.reset();
-    });
-
-    // ===== Menu de opcoes dos cards (tres pontinhos) =====
-    function fecharMenusCom() {
-      historico.querySelectorAll('.com-card-menu.aberto')
-        .forEach((menu) => menu.classList.remove('aberto'));
-    }
-
-    // Delegacao: vale para os cards de exemplo e para os criados ao publicar
-    historico.addEventListener('click', (e) => {
-      const btnMenu = e.target.closest('.com-card-menu-btn');
-      const btnExcluir = e.target.closest('.com-card-menu-item--excluir');
-      const dentroMenu = e.target.closest('.com-card-menu');
-
-      // Tres pontinhos: alterna o menu daquele card (so um aberto por vez); nao abre o modal
-      if (btnMenu) {
-        e.stopPropagation();
-        const menu = btnMenu.parentElement.querySelector('.com-card-menu');
-        const jaAberto = menu.classList.contains('aberto');
-        fecharMenusCom();
-        if (!jaAberto) menu.classList.add('aberto');
-        return;
-      }
-
-      if (btnExcluir) {
-        e.stopPropagation();
-        const card = btnExcluir.closest('.com-card');
-        // TODO (back-end): ao excluir, chamar a API (ex.: DELETE /comunicados/:id) alem de remover da tela
-        card.remove();
-        return;
-      }
-
-      // Clique em outra parte do menu aberto: ignora
-      if (dentroMenu) return;
-
-      // Clique no corpo do card: abre o modal com o comunicado completo
-      const card = e.target.closest('.com-card');
-      if (card) abrirModalComunicado(card);
-    });
-
-    // Clicar fora de qualquer menu fecha tudo
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.com-card-menu-btn') && !e.target.closest('.com-card-menu')) {
-        fecharMenusCom();
-      }
-    });
-
-    // ===== Modal: comunicado completo =====
-    const modal         = document.getElementById('com-modal');
-    const modalTag      = document.getElementById('com-modal-tag');
-    const modalData     = document.getElementById('com-modal-data');
-    const modalTitulo   = document.getElementById('com-modal-titulo');
-    const modalDest     = document.getElementById('com-modal-dest');
-    const modalConteudo = document.getElementById('com-modal-conteudo');
-    const modalEvento     = document.getElementById('com-modal-evento');
-    const modalLocalItem  = document.getElementById('com-modal-local-item');
-    const modalQuandoItem = document.getElementById('com-modal-quando-item');
-    const modalLocal      = document.getElementById('com-modal-local');
-    const modalQuando     = document.getElementById('com-modal-quando');
-
-    function abrirModalComunicado(card) {
-      // TODO (back-end): buscar o comunicado completo na API pelo id (card.dataset.id) ao abrir
-      const tipo = card.dataset.tipo || 'info';
-      modalTag.textContent = card.dataset.tag || '';
-      modalTag.className = 'com-tag com-tag--' + tipo;   // cor da tag conforme o tipo
-      modalData.textContent = card.dataset.data || '';
-      modalTitulo.textContent = card.dataset.titulo || '';
-      modalDest.textContent = card.dataset.dest || '';
-      modalConteudo.textContent = card.dataset.conteudo || '';
-
-      // Detalhes de evento (local/endereco e data-hora), se houver
-      const local  = card.dataset.local;
-      const quando = card.dataset.eventoData;
-      modalLocal.textContent = local || '';
-      modalQuando.textContent = quando || '';
-      modalLocalItem.hidden = !local;
-      modalQuandoItem.hidden = !quando;
-      modalEvento.hidden = !(local || quando);
-
-      modal.hidden = false;
-      lucide.createIcons();   // renderiza os icones dentro do modal
-    }
-
-    function fecharModalComunicado() {
-      modal.hidden = true;
-    }
-
-    // Fecha no X e ao clicar no overlay (ambos com data-fechar)
-    modal.addEventListener('click', (e) => {
-      if (e.target.closest('[data-fechar]')) fecharModalComunicado();
-    });
-    // Fecha no Esc
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hidden) fecharModalComunicado();
-    });
-  </script>
+  <script src="../js/gestor-api.js"></script>
+  <script src="../js/gestor.js"></script>
+  <script src="../js/comunicados.js"></script>
 
 </body>
 </html>

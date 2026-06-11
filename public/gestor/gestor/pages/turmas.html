@@ -56,12 +56,12 @@
           <i data-lucide="search"></i>
           <input type="text" class="busca-input" placeholder="Buscar turma...">
         </div>
-        <select class="filtro-select">
+        <select class="filtro-select" data-filtro="status">
           <option value="">Status: todas</option>
           <option value="ativas">Ativas</option>
           <option value="inativas">Inativas</option>
         </select>
-        <select class="filtro-select">
+        <select class="filtro-select" data-filtro="ordem">
           <option value="az">Ordenar: A-Z</option>
           <option value="za">Ordenar: Z-A</option>
           <option value="mais-alunos">Mais alunos</option>
@@ -69,109 +69,16 @@
       </section>
 
       <!-- Linhas de turma: cada uma leva aos alunos passando a turma na URL -->
-      <section class="lista-turmas" aria-label="Turmas do gestor">
-        <a href="./alunos-turma.html" class="turma-linha" data-fixo="1">
-          <div class="turma-marca turma-marca--azul-escuro">G</div>
-          <div class="turma-detalhes">
-            <h3 class="turma-nome">GERAL</h3>
-            <p class="turma-info">
-              <span><i data-lucide="users"></i> 87 Alunos</span>
-              <span class="turma-info-separador">&middot;</span>
-              <span><i data-lucide="folder"></i> 3 Turmas</span>
-            </p>
-          </div>
-        </a>
-
-        <a href="./alunos-turma.html?turma=Turma%201" class="turma-linha" data-status="ativa" data-alunos="28">
-          <div class="turma-marca turma-marca--verde">T1</div>
-          <div class="turma-detalhes">
-            <h3 class="turma-nome">TURMA 1</h3>
-            <p class="turma-info">
-              <span><i data-lucide="users"></i> 28 Alunos</span>
-              <span class="turma-info-separador">&middot;</span>
-              <span><i data-lucide="user"></i> Resp.: Diogo Duarte</span>
-            </p>
-          </div>
-        </a>
-
-        <a href="./alunos-turma.html?turma=Turma%202" class="turma-linha" data-status="ativa" data-alunos="26">
-          <div class="turma-marca turma-marca--azul">T2</div>
-          <div class="turma-detalhes">
-            <h3 class="turma-nome">TURMA 2</h3>
-            <p class="turma-info">
-              <span><i data-lucide="users"></i> 26 Alunos</span>
-              <span class="turma-info-separador">&middot;</span>
-              <span><i data-lucide="user"></i> Resp.: Eduardo Moura</span>
-            </p>
-          </div>
-        </a>
-
-        <a href="./alunos-turma.html?turma=Turma%203" class="turma-linha" data-status="ativa" data-alunos="33">
-          <div class="turma-marca turma-marca--amarelo">T3</div>
-          <div class="turma-detalhes">
-            <h3 class="turma-nome">TURMA 3</h3>
-            <p class="turma-info">
-              <span><i data-lucide="users"></i> 33 Alunos</span>
-              <span class="turma-info-separador">&middot;</span>
-              <span><i data-lucide="user"></i> Resp.: Denise Ghattas</span>
-            </p>
-          </div>
-        </a>
+      <section class="lista-turmas" aria-label="Turmas do gestor" aria-live="polite">
+        <div class="gestor-estado gestor-estado--carregando">Carregando turmas...</div>
       </section>
     </main>
   </div>
 
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    lucide.createIcons();
-
-    // ===== Busca + filtro + ordenacao das turmas =====
-    // TODO (back-end): no futuro a filtragem/ordenacao pode vir da API
-    const listaTurmas  = document.querySelector('.lista-turmas');
-    const inputBusca   = document.querySelector('.busca-input');
-    const selects      = document.querySelectorAll('.filtro-select');
-    const selectStatus = selects[0];   // todas / ativas / inativas
-    const selectOrdem  = selects[1];   // az / za / mais-alunos
-    const ehGeral  = (linha) => linha.dataset.fixo === '1';
-    const nomeDe   = (linha) => linha.querySelector('.turma-nome').textContent.trim();
-    const alunosDe = (linha) => parseInt(linha.dataset.alunos || '0', 10);
-
-    function aplicarTurmas() {
-      const termo  = (inputBusca.value || '').trim().toLowerCase();
-      const status = selectStatus.value;
-      const ordem  = selectOrdem.value;
-
-      const linhas = Array.from(listaTurmas.querySelectorAll('.turma-linha'));
-      const geral  = linhas.filter(ehGeral);
-      const demais = linhas.filter((l) => !ehGeral(l));
-
-      // GERAL fica sempre visivel; nas demais aplicamos busca + status
-      geral.forEach((l) => { l.style.display = ''; });
-      demais.forEach((linha) => {
-        const casaBusca = nomeDe(linha).toLowerCase().includes(termo);
-        const casaStatus =
-          !status ||
-          (status === 'ativas'   && linha.dataset.status === 'ativa') ||
-          (status === 'inativas' && linha.dataset.status === 'inativa');
-        linha.style.display = (casaBusca && casaStatus) ? '' : 'none';
-      });
-
-      // Ordena as demais (GERAL nunca entra na ordenacao)
-      demais.sort((a, b) => {
-        if (ordem === 'za')          return nomeDe(b).localeCompare(nomeDe(a), 'pt-BR');
-        if (ordem === 'mais-alunos') return alunosDe(b) - alunosDe(a);
-        return nomeDe(a).localeCompare(nomeDe(b), 'pt-BR'); // az (padrao)
-      });
-
-      // Reescreve a ordem no DOM: GERAL primeiro, depois as demais
-      geral.forEach((l) => listaTurmas.appendChild(l));
-      demais.forEach((l) => listaTurmas.appendChild(l));
-    }
-
-    inputBusca.addEventListener('input', aplicarTurmas);
-    selectStatus.addEventListener('change', aplicarTurmas);
-    selectOrdem.addEventListener('change', aplicarTurmas);
-  </script>
+  <script src="../js/gestor-api.js"></script>
+  <script src="../js/gestor.js"></script>
+  <script src="../js/turmas.js"></script>
 </body>
 </html>
 

@@ -48,7 +48,7 @@
       <header class="page-header">
         <div class="title-group">
           <h1>Dashboard de Impacto</h1>
-          <p>Vis&atilde;o geral - Atualizado h&aacute; 12 min</p>
+          <p data-dashboard="atualizacao">Carregando indicadores...</p>
         </div>
 
         <form class="toolbar" aria-label="Ferramentas de busca e filtro">
@@ -73,21 +73,21 @@
 
       <!-- CardsIndicadores: CardAlunosAtivos, CardEngajamento, CardFrequencia, CardEvasao -->
       <section class="indicator-grid" aria-label="Indicadores principais">
-        <article class="indicator-card metric-blue">
+        <article class="indicator-card metric-blue" data-metric="alunos-ativos">
           <i class="card-icon" data-lucide="users" aria-hidden="true"></i>
           <h2>Alunos Ativos</h2>
           <strong>28</strong>
           <p>+4 ingressos este trimestre</p>
         </article>
 
-        <article class="indicator-card metric-green">
+        <article class="indicator-card metric-green" data-metric="engajamento">
           <i class="card-icon" data-lucide="briefcase" aria-hidden="true"></i>
           <h2>Engajamento</h2>
           <strong>75%</strong>
           <p>42% dos formados est&atilde;o empregados</p>
         </article>
 
-        <article class="indicator-card metric-yellow">
+        <article class="indicator-card metric-yellow" data-metric="frequencia">
           <i class="card-icon" data-lucide="square-check" aria-hidden="true"></i>
           <span class="badge positive">+6%</span>
           <h2>Frequ&ecirc;ncia M&eacute;dia</h2>
@@ -95,7 +95,7 @@
           <p>Meta: 85% - Acima da meta</p>
         </article>
 
-        <article class="indicator-card metric-red">
+        <article class="indicator-card metric-red" data-metric="evasao">
           <i class="card-icon" data-lucide="triangle-alert" aria-hidden="true"></i>
           <span class="badge danger">+1</span>
           <h2>Risco de Evas&atilde;o</h2>
@@ -155,9 +155,9 @@
   </div>
 
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    lucide.createIcons();
-  </script>
+  <script src="../js/gestor-api.js"></script>
+  <script src="../js/gestor.js"></script>
+  <script src="../js/dashboard.js"></script>
 </body>
 </html>
 

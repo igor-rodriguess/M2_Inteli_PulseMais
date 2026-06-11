@@ -1,4 +1,5 @@
 import express, { Request, Response } from 'express';
+import cors from 'cors';
 import exemploRoutes from './src/routes/exemploRoutes';
 import alunoRoutes from './src/routes/aluno.routes';
 import psicologoRoutes from './src/routes/psicologo.routes';
@@ -13,6 +14,22 @@ import dashboardRoutes from './src/routes/dashboard.routes';
 
 const app = express();
 
+const origensPermitidas = new Set([
+    process.env.CORS_ORIGIN,
+    'http://localhost:5500',
+    'http://127.0.0.1:5500',
+].filter((origem): origem is string => Boolean(origem)));
+
+app.use(cors({
+    origin(origin, callback) {
+        if (!origin || origensPermitidas.has(origin)) {
+            callback(null, true);
+            return;
+        }
+
+        callback(new Error('Origem nao permitida pelo CORS.'));
+    },
+}));
 app.use(express.json());
 app.use(express.static('public'));
 app.get('/', (_req: Request, res: Response) => {

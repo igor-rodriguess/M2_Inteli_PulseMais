@@ -11,6 +11,8 @@ interface ComunicadoRequestBody {
   titulo?: unknown;
   conteudo?: unknown;
   destinatarios?: unknown;
+  tipo?: unknown;
+  enviado_por?: unknown;
 }
 
 interface RequisicaoComArquivo extends Request {
@@ -104,7 +106,6 @@ export class GestorController {
         'idade_max',
         'empregabilidade',
         'id_turma',
-        'localizacao',
         'eventos_min',
         'eventos_max',
         'genero',
@@ -176,9 +177,6 @@ export class GestorController {
       const empregabilidade = req.query.empregabilidade !== undefined
         ? obterFiltroTexto('empregabilidade', req.query.empregabilidade)
         : undefined;
-      const localizacao = req.query.localizacao !== undefined
-        ? obterFiltroTexto('localizacao', req.query.localizacao)
-        : undefined;
       const genero = req.query.genero !== undefined
         ? obterFiltroTexto('genero', req.query.genero)
         : undefined;
@@ -212,7 +210,6 @@ export class GestorController {
       if (eventosMin !== undefined) filtros.eventos_min = eventosMin;
       if (eventosMax !== undefined) filtros.eventos_max = eventosMax;
       if (empregabilidade !== undefined) filtros.empregabilidade = empregabilidade;
-      if (localizacao !== undefined) filtros.localizacao = localizacao;
       if (genero !== undefined) filtros.genero = genero;
 
       const alunos = await this.gestorService.filtrarAlunos(rm, filtros);
@@ -238,7 +235,8 @@ export class GestorController {
         });
       }
 
-      const { titulo, conteudo, destinatarios } = (req.body ?? {}) as ComunicadoRequestBody;
+      const { titulo, conteudo, destinatarios, tipo, enviado_por } =
+        (req.body ?? {}) as ComunicadoRequestBody;
 
       const camposObrigatoriosAusentes =
         typeof titulo !== 'string' ||
@@ -273,20 +271,54 @@ export class GestorController {
       }
 
       const comunicado: ComunicadoGestor = {
-        titulo,
-        conteudo,
+        titulo: titulo.trim(),
+        conteudo: conteudo.trim(),
         destinatarios: destinatarios as DestinatariosComunicado,
+        tipo: typeof tipo === 'string' && tipo.trim() ? tipo.trim() : 'Informativo',
+        enviado_por: Number.isInteger(Number(enviado_por)) ? Number(enviado_por) : undefined,
       };
 
-      await this.gestorService.enviarComunicado(comunicado);
+      const registro = await this.gestorService.enviarComunicado(comunicado);
 
       return res.status(201).json({
         message: 'Comunicado enviado e registrado com sucesso.',
+        ...(registro ? { comunicado: registro } : {}),
       });
     } catch {
       return res.status(500).json({
         error: 'Erro interno ao enviar ou registrar comunicado.',
       });
+    }
+  }
+
+  async listarComunicados(_req: Request, res: Response): Promise<Response> {
+    try {
+      const comunicados = await this.gestorService.listarComunicados();
+      return res.status(200).json(comunicados);
+    } catch {
+      return res.status(500).json({ error: 'Erro interno ao buscar comunicados.' });
+    }
+  }
+
+  async excluirComunicado(req: Request, res: Response): Promise<Response> {
+    try {
+      const perfil = String(req.get('x-perfil') ?? '').toLowerCase();
+      const idComunicado = Number(req.params.id);
+
+      if (!['gestor', 'coordenador', 'coordenadora'].includes(perfil)) {
+        return res.status(403).json({ error: 'Perfil sem permissao para excluir comunicados.' });
+      }
+
+      if (!Number.isInteger(idComunicado) || idComunicado <= 0) {
+        return res.status(400).json({ error: 'Comunicado invalido.' });
+      }
+
+      const excluido = await this.gestorService.excluirComunicado(idComunicado);
+      return excluido
+        ? res.status(204).send()
+        : res.status(404).json({ error: 'Comunicado nao encontrado.' });
+    } catch {
+      return res.status(500).json({ error: 'Erro interno ao excluir comunicado.' });
     }
   }
 
