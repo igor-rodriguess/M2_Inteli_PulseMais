@@ -148,6 +148,17 @@ export class DashboardController {
     }
   }
 
+  async resolverAlerta(req: Request, res: Response): Promise<Response> {
+    try {
+      const dataResolucao = req.body?.data_resolucao ?? new Date().toISOString().slice(0, 10);
+      await this.dashboardService.resolverAlerta(Number(req.params.id), dataResolucao);
+      return res.status(200).json({ message: 'Alerta resolvido com sucesso.' });
+    } catch (error: any) {
+      if (error.status) return res.status(error.status).json({ error: error.message });
+      return res.status(500).json({ error: 'Erro interno ao resolver alerta.' });
+    }
+  }
+
   private dataValida(valor: unknown): boolean {
     if (valor === undefined) {
       return true;

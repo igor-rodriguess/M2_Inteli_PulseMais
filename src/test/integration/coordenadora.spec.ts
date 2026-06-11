@@ -217,6 +217,7 @@ describe('CoordenadoraRoutes', () => {
         'Sede Central',
         '2026-06-10',
         'Alto Planejado',
+        null,
         1011,
       ],
     );

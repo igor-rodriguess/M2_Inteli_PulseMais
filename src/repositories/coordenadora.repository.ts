@@ -181,20 +181,24 @@ export class CoordenadoraRepository {
       `INSERT INTO comunicado (
       tema,
       sede,
-      data,
-      tipo
+      data_acontecer,
+      categoria,
+      descricao,
+      enviado_por,
+      data_envio
     )
-    SELECT $1, $2, $3, $4
+    SELECT $1, $2, $3, $4, $5, $6, NOW()
     WHERE EXISTS (
       SELECT 1
       FROM coordenador
-      WHERE coordenador.rm = $5
+      WHERE coordenador.rm = $6
     )`,
       [
         dados.tema,
         dados.sede,
         dados.data,
         dados.categoria,
+        dados.descricao ?? null,
         rm,
       ],
     );

@@ -29,7 +29,15 @@ class TurmasController {
 
   async criar(req: Request, res: Response): Promise<void> {
     try {
-      const { nome_turma, data_inicio, data_fim, id_coordenador } = req.body;
+      const {
+        nome_turma,
+        data_inicio,
+        data_fim,
+        id_coordenador,
+        capacidade,
+        descricao,
+        status,
+      } = req.body;
 
       if (!nome_turma || !data_inicio || !data_fim || !id_coordenador) {
         res.status(400).json({ error: 'Campos obrigatórios ausentes: nome_turma, data_inicio, data_fim, id_coordenador.' });
@@ -41,7 +49,25 @@ class TurmasController {
         return;
       }
 
-      const result = await TurmasService.criar(nome_turma, data_inicio, data_fim, id_coordenador);
+      if (capacidade !== undefined && (!Number.isInteger(capacidade) || capacidade <= 0)) {
+        res.status(400).json({ error: 'capacidade deve ser um inteiro maior que zero.' });
+        return;
+      }
+
+      if (status !== undefined && !['ativa', 'encerrada', 'suspensa'].includes(status)) {
+        res.status(400).json({ error: 'status deve ser ativa, encerrada ou suspensa.' });
+        return;
+      }
+
+      const result = await TurmasService.criar({
+        nome_turma,
+        data_inicio,
+        data_fim,
+        id_coordenador,
+        capacidade,
+        descricao,
+        status,
+      });
 
       if ('error' in result && result.error === 'coordenador_not_found') {
         res.status(404).json({ error: 'Coordenador não encontrado.' });
@@ -57,7 +83,15 @@ class TurmasController {
   async atualizar(req: Request, res: Response): Promise<void> {
     try {
       const id = parseInt(req.params.id);
-      const { nome_turma, data_inicio, data_fim, id_coordenador } = req.body;
+      const {
+        nome_turma,
+        data_inicio,
+        data_fim,
+        id_coordenador,
+        capacidade,
+        descricao,
+        status,
+      } = req.body;
 
       if (!nome_turma || !data_inicio || !data_fim || !id_coordenador) {
         res.status(400).json({ error: 'Campos obrigatórios ausentes.' });
@@ -69,10 +103,32 @@ class TurmasController {
         return;
       }
 
-      const result = await TurmasService.atualizar(id, nome_turma, data_inicio, data_fim, id_coordenador);
+      if (capacidade !== undefined && (!Number.isInteger(capacidade) || capacidade <= 0)) {
+        res.status(400).json({ error: 'capacidade deve ser um inteiro maior que zero.' });
+        return;
+      }
+
+      if (status !== undefined && !['ativa', 'encerrada', 'suspensa'].includes(status)) {
+        res.status(400).json({ error: 'status deve ser ativa, encerrada ou suspensa.' });
+        return;
+      }
+
+      const result = await TurmasService.atualizar(id, {
+        nome_turma,
+        data_inicio,
+        data_fim,
+        id_coordenador,
+        capacidade,
+        descricao,
+        status,
+      });
 
       if ('error' in result && result.error === 'not_found') {
         res.status(404).json({ error: 'Turma não encontrada.' });
+        return;
+      }
+      if ('error' in result && result.error === 'coordenador_not_found') {
+        res.status(404).json({ error: 'Coordenador não encontrado.' });
         return;
       }
 
@@ -101,6 +157,14 @@ class TurmasController {
         }
         if (result.error === 'already_associated') {
           res.status(409).json({ error: 'Aluno já está associado a esta turma.' });
+          return;
+        }
+        if (result.error === 'turma_cheia') {
+          res.status(409).json({ error: 'Turma atingiu sua capacidade maxima.' });
+          return;
+        }
+        if (result.error === 'turma_inativa') {
+          res.status(409).json({ error: 'Apenas turmas ativas aceitam novos alunos.' });
           return;
         }
       }

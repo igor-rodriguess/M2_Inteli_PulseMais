@@ -2,27 +2,30 @@ export interface Coordenadora {
   rm: number;
   nome: string;
   email: string;
+  cargo?: string | null;
+  setor?: string | null;
 }
 
 export interface AlunoCoordenadora {
   ra: number;
   nome: string;
-  cpf: string;
+  cpf?: string;
   foto?: string;
-  date_nasc: string;
-  genero: string;
-  email_primario: string;
+  date_nasc?: string;
+  genero?: string;
+  email_primario?: string;
   email_secundario?: string;
-  tel_primario: string;
+  tel_primario?: string;
   tel_secundario?: string;
   status: string;
-  data_ingresso: string;
+  data_ingresso?: string;
   data_conclusao?: string;
-  categoria: string;
+  categoria?: string;
   nivel_formacao: string;
-  ex_aluno: boolean;
-  idTurma: number; 
-  frequencia?: boolean; 
+  ex_aluno?: boolean;
+  idTurma?: number;
+  id_turma?: number;
+  frequencia?: boolean;
 }
 
 
@@ -56,6 +59,7 @@ export interface RegistrarEvento {
   sede: string;
   data: string;
   categoria: string;
+  descricao?: string;
 }
 
 export interface Relatorio {

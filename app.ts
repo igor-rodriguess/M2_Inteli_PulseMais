@@ -10,6 +10,7 @@ import turmasRoutes from './src/routes/turmasRoutes';
 import jornadaRoutes from './src/routes/jornadaRoutes';
 import frequenciaRoutes from './src/routes/frequenciaRoutes';
 import dashboardRoutes from './src/routes/dashboard.routes';
+import anotacaoRoutes from './src/routes/anotacao.routes';
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use('/', psicologoRoutes);
 app.use('/', coordenadoraRoutes);
 app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
 app.use('/', dashboardRoutes); // GET /dashboard - RF010
+app.use('/', anotacaoRoutes);
 app.use('/gestao', empregoRoutes);
 
 app.get('/health', (req: Request, res: Response) => {
