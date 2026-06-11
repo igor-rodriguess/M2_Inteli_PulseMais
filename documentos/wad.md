@@ -5004,24 +5004,48 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 
 *Posicione aqui o relatório dos testes SUS realizados.*
 
-# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
+# <a name="c6"></a>
+
+## 6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
 ## 6.1 Resumo Executivo
 
-*Preencher com até 300 palavras, sem necessidade de fonte*
+O projeto Nexus foi realizado para atender a uma expressiva demanda de mercado por soluções de organização e integração de dados em ONGs e empresas no Brasil, em um contexto em que o país conta com cerca de 879 mil organizações da sociedade civil ativas, evidenciando a relevância econômica e social desse setor (Mapa das OSC, 2023; Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023). Foi identificada uma crescente necessidade de integração dos dados e das métricas das organizações, visando maior eficiência na visualização, na tomada de decisão e na rastreabilidade das informações mapeadas, em linha com estudos que apontam a dificuldade das organizações brasileiras em tratar dados de forma adequada (Bússola Social, 2025; IDIS, 2026). Diante desse cenário, foi desenvolvida uma aplicação web para a gestão e visualização dos principais dados dessas instituições.
 
-*Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos.*
+O diferencial competitivo da solução é a individualidade levada a cada cliente. Enquanto plataformas de gerenciamento mais genéricas utilizam um mesmo software para diversos clientes, a solução é pensada e direcionada para cada organização, com uma modelagem completa do banco de dados relacional que permite maior integração e rastreabilidade das informações. A visibilidade também é outro diferencial: a solução conta com dashboards que permitem a visualização específica do que cada membro da equipe deseja acompanhar, modelando de forma clara o que precisa ser visto.
+
+Dessa forma, a solução viabiliza a coordenação da equipe de maneira simplificada e o registro centralizado de informações, garantindo controle rigoroso e mapeamento completo das atividades realizadas dentro da empresa. O objetivo estratégico da Nexus é se posicionar como uma ferramenta essencial para a análise e integração de dados de empresas, ONGs e demais organizações que dependem de registros estruturados. A estratégia de crescimento será focada em canais digitais, com um modelo de negócio baseado na venda de aplicações web personalizadas para cada empresa, visando à penetração no mercado e ao crescimento sustentável.
+
+
 
 ## 6.2 Análise de Mercado
 
 *a) Visão Geral do Setor (até 250 palavras)*
-*Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis.*
+
+A aplicação Nexus atua diretamente na Pulse Mais, organização do terceiro setor que trabalha para inserir jovens periféricos no mercado de trabalho na área de tecnologia. O terceiro setor brasileiro reúne cerca de 879 mil organizações da sociedade civil ativas, respondendo por 4,27% do PIB, o que corresponde a aproximadamente R$ 423 bilhões em 2022 e cerca de 6 milhões de empregos, evidenciando sua crescente relevância econômica (Mapa das OSC; Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023).
+
+Do ponto de vista tecnológico, muitas ONGs ainda dependem de processos manuais, planilhas, documentos dispersos ou informações perdidas em conversas do WhatsApp para organizar dados de beneficiários e projetos, reflexo do fato de que apenas cerca de um terço das organizações declara possuir área ou serviços estruturados de tecnologia da informação (Cetic.br, 2022). Esse cenário dificulta a transparência, a análise de resultados e a demonstração de impacto. Em contrapartida, cresce a demanda por soluções web que centralizem informações e ofereçam dashboards customizados para a tomada de decisão e para o uso mais estratégico de dados no terceiro setor (Inspabra, 2026).
+
+
+Em termos regulatórios, as organizações do terceiro setor são regidas pelo Marco Regulatório das Organizações da Sociedade Civil (Lei 13.019/2014), que estabelece regras para parcerias com o poder público e exige transparência, prestação de contas e governança (Brasil, 2014). Esse contexto torna ainda mais fundamental a existência de plataformas capazes de garantir integridade, rastreabilidade e organização dos dados, exatamente o que a Nexus se propõe a oferecer.
 
 *b) Tamanho e Crescimento do Mercado (até 250 palavras)*
 *Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis.*
 
+O terceiro setor brasileiro vem ganhando uma dimensão cada vez mais expressiva. A atualização do Mapa das OSC indica que o país conta com 879.326 organizações da sociedade civil ativas em 2023, um aumento de 7,8% em relação às 815.677 registradas em 2021, o que demonstra uma expansão consistente desse segmento (Mapa das OSC, 2023). Estudos recentes apontam que as atividades do terceiro setor contribuem com 4,27% do PIB brasileiro, o que corresponde a aproximadamente R$ 423 bilhões em 2022, além de gerar cerca de 6 milhões de postos de trabalho, reforçando o peso econômico desse mercado (Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023).
+
+Em termos de fluxo de recursos, o campo também apresenta crescimento relevante. A 18ª edição da pesquisa BISC mostra que o investimento social corporativo chegou a R$ 6,2 bilhões em 2024, representando crescimento real de 19,4% em relação a 2023 e consolidando o investimento social em um patamar superior ao período pré‑pandemia (Comunitas, 2025). Já o Censo GIFE 2024–2025 registra um volume de R$ 5,8 bilhões em investimento social privado, segundo maior valor da série histórica, com aumento contínuo nos últimos anos (GIFE, 2025). Esses dados mostram um mercado que cresce e se profissionaliza, mas ainda é fortemente concentrado em grandes financiadores, o que mantém o desafio de construir estratégias mais sustentáveis e diversificadas de captação de recursos. Essa dependência reduz o poder de barganha das organizações e pode limitar o ritmo de expansão do setor, cenário em que soluções como a Nexus podem apoiar as OSCs a demonstrar resultados e fortalecer sua posição competitiva no terceiro setor.
+
 *c) Tendências de Mercado (até 300 palavras)*
 *Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis.*
+
+O terceiro setor depende fortemente de investidores e pessoas que possam doar recursos para manter esse mercado ativo. Dentro desse cenário, uma das principais tendências é a tecnológica: organizações que antes trabalhavam com planilhas dispersas, documentos e processos manuais estão sendo pressionadas a adotar sistemas integrados, automação de rotinas e uma governança de dados mais séria (VYM, 2025; HYB, 2026). A tecnologia passa a ser vista como aliada direta da transparência e da captação de recursos, por meio de CRMs, dashboards e relatórios de impacto para demonstrar resultados (Bússola Social, 2024; Bússola Social, 2025). Projetos como o Nexus se encaixam nessa tendência ao centralizar informações, diminuir retrabalho e permitir uma leitura mais clara dos resultados que cada organização entrega. ONGs que demorarem a investir em tecnologia e gestão de dados tendem a perder eficiência e competitividade na disputa por editais e parcerias.
+
+
+Do ponto de vista comportamental, cresce a cobrança por transparência, profissionalização e evidências de impacto. Estudos recentes mostram que sustentabilidade financeira, mensuração de resultados e qualidade da gestão são hoje preocupações centrais das organizações do terceiro setor (Volunt.me, 2025; IDIS, 2026). Como resposta, muitas ONGs ampliam sua presença em mídias sociais e canais digitais, usando histórias reais e dados para explicar o valor do seu trabalho e se aproximar de doadores e parceiros.
+
+Em termos mercadológicos, a digitalização da captação de recursos é outra tendência forte. A doação online, as campanhas em redes sociais e os modelos de contribuição recorrente vêm ganhando espaço, impulsionados por plataformas digitais e automação (TIInside, 2017; Arredondar, 2023; Captadores, 2025; Trackmob, 2024; T4CH, 2025). Isso torna ainda mais importante que as organizações tenham estruturas tecnológicas e de comunicação bem montadas e abre espaço para soluções como a Nexus apoiarem o terceiro setor na organização de dados e na construção de indicadores que fortaleçam sua posição nesse mercado em transformação.
+
 
 ## 6.3 Análise da Concorrência
 
