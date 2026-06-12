@@ -1334,7 +1334,7 @@ Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o mod
 
 <div align="center">
   <sub>Figura 72 — Diagrama de Entidades-Relacionais (DER) lógico</sub><br>
-  <img src="./assets/diagramaLogico.png" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
+  <img src="./assets/MER _atualizado.png" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
