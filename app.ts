@@ -10,6 +10,7 @@ import turmasRoutes from './src/routes/turmasRoutes';
 import jornadaRoutes from './src/routes/jornadaRoutes';
 import frequenciaRoutes from './src/routes/frequenciaRoutes';
 import dashboardRoutes from './src/routes/dashboard.routes';
+import anotacaoRoutes from './src/routes/anotacao.routes';
 
 interface ErroBanco {
     message?: string;
@@ -63,8 +64,9 @@ app.use('/', jornadaRoutes);
 app.use('/', frequenciaRoutes);
 app.use('/', psicologoRoutes);
 app.use('/', coordenadoraRoutes);
-app.use('/', gestorRoutes);
-app.use('/', dashboardRoutes);
+app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
+app.use('/', dashboardRoutes); // GET /dashboard - RF010
+app.use('/', anotacaoRoutes);
 app.use('/gestao', empregoRoutes);
 
 app.get('/health', (_req: Request, res: Response) => {

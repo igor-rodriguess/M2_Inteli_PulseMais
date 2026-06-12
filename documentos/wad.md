@@ -509,7 +509,7 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 
 <div align="center">
   <sub>Figura 13 — Diagrama de Classes do Domínio</sub><br>
-  <img src="./assets/diagramaClasse.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
+  <img src="./assets/diagramaClasseDominio.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1318,6 +1318,10 @@ A tabela a seguir descreve cada relação em linguagem acessível, indicando qua
     <tr style="background-color: #d0e8f5; color: #2c2c2c;">
       <td>Aluno</td><td>1,N</td><td>0,N</td><td>Evento (participa)</td>
       <td>Um aluno pode não ter participado de nenhum ou ter participado de vários eventos, e um evento pode ter nenhum ou vários alunos participantes</td>
+    </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Anotações</td>
+      <td>Um aluno pode ter várias anotações</td>
     </tr>
   </tbody>
 </table>

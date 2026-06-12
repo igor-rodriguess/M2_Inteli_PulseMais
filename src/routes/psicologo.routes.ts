@@ -21,9 +21,10 @@ router.get('/psicologa/:rm/alunos', (req, res, next) => {
 
 router.post('/psicologo/alunos/:id/prontuario', (req, res, next) => {
     aplicarParametrosProntuarioDocumentado(req);
+    const parametros = req.params as Record<string, string>;
     console.log('[ROUTE] POST /psicologo/alunos/:id/prontuario - Requisição recebida', {
-        rm: req.params.rm,
-        ra: req.params.ra,
+        rm: parametros.rm,
+        ra: parametros.ra,
         body: req.body,
     });
     controller.registrarProntuario(req, res).catch(next);
@@ -31,9 +32,10 @@ router.post('/psicologo/alunos/:id/prontuario', (req, res, next) => {
 
 router.get('/psicologo/alunos/:id/prontuario', (req, res, next) => {
     aplicarParametrosProntuarioDocumentado(req);
+    const parametros = req.params as Record<string, string>;
     console.log('[ROUTE] GET /psicologo/alunos/:id/prontuario - Requisição recebida', {
-        rm: req.params.rm,
-        ra: req.params.ra,
+        rm: parametros.rm,
+        ra: parametros.ra,
     });
     controller.buscarProntuarios(req, res).catch(next);
 });
@@ -70,8 +72,8 @@ router.patch('/psicologa/:rm/alunos/:ra/status', (req, res, next) => {
         rm: req.params.rm,
         ra: req.params.ra,
         body: req.body,
-    }); 
-    controller.atualizarStatusAtendimento(req, res).catch(next); 
+    });
+    controller.atualizarStatusAtendimento(req, res).catch(next);
 });
 
 router.get('/psicologa/:rm', (req, res, next) => {

@@ -29,9 +29,9 @@ export interface AlunoDetalhadoGestor {
   email_secundario?: string | null;
   tel_primario: string;
   tel_secundario?: string | null;
-  cep: string;
-  endereco: string;
-  renda_familiar: string;
+  cep: string | null;
+  endereco: string | null;
+  renda_familiar: string | number | null;
   empregabilidade: {
     empresa: string;
     cargo: string;

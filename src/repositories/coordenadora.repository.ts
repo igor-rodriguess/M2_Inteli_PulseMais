@@ -299,11 +299,13 @@ export class CoordenadoraRepository {
       `INSERT INTO comunicado (
       tema,
       sede,
-      data,
-      tipo,
-      descricao
+      data_acontecer,
+      categoria,
+      descricao,
+      enviado_por,
+      data_envio
     )
-    SELECT $1, $2, $3, $4, COALESCE($5, '')
+    SELECT $1, $2, $3, $4, $5, $6, NOW()
     WHERE EXISTS (
       SELECT 1
       FROM coordenador
@@ -314,7 +316,7 @@ export class CoordenadoraRepository {
         dados.sede,
         dados.data,
         dados.categoria,
-        dados.descricao,
+        dados.descricao ?? null,
         rm,
       ],
     );
@@ -326,8 +328,8 @@ export class CoordenadoraRepository {
         id_comunicado,
         tema,
         sede,
-        data,
-        tipo,
+        data_acontecer AS data,
+        categoria AS tipo,
         descricao
        FROM comunicado
        WHERE EXISTS (
@@ -335,7 +337,7 @@ export class CoordenadoraRepository {
         FROM coordenador
         WHERE coordenador.rm = $1
        )
-       ORDER BY data DESC, id_comunicado DESC`,
+       ORDER BY data_acontecer DESC, id_comunicado DESC`,
       [rm],
     );
 

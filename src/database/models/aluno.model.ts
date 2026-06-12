@@ -13,9 +13,9 @@ export interface Aluno {
   email_secundario?: string;
   tel_primario: string;
   tel_secundario?: string;
-  cep: string;
-  endereco: string;
-  renda_familiar: string;
+  cep?: string | null;
+  endereco?: string | null;
+  renda_familiar?: string | number | null;
 }
 
-export type AtualizarAluno = Partial<Omit<Aluno, 'ra' | 'nome' | 'cpf'>>; 
+export type AtualizarAluno = Partial<Omit<Aluno, 'ra' | 'nome' | 'cpf'>>;

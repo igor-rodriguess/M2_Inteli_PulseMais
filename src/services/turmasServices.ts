@@ -1,4 +1,5 @@
 import TurmasRepository from '../repositories/turmasRepositories';
+import { DadosTurma } from '../database/models/turma.model';
 
 class TurmasService {
   async listar(page: number, limit: number) {
@@ -9,12 +10,12 @@ class TurmasService {
     return await TurmasRepository.findById(id);
   }
 
-  async criar(nome_turma: string, data_inicio: string, data_fim: string, id_coordenador: number) {
-    return await TurmasRepository.create(nome_turma, data_inicio, data_fim, id_coordenador);
+  async criar(dados: DadosTurma) {
+    return await TurmasRepository.create(dados);
   }
 
-  async atualizar(id: number, nome_turma: string, data_inicio: string, data_fim: string, id_coordenador: number) {
-    return await TurmasRepository.update(id, nome_turma, data_inicio, data_fim, id_coordenador);
+  async atualizar(id: number, dados: DadosTurma) {
+    return await TurmasRepository.update(id, dados);
   }
 
   async associarAluno(id_turma: number, ra: number) {

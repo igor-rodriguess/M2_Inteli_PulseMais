@@ -23,8 +23,8 @@ export interface AlunoCoordenadora {
   categoria?: string;
   nivel_formacao: string;
   ex_aluno?: boolean;
-  id_turma: number; 
-  frequencia?: boolean; 
+  id_turma: number;
+  frequencia?: boolean;
 }
 
 

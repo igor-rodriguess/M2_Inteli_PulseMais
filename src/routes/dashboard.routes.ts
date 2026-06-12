@@ -32,4 +32,8 @@ router.get('/gestao/alertas', (req, res, next) => {
   controller.obterAlertasEvasao(req, res).catch(next);
 });
 
+router.patch('/gestao/alertas/:id/resolver', (req, res, next) => {
+  controller.resolverAlerta(req, res).catch(next);
+});
+
 export default router;

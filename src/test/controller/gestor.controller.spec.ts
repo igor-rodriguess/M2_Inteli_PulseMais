@@ -288,7 +288,11 @@ describe('GestorController', () => {
         res,
       );
 
-      expect((service as any).enviarComunicado).toHaveBeenCalledWith(comunicado);
+      expect((service as any).enviarComunicado).toHaveBeenCalledWith({
+        ...comunicado,
+        tipo: 'Informativo',
+        enviado_por: undefined,
+      });
       expect(res.status).toHaveBeenCalledWith(201);
       expect(res.json).toHaveBeenCalledWith({
         message: 'Comunicado enviado e registrado com sucesso.',
@@ -375,7 +379,11 @@ describe('GestorController', () => {
         res,
       );
 
-      expect((service as any).enviarComunicado).toHaveBeenCalledWith(comunicado);
+      expect((service as any).enviarComunicado).toHaveBeenCalledWith({
+        ...comunicado,
+        tipo: 'Informativo',
+        enviado_por: undefined,
+      });
       expect(res.status).toHaveBeenCalledWith(500);
       expect(res.json).toHaveBeenCalledWith({
         error: 'Erro interno ao enviar ou registrar comunicado.',
@@ -531,7 +539,6 @@ describe('GestorController', () => {
       idade_max: '25',
       empregabilidade: 'Empregado',
       id_turma: '1',
-      localizacao: 'Paraisopolis',
       eventos_min: '2',
       eventos_max: '10',
       genero: 'M',
