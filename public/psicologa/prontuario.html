@@ -7,9 +7,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/psi-tokens.css">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/prontuario.css">
 </head>
@@ -45,10 +45,10 @@
   </header>
 
   <div class="acoes-topo">
-    <a class="btn-voltar" href="atendimentos.html">
+    <a class="btn-fluxo btn-fluxo--secundario" href="atendimentos.html">
       <i data-lucide="arrow-left"></i> Atendimentos
     </a>
-    <button class="btn-novo-registro" id="btn-novo-registro">+ Novo Registro</button>
+    <button class="btn-fluxo btn-fluxo--primario" id="btn-novo-registro"><i data-lucide="plus"></i> Novo Registro</button>
   </div>
 
   <div class="prontuario-status" id="prontuario-status" role="status">Carregando atendimento...</div>
@@ -91,7 +91,7 @@
     <section class="card-prontuario">
       <div class="pil-titulo" id="form-prontuario-titulo">Novo Registro</div>
 
-      <label class="campo-prontuario">
+      <label class="campo-form">
         <span>Resumo do atendimento*</span>
         <input type="text" id="resumo-prontuario" maxlength="160" placeholder="Ex.: Acompanhamento inicial sobre ansiedade">
       </label>
@@ -113,8 +113,8 @@
       </div>
 
       <div class="acoes-prontuario-form">
-        <button type="button" class="btn-cancelar-edicao" id="btn-cancelar-edicao" hidden>Cancelar edição</button>
-        <button type="button" class="btn-salvar-prontuario" id="btn-salvar-prontuario">
+        <button type="button" class="btn-fluxo btn-fluxo--secundario" id="btn-cancelar-edicao" hidden>Cancelar edição</button>
+        <button type="button" class="btn-fluxo btn-fluxo--primario" id="btn-salvar-prontuario">
           <i data-lucide="lock-keyhole"></i> Salvar registro
         </button>
       </div>
@@ -135,7 +135,7 @@
         </div>
         <div class="detalhe-acoes">
           <span class="detalhe-data" id="detalhe-data">-</span>
-          <button type="button" class="btn-editar-relatorio" id="btn-editar-relatorio" disabled>
+          <button type="button" class="btn-fluxo btn-fluxo--secundario" id="btn-editar-relatorio" disabled>
             <i data-lucide="pencil"></i> Editar
           </button>
         </div>
@@ -163,8 +163,8 @@
         <span>Li e confirmo que as informações estão corretas.</span>
       </label>
       <div class="psi-modal-acoes">
-        <button type="button" class="psi-btn psi-btn--ghost" id="cancelar-prontuario">Cancelar</button>
-        <button type="button" class="psi-btn psi-btn--primario" id="confirmar-prontuario" disabled>Salvar definitivamente</button>
+        <button type="button" class="btn-fluxo btn-fluxo--secundario" id="cancelar-prontuario">Cancelar</button>
+        <button type="button" class="btn-fluxo btn-fluxo--primario" id="confirmar-prontuario" disabled>Salvar definitivamente</button>
       </div>
     </div>
   </div>

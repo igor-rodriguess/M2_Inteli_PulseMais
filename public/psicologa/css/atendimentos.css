@@ -1,7 +1,7 @@
 /* ================================================================
    public/psicologa/css/atendimentos.css
    Tela de Atendimentos da Psicóloga — estilos específicos de página.
-   Navbar: ver navbar.css | Tokens: ver psi-tokens.css
+   Navbar: ver navbar.css | Tokens: ver tokens.css
    ================================================================ */
 
 *, *::before, *::after {
@@ -11,32 +11,32 @@
 }
 
 body {
-  font-family: var(--psi-fonte);
-  background-color: #eef1f4;
-  color: #1a2a3a;
+  font-family: var(--fonte);
+  background-color: var(--cinza-fundo);
+  color: var(--texto-principal);
   min-height: 100vh;
   padding: 16px;
 }
 
-/* ===== AVISO LGPD ===== */
+/* ===== AVISO LGPD (componente .aviso do DS) ===== */
 
-.aviso-lgpd {
+.aviso {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  background-color: #eef4ff;
-  border: 1px solid #c7dbff;
-  border-radius: 10px;
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  color: #1d4ed8;
-  font-size: 13px;
+  gap: var(--espaco-3);
+  padding: var(--espaco-4);
+  border-radius: var(--raio-md);
+  border: 1px solid var(--alerta);
+  background: var(--alerta-fundo);
+  color: #725500;
+  font-size: var(--texto-sm);
   line-height: 1.5;
+  margin-bottom: 16px;
 }
 
-.aviso-lgpd .lucide {
-  width: 18px;
-  height: 18px;
+.aviso .lucide {
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   margin-top: 1px;
 }
@@ -44,10 +44,10 @@ body {
 /* ===== CONTAINER ===== */
 
 .container-atendimentos {
-  background: #fff;
-  border-radius: 18px;
+  background: var(--branco);
+  border-radius: var(--raio-lg);
   padding: 28px 32px 24px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--sombra-md);
 }
 
 .atend-cabecalho {
@@ -58,32 +58,54 @@ body {
 }
 
 .atend-titulo {
-  font-size: 22px;
-  font-weight: 800;
-  color: #1a2a3a;
+  font-size: var(--texto-2xl);
+  font-weight: var(--peso-bold);
+  color: var(--texto-principal);
 }
 
 .atend-subtitulo {
-  font-size: 14px;
-  color: #6b7280;
+  font-size: var(--texto-base);
+  color: var(--texto-secundario);
   margin-top: 4px;
 }
 
-.btn-adicionar {
-  border: 1.5px solid #5b8def;
-  color: #2563eb;
-  background: #fff;
-  border-radius: 999px;
-  padding: 8px 20px;
+/* ===== BOTÕES (componente .btn-fluxo do DS) ===== */
+
+.btn-fluxo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-5);
   font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
   cursor: pointer;
+  text-decoration: none;
   white-space: nowrap;
-  transition: background 160ms ease;
+  transition: var(--transicao);
 }
 
-.btn-adicionar:hover { background: #eef4ff; }
+.btn-fluxo .lucide { width: 18px; height: 18px; }
+
+.btn-fluxo--primario {
+  background: var(--cor-secundaria);
+  border: 1px solid var(--cor-secundaria);
+  color: var(--branco);
+}
+.btn-fluxo--primario:hover {
+  background: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: var(--branco);
+}
+
+.btn-fluxo--secundario {
+  background: var(--branco);
+  border: 1px solid var(--cor-secundaria);
+  color: var(--cor-secundaria);
+}
+.btn-fluxo--secundario:hover { background: #e8f1fb; }
 
 /* ===== GRADE ===== */
 
@@ -95,14 +117,14 @@ body {
 
 .atend-status {
   align-items: center;
-  border: 1.5px solid #d4e2f7;
-  border-radius: 12px;
-  color: #2563eb;
+  border: 1.5px solid var(--cor-secundaria-clara);
+  border-radius: var(--raio-lg);
+  color: var(--cor-secundaria);
   display: flex;
   gap: 12px;
   justify-content: center;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--texto-base);
+  font-weight: var(--peso-semibold);
   margin-bottom: 18px;
   padding: 14px 16px;
   text-align: center;
@@ -113,53 +135,64 @@ body {
 }
 
 .atend-status[data-tipo="erro"] {
-  background: #fff1f2;
-  border-color: #fecdd3;
-  color: #be123c;
+  background: var(--erro-fundo);
+  border-color: var(--erro);
+  color: var(--erro);
 }
 
 .atend-status[data-tipo="vazio"] {
-  background: #f8fafc;
-  color: #475569;
+  background: var(--cinza-fundo);
+  color: var(--texto-secundario);
 }
 
 .atend-status[data-tipo="sucesso"] {
-  background: #ecfdf3;
-  border-color: #bbf7d0;
-  color: #15803d;
+  background: var(--sucesso-fundo);
+  border-color: var(--sucesso);
+  color: var(--sucesso);
 }
 
 .atend-status-acao {
-  background: #fff;
+  background: var(--branco);
   border: 1.5px solid currentColor;
-  border-radius: 999px;
+  border-radius: var(--raio-full);
   color: inherit;
   cursor: pointer;
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 800;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-bold);
   padding: 6px 12px;
 }
 
 /* ===== CARD ===== */
 
 .aluno-card {
-  background: #fff;
-  border: 1.5px solid #d4e2f7;
-  border-radius: 14px;
-  padding: 16px 14px 14px;
+  background: var(--branco);
+  border: 1px solid var(--cor-secundaria-clara);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-sm);
+  padding: var(--espaco-6) var(--espaco-5);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--espaco-2);
+  text-align: center;
   position: relative;
+  transition: box-shadow var(--transicao), transform var(--transicao);
 }
+
+.aluno-card:hover {
+  box-shadow: var(--sombra-md);
+  transform: translateY(-2px);
+}
+
+/* botões de ação ocupam a largura do card */
+.aluno-card .btn-fluxo { width: 100%; margin-top: 2px; }
 
 .card-cadeado {
   position: absolute;
   top: 12px;
   right: 12px;
-  color: #2563eb;
+  color: var(--cor-secundaria);
   line-height: 0;
 }
 
@@ -172,36 +205,42 @@ body {
   background-color: #c8cdd4;
   display: grid;
   place-items: center;
-  color: #9aa0a8;
+  color: var(--texto-secundario);
   margin-top: 4px;
 }
 
 .card-avatar .lucide { width: 48px; height: 48px; }
 
 .card-nome {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--texto-base);
+  font-weight: var(--peso-bold);
   text-align: center;
-  color: #1a2a3a;
+  color: var(--texto-principal);
   line-height: 1.2;
 }
 
 .card-matricula {
-  font-size: 12px;
-  color: #6b7280;
+  font-size: var(--texto-xs);
+  color: var(--texto-secundario);
 }
 
-.badge {
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 11px;
-  font-weight: 700;
+/* ===== SELO DE STATUS (componente .status do DS) ===== */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--raio-full);
+  padding: 3px var(--espaco-3);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-semibold);
   white-space: nowrap;
 }
 
-.badge--acompanhamento { background: #7be0a0; color: #0b5a2c; }
-.badge--atencao        { background: #f4a3a3; color: #7a1414; }
-.badge--estavel        { background: #fff; border: 1.5px solid #eab308; color: #a16207; }
+.status--sucesso { background: var(--sucesso-fundo); color: var(--sucesso); }   /* Estável */
+.status--alerta  { background: var(--alerta-fundo);  color: #8a6500; }           /* Requer Atenção */
+.status--erro    { background: var(--erro-fundo);    color: var(--erro); }
+.status--info    { background: #e8f1fb;              color: var(--cor-secundaria); } /* Em Acompanhamento */
 
 .status-atendimento {
   display: flex;
@@ -220,7 +259,7 @@ body {
   animation: pulse-loading 1.2s ease-in-out infinite;
   background: linear-gradient(90deg, #eef2f7 25%, #dde6f0 37%, #eef2f7 63%);
   background-size: 400% 100%;
-  border-radius: 999px;
+  border-radius: var(--raio-full);
   display: block;
 }
 
@@ -256,20 +295,20 @@ body {
 }
 
 .status-atendimento span {
-  color: #6b7280;
-  font-size: 10px;
-  font-weight: 800;
+  color: var(--texto-secundario);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-bold);
   text-align: center;
   text-transform: uppercase;
 }
 
 .status-atendimento select {
-  border: 1.5px solid #d4e2f7;
-  border-radius: 999px;
-  color: #1f2937;
+  border: 1.5px solid var(--cor-secundaria-clara);
+  border-radius: var(--raio-full);
+  color: var(--texto-principal);
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-bold);
   outline: none;
   padding: 6px 10px;
   text-align: center;
@@ -277,37 +316,8 @@ body {
 }
 
 .status-atendimento select:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
-}
-
-.btn-info {
-  display: block;
-  width: 100%;
-  border: 1.5px solid #5b8def;
-  color: #2563eb;
-  background: #fff;
-  border-radius: 999px;
-  padding: 7px 0;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-  text-decoration: none;
-  margin-top: 2px;
-  transition: background 160ms ease;
-}
-
-.btn-info:hover { background: #eef4ff; }
-
-.btn-info--novo {
-  background: #2563eb;
-  color: #fff;
-}
-
-.btn-info--novo:hover {
-  background: #1d4ed8;
+  border-color: var(--cor-secundaria);
+  box-shadow: 0 0 0 3px rgba(86, 150, 214, 0.18);
 }
 
 /* ===== RODAPÉ ===== */
@@ -317,12 +327,12 @@ body {
   justify-content: flex-end;
   margin-top: 24px;
   padding-top: 16px;
-  border-top: 1px solid #f0f4f8;
+  border-top: 1px solid var(--cinza-borda);
 }
 
 .atend-mais {
-  color: #2563eb;
-  font-size: 14px;
-  font-weight: 700;
+  color: var(--cor-secundaria);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-bold);
   text-decoration: none;
 }
