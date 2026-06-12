@@ -49,7 +49,7 @@
     </div>
   </header>
 
-  <div class="aviso-lgpd">
+  <div class="aviso">
     <i data-lucide="info"></i>
     <p>Essa área contém informações sensíveis sobre acompanhamento psicológico. Os prontuários e anotações aqui presentes são visíveis apenas para você e seguem as diretrizes da LGPD.</p>
   </div>
@@ -61,7 +61,7 @@
         <h1 class="atend-titulo">Meus Atendimentos:</h1>
         <p class="atend-subtitulo" id="atend-subtitulo">Carregando atendimentos...</p>
       </div>
-      <button class="btn-adicionar" id="btn-adicionar-relatorio">+ Adicionar relatório</button>
+      <button class="btn-fluxo btn-fluxo--primario" id="btn-adicionar-relatorio"><i data-lucide="plus"></i> Adicionar relatório</button>
     </div>
 
     <div class="atend-status" id="atend-status" role="status">Carregando atendimentos...</div>
@@ -109,14 +109,14 @@
       const statusNormalizado = normalizarTexto(status);
 
       if (statusNormalizado.includes('atencao') || statusNormalizado.includes('risco')) {
-        return { texto: 'Requer Atenção', classe: 'badge--atencao' };
+        return { texto: 'Requer Atenção', classe: 'status--alerta' };
       }
 
       if (statusNormalizado.includes('acompanhamento')) {
-        return { texto: 'Em Acompanhamento', classe: 'badge--acompanhamento' };
+        return { texto: 'Em Acompanhamento', classe: 'status--info' };
       }
 
-      return { texto: status || 'Estável', classe: 'badge--estavel' };
+      return { texto: status || 'Estável', classe: 'status--sucesso' };
     }
 
     function atualizarSubtitulo(quantidade) {
@@ -180,18 +180,18 @@
         <div class="card-avatar"><i data-lucide="user"></i></div>
         <span class="card-nome"></span>
         <span class="card-matricula"></span>
-        <span class="badge ${statusVisual.classe}"></span>
+        <span class="status ${statusVisual.classe}"></span>
         <label class="status-atendimento">
           <span>Status</span>
           <select></select>
         </label>
-        <a class="btn-info">Mais informações</a>
-        <a class="btn-info btn-info--novo">Adicionar relatório</a>
+        <a class="btn-fluxo btn-fluxo--secundario js-mais-info">Mais informações</a>
+        <a class="btn-fluxo btn-fluxo--primario js-novo-relatorio">Adicionar relatório</a>
       `;
 
       card.querySelector('.card-nome').textContent = aluno.nome || 'Aluno sem nome';
       card.querySelector('.card-matricula').textContent = `Matrícula: ${aluno.ra || '-'}`;
-      card.querySelector('.badge').textContent = statusVisual.texto;
+      card.querySelector('.status').textContent = statusVisual.texto;
 
       const seletorStatus = card.querySelector('.status-atendimento select');
       statusPermitidos.forEach((status) => {
@@ -204,10 +204,10 @@
 
       seletorStatus.addEventListener('change', () => atualizarStatusAluno(aluno, seletorStatus));
 
-      const linkProntuario = card.querySelector('.btn-info');
+      const linkProntuario = card.querySelector('.js-mais-info');
       linkProntuario.href = `prontuario.html?rm=${encodeURIComponent(rmPsicologa)}&ra=${encodeURIComponent(aluno.ra)}`;
 
-      const linkNovoRelatorio = card.querySelector('.btn-info--novo');
+      const linkNovoRelatorio = card.querySelector('.js-novo-relatorio');
       linkNovoRelatorio.href = `prontuario.html?rm=${encodeURIComponent(rmPsicologa)}&ra=${encodeURIComponent(aluno.ra)}&novo=1`;
 
       return card;

@@ -69,20 +69,24 @@
   justify-content: center;
 }
 
+/* Busca: mesmo visual de .busca da coordenadora (borda + raio-sm + foco) */
 .psi-busca {
   display: flex;
   align-items: center;
+  gap: var(--espaco-2);
   background: var(--branco);
-  border-radius: var(--raio-md);
-  padding: 8px 14px;
-  gap: 8px;
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: 0 var(--espaco-4);
   width: 280px;
 }
 
+.psi-busca:focus-within { border-color: var(--cor-secundaria); }
+
 /* ícone fica à esquerda — mesmo padrão da coordenadora */
 .psi-busca .lucide {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   color: var(--texto-secundario);
   flex-shrink: 0;
 }
@@ -91,24 +95,29 @@
   border: none;
   outline: none;
   font-family: var(--fonte);
-  font-size: var(--texto-base);
+  font-size: var(--texto-sm);
   flex: 1;
+  width: 100%;
+  padding: var(--espaco-3) 0;
   color: var(--texto-principal);
   background: transparent;
 }
 
+/* Filtro: mesmo visual de .filtro-select da coordenadora */
 .psi-select {
   background: var(--branco);
-  border: none;
-  border-radius: var(--raio-md);
-  padding: 8px 14px;
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-4);
   font-family: var(--fonte);
-  font-size: var(--texto-base);
-  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  color: var(--texto-principal);
   cursor: pointer;
   outline: none;
   transition: var(--transicao);
 }
+
+.psi-select:focus { border-color: var(--cor-secundaria); }
 
 /* ===== LOGO (direita) ===== */
 

@@ -18,25 +18,25 @@ body {
   padding: 16px;
 }
 
-/* ===== AVISO LGPD ===== */
+/* ===== AVISO LGPD (componente .aviso do DS) ===== */
 
-.aviso-lgpd {
+.aviso {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  background-color: #eef4ff;
-  border: 1px solid var(--cor-secundaria-clara);
+  gap: var(--espaco-3);
+  padding: var(--espaco-4);
   border-radius: var(--raio-md);
-  padding: 12px 16px;
-  margin-bottom: 16px;
-  color: var(--cor-primaria);
+  border: 1px solid var(--alerta);
+  background: var(--alerta-fundo);
+  color: #725500;
   font-size: var(--texto-sm);
   line-height: 1.5;
+  margin-bottom: 16px;
 }
 
-.aviso-lgpd .lucide {
-  width: 18px;
-  height: 18px;
+.aviso .lucide {
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   margin-top: 1px;
 }
@@ -69,21 +69,43 @@ body {
   margin-top: 4px;
 }
 
-.btn-adicionar {
-  border: 1.5px solid var(--cor-secundaria);
-  color: var(--cor-secundaria);
-  background: var(--branco);
-  border-radius: var(--raio-full);
-  padding: 8px 20px;
+/* ===== BOTÕES (componente .btn-fluxo do DS) ===== */
+
+.btn-fluxo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-2);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-5);
   font-family: inherit;
-  font-size: var(--texto-base);
-  font-weight: var(--peso-semibold);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
   cursor: pointer;
+  text-decoration: none;
   white-space: nowrap;
-  transition: background 160ms ease;
+  transition: var(--transicao);
 }
 
-.btn-adicionar:hover { background: #e8f1fb; }
+.btn-fluxo .lucide { width: 18px; height: 18px; }
+
+.btn-fluxo--primario {
+  background: var(--cor-secundaria);
+  border: 1px solid var(--cor-secundaria);
+  color: var(--branco);
+}
+.btn-fluxo--primario:hover {
+  background: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+  color: var(--branco);
+}
+
+.btn-fluxo--secundario {
+  background: var(--branco);
+  border: 1px solid var(--cor-secundaria);
+  color: var(--cor-secundaria);
+}
+.btn-fluxo--secundario:hover { background: #e8f1fb; }
 
 /* ===== GRADE ===== */
 
@@ -145,15 +167,26 @@ body {
 
 .aluno-card {
   background: var(--branco);
-  border: 1.5px solid var(--cor-secundaria-clara);
+  border: 1px solid var(--cor-secundaria-clara);
   border-radius: var(--raio-lg);
-  padding: 16px 14px 14px;
+  box-shadow: var(--sombra-sm);
+  padding: var(--espaco-6) var(--espaco-5);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--espaco-2);
+  text-align: center;
   position: relative;
+  transition: box-shadow var(--transicao), transform var(--transicao);
 }
+
+.aluno-card:hover {
+  box-shadow: var(--sombra-md);
+  transform: translateY(-2px);
+}
+
+/* botões de ação ocupam a largura do card */
+.aluno-card .btn-fluxo { width: 100%; margin-top: 2px; }
 
 .card-cadeado {
   position: absolute;
@@ -191,18 +224,23 @@ body {
   color: var(--texto-secundario);
 }
 
-.badge {
+/* ===== SELO DE STATUS (componente .status do DS) ===== */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border-radius: var(--raio-full);
-  padding: 4px 10px;
+  padding: 3px var(--espaco-3);
   font-size: var(--texto-xs);
-  font-weight: var(--peso-bold);
+  font-weight: var(--peso-semibold);
   white-space: nowrap;
 }
 
-/* Cores dos selos: paleta própria — padronização de componente fica para a próxima etapa */
-.badge--acompanhamento { background: #7be0a0; color: #0b5a2c; }
-.badge--atencao        { background: #f4a3a3; color: #7a1414; }
-.badge--estavel        { background: var(--branco); border: 1.5px solid #eab308; color: #a16207; }
+.status--sucesso { background: var(--sucesso-fundo); color: var(--sucesso); }   /* Estável */
+.status--alerta  { background: var(--alerta-fundo);  color: #8a6500; }           /* Requer Atenção */
+.status--erro    { background: var(--erro-fundo);    color: var(--erro); }
+.status--info    { background: #e8f1fb;              color: var(--cor-secundaria); } /* Em Acompanhamento */
 
 .status-atendimento {
   display: flex;
@@ -280,35 +318,6 @@ body {
 .status-atendimento select:focus {
   border-color: var(--cor-secundaria);
   box-shadow: 0 0 0 3px rgba(86, 150, 214, 0.18);
-}
-
-.btn-info {
-  display: block;
-  width: 100%;
-  border: 1.5px solid var(--cor-secundaria);
-  color: var(--cor-secundaria);
-  background: var(--branco);
-  border-radius: var(--raio-full);
-  padding: 7px 0;
-  font-family: inherit;
-  font-size: var(--texto-sm);
-  font-weight: var(--peso-semibold);
-  cursor: pointer;
-  text-align: center;
-  text-decoration: none;
-  margin-top: 2px;
-  transition: background 160ms ease;
-}
-
-.btn-info:hover { background: #e8f1fb; }
-
-.btn-info--novo {
-  background: var(--cor-secundaria);
-  color: var(--branco);
-}
-
-.btn-info--novo:hover {
-  background: var(--cor-primaria);
 }
 
 /* ===== RODAPÉ ===== */
