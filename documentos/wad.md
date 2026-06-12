@@ -4578,9 +4578,11 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 *Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.).*
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
-
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Evidência |
 |---|---|---|---|---|---|---|---|---|
+| Todos | RF004 | RN001, RN003 | `POST` | `/auth/login` | Tela de Login | Pré-condição (US01–US11) | CT-AU01 | Autenticar com credenciais válidas → 200 e criação de sessão; 401 para credenciais inválidas; senha validada por hash (bcrypt/argon2), nunca em texto plano (RN001/RN003) |
+| Todos | RF004 | RN001 | `GET` | `/auth/me` | Tela de Login | Pré-condição (US01–US11) | CT-AU02 | Retornar perfil do usuário autenticado → 200 com dados da sessão; 401 sem sessão válida |
+| Todos | RF004 | RN003 | `POST` | `/auth/logout` | Global (sessão) | Pré-condição (US01–US11) | CT-AU03 | Encerrar sessão ativa → 200 e invalidação da sessão; acesso posterior a rota protegida retorna 401 |
 | Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno autenticado; 401 sem sessão |
 | Aluno | RF005 | RN010, RN011 | `PATCH` | `/aluno` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Retornar turmas, aulas, eventos e status de empregabilidade do aluno |
