@@ -237,6 +237,7 @@
   border-bottom: 1px solid var(--cinza-borda);
 }
 .tabela tbody tr { border-bottom: 1px solid var(--cinza-borda); }
+.tabela tbody tr[hidden] { display: none; }
 .tabela tbody tr:last-child { border-bottom: none; }
 .tabela tbody tr:hover { background-color: var(--cinza-fundo); }
 

@@ -463,24 +463,23 @@ A arquitetura da plataforma Pulse Mais foi desenvolvida seguindo o padrão de Ar
 
 <div align="center">
   <sub>Figura 10 — Diagrama de Arquitetura em Camadas</sub><br>
-  <img src="./assets/ArquiteturaEmCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
-  <sup>Fonte: Autores, 2026.</sup>
-</div>
-
-<div align="center">
-  <sub>Figura 11 — Diagrama de Arquitetura em Camadas Detalhado</sub><br>
-  <img src="./assets/ArquiteturaEmCamadasDetalhado.png" width="70%" alt="Diagrama de Arquitetura em Camadas Detalhado"><br>
+  <img src="./assets/ArquiteturaCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 
-A camada View representa a interface da aplicação e é responsável pela interação entre os usuários e o sistema. Nela estão presentes as telas utilizadas pelos diferentes perfis da plataforma, como o Portal do Aluno, o Painel da Coordenadora, o Painel da Psicóloga, o Painel do Gestor e os dashboards de acompanhamento institucional. Essa camada tem como objetivo apresentar as informações de forma clara e intuitiva, além de capturar as ações realizadas pelos usuários durante a navegação. 
+A camada View é responsável pelas interfaces apresentadas aos diferentes perfis de usuário da plataforma, incluindo aluno, coordenador, gestor e psicólogo, além dos dashboards gerenciais e do módulo de prontuário. Essas interfaces realizam requisições HTTP para os endpoints REST disponibilizados pela aplicação, permitindo operações como autenticação, cadastro de usuários, registro de frequência, acompanhamento da empregabilidade, visualização de indicadores e gerenciamento de prontuários.
 
-As solicitações realizadas na interface são encaminhadas para a camada Controller, que atua como intermediária entre a visualização e os dados da aplicação. Os controladores recebem as requisições, realizam as validações necessárias e coordenam a execução das funcionalidades do sistema. Entre os principais controladores implementados estão o AlunoController, responsável pelo gerenciamento das informações dos alunos; o CoordenadorController, voltado ao acompanhamento pedagógico; o PsicologoController, responsável pelos registros psicológicos; o GestorController, destinado à visualização de indicadores estratégicos; além dos controladores de Turmas, Frequência, Dashboard, Empregabilidade e Jornada, que atendem funcionalidades específicas da plataforma.
+A camada Controller atua como intermediária entre a interface e a lógica de negócio. Sua responsabilidade é receber as requisições, validar os dados de entrada e encaminhá-los aos serviços apropriados, retornando as respostas ao usuário. Os controladores implementados incluem AlunoController, CoordenadorController, PsicologoController, GestorController, TurmasController, FrequenciaController, DashboardController, EmpregoController e ProntuarioController.
 
-A camada Model é responsável por representar a estrutura dos dados utilizados pela aplicação. Nela estão definidas as entidades que compõem o domínio do sistema, incluindo Aluno, Coordenadora, Psicólogo e Gestor, além de modelos específicos utilizados para consolidação de informações, como AlunoCoordenadora, AlunoGestor e AlunoDetalhado. Também fazem parte dessa camada os modelos relacionados ao registro de frequência, eventos, observações psicológicas e informações de empregabilidade. Essas entidades servem como base para a organização e manipulação dos dados utilizados pelas funcionalidades da plataforma.
+A camada Service concentra as regras de negócio da plataforma, promovendo o desacoplamento entre a interface e a lógica operacional. Nessa camada são executadas validações de permissões por perfil de usuário, cálculos de indicadores de evasão, verificações de frequência mínima, atualização automática de dashboards, gerenciamento de dados de empregabilidade e controle de acesso aos prontuários psicológicos, garantindo que apenas profissionais autorizados possam visualizar informações sensíveis.
 
-Todas as informações processadas pelo sistema são armazenadas em um banco de dados PostgreSQL, responsável por garantir a persistência, integridade e consistência dos registros. A comunicação entre as camadas permite que os dados sejam recuperados, atualizados e apresentados aos usuários de maneira organizada, mantendo uma clara separação de responsabilidades. Dessa forma, a arquitetura adotada contribui para a manutenção do sistema, facilita a implementação de novas funcionalidades e assegura maior escalabilidade para futuras evoluções da plataforma.
+A camada Repository é responsável pelo acesso aos dados persistidos, implementando o padrão Repository para abstrair operações de consulta, inserção, atualização e remoção. Cada entidade do domínio possui seu respectivo repositório, permitindo que alterações na tecnologia ou estrutura de persistência sejam realizadas sem impactar as regras de negócio da aplicação.
+
+A camada Model concentra os componentes responsáveis pela representação e manipulação dos dados da aplicação. Nela estão agrupadas as entidades de domínio, os serviços de negócio e os repositórios de acesso a dados. As entidades modelam os principais conceitos da plataforma, incluindo Aluno, Coordenador, Psicólogo, Gestor, Turma, Frequência, Dashboard, Emprego e Prontuário. Os serviços implementam as regras de negócio relacionadas a essas entidades, enquanto os repositórios realizam as operações de persistência e consulta no banco de dados PostgreSQL.
+
+O banco de dados PostgreSQL atua como repositório central das informações da plataforma, armazenando dados acadêmicos, administrativos e de acompanhamento dos usuários. Dessa forma, o sistema estabelece uma única fonte confiável de dados (Single Source of Truth, SSOT), garantindo consistência e integridade das informações utilizadas pelos diferentes módulos da aplicação.
+
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
@@ -5008,24 +5007,48 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 
 *Posicione aqui o relatório dos testes SUS realizados.*
 
-# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
+# <a name="c6"></a>
+
+## 6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
 ## 6.1 Resumo Executivo
 
-*Preencher com até 300 palavras, sem necessidade de fonte*
+O projeto Nexus foi realizado para atender a uma expressiva demanda de mercado por soluções de organização e integração de dados em ONGs e empresas no Brasil, em um contexto em que o país conta com cerca de 879 mil organizações da sociedade civil ativas, evidenciando a relevância econômica e social desse setor (Mapa das OSC, 2023; Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023). Foi identificada uma crescente necessidade de integração dos dados e das métricas das organizações, visando maior eficiência na visualização, na tomada de decisão e na rastreabilidade das informações mapeadas, em linha com estudos que apontam a dificuldade das organizações brasileiras em tratar dados de forma adequada (Bússola Social, 2025; IDIS, 2026). Diante desse cenário, foi desenvolvida uma aplicação web para a gestão e visualização dos principais dados dessas instituições.
 
-*Apresente de forma clara e objetiva os principais destaques do projeto: oportunidades de mercado, diferenciais competitivos da aplicação web e os objetivos estratégicos pretendidos.*
+O diferencial competitivo da solução é a individualidade levada a cada cliente. Enquanto plataformas de gerenciamento mais genéricas utilizam um mesmo software para diversos clientes, a solução é pensada e direcionada para cada organização, com uma modelagem completa do banco de dados relacional que permite maior integração e rastreabilidade das informações. A visibilidade também é outro diferencial: a solução conta com dashboards que permitem a visualização específica do que cada membro da equipe deseja acompanhar, modelando de forma clara o que precisa ser visto.
+
+Dessa forma, a solução viabiliza a coordenação da equipe de maneira simplificada e o registro centralizado de informações, garantindo controle rigoroso e mapeamento completo das atividades realizadas dentro da empresa. O objetivo estratégico da Nexus é se posicionar como uma ferramenta essencial para a análise e integração de dados de empresas, ONGs e demais organizações que dependem de registros estruturados. A estratégia de crescimento será focada em canais digitais, com um modelo de negócio baseado na venda de aplicações web personalizadas para cada empresa, visando à penetração no mercado e ao crescimento sustentável.
+
+
 
 ## 6.2 Análise de Mercado
 
 *a) Visão Geral do Setor (até 250 palavras)*
-*Contextualize o setor no qual a aplicação está inserida, considerando aspectos econômicos, tecnológicos e regulatórios. Utilize fontes confiáveis.*
+
+A aplicação Nexus atua diretamente na Pulse Mais, organização do terceiro setor que trabalha para inserir jovens periféricos no mercado de trabalho na área de tecnologia. O terceiro setor brasileiro reúne cerca de 879 mil organizações da sociedade civil ativas, respondendo por 4,27% do PIB, o que corresponde a aproximadamente R$ 423 bilhões em 2022 e cerca de 6 milhões de empregos, evidenciando sua crescente relevância econômica (Mapa das OSC; Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023).
+
+Do ponto de vista tecnológico, muitas ONGs ainda dependem de processos manuais, planilhas, documentos dispersos ou informações perdidas em conversas do WhatsApp para organizar dados de beneficiários e projetos, reflexo do fato de que apenas cerca de um terço das organizações declara possuir área ou serviços estruturados de tecnologia da informação (Cetic.br, 2022). Esse cenário dificulta a transparência, a análise de resultados e a demonstração de impacto. Em contrapartida, cresce a demanda por soluções web que centralizem informações e ofereçam dashboards customizados para a tomada de decisão e para o uso mais estratégico de dados no terceiro setor (Inspabra, 2026).
+
+
+Em termos regulatórios, as organizações do terceiro setor são regidas pelo Marco Regulatório das Organizações da Sociedade Civil (Lei 13.019/2014), que estabelece regras para parcerias com o poder público e exige transparência, prestação de contas e governança (Brasil, 2014). Esse contexto torna ainda mais fundamental a existência de plataformas capazes de garantir integridade, rastreabilidade e organização dos dados, exatamente o que a Nexus se propõe a oferecer.
 
 *b) Tamanho e Crescimento do Mercado (até 250 palavras)*
 *Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis.*
 
+O terceiro setor brasileiro vem ganhando uma dimensão cada vez mais expressiva. A atualização do Mapa das OSC indica que o país conta com 879.326 organizações da sociedade civil ativas em 2023, um aumento de 7,8% em relação às 815.677 registradas em 2021, o que demonstra uma expansão consistente desse segmento (Mapa das OSC, 2023). Estudos recentes apontam que as atividades do terceiro setor contribuem com 4,27% do PIB brasileiro, o que corresponde a aproximadamente R$ 423 bilhões em 2022, além de gerar cerca de 6 milhões de postos de trabalho, reforçando o peso econômico desse mercado (Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023).
+
+Em termos de fluxo de recursos, o campo também apresenta crescimento relevante. A 18ª edição da pesquisa BISC mostra que o investimento social corporativo chegou a R$ 6,2 bilhões em 2024, representando crescimento real de 19,4% em relação a 2023 e consolidando o investimento social em um patamar superior ao período pré‑pandemia (Comunitas, 2025). Já o Censo GIFE 2024–2025 registra um volume de R$ 5,8 bilhões em investimento social privado, segundo maior valor da série histórica, com aumento contínuo nos últimos anos (GIFE, 2025). Esses dados mostram um mercado que cresce e se profissionaliza, mas ainda é fortemente concentrado em grandes financiadores, o que mantém o desafio de construir estratégias mais sustentáveis e diversificadas de captação de recursos. Essa dependência reduz o poder de barganha das organizações e pode limitar o ritmo de expansão do setor, cenário em que soluções como a Nexus podem apoiar as OSCs a demonstrar resultados e fortalecer sua posição competitiva no terceiro setor.
+
 *c) Tendências de Mercado (até 300 palavras)*
 *Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis.*
+
+O terceiro setor depende fortemente de investidores e pessoas que possam doar recursos para manter esse mercado ativo. Dentro desse cenário, uma das principais tendências é a tecnológica: organizações que antes trabalhavam com planilhas dispersas, documentos e processos manuais estão sendo pressionadas a adotar sistemas integrados, automação de rotinas e uma governança de dados mais séria (VYM, 2025; HYB, 2026). A tecnologia passa a ser vista como aliada direta da transparência e da captação de recursos, por meio de CRMs, dashboards e relatórios de impacto para demonstrar resultados (Bússola Social, 2024; Bússola Social, 2025). Projetos como o Nexus se encaixam nessa tendência ao centralizar informações, diminuir retrabalho e permitir uma leitura mais clara dos resultados que cada organização entrega. ONGs que demorarem a investir em tecnologia e gestão de dados tendem a perder eficiência e competitividade na disputa por editais e parcerias.
+
+
+Do ponto de vista comportamental, cresce a cobrança por transparência, profissionalização e evidências de impacto. Estudos recentes mostram que sustentabilidade financeira, mensuração de resultados e qualidade da gestão são hoje preocupações centrais das organizações do terceiro setor (Volunt.me, 2025; IDIS, 2026). Como resposta, muitas ONGs ampliam sua presença em mídias sociais e canais digitais, usando histórias reais e dados para explicar o valor do seu trabalho e se aproximar de doadores e parceiros.
+
+Em termos mercadológicos, a digitalização da captação de recursos é outra tendência forte. A doação online, as campanhas em redes sociais e os modelos de contribuição recorrente vêm ganhando espaço, impulsionados por plataformas digitais e automação (TIInside, 2017; Arredondar, 2023; Captadores, 2025; Trackmob, 2024; T4CH, 2025). Isso torna ainda mais importante que as organizações tenham estruturas tecnológicas e de comunicação bem montadas e abre espaço para soluções como a Nexus apoiarem o terceiro setor na organização de dados e na construção de indicadores que fortaleçam sua posição nesse mercado em transformação.
+
 
 ## 6.3 Análise da Concorrência
 
@@ -5050,8 +5073,24 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 *a) Proposta de Valor Única (até 250 palavras)*
 *Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado.*
 
+A plataforma desenvolvida para a Pulse Mais entrega, em um único ambiente centralizado, a capacidade de acompanhar toda a trajetória do jovem atendido pela ONG — do primeiro cadastro até a inserção no mercado de trabalho —, eliminando a dependência de planilhas fragmentadas que hoje comprometem a agilidade operacional e a credibilidade institucional da organização.
+ 
+O principal valor gerado pela solução é a transformação de dados dispersos em inteligência acionável. Identificou-se que a equipe da Pulse Mais perde tempo considerável consolidando informações distribuídas em arquivos isolados, sem histórico integrado e sem indicadores automáticos de impacto. A plataforma resolve esse gargalo ao oferecer uma fonte única de verdade (SSOT) que reúne frequência, jornada acadêmica, saúde mental, empregabilidade e comunicados em um só lugar, com controle de acesso por perfil que protege dados sensíveis.
+ 
+Para os gestores, o valor está nos dashboards de impacto social que tornam a prestação de contas a financiadores mais rápida e mais robusta. Para a coordenação pedagógica, o valor está na identificação precoce de riscos de evasão e na agilidade para agir antes que o jovem abandone o programa. Para o psicólogo, o valor está em um prontuário digital seguro e exclusivo. Para o aluno, o valor está em enxergar sua própria jornada e sentir-se acompanhado de forma personalizada ao longo de toda a formação.
+ 
+Concluiu-se que a proposta de valor central da plataforma é: transformar a gestão da Pulse Mais de reativa e fragmentada em proativa e baseada em dados, fortalecendo tanto a eficiência interna quanto a capacidade de captação de recursos da organização.
+
 *b) Estratégia de Diferenciação (até 250 palavras)*
 *Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
+
+A plataforma posiciona-se como a espinha dorsal operacional da Pulse Mais: uma solução de gestão de impacto social desenvolvida sob medida para ONGs de capacitação tecnológica que precisam comprovar resultados mensuráveis para financiadores exigentes e que não dispõem de equipe técnica para manter sistemas de alta complexidade.
+ 
+Identificou-se que os concorrentes diretos são sistemas genéricos de gestão de alunos, como o Classapp e o Escola Digital, que oferecem funcionalidades educacionais básicas mas não foram projetados para o contexto específico de ONGs com múltiplos perfis de acesso, prontuários psicológicos sigilosos e dashboards de impacto social voltados à captação de doadores. Como concorrentes indiretos, situam-se planilhas no Google Sheets e no Excel — solução atualmente adotada pela própria Pulse Mais — e plataformas de CRM social como o Salesforce Nonprofit, que demandam alto custo de implantação e licenciamento incompatível com a realidade financeira de organizações do terceiro setor.
+ 
+Os atributos centrais da marca são confiabilidade, acessibilidade e orientação ao impacto. A identidade visual em tons de azul institucional reforça credibilidade e seriedade, enquanto a interface responsiva — projetada também para dispositivos móveis — garante que os jovens atendidos, muitos sem acesso a computadores, consigam interagir com o portal do aluno.
+ 
+Almeja-se que gestores, coordenadores e financiadores percebam a plataforma como um ativo estratégico da Pulse Mais — e não apenas como uma ferramenta operacional —, associando sua existência diretamente à transparência institucional e à ampliação do impacto social gerado pela organização.
 
 ## 6.6 Estratégia de Marketing 
 
@@ -5084,6 +5123,53 @@ A entrega ocorre em camadas. Para gestores, coordenadores e psicólogo, o acesso
 Como a plataforma é de uso interno e direcionado, a estratégia de promoção prioriza a adoção pelos usuários e o fortalecimento institucional da Pulse Mais, em vez de aquisição massiva de público. Internamente, o lançamento será apoiado por sessões de onboarding com a equipe, tutoriais curtos em vídeo e guias rápidos de uso, mitigando o risco de baixo engajamento identificado na matriz de riscos. Para os alunos, a divulgação do Portal ocorrerá nos canais já ativos da ONG, como grupos de WhatsApp e comunicados em aula, com mensagens centradas no benefício de acompanhar a própria trajetória.
 
 Externamente, a plataforma alimenta o marketing de conteúdo da instituição: os indicadores do dashboard geram publicações para o LinkedIn e o Instagram institucionais, relatórios para financiadores e apresentações em eventos do terceiro setor, transformando dados de impacto em narrativa de captação de recursos. Práticas de SEO no site da ONG, com palavras-chave como capacitação gratuita de jovens em tecnologia, ampliam a visibilidade orgânica para potenciais doadores e parceiros. Campanhas pagas não são prioritárias dado o orçamento restrito; caso adotadas, o canal indicado é o Google Ad Grants, que oferece crédito gratuito de anúncios para organizações sem fins lucrativos.
+
+
+## 6.7 Business Model Canvas
+
+O Business Model Canvas, proposto por Osterwalder e Pigneur (2010), é uma ferramenta estratégica utilizada para representar a lógica de criação, entrega e captura de valor de um negócio por meio de nove blocos fundamentais. Neste projeto, o Canvas foi elaborado para representar o funcionamento da plataforma Nexus, desenvolvida para apoiar a gestão da jornada dos jovens atendidos pela Pulse Mais. A análise permitiu compreender como a solução gera valor para seus usuários, quais recursos são necessários para sua operação e quais atividades sustentam seu funcionamento. Diferentemente da atuação institucional da ONG, o modelo foi construído considerando a Nexus como uma solução digital independente, voltada à centralização de dados, ao acompanhamento da trajetória dos mais de 180 jovens atendidos pela organização e ao suporte à tomada de decisão baseada em informações confiáveis e atualizadas.
+
+<div align="center">
+  <sub>Figura x — Business Model Canvas — Oportunidades</sub><br>
+  <img src="./assets/businessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+### 6.7.1 Segmentos de Clientes
+
+O segmento principal da plataforma é composto pela equipe gestora da Pulse Mais, incluindo coordenação pedagógica, psicólogos, gestores de projetos e diretoria. Esses usuários utilizam a Nexus para registrar, consultar e analisar informações relacionadas à trajetória dos jovens, apoiando processos de acompanhamento, monitoramento de indicadores e tomada de decisões estratégicas. Como segmento secundário, foram considerados os alunos ativos e ex-alunos da organização, que acessam o Portal do Aluno para acompanhar sua jornada formativa, atualizar informações cadastrais e manter vínculo com a instituição após a conclusão dos programas. Esse público possui papel relevante na estratégia da Pulse Mais, uma vez que contribui para a cultura de give back, na qual ex-alunos retornam à rede como mentores, parceiros ou divulgadores de oportunidades para novos participantes. Embora parceiros institucionais possam se beneficiar dos indicadores gerados pela plataforma, eles não constituem o público-alvo principal da solução.
+
+### 6.7.2 Proposta de Valor
+
+A Nexus oferece uma plataforma centralizada para a gestão da jornada dos alunos da Pulse Mais, substituindo processos fragmentados baseados em planilhas dispersas, registros descentralizados e informações armazenadas em diferentes meios de comunicação. A solução atua como uma Single Source of Truth (SSOT), consolidando dados acadêmicos, sociais e profissionais em um único ambiente digital, proporcionando maior controle, rastreabilidade e confiabilidade das informações institucionais. Além de eliminar retrabalho e reduzir inconsistências nos registros, a plataforma disponibiliza dashboards gerenciais e indicadores automatizados que apoiam a tomada de decisão e facilitam a geração de relatórios de impacto social. A Nexus também permite a identificação precoce de situações de risco, como evasão ou baixa participação, possibilitando intervenções preventivas por parte da equipe. Como diferencial, a solução conta com prontuário digital com controle de acesso por perfil, garantindo que informações sensíveis sejam acessadas apenas por profissionais autorizados, em conformidade com a Lei Geral de Proteção de Dados (LGPD). Para os alunos e ex-alunos, o Portal do Aluno oferece acesso contínuo à própria trajetória formativa, promovendo autonomia, engajamento e fortalecimento do relacionamento com a organização.
+
+### 6.7.3. Canais
+
+A entrega de valor da Nexus ocorre principalmente por meio da própria plataforma web. A equipe gestora acessa a solução através de uma interface administrativa desenvolvida para atender às necessidades operacionais e estratégicas da organização, enquanto alunos e ex-alunos utilizam o Portal do Aluno para consulta e atualização de informações. Complementarmente, a adoção da plataforma é apoiada por treinamentos e processos de onboarding realizados de forma presencial ou remota, garantindo que os usuários compreendam corretamente as funcionalidades disponíveis. Relatórios analíticos, dashboards gerenciais e comunicados institucionais também atuam como mecanismos de distribuição de informações relevantes para os diferentes perfis de usuários.
+
+### 6.7.4. Relacionamento com Clientes
+
+O relacionamento promovido pela Nexus é baseado em uma combinação de autoatendimento, assistência dedicada e comunicação automatizada. A equipe gestora utiliza a plataforma de forma autônoma para registrar e consultar informações, enquanto alunos e ex-alunos acessam diretamente o Portal do Aluno para acompanhar sua trajetória sem necessidade de intermediação constante. O suporte técnico e os treinamentos fornecem assistência especializada quando necessário, contribuindo para a adoção adequada da solução. Além disso, notificações automáticas auxiliam no acompanhamento contínuo dos participantes, alertando sobre pendências, registros incompletos ou situações que demandem atenção da equipe, fortalecendo a gestão proativa dos dados e dos processos institucionais.
+
+### 6.7.5. Fontes de Receita
+
+Por se tratar de uma solução desenvolvida para uso interno da Pulse Mais, a Nexus não possui atualmente um modelo de comercialização direta. Dessa forma, o bloco de fontes de receita é tratado sob a perspectiva da sustentabilidade financeira da iniciativa. Os recursos necessários para sua manutenção são provenientes principalmente de projetos financiados por editais, doações institucionais e orçamento operacional da própria organização. Embora não gere receita direta, a plataforma produz valor econômico indireto ao reduzir retrabalho, otimizar processos administrativos e aumentar a eficiência operacional. A disponibilidade de indicadores confiáveis fortalece a prestação de contas junto a financiadores e parceiros, ampliando a capacidade de captação de recursos e contribuindo para a sustentabilidade institucional da Pulse Mais. Como oportunidade futura, identifica-se a possibilidade de adaptação e licenciamento da solução para outras organizações do terceiro setor, permitindo a criação de uma fonte complementar de receita baseada em um modelo de software reutilizável.
+
+### 6.7.6. Recursos Principais
+
+Os recursos essenciais para o funcionamento da Nexus incluem a própria aplicação web, o banco de dados centralizado, o Portal do Aluno e a infraestrutura de hospedagem em nuvem responsável por garantir disponibilidade, desempenho e segurança da informação. Também constituem recursos estratégicos os dados históricos dos participantes, as regras de negócio relacionadas ao acompanhamento da jornada dos jovens e o conhecimento operacional acumulado pela equipe da Pulse Mais ao longo dos anos de atuação. Além disso, a equipe técnica responsável pelo desenvolvimento, manutenção e evolução da plataforma desempenha papel fundamental para assegurar a continuidade e a adequação da solução às necessidades da organização.
+
+### 6.7.7. Atividades Principais
+
+As atividades-chave da Nexus estão diretamente relacionadas à geração de valor para a gestão institucional da Pulse Mais. Entre elas destacam-se o acompanhamento da jornada dos alunos, o monitoramento de frequência e participação em atividades, o registro de mentorias e atendimentos realizados pela equipe multidisciplinar e a geração de indicadores de impacto social. A plataforma também apoia a identificação preventiva de situações que demandem intervenção, como riscos de evasão ou baixa participação, permitindo ações mais rápidas e assertivas. Essas atividades transformam dados operacionais em informações estratégicas capazes de apoiar a tomada de decisão e a melhoria contínua dos programas oferecidos pela organização.
+
+### 6.7.8. Parcerias Principais
+
+As parcerias associadas à Nexus abrangem tanto aspectos tecnológicos quanto institucionais. No âmbito tecnológico, destacam-se os provedores de infraestrutura em nuvem, responsáveis por garantir disponibilidade, escalabilidade e segurança da plataforma, além das ferramentas de análise de dados e dos serviços voltados à conformidade com a LGPD. No âmbito institucional, a solução é fortalecida pelas parcerias mantidas pela Pulse Mais com instituições de ensino, empresas apoiadoras, mentores voluntários e organizações parceiras que contribuem para a formação, o acompanhamento e a empregabilidade dos jovens atendidos. Essas relações ampliam a qualidade dos dados registrados na plataforma e fortalecem o ecossistema de apoio que sustenta a jornada dos participantes.
+
+### 6.7.9. Estrutura de Custos
+
+A estrutura de custos da Nexus é orientada à manutenção da qualidade, confiabilidade e disponibilidade da solução. Os custos tecnológicos incluem hospedagem em nuvem, banco de dados, ferramentas de desenvolvimento, monitoramento e mecanismos de segurança da informação. Os custos operacionais abrangem manutenção evolutiva da plataforma, suporte aos usuários, gestão da qualidade dos dados e atividades relacionadas ao desenvolvimento contínuo da solução. Já os custos administrativos envolvem treinamentos, documentação técnica, governança das informações institucionais e adequação às exigências da LGPD. Essa estrutura garante a continuidade operacional da plataforma e assegura seu alinhamento às necessidades estratégicas da Pulse Mais, permitindo que a organização utilize dados confiáveis para potencializar seu impacto social.
 
 
 # <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)

@@ -13,6 +13,8 @@ export class AlunoRepository {
         id_turma,
         status,
         genero,
+        data_ingresso,
+        nivel_formacao,
         email_primario,
         email_secundario,
         tel_primario,

@@ -12,6 +12,11 @@ export interface AlunoAtendido {
   id_turma: number;
 }
 
+export interface FiltrosAlunosAtendidos {
+  busca?: string;
+  status?: string;
+}
+
 export interface RegistrarProntuario {
   info_simplificada: string;
   observacoes?: string;
@@ -28,4 +33,8 @@ export interface Prontuario {
 export interface AtualizarProntuario {
   info_simplificada?: string;
   observacoes?: string;
+}
+
+export interface AtualizarStatusAtendimento {
+  status: string;
 }

@@ -153,6 +153,132 @@ export class CoordenadoraController {
     }
   }
 
+  async listarComunicados(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+
+      if (!Number.isInteger(rm) || rm <= 0) {
+        return res.status(400).json({ error: 'RM invalido.' });
+      }
+
+      const comunicados = await this.coordenadoraService.listarComunicados(rm);
+
+      return res.status(200).json(comunicados);
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao listar comunicados.',
+      });
+    }
+  }
+
+  async excluirComunicado(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+      const idComunicado = Number(req.params.id_comunicado);
+
+      if (
+        !Number.isInteger(rm) ||
+        rm <= 0 ||
+        !Number.isInteger(idComunicado) ||
+        idComunicado <= 0
+      ) {
+        return res.status(400).json({ error: 'Parametros invalidos.' });
+      }
+
+      const excluido = await this.coordenadoraService.excluirComunicado(rm, idComunicado);
+
+      if (!excluido) {
+        return res.status(404).json({ error: 'Comunicado nao encontrado.' });
+      }
+
+      return res.status(200).json({
+        message: 'Comunicado excluido com sucesso.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao excluir comunicado.',
+      });
+    }
+  }
+
+  async concluirModuloAluno(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+      const ra = Number(req.params.ra);
+      const modulo = Number(req.params.modulo);
+      const data = req.body?.data || new Date().toISOString().slice(0, 10);
+
+      if (
+        !Number.isInteger(rm) ||
+        rm <= 0 ||
+        !Number.isInteger(ra) ||
+        ra <= 0 ||
+        !Number.isInteger(modulo) ||
+        modulo < 1 ||
+        modulo > 4
+      ) {
+        return res.status(400).json({ error: 'Parametros invalidos.' });
+      }
+
+      const atualizado = await this.coordenadoraService.concluirModuloAluno(
+        rm,
+        ra,
+        modulo,
+        data,
+      );
+
+      if (!atualizado) {
+        return res.status(404).json({ error: 'Aluno ou coordenadora nao encontrado.' });
+      }
+
+      return res.status(200).json({
+        message: 'Modulo concluido com sucesso.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao concluir modulo.',
+      });
+    }
+  }
+
+  async desfazerConclusaoModuloAluno(req: Request, res: Response): Promise<Response> {
+    try {
+      const rm = Number(req.params.rm);
+      const ra = Number(req.params.ra);
+      const modulo = Number(req.params.modulo);
+
+      if (
+        !Number.isInteger(rm) ||
+        rm <= 0 ||
+        !Number.isInteger(ra) ||
+        ra <= 0 ||
+        !Number.isInteger(modulo) ||
+        modulo < 1 ||
+        modulo > 4
+      ) {
+        return res.status(400).json({ error: 'Parametros invalidos.' });
+      }
+
+      const atualizado = await this.coordenadoraService.desfazerConclusaoModuloAluno(
+        rm,
+        ra,
+        modulo,
+      );
+
+      if (!atualizado) {
+        return res.status(404).json({ error: 'Conclusao de modulo nao encontrada.' });
+      }
+
+      return res.status(200).json({
+        message: 'Conclusao do modulo removida com sucesso.',
+      });
+    } catch {
+      return res.status(500).json({
+        error: 'Erro interno ao desfazer conclusao do modulo.',
+      });
+    }
+  }
+
   async listarRelatorios(req: Request, res: Response): Promise<Response> {
     try {
       const rm = Number(req.params.rm);

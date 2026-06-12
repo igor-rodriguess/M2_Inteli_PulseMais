@@ -9,10 +9,10 @@
 ## Nome do grupo
 
 ## :student: Integrantes: 
-- <a href="www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a">Enzo Ferrer Campoi/a>
+- <a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/">Enzo Ferrer Campoi</a>
 - <a href="https://www.linkedin.com/in/lucas-andrade-sva?utm_source=share_via&utm_content=profile&utm_medium=member_android">Lucas Andrade Silva </a>
 - <a href="www.linkedin.com/in/melissa-leonel-d-angelo-389845405">Melissa Leonel D'Angelo</a> 
-- <a href="https://www.linkedin.com/">Ana Camily Figueiredo dos Santos ADD LINK </a> 
+- <a href="https://www.linkedin.com/in/ana-camily-figueiredo-1125a83b1?utm_source=share_via&utm_content=profile&utm_medium=member_ios">Ana Camily Figueiredo dos Santos</a> 
 - <a href="www.linkedin.com/in/miguel-rodrigues-1b72863b0">Miguel Augusto Evelin Freire Rodrigues</a>
 - <a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/">Igor da Silva Rodrigues</a> 
 - <a href="www.linkedin.com/in/samuel-chen-7244893b6">Samuel Yenyu Chen </a>
@@ -20,18 +20,36 @@
 
 ## :teacher: Professores:
 ### Orientador(a) 
-- <a href="https://www.linkedin.com/">Julia Stateri </a>
+- <a href="https://www.linkedin.com/in/juliastateri/?locale=pt">Julia Stateri </a>
 ### Instrutores
 - <a href="https://www.linkedin.com/in/zotovici/">Andrea Zotovici </a>
 - <a href="https://www.linkedin.com/in/fabiocassiosouza/">Fabio Cassio </a> 
 - <a href="https://www.linkedin.com/in/fernando-pizzo-208b526a/">Fernando Pizzo </a> 
 - <a href="https://www.linkedin.com/in/vanunes/">Vanessa Nunes </a>
-- <a href="https://www.linkedin.com/">Ana Cristina </a>
+- <a href="hps://www.linkedin.com/in/anacristinadossantos/">Ana Cristina </a>
 
 
 ## 📝 Descrição
 
-_Descreva seu projeto (até 600 palavras)_
+A Pulse Mais é uma organização da sociedade civil, sem fins lucrativos, que capacita jovens de baixa renda para carreiras em tecnologia por meio de cursos, mentorias, bolsas de estudo e uma rede de empregabilidade. Desde 2022, mais de 1.100 jovens passaram por suas iniciativas, e 74 conquistaram emprego na área até o final de 2025. Trata-se de um impacto crescente, que precisa ser medido, planejado e comprovado junto a parceiros e doadores.
+
+Apesar dos resultados, a instituição enfrenta um desafio crítico na gestão de seus dados internos. As informações de alunos e ex-alunos encontram-se fragmentadas em múltiplas planilhas, organizadas por projeto e ano, sem integração entre si. Essa estrutura dificulta o acesso rápido às informações, aumenta a dependência do conhecimento individual dos colaboradores e compromete a análise histórica dos indicadores de impacto, reduzindo a capacidade de tomar decisões estratégicas baseadas em dados confiáveis.
+
+Para solucionar esse problema, a equipe Nexus desenvolveu uma aplicação web que funciona como Single Source of Truth (SSOT) da instituição: um ambiente único que centraliza toda a jornada do estudante, incluindo frequência em aulas e eventos, desempenho, certificados e situação de empregabilidade, desde o ingresso até a inserção no mercado de trabalho. A plataforma substitui as planilhas atuais e passa a ser o registro oficial da organização.
+
+O acesso à aplicação é dividido em quatro perfis, cada um com permissões específicas:
+
+- **Gestor:** acompanha métricas e indicadores de impacto em um dashboard consolidado;
+- **Coordenador(a):** registra desempenho, frequência e dados de empregabilidade dos alunos;
+- **Psicólogo(a):** mantém o prontuário de acompanhamento dos alunos;
+- **Aluno:** visualiza sua jornada no portal e mantém seus dados cadastrais atualizados.
+
+Destaca-se o tratamento dado às informações sensíveis: o prontuário psicológico é isolado dos demais perfis e acessível exclusivamente pela psicóloga, preservando o sigilo desses registros. A plataforma conta ainda com filtros avançados de segmentação e alertas de risco de evasão, que permitem à equipe atuar de forma preventiva antes do abandono do programa.
+
+A solução foi desenvolvida com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados relacional SQL. A migração das planilhas existentes para o banco de dados é realizada por meio de scripts de importação, garantindo a preservação de todo o histórico da instituição.
+
+O sucesso do projeto é avaliado por critérios mensuráveis: migração de 100% dos dados críticos sem perda de integridade, redução de pelo menos 45% no tempo de geração do relatório mensal de impacto e zero registros duplicados após a consolidação das planilhas. Dessa forma, a plataforma contribui para a eficiência operacional, a sustentabilidade da ONG e a ampliação do impacto social promovido pela Pulse Mais.
+
 
 ## 📝 Link de demonstração
 

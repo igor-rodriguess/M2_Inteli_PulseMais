@@ -49,16 +49,16 @@
         <div class="perfil-cabecalho-info">
           <span class="perfil-avatar"><i data-lucide="circle-user"></i></span>
           <div>
-            <h1 class="perfil-nome">Sofia Farias</h1>
+            <h1 class="perfil-nome" id="perfil-nome">Carregando aluno...</h1>
             <div class="perfil-tags">
-              <span class="perfil-tag"><i data-lucide="users"></i> Turma 2</span>
-              <span class="perfil-tag"><i data-lucide="calendar"></i> Ingresso: 2024</span>
+              <span class="perfil-tag"><i data-lucide="users"></i> <span id="perfil-turma-tag">Turma</span></span>
+              <span class="perfil-tag"><i data-lucide="calendar"></i> <span id="perfil-ingresso-tag">Ingresso</span></span>
             </div>
           </div>
         </div>
         <div class="perfil-cabecalho-status">
-          <span class="perfil-status"><span class="ponto"></span> Capacitado</span>
-          <span class="perfil-ra">RA: 2400412</span>
+          <span class="perfil-status"><span class="ponto"></span> <span id="perfil-status-texto">Carregando</span></span>
+          <span class="perfil-ra" id="perfil-ra">RA: --</span>
         </div>
       </header>
 
@@ -72,11 +72,11 @@
               <h2 class="perfil-card-titulo"><i data-lucide="mail"></i> Informações de Contato</h2>
             </div>
             <div class="campos">
-              <div class="campo"><span class="campo-label">E-mail primário*</span><span class="campo-valor">sofia.farias@email.com</span></div>
-              <div class="campo"><span class="campo-label">E-mail secundário</span><span class="campo-valor">sofiafarias26@email.com</span></div>
+              <div class="campo"><span class="campo-label">E-mail primário*</span><span class="campo-valor" id="contato-email-primario">Carregando</span></div>
+              <div class="campo"><span class="campo-label">E-mail secundário</span><span class="campo-valor" id="contato-email-secundario">Carregando</span></div>
               <div class="campos-linha">
-                <div class="campo"><span class="campo-label">Telefone primário*</span><span class="campo-valor">(11) 99143-5127</span></div>
-                <div class="campo"><span class="campo-label">Telefone secundário</span><span class="campo-valor">(11) 9875-3000</span></div>
+                <div class="campo"><span class="campo-label">Telefone primário*</span><span class="campo-valor" id="contato-telefone-primario">Carregando</span></div>
+                <div class="campo"><span class="campo-label">Telefone secundário</span><span class="campo-valor" id="contato-telefone-secundario">Carregando</span></div>
               </div>
             </div>
           </section>
@@ -91,7 +91,7 @@
               <div class="campo"><span class="campo-label">Turma - Jornada</span><span class="campo-valor" id="dp-turma">02</span></div>
               <div class="campos-linha">
                 <div class="campo"><span class="campo-label">Gênero</span><span class="campo-valor" id="dp-genero">Feminino</span></div>
-                <div class="campo"><span class="campo-label">Obs</span><span class="campo-valor" id="dp-obs">—</span></div>
+                <div class="campo"><span class="campo-label">Formação</span><span class="campo-valor" id="dp-formacao">Carregando</span></div>
               </div>
               <div class="campos-linha">
                 <div class="campo"><span class="campo-label">Renda familiar</span><span class="campo-valor" id="dp-renda">R$ 3.000,00</span></div>
@@ -104,13 +104,12 @@
           <section class="perfil-card">
             <div class="perfil-card-topo">
               <h2 class="perfil-card-titulo"><i data-lucide="clipboard-plus"></i> Anotações da Equipe</h2>
-              <span class="perfil-card-contagem">2 registros</span>
+              <span class="perfil-card-contagem" id="relatorios-contagem">Carregando</span>
             </div>
-            <div class="anotacoes">
-              <div class="anotacao"><span class="anotacao-bolinha"></span> Gabriela Ferreira - Psicóloga</div>
-              <div class="anotacao"><span class="anotacao-bolinha"></span> Rafael Santana - Mentor</div>
+            <div class="anotacoes" id="relatorios-lista" aria-live="polite">
+              <div class="anotacao"><span class="anotacao-bolinha"></span> Carregando relatórios...</div>
             </div>
-            <button class="btn-anotacao">+ Adicionar nova anotação</button>
+            <button class="btn-anotacao" id="btn-nova-anotacao" type="button">+ Adicionar nova anotação</button>
           </section>
 
         </div>
@@ -124,13 +123,22 @@
               <a href="#" class="perfil-acao" id="btn-editar-jornada"><i data-lucide="square-pen"></i> Editar</a>
             </div>
             <ul class="trilha" id="trilha-jornada">
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 1</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 2</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 3</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
-              <li class="trilha-item"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span><div class="trilha-modulo"><span class="trilha-modulo-nome">Módulo 4</span><span class="pill-status">Concluído</span><button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div></li>
+              <li class="trilha-item trilha-item--pendente"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="info"></i></span></span><div class="trilha-modulo"><div class="trilha-modulo-info"><span class="trilha-modulo-nome">Carregando jornada acadêmica...</span><span class="trilha-modulo-detalhe"></span></div><span class="pill-status pill-status--pendente">Carregando</span></div></li>
             </ul>
             <button type="button" class="trilha-adicionar" id="btn-add-modulo"><i data-lucide="plus"></i> Adicionar módulo</button>
             <a href="#" class="trilha-link">Ver histórico completo ›</a>
+          </section>
+
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="calendar-check" style="color: var(--cor-secundaria)"></i> Frequência</h2>
+              <button type="button" class="perfil-acao perfil-acao-botao" id="btn-registrar-frequencia">
+                <i data-lucide="square-pen"></i> Registrar
+              </button>
+            </div>
+            <div class="frequencia-resumo" id="frequencia-resumo" aria-live="polite">
+              Informe a aula, data e presença para registrar ou atualizar a frequência deste aluno.
+            </div>
           </section>
 
           <section class="perfil-card">
@@ -150,6 +158,79 @@
 
       </div>
     </main>
+  </div>
+
+  <!-- Modal: nova anotação da equipe -->
+  <div class="modal-overlay" id="modal-anotacao" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-anotacao-titulo">
+      <div class="modal-topo">
+        <h2 class="modal-titulo" id="modal-anotacao-titulo"><i data-lucide="clipboard-plus"></i> Nova anotação</h2>
+        <button class="modal-fechar" id="modal-anotacao-fechar" aria-label="Fechar"><i data-lucide="x"></i></button>
+      </div>
+
+      <form class="modal-form" id="form-anotacao">
+        <label class="form-campo">
+          <span class="form-label">Resumo da observação</span>
+          <input type="text" name="info_simplificada" maxlength="255" required>
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Observações completas</span>
+          <textarea name="observacoes" rows="4" placeholder="Detalhes internos da equipe"></textarea>
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Data</span>
+          <input type="date" name="data" required>
+        </label>
+        <p class="modal-feedback" id="modal-anotacao-feedback" aria-live="polite"></p>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn-modal btn-modal--ghost" id="modal-anotacao-cancelar">Cancelar</button>
+          <button type="submit" class="btn-modal btn-modal--primario">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Modal: registrar frequência -->
+  <div class="modal-overlay" id="modal-frequencia" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-frequencia-titulo">
+      <div class="modal-topo">
+        <h2 class="modal-titulo" id="modal-frequencia-titulo"><i data-lucide="calendar-check"></i> Registrar frequência</h2>
+        <button class="modal-fechar" id="modal-frequencia-fechar" aria-label="Fechar"><i data-lucide="x"></i></button>
+      </div>
+
+      <form class="modal-form" id="form-frequencia">
+        <label class="form-campo">
+          <span class="form-label">ID da aula</span>
+          <input type="number" name="id_aula" min="1" step="1" required>
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Data</span>
+          <input type="date" name="data" required>
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Frequência</span>
+          <select name="frequencia" required>
+            <option value="true">Presente</option>
+            <option value="false">Falta</option>
+          </select>
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Acao</span>
+          <select name="acao" required>
+            <option value="registrar">Registrar nova frequência</option>
+            <option value="atualizar">Atualizar frequência existente</option>
+          </select>
+        </label>
+        <p class="modal-feedback" id="modal-frequencia-feedback" aria-live="polite"></p>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn-modal btn-modal--ghost" id="modal-frequencia-cancelar">Cancelar</button>
+          <button type="submit" class="btn-modal btn-modal--primario">Salvar</button>
+        </div>
+      </form>
+    </div>
   </div>
 
 
@@ -189,6 +270,7 @@
           <span class="form-label">Observações</span>
           <textarea name="obs" rows="3" placeholder="Anotações gerais sobre o aluno..."></textarea>
         </label>
+        <p class="modal-feedback" id="modal-editar-feedback" aria-live="polite"></p>
 
         <div class="modal-acoes">
           <button type="button" class="btn-modal btn-modal--ghost" id="modal-cancelar">Cancelar</button>
@@ -241,6 +323,11 @@
 
 
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/coordenadora-api.js"></script>
+  <script src="js/perfil-aluno.js"></script>
+  <script src="js/perfil-jornada.js"></script>
+  <script src="js/perfil-relatorios.js"></script>
+  <script src="js/perfil-frequencia.js"></script>
   <script src="js/fluxos.js"></script>
 
   <!-- Modais de edição, jornada e conquista -->
@@ -260,6 +347,36 @@
     const btnFechar = document.getElementById('modal-fechar');
     const btnCancel = document.getElementById('modal-cancelar');
     const form      = document.getElementById('form-dados');
+    const feedbackEdicao = document.getElementById('modal-editar-feedback');
+    const btnSalvarDados = form.querySelector('[type="submit"]');
+
+    function normalizarValor(valor) {
+      return String(valor || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function extrairNumero(valor) {
+      const numero = String(valor || '').match(/\d+/);
+      return numero ? Number(numero[0]) : undefined;
+    }
+
+    function setFeedbackEdicao(mensagem, tipo) {
+      if (!feedbackEdicao) return;
+
+      feedbackEdicao.textContent = mensagem || '';
+      feedbackEdicao.className = `modal-feedback${tipo ? ` modal-feedback--${tipo}` : ''}`;
+    }
+
+    function setEdicaoCarregando(carregando) {
+      Array.from(form.elements).forEach((elemento) => {
+        elemento.disabled = carregando;
+      });
+
+      btnSalvarDados.textContent = carregando ? 'Salvando...' : 'Salvar';
+    }
 
     // Abre o modal preenchendo o formulário com o que já está na tela
     function abrirModal(e) {
@@ -268,7 +385,8 @@
       form.genero.value   = document.getElementById('dp-genero').textContent.trim();
       form.renda.value    = document.getElementById('dp-renda').textContent.trim();
       form.endereco.value = document.getElementById('dp-endereco').textContent.trim();
-      const obs = document.getElementById('dp-obs').textContent.trim();
+      const campoObs = document.getElementById('dp-obs');
+      const obs = campoObs ? campoObs.textContent.trim() : '';
       form.obs.value = (obs === '—') ? '' : obs;
       modal.hidden = false;
     }
@@ -286,6 +404,42 @@
     // TODO (back-end): enviar os dados para a API (ex.: PUT /alunos/:id) — os "name" dos campos já batem
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const aluno = window.PerfilAluno?.getAlunoAtual();
+      const raEdicao = aluno?.ra || window.PerfilAluno?.getRaAtual();
+      const idTurma = extrairNumero(form.turma.value);
+      const genero = normalizarValor(form.genero.value);
+
+      if (!raEdicao) {
+        setFeedbackEdicao('Aluno nao carregado para edicao.', 'erro');
+        return;
+      }
+
+      if (!idTurma) {
+        setFeedbackEdicao('Informe uma turma valida para salvar.', 'erro');
+        return;
+      }
+
+      setEdicaoCarregando(true);
+      setFeedbackEdicao('Salvando alteracoes...', 'carregando');
+
+      window.CoordenadoraAPI.atualizarAluno(raEdicao, {
+        id_turma: idTurma,
+        genero,
+      })
+        .then(() => window.PerfilAluno.carregar())
+        .then(() => {
+          setFeedbackEdicao('Dados atualizados com sucesso.', 'sucesso');
+          fecharModal();
+        })
+        .catch((error) => {
+          console.error('[Editar Aluno Coordenadora]', error);
+          setFeedbackEdicao(error.message || 'Nao foi possivel salvar os dados.', 'erro');
+        })
+        .finally(() => {
+          setEdicaoCarregando(false);
+        });
+
+      return;
       if (!form.endereco.value.trim() || !form.renda.value.trim()) {
         await PulseModal.confirm({
           titulo: 'Revise os dados informados',
@@ -304,7 +458,10 @@
       document.getElementById('dp-genero').textContent   = form.genero.value;
       document.getElementById('dp-renda').textContent    = form.renda.value;
       document.getElementById('dp-endereco').textContent = form.endereco.value;
-      document.getElementById('dp-obs').textContent      = form.obs.value.trim() || '—';
+      const campoObsAtualizado = document.getElementById('dp-obs');
+      if (campoObsAtualizado) {
+        campoObsAtualizado.textContent = form.obs.value.trim() || '—';
+      }
 
       fecharModal();
     });
@@ -317,11 +474,11 @@
     // Cria um <li> de módulo com a mesma estrutura dos já existentes
     function criarModulo(nome) {
       const li = document.createElement('li');
-      li.className = 'trilha-item';
+      li.className = 'trilha-item trilha-item--andamento';
       li.innerHTML =
         '<span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>' +
         '<div class="trilha-modulo"><span class="trilha-modulo-nome"></span>' +
-        '<span class="pill-status">Concluído</span>' +
+        '<span class="pill-status pill-status--andamento">Em andamento</span>' +
         '<button type="button" class="trilha-remover" aria-label="Remover módulo"><i data-lucide="x"></i></button></div>';
       // textContent evita injeção de HTML pelo nome digitado
       li.querySelector('.trilha-modulo-nome').textContent = nome;

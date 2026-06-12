@@ -201,6 +201,7 @@ describe('CoordenadoraRoutes', () => {
       sede: 'Sede Central',
       data: '2026-06-10',
       categoria: 'Alto Planejado',
+      descricao: 'Comunicado sobre empregabilidade.',
     };
     queryMock.mockResolvedValueOnce({ rowCount: 1 });
 
@@ -217,7 +218,7 @@ describe('CoordenadoraRoutes', () => {
         'Sede Central',
         '2026-06-10',
         'Alto Planejado',
-        null,
+        'Comunicado sobre empregabilidade.',
         1011,
       ],
     );

@@ -78,6 +78,95 @@
   min-width: 160px;
 }
 
+.filtros-avancados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-6);
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-sm);
+  padding: var(--espaco-4);
+}
+
+.filtro-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filtro-campo span {
+  color: var(--texto-secundario);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.filtro-campo input,
+.filtro-campo select {
+  width: 100%;
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-3);
+  color: var(--texto-principal);
+  background-color: var(--branco);
+  font: inherit;
+  font-size: var(--texto-sm);
+}
+
+.filtros-acoes {
+  display: flex;
+  align-items: end;
+  gap: var(--espaco-2);
+  flex-wrap: wrap;
+}
+
+.btn-filtro,
+.btn-estado {
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-4);
+  background-color: var(--branco);
+  color: var(--texto-principal);
+  font: inherit;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  cursor: pointer;
+}
+
+.btn-filtro--primario {
+  border-color: var(--cor-secundaria);
+  background-color: var(--cor-secundaria);
+  color: var(--branco);
+}
+
+.alunos-estado {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  min-height: 160px;
+  border: 1px dashed var(--cinza-borda);
+  border-radius: var(--raio-md);
+  background-color: var(--branco);
+  color: var(--texto-secundario);
+  text-align: center;
+  padding: var(--espaco-5);
+}
+
+.alunos-estado--erro {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
+.pill-neutro {
+  background-color: var(--cinza-fundo);
+  color: var(--texto-secundario);
+}
+
 
 /* ===== Grade de cards de aluno ===== */
 .alunos-grade {

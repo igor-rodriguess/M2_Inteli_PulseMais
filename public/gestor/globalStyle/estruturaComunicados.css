@@ -53,6 +53,16 @@
 .com-historico {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--espaco-5);
 }
+.com-estado {
+  grid-column: 1 / -1;
+  padding: var(--espaco-6);
+  border: 1px dashed var(--cinza-borda);
+  border-radius: var(--raio-md);
+  background-color: var(--branco);
+  color: var(--texto-secundario);
+  text-align: center;
+}
+.com-estado--erro { color: var(--erro); }
 .com-card {
   position: relative;
   background-color: var(--branco); border: 1.5px solid var(--cinza-borda);
@@ -146,12 +156,16 @@
   padding: var(--espaco-3) var(--espaco-4); font-size: var(--texto-sm);
   font-family: var(--fonte); color: var(--texto-principal); background-color: var(--branco); width: 100%;
 }
+.form-campo input[type="file"] {
+  cursor: pointer;
+}
 .form-campo input:focus, .form-campo select:focus { outline: none; border-color: var(--cor-secundaria); }
 
 
 /* Editor: barra de formatação + área de texto */
 .com-editor { border: 1px solid var(--cinza-borda); border-radius: var(--raio-sm); overflow: hidden; }
 .com-toolbar {
+  position: relative;
   display: flex; align-items: center; gap: var(--espaco-1); flex-wrap: wrap;
   padding: var(--espaco-2) var(--espaco-3);
   background-color: var(--cinza-fundo); border-bottom: 1px solid var(--cinza-borda);
@@ -161,14 +175,95 @@
   padding: 6px; border-radius: var(--raio-sm); display: grid; place-items: center; min-width: 30px;
 }
 .com-toolbar button:hover { background-color: var(--cinza-borda); }
+.com-toolbar button.ativo { color: var(--cor-primaria); background-color: var(--cor-secundaria-clara); }
 .com-toolbar .lucide { width: 18px; height: 18px; }
-.com-editor textarea {
+.com-editor-area {
   border: none; width: 100%; padding: var(--espaco-4);
   font-family: var(--fonte); font-size: var(--texto-sm); color: var(--texto-principal);
-  resize: vertical; min-height: 200px; outline: none;
+  min-height: 200px; outline: none; line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.com-editor-area:empty::before {
+  content: attr(data-placeholder);
+  color: var(--texto-secundario);
+  pointer-events: none;
+}
+.com-editor-area ul,
+.modal-conteudo ul {
+  margin: var(--espaco-2) 0;
+  padding-left: var(--espaco-6);
+  list-style: disc outside;
+}
+.com-editor-area ol,
+.modal-conteudo ol {
+  margin: var(--espaco-2) 0;
+  padding-left: var(--espaco-6);
+  list-style: decimal outside;
+}
+.com-editor-area li::marker,
+.modal-conteudo li::marker {
+  color: #000;
+}
+.com-editor-area a,
+.modal-conteudo a {
+  color: var(--cor-primaria);
+  text-decoration: underline;
+}
+.com-editor-area img,
+.modal-conteudo img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  margin: var(--espaco-3) 0;
+  border-radius: var(--raio-sm);
+  object-fit: contain;
+}
+.com-anexo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  margin: var(--espaco-2) 0;
+}
+.com-emoji-menu {
+  position: absolute;
+  top: calc(100% + var(--espaco-2));
+  left: var(--espaco-3);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(4, 36px);
+  gap: var(--espaco-1);
+  padding: var(--espaco-2);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  background-color: var(--branco);
+  box-shadow: var(--sombra-md);
+}
+.com-emoji-menu[hidden] {
+  display: none;
+}
+.com-emoji-menu button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1.25rem;
 }
 
-.com-form-acoes { display: flex; justify-content: flex-end; }
+.com-form-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-4);
+  flex-wrap: wrap;
+}
+.com-feedback {
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  margin: 0;
+  min-height: 20px;
+}
+.com-feedback--carregando { color: var(--cor-primaria); }
+.com-feedback--sucesso { color: var(--sucesso); }
+.com-feedback--erro { color: var(--erro); }
 .btn-publicar {
   border: none; border-radius: var(--raio-sm);
   padding: var(--espaco-3) var(--espaco-6);
@@ -177,6 +272,19 @@
   cursor: pointer; transition: background-color var(--transicao);
 }
 .btn-publicar:hover { background-color: var(--cor-primaria); }
+.btn-publicar:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.importacao-form {
+  max-width: 720px;
+}
+
+.importacao-resultado {
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+}
 
 @media (max-width: 760px) {
   .com-form-linha { grid-template-columns: 1fr; }

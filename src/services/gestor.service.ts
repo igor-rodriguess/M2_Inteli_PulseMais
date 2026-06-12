@@ -4,6 +4,7 @@ import {
   AlunoGestor,
   ArquivoImportacaoCsv,
   ComunicadoGestor,
+  ComunicadoHistorico,
   FiltrosAluno,
   Gestor,
   ResultadoImportacaoCsv,
@@ -28,8 +29,16 @@ export class GestorService {
     return this.gestorRepository.filtrarAlunos(rm, filtros);
   }
 
-  async enviarComunicado(comunicado: ComunicadoGestor): Promise<void> {
+  async listarComunicados(): Promise<ComunicadoHistorico[]> {
+    return this.gestorRepository.listarComunicados();
+  }
+
+  async enviarComunicado(comunicado: ComunicadoGestor): Promise<ComunicadoHistorico | null> {
     return this.gestorRepository.enviarComunicado(comunicado);
+  }
+
+  async excluirComunicado(idComunicado: number): Promise<boolean> {
+    return this.gestorRepository.excluirComunicado(idComunicado);
   }
 
   async importarHistoricoCsv(arquivo: ArquivoImportacaoCsv): Promise<ResultadoImportacaoCsv> {

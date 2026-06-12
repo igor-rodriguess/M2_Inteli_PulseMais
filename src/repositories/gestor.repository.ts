@@ -6,6 +6,7 @@ import {
   AlunoGestor,
   ArquivoImportacaoCsv,
   ComunicadoGestor,
+  ComunicadoHistorico,
   FiltrosAluno,
   Gestor,
   RegistroHistoricoCsv,
@@ -34,7 +35,12 @@ export class GestorRepository {
         a.status,
         a.nivel_formacao,
         a.id_turma AS "idTurma",
-        COALESCE(f.frequencia, false) AS frequencia,
+        EXISTS (
+          SELECT 1
+          FROM frequenta f
+          WHERE f.id_aluno = a.ra
+            AND f.frequencia = true
+        ) AS frequencia,
         CASE
           WHEN e.id_emprego IS NULL THEN NULL
           ELSE json_build_object(
@@ -44,13 +50,19 @@ export class GestorRepository {
           )
         END AS empregabilidade
       FROM aluno a
-      LEFT JOIN frequenta f ON f.id_aluno = a.ra
-      LEFT JOIN empregabilidade e ON e.id_aluno = a.ra
+      LEFT JOIN LATERAL (
+        SELECT emprego.id_emprego, emprego.empresa, emprego.cargo, emprego.faixa_salarial
+        FROM empregabilidade emprego
+        WHERE emprego.id_aluno = a.ra
+        ORDER BY emprego.data_inicio DESC, emprego.id_emprego DESC
+        LIMIT 1
+      ) e ON true
       WHERE EXISTS (
         SELECT 1
         FROM gestor g
         WHERE g.rm = $1
-      )`,
+      )
+      ORDER BY a.nome, a.ra`,
       [rm],
     );
 
@@ -83,7 +95,13 @@ export class GestorRepository {
           )
         END AS empregabilidade
       FROM aluno a
-      LEFT JOIN empregabilidade e ON e.id_aluno = a.ra
+      LEFT JOIN LATERAL (
+        SELECT emprego.id_emprego, emprego.empresa, emprego.cargo, emprego.faixa_salarial
+        FROM empregabilidade emprego
+        WHERE emprego.id_aluno = a.ra
+        ORDER BY emprego.data_inicio DESC, emprego.id_emprego DESC
+        LIMIT 1
+      ) e ON true
       WHERE a.ra = $2
         AND EXISTS (
           SELECT 1
@@ -115,7 +133,7 @@ export class GestorRepository {
 
     if (filtros.empregabilidade !== undefined) {
       condicoes.push(`e.cargo ILIKE $${indice}`);
-      params.push(filtros.empregabilidade);
+      params.push(`%${filtros.empregabilidade}%`);
       indice += 1;
     }
 
@@ -125,15 +143,9 @@ export class GestorRepository {
       indice += 1;
     }
 
-    if (filtros.localizacao !== undefined) {
-      condicoes.push(`a.localizacao ILIKE $${indice}`);
-      params.push(filtros.localizacao);
-      indice += 1;
-    }
-
     if (filtros.genero !== undefined) {
       condicoes.push(`a.genero ILIKE $${indice}`);
-      params.push(filtros.genero);
+      params.push(`%${filtros.genero}%`);
       indice += 1;
     }
 
@@ -158,7 +170,12 @@ export class GestorRepository {
         a.status,
         a.nivel_formacao,
         a.id_turma AS "idTurma",
-        COALESCE(f.frequencia, false) AS frequencia,
+        EXISTS (
+          SELECT 1
+          FROM frequenta f
+          WHERE f.id_aluno = a.ra
+            AND f.frequencia = true
+        ) AS frequencia,
         CASE
           WHEN e.id_emprego IS NULL THEN NULL
           ELSE json_build_object(
@@ -168,8 +185,13 @@ export class GestorRepository {
           )
         END AS empregabilidade
       FROM aluno a
-      LEFT JOIN frequenta f ON f.id_aluno = a.ra
-      LEFT JOIN empregabilidade e ON e.id_aluno = a.ra
+      LEFT JOIN LATERAL (
+        SELECT emprego.id_emprego, emprego.empresa, emprego.cargo, emprego.faixa_salarial
+        FROM empregabilidade emprego
+        WHERE emprego.id_aluno = a.ra
+        ORDER BY emprego.data_inicio DESC, emprego.id_emprego DESC
+        LIMIT 1
+      ) e ON true
       WHERE ${where}
       ORDER BY a.ra`,
       params,
@@ -178,11 +200,31 @@ export class GestorRepository {
     return result.rows;
   }
 
-  async enviarComunicado(comunicado: ComunicadoGestor): Promise<void> {
+  async listarComunicados(): Promise<ComunicadoHistorico[]> {
+    const result = await pool.query<ComunicadoHistorico>(
+      `SELECT
+        id_comunicado,
+        COALESCE(titulo, tema) AS titulo,
+        COALESCE(conteudo, descricao, '') AS conteudo,
+        COALESCE(NULLIF(tipo, ''), 'Informativo') AS tipo,
+        COALESCE(NULLIF(destinatarios, ''), 'todos') AS destinatarios,
+        total_destinatarios,
+        COALESCE(data_envio, data::timestamptz) AS data_envio,
+        NULLIF(sede, '') AS sede,
+        data_acontecer
+      FROM comunicado
+      ORDER BY COALESCE(data_envio, data::timestamptz) DESC, id_comunicado DESC`,
+    );
+
+    return result.rows;
+  }
+
+  async enviarComunicado(comunicado: ComunicadoGestor): Promise<ComunicadoHistorico | null> {
     let filtroDestinatarios = '';
 
     if (comunicado.destinatarios === 'ativos') {
-      filtroDestinatarios = 'AND a.status = true AND COALESCE(a.ex_aluno, false) = false';
+      filtroDestinatarios =
+        "AND LOWER(BTRIM(a.status)) IN ('ativo', 'ativa', 'true') AND COALESCE(a.ex_aluno, false) = false";
     }
 
     if (comunicado.destinatarios === 'ex-alunos') {
@@ -201,21 +243,62 @@ export class GestorRepository {
       ORDER BY a.nome ASC`,
     );
 
-    await pool.query(
+    const result = await pool.query<ComunicadoHistorico>(
       `INSERT INTO comunicado (
+        sede,
+        data,
+        tipo,
+        tema,
+        descricao,
+        enviado_por,
         titulo,
         conteudo,
         destinatarios,
         total_destinatarios,
         data_envio
-      ) VALUES ($1, $2, $3, $4, NOW())`,
+      ) VALUES (
+        '',
+        CURRENT_DATE,
+        $1,
+        $2,
+        $3::varchar,
+        $4,
+        $2,
+        $3::text,
+        $5,
+        $6,
+        NOW()
+      )
+      RETURNING
+        id_comunicado,
+        titulo,
+        conteudo,
+        tipo,
+        destinatarios,
+        total_destinatarios,
+        data_envio,
+        NULLIF(sede, '') AS sede,
+        data_acontecer`,
       [
+        comunicado.tipo || 'Informativo',
         comunicado.titulo,
         comunicado.conteudo,
+        comunicado.enviado_por ?? null,
         comunicado.destinatarios,
         destinatarios.rows.length,
       ],
     );
+
+    return result.rows?.[0] ?? null;
+  }
+
+  async excluirComunicado(idComunicado: number): Promise<boolean> {
+    const result = await pool.query(
+      'DELETE FROM comunicado WHERE id_comunicado = $1',
+      [idComunicado],
+    );
+
+    return (result.rowCount ?? 0) > 0;
   }
 
   async importarHistoricoCsv(arquivo: ArquivoImportacaoCsv): Promise<ResultadoImportacaoCsv> {
