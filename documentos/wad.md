@@ -29,7 +29,7 @@
 
 [7. Conclusões e trabalhos futuros](#c7)
 
-[8. Referências](c#8)
+[8. Referências](#c8)
 
 [Anexos](#c9)
 
@@ -380,24 +380,24 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
 | RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada (Gestor, coordenador, psicólogo e aluno), e não por escolha de cargo | RF001, RF002, RF003 |
-| RN002 | Gestores podem visualizar apenas o indicador geral de estabilidade emocional do aluno (ex.: estável / atenção / crítico), sem acesso ao conteúdo das observações clínicas registradas pelo psicólogo | RF013 |
+| RN002 | Gestores podem visualizar apenas o indicador geral de estabilidade emocional do aluno (ex.: estável / atenção / crítico), sem acesso ao conteúdo das observações clínicas registradas pelo psicólogo | RF014 |
 | RN003 | Caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação e exibir uma mensagem de "Acesso Negado". | RF001, RF002, RF003 |
 | RN004 | O gestor tem a permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | RF002 |
-| RN005 | Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos. | RF012, RF013 |
-| RN006 | Não é possível registrar uma presença em data futura. | RF007 |
-| RN007 | Um aluno só pode ter um emprego registrado com status ativo por vez no sistema. | RF008 |
+| RN005 | Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos. | RF013, RF014 |
+| RN006 | Não é possível registrar uma presença em data futura. | RF008 |
+| RN007 | Um aluno só pode ter um emprego registrado com status ativo por vez no sistema. | RF009 |
 | RN008 | Considera-se um vínculo ativo apenas aquele que possui data de início preenchida e status de "Empregado", caso contrário esta empregabilidade é rejeitada | RF009 |
 | RN009 | O dashboard deve realizar a contagem de jovens empregados ignorando registros marcados como históricos (inativos) | RF009 |
 | RN010 | O aluno só pode atualizar seus dados cadastrais básicos (endereço, telefone e e-mail). | RF001 |
 | RN011 | Dados de jornada, frequência ou empregabilidade são bloqueados para edição pelo aluno, sendo geridos exclusivamente pela equipe. | RF001 |
-| RN012 | O aluno pode faltar em apenas uma aula do módulo, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor | RF010 |
-| RN013 | O aluno deve entregar as atividades propostas, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor | RF010 |
-| RN014 | O prontuário de evolução do aluno é imutável após o registro. | RF012 |
-| RN015 | Novas informações ou atualizações clínicas devem ser feitas por meio de novas entradas, nunca editando ou apagando registros anteriores. | RF012 |
-| RN016 | Quando o aluno atingir o critério de alerta de evasão, o sistema enviará uma notificação à equipe gestora para que ela entre em contato. | RF010 |
+| RN012 | O aluno pode faltar em apenas uma aula do módulo, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor | RF010, RF011 |
+| RN013 | O aluno deve entregar as atividades propostas, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor | RF010, RF011 |
+| RN014 | O prontuário de evolução do aluno é imutável após o registro. | RF013 |
+| RN015 | Novas informações ou atualizações clínicas devem ser feitas por meio de novas entradas, nunca editando ou apagando registros anteriores. | RF013 |
+| RN016 | Quando o aluno atingir o critério de alerta de evasão, o sistema enviará uma notificação à equipe gestora para que ela entre em contato. | RF011 |
 | RN017 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico | RF009 | 
-| RN018 | Alunos que evadem deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão. | RF009 |
-| RN019 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida. | RF008 |
+| RN018 | Alunos que evadem deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão. | RF010 |
+| RN019 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida. | RF009, RF010 |
 | RN020 | Uma anotação deve estar associada a um aluno existente e possuir autor e conteúdo não vazios. Quando a data não for informada, deve ser utilizada a data atual. | RF018 |
 | RN021 | As anotações da equipe são registros qualitativos gerais e não podem conter ou expor informações do prontuário psicológico. | RF018 |
 | RN022 | Somente integrantes autorizados da equipe podem consultar, criar, alterar ou excluir anotações. | RF018 |
@@ -405,7 +405,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 > **Pendências de implementação:** os endpoints de anotações e resolução de alertas já estão implementados e testados, porém ainda precisam aplicar autorização por perfil para atender integralmente à RN022. O endpoint de resolução também deve bloquear alertas já resolvidos para atender integralmente à RN023.
 
-### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
+### 3.1.3. Requisitos Não Funcionais — baseados em ISO/IEC 25010 e FURPS+ (sprints 1 a 5)
 
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
 |--------------------------|-----------|--------------------|---------------|
@@ -413,8 +413,8 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Implementação de conformidade ISO/IEC 25010 para qualidade de dados.         |
 | DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Otimização de imagens (WebP), minificação de JS/CSS e uso de CDN.           |
 | SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First Design e Breakpoints do Bootstrap/Material UI.          |
-| SEG — Segurança          | 	Escalabilidade       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
-| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  sem degradação.	Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
+| SEG — Segurança          | 	Proteção contra vulnerabilidades       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
+| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
 | REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost).           |
 | ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile utilizando o framework Scrum.           |
 
@@ -583,7 +583,7 @@ O fluxo destinado ao Aluno foca na autonomia para a manutenção de seus própri
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-### 3.2.4.3 - Diagrama de Sequência - Gestor
+### 3.2.4.4 - Diagrama de Sequência - Gestor
 Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gerar relatórios de empregabilidade. Este fluxo diferencia-se dos demais por lidar com conjuntos de dados em larga escala, utilizando operações de junção (JOIN) entre tabelas para extrair uma lista completa de alunos e seus respectivos status profissionais. O sistema foi projetado para ser resiliente a ausência de dados, utilizando o lançamento de exceções controladas para interromper o processo caso a busca não retorne registros, garantindo que o gestor receba apenas informações válidas e processadas.
 
 <div align="center">
@@ -729,7 +729,7 @@ Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os card
 
 Versão mobile da tela "Comunicados", com os cards reorganizados em grade de duas colunas para aproveitar o espaço da tela. Cada card mantém imagem, descrição e botão de ação, preservando a estrutura visual da versão desktop.
 
-### 3.3.2 - Coordenadora Pedagógica
+### 3.3.3 - Coordenadora Pedagógica
 
 Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá acesso a um dashboard, lista de alunos, incluindo a sua edição e uma tela de comunicados.
 
@@ -789,7 +789,7 @@ Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo poss
 
 Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de comunicados, cada um com uma imagem e descrição. Além disso, haverá uma caixa de texto, em que a coordenadora poderá criar comunicados gerais, os quais os alunos poderão acessar.
 
-### 3.3.3 - Psicóloga
+### 3.3.4 - Psicóloga
 Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades de acompanhamento dos alunos, partindo da listagem de estudantes até o detalhamento das consultas. Cada tela será explicada individualmente a seguir.
 
 <div align="center">
@@ -816,7 +816,7 @@ Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alu
 </div>
 Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, onde são exibidas informações pessoais. Essa tela centraliza os dados do acompanhamento psicológico, facilitando o acesso ao histórico de consultas do estudante. Dentro do prontuário, destaca-se a seção de Relatório da Consulta, que apresenta informações detalhadas do atendimento realizado, incluindo data e hora, profissional responsável, motivo da consulta e a análise ou diagnóstico elaborado. Também há a seção de Descrição da Consulta, que permite registrar, de forma estruturada e resumida, o que foi observado durante o atendimento. Essas informações também poderão ficar disponíveis para outros funcionários autorizados. Além disso, há a seção de Principais Tópicos, que resume os pontos mais relevantes discutidos na consulta. Essa visão simplificada auxilia na rápida compreensão do caso.
 
-### 3.3.4 - Gestor
+### 3.3.5 - Gestor
 Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades como deshboard, turmas, visão de cada aluno entre outras funcionalidades.
 
 <div align="center">
@@ -1192,7 +1192,7 @@ A Tela Jornada foi criada para apresentar ao aluno seu histórico completo dentr
 
 A Tela Comunicados centraliza os eventos, oportunidades e avisos enviados pela equipe da Pulse Mais, permitindo que os alunos acompanhem as informações mais recentes da instituição. Os comunicados são exibidos em formato de cards contendo imagem, título, descrição resumida e ações para obter mais detalhes ou realizar inscrições quando necessário. A interface também conta com mecanismos de busca e filtros para facilitar a localização do conteúdo desejado, estando diretamente relacionada à US08, responsável pelo acesso aos comunicados enviados pela organização.
 
-#### 3.5.5 Protótipo do Aluno (Mobile)
+### 3.5.5 Protótipo do Aluno (Mobile)
 
 O protótipo mobile do aluno foi desenvolvido para garantir acesso às principais funcionalidades da plataforma por meio de dispositivos móveis, oferecendo uma experiência adaptada para telas menores sem comprometer a usabilidade. As interfaces foram projetadas com foco em acessibilidade, praticidade e navegação intuitiva, permitindo que os alunos acompanhem sua jornada, consultem informações pessoais, atualizem dados cadastrais e visualizem comunicados da instituição de forma rápida e eficiente.
 
@@ -4620,7 +4620,7 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
-A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-end da aplicação. O time configurou o servidor em Node.js com TypeScript, modelou o banco PostgreSQL conforme a seção 3.6 e implementou 9 dos 10 requisitos funcionais definidos na seção 3.1.1. A arquitetura segue o padrão MVC em camadas (routes → controller → service → repository → model), usa Jest para os testes automatizados e Git para versionamento.
+A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-end da aplicação. O time configurou o servidor em Node.js com TypeScript, modelou o banco PostgreSQL conforme a seção 3.6 e implementou 9 dos 10 requisitos funcionais previstos à época da sprint 3 (posteriormente refinados e expandidos para os 19 RFs da seção 3.1.1). A arquitetura segue o padrão MVC em camadas (routes → controller → service → repository → model), usa Jest para os testes automatizados e Git para versionamento.
 
 ### (a) O que foi implementado
 
@@ -4683,7 +4683,7 @@ A conexão foi validada com um script de teste que roda uma consulta simples e r
 
 **Endpoints REST**
 
-Dos 10 requisitos funcionais previstos na seção 3.1.1, 9 foram entregues nesta sprint:
+Dos 10 requisitos funcionais previstos à época da sprint 3, 9 foram entregues nesta sprint:
 
 | RF | Descrição | Status |
 |----|-----------|--------|
@@ -5283,9 +5283,7 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 
 *Posicione aqui o relatório dos testes SUS realizados.*
 
-# <a name="c6"></a>
-
-## 6. Estudo de Mercado e Plano de Marketing (sprint 4)
+# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
 ## 6.1 Resumo Executivo
 
@@ -5441,8 +5439,8 @@ Externamente, a plataforma alimenta o marketing de conteúdo da instituição: o
 O Business Model Canvas, proposto por Osterwalder e Pigneur (2010), é uma ferramenta estratégica utilizada para representar a lógica de criação, entrega e captura de valor de um negócio por meio de nove blocos fundamentais. Neste projeto, o Canvas foi elaborado para representar o funcionamento da plataforma Nexus, desenvolvida para apoiar a gestão da jornada dos jovens atendidos pela Pulse Mais. A análise permitiu compreender como a solução gera valor para seus usuários, quais recursos são necessários para sua operação e quais atividades sustentam seu funcionamento. Diferentemente da atuação institucional da ONG, o modelo foi construído considerando a Nexus como uma solução digital independente, voltada à centralização de dados, ao acompanhamento da trajetória dos mais de 180 jovens atendidos pela organização e ao suporte à tomada de decisão baseada em informações confiáveis e atualizadas.
 
 <div align="center">
-  <sub>Figura x — Business Model Canvas — Oportunidades</sub><br>
-  <img src="./assets/businessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
+  <sub>Figura 86 — Business Model Canvas</sub><br>
+  <img src="./assets/BusinessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
