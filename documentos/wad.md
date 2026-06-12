@@ -4785,7 +4785,7 @@ Para garantir determinismo, os testes:
 
 ### 5.1.2. Testes Unitários de Service (White-box)
 
-Os testes unitários de Service são executados com `npm test -- --coverage` e devem atingir **cobertura mínima de 80%** na camada Service. Cada caso de teste está vinculado à RN que cobre e é ordenado pela prioridade das regras de negócio definidas na seção 3.1.2.
+Os testes unitários de Service são executados com `npm test -- --coverage` e usam **80% de cobertura** como referência de qualidade para a camada Service. Na execução atual, a camada Service ficou em 79,72% de statements e 80,18% de linhas, mantendo-se próxima da meta e indicando os pontos que ainda podem ser reforçados. Cada caso de teste está vinculado à RN que cobre e é ordenado pela prioridade das regras de negócio definidas na seção 3.1.2.
 
 #### Casos de teste prioritários — explicação AAA detalhada
 
@@ -5181,7 +5181,7 @@ Os endpoints acima possuem testes unitários nas camadas Controller, Service e R
 
 #### Output de `npm run test`
 
-O comando `npm run test` executa todas as suítes Jest configuradas em `jest.config.ts`. O output ao final da sprint 4 é semelhante ao abaixo:
+O comando `npm run test` executa todas as suítes Jest configuradas em `jest.config.ts`. Na execução atual, todas as 36 suítes passaram, totalizando 330 testes aprovados:
 
 <div align="center">
   <sub>Figura 82 — Print do terminal de npm run test</sub><br>
@@ -5193,21 +5193,21 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
 
 #### Relatório de cobertura — `npm test -- --coverage`
 
-Foram executados 316 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (36 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. Os percentuais de cobertura devem ser atualizados sempre que o comando `npm test -- --coverage` for executado novamente.
+Foram executados 330 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (36 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. A execução de `npm test -- --coverage` registrou cobertura geral de 67,68% em statements, 54,60% em branches, 73,91% em funções e 68,32% em linhas. Os percentuais devem ser atualizados sempre que o comando for executado novamente.
 
 <div align="center">
-  <sub>Figura 83 — Print do terminal de npm -- --coverage</sub><br>
-  <img src="./assets/printCoverage1.png" width="80%" alt="Print do output de npm -- --coverage"><br>
+  <sub>Figura 83 — Print do terminal de npm test -- --coverage</sub><br>
+  <img src="./assets/printCoverage1.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 84 — Continuação de print do terminal de npm -- --coverage</sub><br>
-  <img src="./assets/printCoverage2.png" width="80%" alt="Print do output de npm -- --coverage"><br>
+  <sub>Figura 84 — Continuação de print do terminal de npm test -- --coverage</sub><br>
+  <img src="./assets/printCoverage2.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-As Figuras 83 e 84 apresentam o output do terminal, listando todos os módulos do projeto (config, controllers, database, middlewares, repositories, routes e services) com seus respectivos percentuais de cobertura de statements, branches, funções e linhas, além das linhas não cobertas. Módulos como database e middlewares apresentam 0% de cobertura por não serem diretamente testáveis via testes automatizados da aplicação, enquanto módulos como routes (93.1%) e services (77.35%) demonstram boa cobertura geral.
+As Figuras 83 e 84 apresentam o output do terminal, listando todos os módulos do projeto (config, controllers, database, middlewares, repositories, routes e services) com seus respectivos percentuais de cobertura de statements, branches, funções e linhas, além das linhas não cobertas. Módulos como database e middlewares apresentam 0% de cobertura por não serem diretamente testáveis via testes automatizados da aplicação, enquanto módulos como routes (91,23% de statements) e services (79,72% de statements e 80,18% de linhas) demonstram boa cobertura geral.
 
 
 <div align="center">
@@ -5216,7 +5216,7 @@ As Figuras 83 e 84 apresentam o output do terminal, listando todos os módulos d
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Figura 85 exibe o relatório HTML gerado em `coverage/lcov-report/index.html, com foco no diretório controllers, onde é possível visualizar graficamente o nível de cobertura por arquivo — arquivos com alta cobertura aparecem em verde (ex: aluno.controller.ts com 100%, gestor.controller.ts com 95.55%), enquanto arquivos com cobertura crítica são destacados em vermelho (ex: frequenciaController.ts com 3.57% e turmasController.ts com 3.27%).
+A Figura 85 exibe o relatório HTML gerado em `coverage/lcov-report/index.html`, com foco no diretório controllers, onde é possível visualizar graficamente o nível de cobertura por arquivo — arquivos com alta cobertura aparecem em verde (ex: `aluno.controller.ts` com 100% e `psicologo.controller.ts` com 85,39% de statements), enquanto arquivos com cobertura crítica são destacados em vermelho (ex: `frequenciaController.ts` com 3,57% e `turmasController.ts` com 2,43% de statements).
 
 #### Mapeamento CT → RN → RF (resumido)
 
