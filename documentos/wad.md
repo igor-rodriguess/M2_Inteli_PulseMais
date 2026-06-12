@@ -423,8 +423,9 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 | RF | RN associadas | Endpoint | Método |
 |---|---|---|---|
-| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH |
-| RF002, RF003 | RN001, RN003, RN004 | `/gestao/alunos` e `/gestao/alunos/:id` | GET, POST, PATCH |
+| RF001, RF005 | RN001, RN010, RN011 | `/alunos/:ra` | GET, PATCH |
+| RF002 | RN001, RN003, RN004 | `/gestor/:rm`, `/gestor/:rm/alunos` e `/gestor/:rm/alunos/:ra` | GET |
+| RF003 | RN001, RN003, RN004, RN006 | `/coordenadora/:rm`, `/coordenadora/:rm/alunos`, `/coordenadora/:rm/alunos/:ra/frequencias`, `/coordenadora/:rm/alunos/:ra/frequencias/:id_aula` e `/coordenadora/:rm/alunos/:ra/observações` | GET, POST, PATCH |
 | RF004 | RN001, RN003 | `/auth/login`, `/auth/logout` e `/auth/me` | POST, GET |
 | RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT |
 | RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST |
@@ -436,10 +437,10 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET |
 | RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET |
 | RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET |
-| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologo/alunos/:id/prontuario` | GET, POST |
-| RF015 | — | `/gestao/alunos?filtros` | GET |
-| RF016 | RN003 | `/gestao/comunicados` | POST |
-| RF017 | RN003 | `/gestao/importacao` | POST |
+| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologa/:rm/alunos/:ra/relatorios`, `/psicologa/:rm/alunos/:ra/relatorios/:id_relatorio` e `/coordenadora/:rm/alunos/:ra/relatorios` | GET, POST, PATCH |
+| RF015 | — | `/gestor/:rm/alunos/filtros` e `/coordenadora/:rm/alunos/filtros` | GET |
+| RF016 | RN003 | `/gestor/comunicados` | GET, POST, DELETE |
+| RF017 | RN003 | `/gestor/importacao` | POST |
 | RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST |
 | RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE |
 | RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH |
@@ -610,7 +611,7 @@ A arquitetura da plataforma foi organizada em camadas, seguindo a separação en
 | **Repository Pattern** | Classes de repositório responsáveis por acesso ao PostgreSQL. | O WAD exige consultas complexas, como histórico da jornada do aluno e frequência consolidada por turma. O Repository isola SQL, JOINs e detalhes de persistência para que a regra de negócio não dependa diretamente do banco. Sua utilização contribui no isolamento da camada de acesso a dados (DAL) com a camada de negócio, mais conhecida como camada de domínio. | SRP, DIP |
 | **Service Layer Pattern** | Classes de serviço entre controller e repository. | Regras como: impedir frequência em data futura (RN006), bloquear mais de um emprego ativo (RN007). Pertencem à lógica de negócio, não ao controller. Esse padrão define um conjunto de serviços para lidar com a lógica de negócios e atuar como intermediário entre diferentes camadas de uma aplicação. | SRP, OCP |
 | **DTO (Data Transfer Object)** | Contratos de entrada e saída dos endpoints definidos na seção de API, por exemplo cadastro de emprego. | O sistema lida com dados sensíveis. Este padrão permite controlar quais campos entram e saem de cada rota. DTOs são usados principalmente para transferir dados entre o backend e o frontend sem expor diretamente as entidades do banco de dados. Isso melhora a segurança, a manutenção do código e a organização dos dados. | SRP, ISP |
-| **Strategy Pattern** | É aplicado na camada de services, especificamente no controle de autorização por perfil de usuário.  | O sistema possui quatro perfis com comportamentos radicalmente diferentes para uma mesma operação. Quando a rota GET /psicologo/alunos/:id/prontuario é acessada, o que o sistema deve retornar depende inteiramente de quem está fazendo a requisição. Sem o Strategy, isso seria resolvido com uma cadeia de if/else dentro do service, tornando o código frágil e difícil de manter. | OCP, DIP |
+| **Strategy Pattern** | É aplicado na camada de services, especificamente no controle de autorização por perfil de usuário.  | O sistema possui quatro perfis com comportamentos radicalmente diferentes para uma mesma operação. Quando a rota GET /psicologa/:rm/alunos/:ra/relatorios é acessada, o que o sistema deve retornar depende inteiramente de quem está fazendo a requisição. Sem o Strategy, isso seria resolvido com uma cadeia de if/else dentro do service, tornando o código frágil e difícil de manter. | OCP, DIP |
 | **Factory Pattern** | Criação centralizada de conexões, repositórios, estratégias e validadores. A configuração do Pool PostgreSQL em `src/database/connection.ts` e `src/config/databaseTeste.ts` já representa o início dessa centralização. | O projeto precisa alternar configurações entre ambiente local, teste e produção, além de instanciar componentes por módulo. A Factory reduz duplicação de configuração e evita criação manual espalhada pela aplicação. Sem a Factory, cada repositório precisaria verificar individualmente o ambiente e montar sua própria configuração de conexão, espalhando lógica de infraestrutura por toda a aplicação. Isso seria especialmente problemático nos testes dos endpoints documentados na RTM, onde o banco de teste precisa ser isolado do banco real para não comprometer dados dos alunos. | SRP, DIP |
 | **Singleton** |  Uma única instância é criada no momento do carregamento do módulo e reutilizada em todas as rotas que a importam. | Componentes sem estado de requisição, como services, repositories e conexão compartilhada, não precisam ser recriados a cada chamada. Isso simplifica o uso nas rotas e evita múltiplas inicializações desnecessárias. | SRP |
 | **Middleware** | Interceptação de requisições antes dos controllers. | Regras de autenticação, autorização por perfil e auditoria de acesso precisam ser aplicadas de forma consistente em rotas de aluno, gestor, coordenador e psicólogo, principalmente nos prontuários e dados de jornada. | SRP, ISP |
@@ -3758,9 +3759,9 @@ Content-Type: application/json
 
 ---
 
-### `POST /prontuarios/:ra/observacoes`
+### `POST /psicologa/:rm/alunos/:ra/relatorios`
 
-**Descrição:** Retorna permite que a psicóloga registre observações individuais sobre um aluno dentro do prontuário de saúde mental, vinculando o registro ao RA do aluno e ao profissional responsável.
+**Descrição:** Permite que a psicóloga registre um relatório individual sobre um aluno dentro do prontuário de saúde mental, vinculando o registro ao RA do aluno e ao RM da profissional responsável.
 
 **Headers:**
 
@@ -3772,19 +3773,24 @@ Content-Type: application/json
 
 | Param | Tipo    | Descrição                             |
 | ----- | ------- | ------------------------------------- |
-| `ra`  | integer | RA do aluno que receberá a observação |
+| `rm`  | integer | RM da psicóloga responsável pelo registro |
+| `ra`  | integer | RA do aluno que receberá o relatório |
 
 **Body:**
 
-| Campo        | Tipo   | Obrigatório | Descrição                            |
-| ------------ | ------ | ----------- | ------------------------------------ |
-| `observacao` | string | Sim         | Observação registrada pelo psicólogo |
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Sim | Síntese liberada para consulta por perfis autorizados |
+| `observacoes` | string | Não | Observações detalhadas do atendimento psicológico |
+| `data` | date | Sim | Data do relatório |
 
 **Exemplo:**
 
 ```json
 {
-  "observacao": "Aluno relatou dificuldades para organizar a rotina acadêmica e relatou sinais de ansiedade durante a execução das atividades."
+  "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+  "observacoes": "Recomendado acompanhamento semanal.",
+  "data": "2026-05-25"
 }
 ```
 
@@ -3794,25 +3800,15 @@ Content-Type: application/json
 
 ```json
 {
-  "mensagem": "Observacao registrada com sucesso.",
-  "observacao": {
-    "id_observacao": 45,
-    "ra": 101,
-    "observacao": "Aluno relatou dificuldades para organizar a rotina acadêmica e relatou sinais de ansiedade durante a execução das atividades.",
-    "data_registro": "2026-06-05T14:30:00Z",
-    "profissional": {
-      "rm": 7,
-      "nome": "Dra. Maria Silva"
-    }
-  }
+  "message": "Prontuário registrado com sucesso."
 }
 ```
 
-`400 Bad Request` — corpo da requisição inválido ou observação não informada
+`400 Bad Request` — campos obrigatórios ausentes
 
 ```json
 {
-  "error": "Campo observacao e obrigatorio."
+  "error": "Campos obrigatórios ausentes."
 }
 ```
 
@@ -3836,7 +3832,7 @@ Content-Type: application/json
 
 ```json
 {
-  "error": "Erro interno ao registrar observacao."
+  "error": "Erro interno ao registrar prontuário."
 }
 ```
 
@@ -3847,7 +3843,7 @@ Content-Type: application/json
 
 ---
 
-### `GET /psicologo/:rm/alunos/:ra/relatorios`
+### `GET /psicologa/:rm/alunos/:ra/relatorios`
 
 **Descrição:** Retorna os relatórios de saúde mental do aluno, incluindo informações simplificadas e observações registradas pela psicóloga. Este endpoint deve ser acessível apenas por profissionais autorizados.
 
@@ -4550,8 +4546,9 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 | RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
 | RF011 | `/gestao/alertas` | GET | Lista alertas de risco de evasão |
 | RF012 | `/aluno/:ra/alertas` | GET | Exibe alertas de frequência no portal do aluno |
-| RF015 | `/gestor/alunos?filtros` | GET | Retorna alunos de acordo com critério |
-| RF016 | `/gestor/comunicados` | POST | Resgistra comunicados |
+| RF015 | `/gestor/:rm/alunos/filtros` | GET | Retorna alunos de acordo com critério |
+| RF015 | `/coordenadora/:rm/alunos/filtros` | GET | Retorna alunos da coordenadora de acordo com critério |
+| RF016 | `/gestor/comunicados` | POST | Registra comunicados |
 | RF017 | `/gestor/importacao` | POST | Importa CSV |
 | RF018 | `/alunos/:ra/anotacoes` | GET | Lista anotações qualitativas do aluno |
 | RF018 | `/alunos/:ra/anotacoes` | POST | Registra anotação qualitativa |
@@ -4581,14 +4578,14 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Evidência |
 |---|---|---|---|---|---|---|---|---|
-| Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno autenticado; 401 sem sessão |
-| Aluno | RF005 | RN010, RN011 | `PATCH` | `/aluno` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
+| Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/alunos/:ra` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno; 404 para RA inexistente |
+| Aluno | RF005 | RN010, RN011 | `PATCH` | `/alunos/:ra` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Retornar turmas, aulas, eventos e status de empregabilidade do aluno |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/certificados` | Portal do Aluno — Jornada | US03 | CT-A04 | Listar certificados conquistados; 404 para RA inexistente |
-| Aluno | RF011, RF012 | RN012, RN016 | `GET` | `/aluno` | Portal do Aluno — Alertas | US11 | CT-A05 | Exibir banner de alerta quando frequência < limite; ausência de banner quando dentro do limite |
-| Gestor, Coordenador | RF002, RF003 | RN001, RN004 | `GET` | `/gestao/alunos` | Lista de Alunos | US01, US02, US06 | CT-G01 | Retornar lista paginada; 403 para perfil sem permissão |
+| Aluno | RF011, RF012 | RN012, RN016 | `GET` | `/aluno/:ra/alertas` | Portal do Aluno — Alertas | US11 | CT-A05 | Exibir banner de alerta quando frequência < limite; ausência de banner quando dentro do limite |
+| Gestor, Coordenador | RF002, RF003 | RN001, RN004 | `GET` | `/gestor/:rm/alunos` e `/coordenadora/:rm/alunos` | Lista de Alunos | US01, US02, US06 | CT-G01 | Retornar lista paginada; 403 para perfil sem permissão |
 | Gestor, Coordenador | RF002, RF003 | RN001 | `POST` | `/gestao/alunos` | Lista de Alunos — Cadastro | US02 | CT-G02 | Criar aluno; 409 para CPF duplicado; 400 para campos obrigatórios ausentes |
-| Gestor, Coordenador | RF002, RF003 | RN004 | `GET` | `/gestao/alunos/:id` | Perfil do Aluno (Gestão) | US02 | CT-G03 | Retornar perfil completo com turma e empregabilidade; 404 para RA inexistente |
+| Gestor, Coordenador | RF002, RF003 | RN004 | `GET` | `/gestor/:rm/alunos/:ra` | Perfil do Aluno (Gestão) | US02 | CT-G03 | Retornar perfil completo com turma e empregabilidade; 404 para RA inexistente |
 | Coordenador | RF006 | RN001 | `GET` | `/gestao/turmas` | Gestão de Turmas | US01 | CT-G04 | Listar turmas com total de alunos vinculados e paginação |
 | Coordenador | RF006 | RN001 | `POST` | `/gestao/turmas` | Gestão de Turmas — Nova Turma | US01 | CT-G05 | Criar turma; 422 quando `data_fim` anterior a `data_inicio`; 404 coordenador inexistente |
 | Coordenador | RF006 | — | `GET` | `/gestao/turmas/:id` | Gestão de Turmas — Detalhe | US01 | CT-G06 | Retornar turma com lista de alunos vinculados; 404 para ID inexistente |
@@ -4605,11 +4602,11 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 | Gestor, Coordenador | RF010 | RN012 | `GET` | `/dashboard/frequencia` | Dashboard — Frequência | US09 | CT-G17 | Retornar frequência consolidada; filtro `apenas_alertas=true` deve retornar só alunos em risco |
 | Gestor, Coordenador | RF010 | RN009, RN019 | `GET` | `/dashboard/empregabilidade` | Dashboard — Empregabilidade | US07 | CT-G18 | Retornar distribuição por faixa salarial e taxas de retenção (3, 6 e 12 meses); marcos só calculados com `data_inicio` preenchida |
 | Gestor, Coordenador | RF011, RF012 | RN012, RN013, RN016 | `GET` | `/gestao/alertas` | Alertas de Evasão | US09 | CT-G19 | Listar alertas ativos gerados automaticamente; filtro por turma; 403 para perfil sem permissão |
-| Psicóloga | RF013 | RN003, RN005, RN014, RN015 | `POST` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Registrar | US05 | CT-P01 | Registrar atendimento; 403 para perfil não-psicólogo (RN003/RN005); registros imutáveis após criação (RN014) |
-| Psicóloga, Gestor | RF013, RF014 | RN002, RN003, RN005 | `GET` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Visualizar | US05 | CT-P02 | Psicóloga recebe histórico completo; Gestor recebe apenas `info_simplificada` (RN002); 403 para outros perfis |
-| Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
-| Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
-| Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do coordenador necessária para salvar |
+| Psicóloga | RF013 | RN003, RN005, RN014, RN015 | `POST` | `/psicologa/:rm/alunos/:ra/relatorios` | Prontuário Psicológico — Registrar | US05 | CT-P01 | Registrar atendimento; 403 para perfil não-psicólogo (RN003/RN005); registros imutáveis após criação (RN014) |
+| Psicóloga, Coordenadora | RF013, RF014 | RN002, RN003, RN005 | `GET` | `/psicologa/:rm/alunos/:ra/relatorios` e `/coordenadora/:rm/alunos/:ra/relatorios` | Prontuário Psicológico — Visualizar | US05 | CT-P02, CT-C03 | Psicóloga recebe histórico completo; Coordenadora recebe apenas `info_simplificada` (RN002); 403 para outros perfis |
+| Gestor, Coordenador | RF015 | — | `GET` | `/gestor/:rm/alunos/filtros` e `/coordenadora/:rm/alunos/filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20, CT-C04 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
+| Gestor, Coordenador | RF016 | — | `POST` | `/gestor/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
+| Gestor | RF017 | — | `POST` | `/gestor/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do gestor necessária para salvar |
 | Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Listar anotações do aluno; 404 para RA inexistente |
 | Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Criar anotação com autor e conteúdo; rejeitar campos obrigatórios ausentes |
 | Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Atualizar anotação existente; rejeitar corpo vazio |
@@ -5080,10 +5077,10 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 
 | CT | Endpoint | Método | Cenário | Status | RN/RF |
 |---|---|---|---|---|---|
-| CT-P03-OK | `/prontuarios/:ra/observacoes` | POST | Observação registrada com sucesso para aluno existente | 201 | RF013 |
-| CT-P03-400 | `/prontuarios/:ra/observacoes` | POST | Campo `observacao` ausente ou vazio | 400 | RF013 |
-| CT-P03-403 | `/prontuarios/:ra/observacoes` | POST | Usuário sem permissão tenta registrar observação | 403 | RF013, RN005 |
-| CT-P03-404 | `/prontuarios/:ra/observacoes` | POST | RA inexistente | 404 | RF013 |
+| CT-P03-OK | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Observação registrada com sucesso para aluno existente | 201 | RF013 |
+| CT-P03-400 | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Campo `info_simplificada` ausente ou vazio | 400 | RF013 |
+| CT-P03-403 | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Usuário sem permissão tenta registrar observação | 403 | RF013, RN005 |
+| CT-P03-404 | `/psicologa/:rm/alunos/:ra/relatorios` | POST | RA inexistente | 404 | RF013 |
 
 ---
 
@@ -5093,9 +5090,9 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 
 | CT | Endpoint | Método | Cenário | Status | RN/RF |
 |---|---|---|---|---|---|
-| CT-P04-OK | `/psicologo/:rm/alunos/:ra/relatorios` | GET | Psicóloga acessa relatório completo do aluno | 200 | RF014, RN005 |
-| CT-P04-403 | `/psicologo/:rm/alunos/:ra/relatorios` | GET | Usuário sem autorização tenta acessar relatório | 403 | RF014, RN005 |
-| CT-P04-404 | `/psicologo/:rm/alunos/:ra/relatorios` | GET | Aluno inexistente | 404 | RF014 |
+| CT-P04-OK | `/psicologa/:rm/alunos/:ra/relatorios` | GET | Psicóloga acessa relatório completo do aluno | 200 | RF014, RN005 |
+| CT-P04-403 | `/psicologa/:rm/alunos/:ra/relatorios` | GET | Usuário sem autorização tenta acessar relatório | 403 | RF014, RN005 |
+| CT-P04-404 | `/psicologa/:rm/alunos/:ra/relatorios` | GET | Aluno inexistente | 404 | RF014 |
 
 ##### Endpoint da Coordenadora
 
