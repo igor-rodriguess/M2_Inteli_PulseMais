@@ -463,24 +463,23 @@ A arquitetura da plataforma Pulse Mais foi desenvolvida seguindo o padrão de Ar
 
 <div align="center">
   <sub>Figura 10 — Diagrama de Arquitetura em Camadas</sub><br>
-  <img src="./assets/ArquiteturaEmCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
-  <sup>Fonte: Autores, 2026.</sup>
-</div>
-
-<div align="center">
-  <sub>Figura 11 — Diagrama de Arquitetura em Camadas Detalhado</sub><br>
-  <img src="./assets/ArquiteturaEmCamadasDetalhado.png" width="70%" alt="Diagrama de Arquitetura em Camadas Detalhado"><br>
+  <img src="./assets/ArquiteturaCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 
-A camada View representa a interface da aplicação e é responsável pela interação entre os usuários e o sistema. Nela estão presentes as telas utilizadas pelos diferentes perfis da plataforma, como o Portal do Aluno, o Painel da Coordenadora, o Painel da Psicóloga, o Painel do Gestor e os dashboards de acompanhamento institucional. Essa camada tem como objetivo apresentar as informações de forma clara e intuitiva, além de capturar as ações realizadas pelos usuários durante a navegação. 
+A camada View é responsável pelas interfaces apresentadas aos diferentes perfis de usuário da plataforma, incluindo aluno, coordenador, gestor e psicólogo, além dos dashboards gerenciais e do módulo de prontuário. Essas interfaces realizam requisições HTTP para os endpoints REST disponibilizados pela aplicação, permitindo operações como autenticação, cadastro de usuários, registro de frequência, acompanhamento da empregabilidade, visualização de indicadores e gerenciamento de prontuários.
 
-As solicitações realizadas na interface são encaminhadas para a camada Controller, que atua como intermediária entre a visualização e os dados da aplicação. Os controladores recebem as requisições, realizam as validações necessárias e coordenam a execução das funcionalidades do sistema. Entre os principais controladores implementados estão o AlunoController, responsável pelo gerenciamento das informações dos alunos; o CoordenadorController, voltado ao acompanhamento pedagógico; o PsicologoController, responsável pelos registros psicológicos; o GestorController, destinado à visualização de indicadores estratégicos; além dos controladores de Turmas, Frequência, Dashboard, Empregabilidade e Jornada, que atendem funcionalidades específicas da plataforma.
+A camada Controller atua como intermediária entre a interface e a lógica de negócio. Sua responsabilidade é receber as requisições, validar os dados de entrada e encaminhá-los aos serviços apropriados, retornando as respostas ao usuário. Os controladores implementados incluem AlunoController, CoordenadorController, PsicologoController, GestorController, TurmasController, FrequenciaController, DashboardController, EmpregoController e ProntuarioController.
 
-A camada Model é responsável por representar a estrutura dos dados utilizados pela aplicação. Nela estão definidas as entidades que compõem o domínio do sistema, incluindo Aluno, Coordenadora, Psicólogo e Gestor, além de modelos específicos utilizados para consolidação de informações, como AlunoCoordenadora, AlunoGestor e AlunoDetalhado. Também fazem parte dessa camada os modelos relacionados ao registro de frequência, eventos, observações psicológicas e informações de empregabilidade. Essas entidades servem como base para a organização e manipulação dos dados utilizados pelas funcionalidades da plataforma.
+A camada Service concentra as regras de negócio da plataforma, promovendo o desacoplamento entre a interface e a lógica operacional. Nessa camada são executadas validações de permissões por perfil de usuário, cálculos de indicadores de evasão, verificações de frequência mínima, atualização automática de dashboards, gerenciamento de dados de empregabilidade e controle de acesso aos prontuários psicológicos, garantindo que apenas profissionais autorizados possam visualizar informações sensíveis.
 
-Todas as informações processadas pelo sistema são armazenadas em um banco de dados PostgreSQL, responsável por garantir a persistência, integridade e consistência dos registros. A comunicação entre as camadas permite que os dados sejam recuperados, atualizados e apresentados aos usuários de maneira organizada, mantendo uma clara separação de responsabilidades. Dessa forma, a arquitetura adotada contribui para a manutenção do sistema, facilita a implementação de novas funcionalidades e assegura maior escalabilidade para futuras evoluções da plataforma.
+A camada Repository é responsável pelo acesso aos dados persistidos, implementando o padrão Repository para abstrair operações de consulta, inserção, atualização e remoção. Cada entidade do domínio possui seu respectivo repositório, permitindo que alterações na tecnologia ou estrutura de persistência sejam realizadas sem impactar as regras de negócio da aplicação.
+
+A camada Model concentra os componentes responsáveis pela representação e manipulação dos dados da aplicação. Nela estão agrupadas as entidades de domínio, os serviços de negócio e os repositórios de acesso a dados. As entidades modelam os principais conceitos da plataforma, incluindo Aluno, Coordenador, Psicólogo, Gestor, Turma, Frequência, Dashboard, Emprego e Prontuário. Os serviços implementam as regras de negócio relacionadas a essas entidades, enquanto os repositórios realizam as operações de persistência e consulta no banco de dados PostgreSQL.
+
+O banco de dados PostgreSQL atua como repositório central das informações da plataforma, armazenando dados acadêmicos, administrativos e de acompanhamento dos usuários. Dessa forma, o sistema estabelece uma única fonte confiável de dados (Single Source of Truth, SSOT), garantindo consistência e integridade das informações utilizadas pelos diferentes módulos da aplicação.
+
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
