@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Atendimentos — Psicóloga | Pulse Mais</title>
+  <title>Atendimentos - Psicóloga | Pulse Mais</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,6 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
   <header class="psi-navbar">
     <div class="psi-navbar-inner">
 
@@ -25,17 +24,21 @@
         </div>
         <div class="psi-saudacao-texto">
           <span class="psi-saudacao-nome">Olá, psicóloga!</span>
-          <span class="psi-saudacao-sub">seja bem vinda de volta.</span>
+          <span class="psi-saudacao-sub">seja bem-vinda de volta.</span>
         </div>
       </div>
 
       <div class="psi-navbar-centro">
         <div class="psi-busca">
           <i data-lucide="search"></i>
-          <input type="text" placeholder="Buscar alunos">
+          <input type="text" id="busca-alunos" placeholder="Buscar alunos">
         </div>
-        <select class="psi-select">
-          <option>Select</option>
+        <select class="psi-select" id="filtro-status">
+          <option value="">Todos</option>
+          <option value="ativo">Ativos</option>
+          <option value="em acompanhamento">Em acompanhamento</option>
+          <option value="requer atencao">Requer atenção</option>
+          <option value="estavel">Estável</option>
         </select>
       </div>
 
@@ -46,116 +49,23 @@
     </div>
   </header>
 
-  <!-- AVISO LGPD -->
   <div class="aviso-lgpd">
     <i data-lucide="info"></i>
     <p>Essa área contém informações sensíveis sobre acompanhamento psicológico. Os prontuários e anotações aqui presentes são visíveis apenas para você e seguem as diretrizes da LGPD.</p>
   </div>
 
-  <!-- CONTAINER MEUS ATENDIMENTOS -->
   <main class="container-atendimentos">
 
     <div class="atend-cabecalho">
       <div>
         <h1 class="atend-titulo">Meus Atendimentos:</h1>
-        <p class="atend-subtitulo">Acompanhamento psicológico de 2 jovens.</p>
+        <p class="atend-subtitulo" id="atend-subtitulo">Carregando atendimentos...</p>
       </div>
-      <button class="btn-adicionar">+ Adicionar relatório</button>
+      <button class="btn-adicionar" id="btn-adicionar-relatorio">+ Adicionar relatório</button>
     </div>
 
-    <div class="atend-grade">
-
-      <div class="aluno-card">
-        <span class="card-cadeado"><i data-lucide="lock"></i></span>
-        <div class="card-avatar"><i data-lucide="user"></i></div>
-        <span class="card-nome">Ana Silva Santos</span>
-        <span class="card-matricula">Matrícula: 2024001</span>
-        <span class="badge badge--acompanhamento">Em Acompanhamento</span>
-        <a href="prontuario.html?id=1" class="btn-info">Mais informações</a>
-      </div>
-
-      <div class="aluno-card">
-        <span class="card-cadeado"><i data-lucide="lock"></i></span>
-        <div class="card-avatar"><i data-lucide="user"></i></div>
-        <span class="card-nome">João Gabriel Silva</span>
-        <span class="card-matricula">Matrícula: 90849029</span>
-        <span class="badge badge--atencao">Requer Atenção</span>
-        <a href="prontuario.html?id=2" class="btn-info">Mais informações</a>
-      </div>
-
-      <div class="aluno-card">
-        <span class="card-cadeado"><i data-lucide="lock"></i></span>
-        <div class="card-avatar"><i data-lucide="user"></i></div>
-        <span class="card-nome">Letícia Lima</span>
-        <span class="card-matricula">Matrícula: 02093303</span>
-        <span class="badge badge--estavel">Estável</span>
-        <a href="prontuario.html?id=3" class="btn-info">Mais informações</a>
-      </div>
-
-      <div class="aluno-card">
-        <span class="card-cadeado"><i data-lucide="lock"></i></span>
-        <div class="card-avatar"><i data-lucide="user"></i></div>
-        <span class="card-nome">Gustavo Luiz</span>
-        <span class="card-matricula">Matrícula: 2024006</span>
-        <span class="badge badge--acompanhamento">Em Acompanhamento</span>
-        <a href="prontuario.html?id=4" class="btn-info">Mais informações</a>
-      </div>
-
-      <div class="aluno-card">
-        <span class="card-cadeado"><i data-lucide="lock"></i></span>
-        <div class="card-avatar"><i data-lucide="user"></i></div>
-        <span class="card-nome">Alisson Rodrigues</span>
-        <span class="card-matricula">Matrícula: 34562020</span>
-        <span class="badge badge--acompanhamento">Em Acompanhamento</span>
-        <a href="prontuario.html?id=5" class="btn-info">Mais informações</a>
-      </div>
-
-      <div class="aluno-card">
-        <span class="card-cadeado"><i data-lucide="lock"></i></span>
-        <div class="card-avatar"><i data-lucide="user"></i></div>
-        <span class="card-nome">Guilherme Santos</span>
-        <span class="card-matricula">Matrícula: 39204543</span>
-        <span class="badge badge--atencao">Requer Atenção</span>
-        <a href="prontuario.html?id=6" class="btn-info">Mais informações</a>
-      </div>
-
-      <div class="aluno-card">
-        <span class="card-cadeado"><i data-lucide="lock"></i></span>
-        <div class="card-avatar"><i data-lucide="user"></i></div>
-        <span class="card-nome">Jonathan Silva</span>
-        <span class="card-matricula">Matrícula: 45693293</span>
-        <span class="badge badge--atencao">Requer Atenção</span>
-        <a href="prontuario.html?id=7" class="btn-info">Mais informações</a>
-      </div>
-
-      <div class="aluno-card">
-        <span class="card-cadeado"><i data-lucide="lock"></i></span>
-        <div class="card-avatar"><i data-lucide="user"></i></div>
-        <span class="card-nome">Melissa Leonel</span>
-        <span class="card-matricula">Matrícula: 90403541</span>
-        <span class="badge badge--acompanhamento">Em Acompanhamento</span>
-        <a href="prontuario.html?id=8" class="btn-info">Mais informações</a>
-      </div>
-
-      <div class="aluno-card">
-        <span class="card-cadeado"><i data-lucide="lock"></i></span>
-        <div class="card-avatar"><i data-lucide="user"></i></div>
-        <span class="card-nome">Marta Viana</span>
-        <span class="card-matricula">Matrícula: 90549324</span>
-        <span class="badge badge--estavel">Estável</span>
-        <a href="prontuario.html?id=9" class="btn-info">Mais informações</a>
-      </div>
-
-      <div class="aluno-card">
-        <span class="card-cadeado"><i data-lucide="lock"></i></span>
-        <div class="card-avatar"><i data-lucide="user"></i></div>
-        <span class="card-nome">Neymar Junior</span>
-        <span class="card-matricula">Matrícula: 98430384</span>
-        <span class="badge badge--estavel">Estável</span>
-        <a href="prontuario.html?id=10" class="btn-info">Mais informações</a>
-      </div>
-
-    </div>
+    <div class="atend-status" id="atend-status" role="status">Carregando atendimentos...</div>
+    <div class="atend-grade" id="lista-atendimentos"></div>
 
     <div class="atend-rodape">
       <a href="#" class="atend-mais">Outros alunos &rsaquo;</a>
@@ -164,7 +74,241 @@
   </main>
 
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>lucide.createIcons();</script>
+  <script src="js/psicologaService.js"></script>
+  <script>
+    lucide.createIcons();
+
+    const RM_PADRAO_PSICOLOGA = 3001;
+    const paramsPagina = new URLSearchParams(window.location.search);
+    const rmSalvoPsicologa = paramsPagina.get('rm') || sessionStorage.getItem('psicologaRm') || localStorage.getItem('psicologaRm');
+    const rmPsicologa = rmSalvoPsicologa && rmSalvoPsicologa !== '1' ? rmSalvoPsicologa : RM_PADRAO_PSICOLOGA;
+    const listaAtendimentos = document.getElementById('lista-atendimentos');
+    const subtituloAtendimentos = document.getElementById('atend-subtitulo');
+    const statusAtendimentos = document.getElementById('atend-status');
+    const buscaAlunos = document.getElementById('busca-alunos');
+    const filtroStatus = document.getElementById('filtro-status');
+    const statusPermitidos = [
+      { valor: 'Ativo', texto: 'Ativo' },
+      { valor: 'Em acompanhamento', texto: 'Em acompanhamento' },
+      { valor: 'Requer atencao', texto: 'Requer atenção' },
+      { valor: 'Estavel', texto: 'Estável' },
+    ];
+    const controlesAtendimentos = [buscaAlunos, filtroStatus];
+    let alunosAtendidos = [];
+    let timerBusca = null;
+
+    function normalizarTexto(valor) {
+      return String(valor || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function obterStatusVisual(status) {
+      const statusNormalizado = normalizarTexto(status);
+
+      if (statusNormalizado.includes('atencao') || statusNormalizado.includes('risco')) {
+        return { texto: 'Requer Atenção', classe: 'badge--atencao' };
+      }
+
+      if (statusNormalizado.includes('acompanhamento')) {
+        return { texto: 'Em Acompanhamento', classe: 'badge--acompanhamento' };
+      }
+
+      return { texto: status || 'Estável', classe: 'badge--estavel' };
+    }
+
+    function atualizarSubtitulo(quantidade) {
+      const termo = quantidade === 1 ? 'jovem' : 'jovens';
+      subtituloAtendimentos.textContent = `Acompanhamento psicológico de ${quantidade} ${termo}.`;
+    }
+
+    function definirEstado(mensagem, tipo = 'info', acao = null) {
+      statusAtendimentos.replaceChildren();
+      statusAtendimentos.dataset.tipo = tipo;
+      statusAtendimentos.hidden = !mensagem;
+
+      if (!mensagem) {
+        return;
+      }
+
+      const texto = document.createElement('span');
+      texto.textContent = mensagem;
+      statusAtendimentos.appendChild(texto);
+
+      if (acao) {
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = 'atend-status-acao';
+        botao.textContent = acao.texto;
+        botao.addEventListener('click', acao.onClick);
+        statusAtendimentos.appendChild(botao);
+      }
+    }
+
+    function definirControlesCarregando(carregando) {
+      controlesAtendimentos.forEach((controle) => {
+        controle.disabled = carregando;
+      });
+    }
+
+    function renderizarSkeletonAtendimentos() {
+      listaAtendimentos.innerHTML = '';
+
+      for (let index = 0; index < 5; index += 1) {
+        const skeleton = document.createElement('div');
+        skeleton.className = 'aluno-card aluno-card--loading';
+        skeleton.innerHTML = `
+          <span class="skeleton skeleton-avatar"></span>
+          <span class="skeleton skeleton-linha skeleton-linha--nome"></span>
+          <span class="skeleton skeleton-linha"></span>
+          <span class="skeleton skeleton-badge"></span>
+          <span class="skeleton skeleton-botao"></span>
+        `;
+        listaAtendimentos.appendChild(skeleton);
+      }
+    }
+
+    function criarCardAluno(aluno) {
+      const statusVisual = obterStatusVisual(aluno.status);
+      const card = document.createElement('div');
+      card.className = 'aluno-card';
+
+      card.innerHTML = `
+        <span class="card-cadeado"><i data-lucide="lock"></i></span>
+        <div class="card-avatar"><i data-lucide="user"></i></div>
+        <span class="card-nome"></span>
+        <span class="card-matricula"></span>
+        <span class="badge ${statusVisual.classe}"></span>
+        <label class="status-atendimento">
+          <span>Status</span>
+          <select></select>
+        </label>
+        <a class="btn-info">Mais informações</a>
+        <a class="btn-info btn-info--novo">Adicionar relatório</a>
+      `;
+
+      card.querySelector('.card-nome').textContent = aluno.nome || 'Aluno sem nome';
+      card.querySelector('.card-matricula').textContent = `Matrícula: ${aluno.ra || '-'}`;
+      card.querySelector('.badge').textContent = statusVisual.texto;
+
+      const seletorStatus = card.querySelector('.status-atendimento select');
+      statusPermitidos.forEach((status) => {
+        const option = document.createElement('option');
+        option.value = status.valor;
+        option.textContent = status.texto;
+        option.selected = normalizarTexto(aluno.status) === normalizarTexto(status.valor);
+        seletorStatus.appendChild(option);
+      });
+
+      seletorStatus.addEventListener('change', () => atualizarStatusAluno(aluno, seletorStatus));
+
+      const linkProntuario = card.querySelector('.btn-info');
+      linkProntuario.href = `prontuario.html?rm=${encodeURIComponent(rmPsicologa)}&ra=${encodeURIComponent(aluno.ra)}`;
+
+      const linkNovoRelatorio = card.querySelector('.btn-info--novo');
+      linkNovoRelatorio.href = `prontuario.html?rm=${encodeURIComponent(rmPsicologa)}&ra=${encodeURIComponent(aluno.ra)}&novo=1`;
+
+      return card;
+    }
+
+    async function atualizarStatusAluno(aluno, seletorStatus) {
+      const statusAnterior = aluno.status;
+      const novoStatus = seletorStatus.value;
+
+      seletorStatus.disabled = true;
+      definirEstado('Atualizando status do atendimento...', 'info');
+
+      try {
+        await window.PsicologaService.atualizarStatusAtendimento(rmPsicologa, aluno.ra, novoStatus);
+        await carregarAtendimentos(obterFiltros(), { manterMensagem: true });
+      } catch (erro) {
+        aluno.status = statusAnterior;
+        seletorStatus.value = statusAnterior;
+        seletorStatus.disabled = false;
+        definirEstado(erro.message || 'Não foi possível atualizar o status.', 'erro');
+      }
+    }
+
+    function renderizarAlunos(alunos) {
+      listaAtendimentos.innerHTML = '';
+
+      if (alunos.length === 0) {
+        definirEstado('Nenhum atendimento encontrado para os filtros selecionados.', 'vazio');
+        return;
+      }
+
+      definirEstado('');
+      alunos.forEach((aluno) => listaAtendimentos.appendChild(criarCardAluno(aluno)));
+      lucide.createIcons();
+    }
+
+    function obterFiltros() {
+      return {
+        busca: buscaAlunos.value.trim(),
+        status: filtroStatus.value,
+      };
+    }
+
+    async function carregarAtendimentos(filtros = {}, opcoes = {}) {
+      if (!opcoes.manterMensagem) {
+        definirEstado('Carregando atendimentos...', 'info');
+      }
+      definirControlesCarregando(true);
+      renderizarSkeletonAtendimentos();
+
+      try {
+        alunosAtendidos = await window.PsicologaService.listarAlunosAtendidos(rmPsicologa, filtros);
+        atualizarSubtitulo(alunosAtendidos.length);
+        renderizarAlunos(alunosAtendidos);
+        if (opcoes.manterMensagem) {
+          definirEstado('Status atualizado com sucesso.', 'sucesso');
+        }
+      } catch (erro) {
+        alunosAtendidos = [];
+        atualizarSubtitulo(0);
+        listaAtendimentos.innerHTML = '';
+
+        if ((erro.message || '').toLowerCase().includes('nenhum aluno')) {
+          definirEstado(
+            opcoes.manterMensagem
+              ? 'Status atualizado com sucesso. Nenhum atendimento encontrado para os filtros selecionados.'
+              : 'Nenhum atendimento encontrado para os filtros selecionados.',
+            opcoes.manterMensagem ? 'sucesso' : 'vazio',
+          );
+          return;
+        }
+
+        definirEstado(erro.message || 'Não foi possível carregar os atendimentos.', 'erro', {
+          texto: 'Tentar novamente',
+          onClick: () => carregarAtendimentos(obterFiltros()),
+        });
+      } finally {
+        definirControlesCarregando(false);
+      }
+    }
+
+    function aplicarFiltros() {
+      window.clearTimeout(timerBusca);
+      timerBusca = window.setTimeout(() => {
+        carregarAtendimentos(obterFiltros());
+      }, 300);
+    }
+
+    buscaAlunos.addEventListener('input', aplicarFiltros);
+    filtroStatus.addEventListener('change', () => carregarAtendimentos(obterFiltros()));
+    document.getElementById('btn-adicionar-relatorio').addEventListener('click', () => {
+      if (alunosAtendidos.length === 0) {
+        definirEstado('Carregue ou filtre um aluno antes de adicionar um relatório.', 'vazio');
+        return;
+      }
+
+      definirEstado('Selecione um aluno em "Mais informações" para adicionar o relatório no prontuário.', 'info');
+      listaAtendimentos.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    carregarAtendimentos(obterFiltros());
+  </script>
 
 </body>
 </html>

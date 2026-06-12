@@ -30,9 +30,30 @@ body {
 
 .acoes-topo {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 16px;
 }
+
+.btn-voltar {
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid var(--blue-light);
+  border-radius: 8px;
+  color: var(--blue);
+  display: inline-flex;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 8px;
+  padding: 8px 16px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 160ms ease;
+}
+
+.btn-voltar:hover { background: #eef4ff; }
+.btn-voltar .lucide { width: 16px; height: 16px; }
 
 .btn-novo-registro {
   border: 1.5px solid var(--blue-light);
@@ -50,6 +71,55 @@ body {
 }
 
 .btn-novo-registro:hover { background: #eef4ff; }
+
+.prontuario-status {
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid #d4e2f7;
+  border-radius: 12px;
+  color: var(--blue);
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.prontuario-status[hidden] {
+  display: none;
+}
+
+.prontuario-status[data-tipo="erro"] {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+.prontuario-status[data-tipo="vazio"] {
+  background: #f8fafc;
+  color: #475569;
+}
+
+.prontuario-status[data-tipo="sucesso"] {
+  background: #ecfdf3;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+
+.prontuario-status-acao {
+  background: #fff;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 12px;
+}
 
 /* ===== GRID (compartilhado pelas duas linhas) ===== */
 
@@ -173,6 +243,35 @@ body {
   min-height: 260px;
 }
 
+.campo-prontuario {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-prontuario span {
+  color: #5f6f82;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.campo-prontuario input {
+  border: 1.5px solid var(--blue-border);
+  border-radius: 10px;
+  color: #1a2a3a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+  padding: 11px 12px;
+}
+
+.campo-prontuario input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+}
+
 .editor-toolbar {
   display: flex;
   align-items: center;
@@ -232,6 +331,45 @@ body {
 }
 .btn-salvar-prontuario:disabled { opacity: .65; cursor: not-allowed; }
 .btn-salvar-prontuario .lucide { width: 17px; height: 17px; }
+
+.acoes-prontuario-form {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn-cancelar-edicao,
+.btn-editar-relatorio {
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid var(--blue-light);
+  border-radius: 8px;
+  color: var(--blue);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 8px;
+  padding: 9px 14px;
+  transition: background 160ms ease;
+}
+
+.btn-cancelar-edicao:hover,
+.btn-editar-relatorio:hover {
+  background: #eef4ff;
+}
+
+.btn-editar-relatorio:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.btn-editar-relatorio .lucide {
+  width: 15px;
+  height: 15px;
+}
 
 .psi-modal {
   position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
@@ -309,4 +447,183 @@ body {
   color: #374151;
   font-size: 13.5px;
   line-height: 1.75;
+}
+
+.lista-relatorios {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 390px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.relatorio-item {
+  background: #f8fafc;
+  border: 1.5px solid #d4e2f7;
+  border-radius: 12px;
+  color: #1a2a3a;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font-family: inherit;
+  gap: 6px;
+  padding: 14px;
+  text-align: left;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.relatorio-item:hover,
+.relatorio-item--ativo {
+  background: #eef4ff;
+  border-color: var(--blue-light);
+}
+
+.relatorio-data {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.relatorio-item strong {
+  font-size: 15px;
+}
+
+.relatorio-item small {
+  color: #5f6f82;
+  display: -webkit-box;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.relatorio-item--loading {
+  cursor: default;
+  pointer-events: none;
+}
+
+.skeleton {
+  animation: pulse-loading 1.2s ease-in-out infinite;
+  background: linear-gradient(90deg, #eef2f7 25%, #dde6f0 37%, #eef2f7 63%);
+  background-size: 400% 100%;
+  border-radius: 999px;
+  display: block;
+}
+
+.skeleton-relatorio-data {
+  height: 12px;
+  width: 82px;
+}
+
+.skeleton-relatorio-titulo {
+  height: 16px;
+  width: 60%;
+}
+
+.skeleton-relatorio-texto {
+  height: 13px;
+  width: 92%;
+}
+
+@keyframes pulse-loading {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+.lista-vazia {
+  background: #f8fafc;
+  border: 1.5px solid #d4e2f7;
+  border-radius: 12px;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 16px;
+  text-align: center;
+}
+
+.detalhe-atendimento {
+  min-height: 390px;
+}
+
+.detalhe-cabecalho {
+  align-items: flex-start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.detalhe-cabecalho h2 {
+  color: #1f2937;
+  font-size: 22px;
+  line-height: 1.2;
+  margin-top: 4px;
+}
+
+.detalhe-data {
+  border: 1.5px solid var(--blue-light);
+  border-radius: 999px;
+  color: var(--blue);
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 6px 12px;
+}
+
+.detalhe-acoes {
+  align-items: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detalhe-bloco {
+  background: #f8fafc;
+  border: 1.5px solid #d4e2f7;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.detalhe-bloco p {
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 980px) {
+  .prontuario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-corpo,
+  .detalhe-cabecalho {
+    flex-direction: column;
+  }
+
+  .acoes-topo {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-voltar,
+  .btn-novo-registro {
+    justify-content: center;
+  }
+
+  .acoes-prontuario-form,
+  .detalhe-acoes {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .btn-cancelar-edicao,
+  .btn-editar-relatorio,
+  .btn-salvar-prontuario {
+    justify-content: center;
+    width: 100%;
+  }
 }

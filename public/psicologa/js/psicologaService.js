@@ -1,0 +1,92 @@
+(function () {
+  const LIVE_SERVER_PORTS = ['5500', '5501'];
+  const API_BASE_URL = window.PULSE_API_BASE_URL
+    || (LIVE_SERVER_PORTS.includes(window.location.port) ? 'http://localhost:3000' : '');
+
+  function montarQueryString(params = {}) {
+    const query = new URLSearchParams();
+
+    Object.entries(params).forEach(([chave, valor]) => {
+      if (valor !== undefined && valor !== null && valor !== '') {
+        query.append(chave, valor);
+      }
+    });
+
+    const queryString = query.toString();
+    return queryString ? `?${queryString}` : '';
+  }
+
+  async function request(endpoint, options = {}) {
+    const { params, headers, ...fetchOptions } = options;
+    const url = `${API_BASE_URL}${endpoint}${montarQueryString(params)}`;
+
+    const response = await fetch(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...headers,
+      },
+      ...fetchOptions,
+    });
+
+    let data = null;
+    const contentType = response.headers.get('content-type') || '';
+
+    if (contentType.includes('application/json')) {
+      data = await response.json();
+    }
+
+    if (!response.ok) {
+      const mensagem = data?.error || data?.message || 'Erro ao comunicar com o backend.';
+      throw new Error(mensagem);
+    }
+
+    return data;
+  }
+
+  function buscarPsicologaPorRm(rm) {
+    return request(`/psicologa/${rm}`);
+  }
+
+  function listarAlunosAtendidos(rm, filtros = {}) {
+    return request(`/psicologa/${rm}/alunos`, {
+      params: filtros,
+    });
+  }
+
+  function listarRelatoriosAluno(rm, ra) {
+    return request(`/psicologo/alunos/${ra}/prontuario`, {
+      params: { rm },
+    });
+  }
+
+  function criarRelatorioAluno(rm, ra, dadosRelatorio) {
+    return request(`/psicologo/alunos/${ra}/prontuario`, {
+      method: 'POST',
+      params: { rm },
+      body: JSON.stringify(dadosRelatorio),
+    });
+  }
+
+  function atualizarRelatorioAluno(rm, ra, idRelatorio, dadosRelatorio) {
+    return request(`/psicologa/${rm}/alunos/${ra}/relatorios/${idRelatorio}`, {
+      method: 'PATCH',
+      body: JSON.stringify(dadosRelatorio),
+    });
+  }
+
+  function atualizarStatusAtendimento(rm, ra, status) {
+    return request(`/psicologa/${rm}/alunos/${ra}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
+  }
+
+  window.PsicologaService = {
+    buscarPsicologaPorRm,
+    listarAlunosAtendidos,
+    listarRelatoriosAluno,
+    criarRelatorioAluno,
+    atualizarRelatorioAluno,
+    atualizarStatusAtendimento,
+  };
+})();
