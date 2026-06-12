@@ -4743,8 +4743,43 @@ A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard 
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
+A sprint 4 consolidou a passagem da segunda versão para uma aplicação web navegável e integrada. Na sprint 3, o projeto já possuía a base em Node.js, TypeScript, PostgreSQL e a maior parte dos endpoints transacionais. Dessa forma, o foco foi concluir o dashboard que havia ficado pendente, conectar telas reais aos endpoints, ampliar os fluxos por perfil de usuário e validar o comportamento da API por testes manuais e automatizados.
 
 ### (a) O que foi implementado
+
+**Evolução em relação à sprint 3**
+
+O principal avanço funcional foi a implementação do RF010, que havia sido repriorizado na sprint anterior. O back-end passou a disponibilizar os endpoints `GET /dashboard`, `GET /dashboard/frequencia` e `GET /dashboard/empregabilidade`, reunindo indicadores gerais, dados de frequência, empregabilidade e alertas de evasão. Com isso, a aplicação deixou de depender apenas de registros isolados e passou a oferecer uma visão analítica para apoiar decisões da equipe gestora.
+
+Também foram adicionados e refinados fluxos complementares relacionados aos RF011, RF012, RF015, RF016, RF017, RF018 e RF019. Isso inclui consulta de alertas de evasão, alerta de frequência no portal do aluno, filtros avançados de alunos, comunicados, importação de CSV, anotações qualitativas da equipe e resolução de alertas. Essas funcionalidades ampliaram o escopo do sistema para além do CRUD inicial, aproximando a entrega do uso cotidiano previsto para a Pulse Mais.
+
+| Frente | Evolução entregue na sprint 4 |
+|---|---|
+| Dashboard | Indicadores gerais, frequência por turma, empregabilidade e alertas de evasão via API |
+| Portal do aluno | Visualização de dados, jornada, comunicados e edição de informações permitidas |
+| Coordenadora | Telas de dashboard, turmas, alunos, perfil individual, frequência, jornada, relatórios, comunicados e registros |
+| Gestor | Telas de dashboard, turmas, alunos por turma, perfil do aluno, comunicados e importação CSV |
+| Psicóloga | Telas de atendimentos e prontuário, com listagem de alunos atendidos, status e relatórios |
+| Testes | Suíte ampliada para controllers, services, repositories, integração e E2E |
+
+**Integração entre front-end e back-end**
+
+O servidor passou a disponibilizar os arquivos estáticos do diretório `public`, permitindo que as telas dos diferentes perfis fossem acessadas diretamente pela aplicação Express. Para melhorar a organização do front-end, foram criados serviços JavaScript específicos para centralizar as chamadas HTTP, como `coordenadora-api.js`, `gestor-api.js`, `psicologa-api.js` e `aluno-api.js`. Essa abordagem reduziu a duplicação de código relacionada ao uso de `fetch`, padronizou o tratamento das respostas da API e facilitou a integração entre as interfaces e os endpoints definidos na WebAPI.
+
+No portal do aluno, a integração permitiu o consumo dos endpoints responsáveis pela consulta de dados cadastrais, jornada e comunicados, além da atualização dos campos cadastrais permitidos ao usuário. No fluxo da coordenadora, foram conectadas as funcionalidades de dashboard, gestão de turmas e alunos, filtros, frequência, jornada, relatórios e comunicados.
+
+Para o perfil de gestor, foram integradas as páginas de dashboard, turmas, alunos por turma, perfil do aluno, comunicados e importação de histórico por meio de arquivos CSV. Já no fluxo da psicóloga, as telas de atendimentos e prontuário passaram a consumir os endpoints relacionados à consulta de alunos atendidos, gerenciamento de relatórios e prontuários, bem como à atualização do status dos atendimentos.
+
+Com essas integrações, os principais fluxos da aplicação passaram a operar de forma conectada ao back-end, aproximando o sistema da sua versão funcional completa e reduzindo a dependência de dados simulados no front-end.
+
+**Prints recomendados para inserir nesta subseção**
+
+1. Dashboard da coordenadora com cards de indicadores, gráfico e lista de alertas de frequência.
+2. Portal do aluno mostrando a jornada ou a tela de dados com edição dos campos permitidos.
+3. Perfil individual do aluno pela coordenadora, preferencialmente com as abas de jornada, frequência ou relatórios.
+4. Área do gestor mostrando turmas/alunos por turma ou o fluxo de comunicados/importação CSV.
+5. Tela da psicóloga com lista de atendimentos e/ou prontuário de um aluno.
+6. Execução da suíte Jest mostrando `36` suítes e `330` testes aprovados.
 
 **Validação manual dos endpoints com Postman**
 
@@ -4753,7 +4788,7 @@ Cada endpoint foi cadastrado individualmente na coleção, com seu método HTTP,
 Para cada requisição, inicialmente foi executado um cenário válido, confirmando o retorno esperado e verificando se operações de escrita realmente alteravam o banco. Em seguida, foram realizados cenários de erro com identificadores inexistentes, campos obrigatórios ausentes, valores inválidos e dados conflitantes. Também foram conferidos os códigos HTTP retornados, principalmente `200`, `201`, `400`, `404`, `409`, `422` e `500`.
 
 <div align="center">
-  <sub>Figura 82 — Coleção de testes individuais dos endpoints no Postman, organizada do RF01 ao RF17</sub><br>
+  <sub>Figura 82 — Coleção de testes individuais dos endpoints no Postman, organizada por requisito funcional</sub><br>
   <img src="./assets/secao4_2/postman-endpoints.svg" width="85%" alt="Coleção de endpoints organizada por requisito funcional no Postman"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -4766,18 +4801,33 @@ Também foram realizados ajustes relacionados às mudanças do banco de dados. A
 
 O processo foi repetido após cada correção: a requisição que havia apresentado erro era executada novamente, seu retorno era comparado com a resposta documentada na WebAPI e, nos métodos de escrita, o resultado era conferido diretamente no banco de dados.
 
+**Testes automatizados**
+
+A suíte automatizada foi ampliada em relação à sprint 3. Enquanto a primeira versão registrava 26 testes em 5 suítes, a segunda versão passou a contar com testes de controller, service, repository, integração de rotas e fluxos E2E. Ao final da sprint, a execução de `npm test -- --runInBand` retornou 36 suítes e 330 testes aprovados, cobrindo os principais fluxos de aluno, gestor, coordenadora, psicóloga, dashboard, alertas, anotações, frequência, empregabilidade, comunicados e importação.
+
 ### (b) O que não foi concluído
 
+Apesar dos avanços alcançados na Sprint 4, alguns pontos permaneceram pendentes para conclusão nas próximas iterações. A aplicação ainda não conta com a camada definitiva de autenticação e autorização baseada em sessão, prevista para ser finalizada na Sprint 5. Embora determinadas validações de permissão já estejam presentes em fluxos específicos, como comunicados e importação de arquivos CSV, o controle de acesso por perfil ainda precisa ser centralizado e consolidado no back-end.
 
-### (c) Dificuldades técnicas enfrentadas e próximos passos
+Também permanecem ajustes relacionados à padronização entre rotas, nomenclaturas de endpoints e regras de autorização, visando garantir maior consistência arquitetural e facilitar a manutenção da aplicação. Os endpoints de anotações e resolução de alertas já foram implementados e validados por meio de testes, porém dependem da conclusão das regras de autorização por perfil para atender integralmente aos requisitos de negócio estabelecidos.
 
-A principal dificuldade foi diferenciar erros do endpoint de erros causados pelos dados utilizados no teste. Em vários casos, uma requisição corretamente estruturada retornava erro porque o banco não possuía os registros relacionados necessários ou porque o schema havia sido alterado. Isso exigiu analisar conjuntamente a resposta do Postman, os logs do servidor e os dados persistidos.
+Além disso, algumas telas ainda necessitam de refinamentos visuais, revisão de responsividade e validação final da experiência do usuário. Por fim, será necessário complementar a documentação do projeto com os registros e evidências da aplicação em funcionamento, incluindo capturas de tela dos principais fluxos implementados.
 
-Outra dificuldade foi manter consistência entre endpoints semelhantes. Rotas de perfis diferentes utilizavam convenções distintas para parâmetros como `ra`, `rm` e identificadores internos, além de formatos diferentes para mensagens e respostas. A execução individual de toda a coleção permitiu localizar essas divergências e orientar sua padronização.
+### (c) Dificuldades técnicas enfrentadas
+
+**Principais dificuldades técnicas**
+
+Preencher pela equipe.
 
 ### (d) Próximos passos (sprint 5)
 
+Na Sprint 5, os próximos passos consistem em concluir a implementação da autenticação e do controle de sessão, garantindo a validação segura de credenciais, além de aplicar mecanismos de autorização por perfil nas rotas sensíveis. Também será realizada a revisão dos fluxos que manipulam dados restritos, com foco em prontuários, anotações e alertas.
 
+No âmbito da interface, serão finalizados os ajustes visuais, assegurando a consistência entre os diferentes perfis de usuário e a responsividade das principais telas da plataforma. Além disso, será executada uma rodada final de testes automatizados e manuais para validação do sistema.
+
+Entre as funcionalidades previstas, destacam-se a implementação da tela de cadastro de alunos, a ampliação dos filtros de análise de indicadores, conforme solicitado pelo parceiro durante a Sprint Review, a importação e exportação de arquivos CSV para facilitar a migração de dados das planilhas atualmente utilizadas, e a geração de relatórios gerenciais destinados à captação de novos parceiros e ao acompanhamento de investidores já vinculados ao projeto.
+
+Por fim, a documentação será atualizada com registros da aplicação em funcionamento, evidenciando os principais fluxos do sistema, incluindo dashboard, portal do aluno, gestão de turmas e alunos, comunicados, importação de dados, prontuário psicológico e execução da suíte de testes.
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
