@@ -407,17 +407,16 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
-| Eixo                     | Requisito | Métrica / Critério | Como atendido |
-|--------------------------|-----------|--------------------|---------------|
-| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C os elementos e o fundo tem que seguir esse padrão para maior legibilidade           |
-| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Implementação de conformidade ISO/IEC 25010 para qualidade de dados.         |
-| DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Otimização de imagens (WebP), minificação de JS/CSS e uso de CDN.           |
-| SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First Design e Breakpoints do Bootstrap/Material UI.          |
-| SEG — Segurança          | 	Escalabilidade       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
-| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  sem degradação.	Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
-| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost).           |
-| ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile utilizando o framework Scrum.           |
-
+| Eixo | Requisito | Métrica / Critério | Como atendido |
+|------|-----------|--------------------|---------------|
+| USAB — Usabilidade | Visibilidade dos indicadores de dados no dashboard | Indicadores estratégicos (alunos ativos, jovens empregados, alertas de evasão) devem estar acessíveis em no máximo 2 cliques a partir do login | Dashboard unificado com cards de indicadores na tela inicial dos perfis Gestor e Coordenadora; dados consolidados pelo endpoint `GET /dashboard` |
+| CONF — Confiabilidade | Integridade referencial do banco de dados | Zero registros órfãos nas tabelas dependentes (`frequenta`, `empregabilidade`, `alerta`, `relatorio`); violações de FK devem ser rejeitadas pelo banco | Constraints de `FOREIGN KEY` definidas no schema PostgreSQL para todas as relações `aluno → turma`, `frequenta`, `empregabilidade`, `alerta` e `relatorio`; propriedades ACID garantidas pelo driver `pg` com pool de conexões |
+| DES — Desempenho | Tempo de resposta das consultas de dashboard | Queries agregadas de frequência por turma e taxas de retenção de empregabilidade (3/6/12 meses) devem responder em ≤ 800 ms para até 500 alunos ativos | Execução paralela das quatro sub-consultas do dashboard via `Promise.all()` no `DashboardRepository`; queries com `COUNT CASE WHEN` e `GROUP BY` processadas no banco, sem transferência de linhas brutas para a aplicação |
+| SUP — Suportabilidade | Importação de dados cadastrais via CSV | Importação de até 500 registros de alunos por CSV deve concluir em ≤ 30 s com detecção e reporte de conflitos por linha | Endpoint `POST /gestao/importacao` processa o arquivo CSV, detecta conflitos de matrícula (RA duplicado), registra histórico de importação e retorna relatório de sucesso/erro por linha |
+| SEG — Segurança | Isolamento de dados sensíveis de saúde mental por perfil de acesso | Dados de prontuário (tabela `relatorio`) não devem ser acessíveis por nenhum perfil além da psicóloga; tentativas de acesso por outros roles devem retornar HTTP 403 | `RelatorioRepository` é injetado exclusivamente no `PsicologoService`; nenhum outro `Service` ou `Controller` do sistema possui dependência com esse repositório, garantindo isolamento arquitetural na camada de serviço |
+| CAP — Capacidade | Volume de registros de frequência consultados | Consultas de percentual de presença individual devem responder em ≤ 1 000 ms com até 10 000 registros na tabela `frequenta` | Queries de frequência utilizam `COUNT(CASE WHEN frequencia THEN 1 END)` e `ROUND` com `GROUP BY` diretamente no PostgreSQL, evitando carregamento de linhas brutas na memória da aplicação |
+| REST — Restrições de Design | Consistência do contrato de dados por perfil de acesso | Cada endpoint deve retornar exclusivamente os campos previstos no model do perfil correspondente, sem expor atributos de outros roles | Models TypeScript tipados por perfil (`AlunoGestor`, `AlunoDetalhadoGestor`, `AlunoCoordenadora`, `AlunoDetalhado`) com colunas explicitamente declaradas no `SELECT` de cada query, impedindo vazamento de campos sensíveis entre perfis |
+| ORG — Organizacionais | Rastreabilidade dos alertas de evasão | 100% dos alertas registrados devem conter `tipo`, `status` e `data_inicio` não nulos; o `status` deve ser filtrável e atualizável via API | Tabela `alerta` com constraints `NOT NULL` nos campos `tipo`, `status` e `data_inicio`; endpoint `GET /gestao/alertas` aceita filtros por `status` (ativo/resolvido) e `motivo` (frequencia/atividades) |
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
