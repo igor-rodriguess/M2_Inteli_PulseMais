@@ -407,23 +407,25 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
-| Eixo | Requisito | Métrica / Critério | Como atendido |
-|------|-----------|--------------------|---------------|
-| USAB — Usabilidade | Visibilidade dos indicadores de dados no dashboard | Indicadores estratégicos (alunos ativos, jovens empregados, alertas de evasão) devem estar acessíveis em no máximo 2 cliques a partir do login | Dashboard unificado com cards de indicadores na tela inicial dos perfis Gestor e Coordenadora; dados consolidados pelo endpoint `GET /dashboard` |
-| CONF — Confiabilidade | Integridade referencial do banco de dados | Zero registros órfãos nas tabelas dependentes (`frequenta`, `empregabilidade`, `alerta`, `relatorio`); violações de FK devem ser rejeitadas pelo banco | Constraints de `FOREIGN KEY` definidas no schema PostgreSQL para todas as relações `aluno → turma`, `frequenta`, `empregabilidade`, `alerta` e `relatorio`; propriedades ACID garantidas pelo driver `pg` com pool de conexões |
-| DES — Desempenho | Tempo de resposta das consultas de dashboard | Queries agregadas de frequência por turma e taxas de retenção de empregabilidade (3/6/12 meses) devem responder em ≤ 800 ms para até 500 alunos ativos | Execução paralela das quatro sub-consultas do dashboard via `Promise.all()` no `DashboardRepository`; queries com `COUNT CASE WHEN` e `GROUP BY` processadas no banco, sem transferência de linhas brutas para a aplicação |
-| SUP — Suportabilidade | Importação de dados cadastrais via CSV | Importação de até 500 registros de alunos por CSV deve concluir em ≤ 30 s com detecção e reporte de conflitos por linha | Endpoint `POST /gestao/importacao` processa o arquivo CSV, detecta conflitos de matrícula (RA duplicado), registra histórico de importação e retorna relatório de sucesso/erro por linha |
-| SEG — Segurança | Isolamento de dados sensíveis de saúde mental por perfil de acesso | Dados de prontuário (tabela `relatorio`) não devem ser acessíveis por nenhum perfil além da psicóloga; tentativas de acesso por outros roles devem retornar HTTP 403 | `RelatorioRepository` é injetado exclusivamente no `PsicologoService`; nenhum outro `Service` ou `Controller` do sistema possui dependência com esse repositório, garantindo isolamento arquitetural na camada de serviço |
-| CAP — Capacidade | Volume de registros de frequência consultados | Consultas de percentual de presença individual devem responder em ≤ 1 000 ms com até 10 000 registros na tabela `frequenta` | Queries de frequência utilizam `COUNT(CASE WHEN frequencia THEN 1 END)` e `ROUND` com `GROUP BY` diretamente no PostgreSQL, evitando carregamento de linhas brutas na memória da aplicação |
-| REST — Restrições de Design | Consistência do contrato de dados por perfil de acesso | Cada endpoint deve retornar exclusivamente os campos previstos no model do perfil correspondente, sem expor atributos de outros roles | Models TypeScript tipados por perfil (`AlunoGestor`, `AlunoDetalhadoGestor`, `AlunoCoordenadora`, `AlunoDetalhado`) com colunas explicitamente declaradas no `SELECT` de cada query, impedindo vazamento de campos sensíveis entre perfis |
-| ORG — Organizacionais | Rastreabilidade dos alertas de evasão | 100% dos alertas registrados devem conter `tipo`, `status` e `data_inicio` não nulos; o `status` deve ser filtrável e atualizável via API | Tabela `alerta` com constraints `NOT NULL` nos campos `tipo`, `status` e `data_inicio`; endpoint `GET /gestao/alertas` aceita filtros por `status` (ativo/resolvido) e `motivo` (frequencia/atividades) |
+| Eixo                     | Requisito | Métrica / Critério | Como atendido |
+|--------------------------|-----------|--------------------|---------------|
+| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C os elementos e o fundo tem que seguir esse padrão para maior legibilidade           |
+| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Implementação de conformidade ISO/IEC 25010 para qualidade de dados.         |
+| DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Otimização de imagens (WebP), minificação de JS/CSS e uso de CDN.           |
+| SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First Design e Breakpoints do Bootstrap/Material UI.          |
+| SEG — Segurança          | 	Escalabilidade       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
+| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  sem degradação.	Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
+| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost).           |
+| ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile utilizando o framework Scrum.           |
+
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
 | RF | RN associadas | Endpoint | Método |
 |---|---|---|---|
-| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH |
-| RF002, RF003 | RN001, RN003, RN004 | `/gestao/alunos` e `/gestao/alunos/:id` | GET, POST, PATCH |
+| RF001, RF005 | RN001, RN010, RN011 | `/alunos/:ra` | GET, PATCH |
+| RF002 | RN001, RN003, RN004 | `/gestor/:rm`, `/gestor/:rm/alunos` e `/gestor/:rm/alunos/:ra` | GET |
+| RF003 | RN001, RN003, RN004, RN006 | `/coordenadora/:rm`, `/coordenadora/:rm/alunos`, `/coordenadora/:rm/alunos/:ra/frequencias`, `/coordenadora/:rm/alunos/:ra/frequencias/:id_aula` e `/coordenadora/:rm/alunos/:ra/observações` | GET, POST, PATCH |
 | RF004 | RN001, RN003 | `/auth/login`, `/auth/logout` e `/auth/me` | POST, GET |
 | RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT |
 | RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST |
@@ -435,10 +437,10 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET |
 | RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET |
 | RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET |
-| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologo/alunos/:id/prontuario` | GET, POST |
-| RF015 | — | `/gestao/alunos?filtros` | GET |
-| RF016 | RN003 | `/gestao/comunicados` | POST |
-| RF017 | RN003 | `/gestao/importacao` | POST |
+| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologa/:rm/alunos/:ra/relatorios`, `/psicologa/:rm/alunos/:ra/relatorios/:id_relatorio` e `/coordenadora/:rm/alunos/:ra/relatorios` | GET, POST, PATCH |
+| RF015 | — | `/gestor/:rm/alunos/filtros` e `/coordenadora/:rm/alunos/filtros` | GET |
+| RF016 | RN003 | `/gestor/comunicados` | GET, POST, DELETE |
+| RF017 | RN003 | `/gestor/importacao` | POST |
 | RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST |
 | RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE |
 | RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH |
@@ -521,7 +523,7 @@ Como um Diagrama contendo toda estrutura implementada ficaria muito extenso, foi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Cobre as operações relacionadas ao perfil do aluno e à sua trajetória na instituição. O AlunoController delega para o AlunoService, que acessa os dados cadastrais completos do estudante, incluindo contatos, endereço, renda familiar, nível de formação e status. O JornadaController e o JornadaService gerenciam os registros da jornada do aluno, com operações de busca, registro e atualização por meio do JornadaRepository. O EmpregoController trata o registro, encerramento e listagem de vínculos profissionais, enquanto o FrequenciaController permite registrar frequências em aulas e eventos. Na camada Model, o AlunoModel centraliza os principais campos do perfil do estudante.
+Cobre as operações do aluno e da sua jornada na instituição. O AlunoController delega para o AlunoService, que acessa dados cadastrais completos do jovem — contatos, endereço, renda familiar, nível de formação. O JornadaController e JornadaService gerenciam a trajetória do aluno na Pulse Mais, com operações de busca, registro e atualização via JornadaRepository. O EmpregoController registra e encerra vínculos profissionais; o EmpregoRepository também expõe countAlivos() e calcularRetencao() para alimentar o dashboard. O FrequenciaRepository distingue frequência de aula de frequência de evento, e expõe consultas para o dashboard via findAllForDashboard. Na camada Model, AlunoModel e AlunoDetalhadoModel definem os campos do perfil, e RegistrarFrequencia define os campos mínimos para registrar uma presença.
 
 #### Coordenador
 <div align="center">
@@ -530,7 +532,7 @@ Cobre as operações relacionadas ao perfil do aluno e à sua trajetória na ins
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Cobre o perfil da coordenadora e suas ações de acompanhamento pedagógico e institucional. O CoordenadorController concentra operações como busca por RM, listagem de alunos, registro de frequência, observações, eventos, comunicados, conclusão de módulos e geração de relatórios. O CoordenadorService se relaciona com diferentes operações do sistema, refletindo o papel central da coordenadora no acompanhamento dos alunos. Também há controllers e services específicos para turmas, jornadas, frequência, dashboard e empregabilidade. Na camada Model, aparecem estruturas como Coordenadora, AlunoCoordenadora, RegistrarObservacao, RegistrarEvento, ComunicadoCoordenadora, NovoEmprego, EmpregoAtivo e HistoricoEmprego.
+Cobre o perfil da coordenadora e os indicadores institucionais. O CoordenadorService é o de maior número de dependências do sistema: acessa CoordenadoraRepository, AlunoRepository, FrequenciaRepository, ObservacaoRepository e EventoRepository, refletindo o papel central da coordenadora no acompanhamento diário. O DashboardService agrega dados de quatro repositories — AlunoRepository, EmpregoRepository, FrequenciaRepository e TurmaRepository — para gerar os indicadores do período. Na camada Model, as classes Coordenadora, AlunoCoordenadora, RegistrarObservacao, RegistrarEvento e Turma definem as estruturas de dados específicas para esse perfil.
 
 #### Psicólogo
 <div align="center">
@@ -539,16 +541,17 @@ Cobre o perfil da coordenadora e suas ações de acompanhamento pedagógico e in
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Cobre as funcionalidades relacionadas ao acompanhamento psicológico dos alunos. O PsicologoController permite buscar a psicóloga por RM, buscar alunos, registrar prontuários, consultar prontuários e atualizar o status de atendimento. O PsicologoService depende do PsicologaRepository e do AlunoRepository, mantendo esse fluxo separado dos demais perfis do sistema. O PsicologoRepository realiza as operações de busca e atualização de prontuários. Na camada Model, aparecem entidades como Psicologo, AlunoAtendido, FiltrosAlunosAtendidos, RegistrarProntuario, Prontuario, AtualizarProntuario e AtualizarStatusAtendimento.
+O mais enxuto dos quatro e o mais restrito em termos de acesso. O PsicologoService depende de três repositories: PsicologaRepository para autenticação por RM, AlunoRepository para listar alunos e RelatorioRepository para criar, buscar e atualizar prontuários. O RelatorioRepository não é acessado por nenhum outro service do sistema — essa separação implementa no nível do código a restrição de privacidade dos dados de saúde mental. O Model apresenta apenas a classe Psicologo com ID, RM, nome, cargo e email.
+Vale ressaltar que ainda não foi implementado a funcionalidade dos relatórios, portanto não foi implementada no diagrama.
 
 #### Gestor
 <div align="center">
-  <sub>Figura 17 — Diagrama de Classes Arquitetural Gestor</sub><br>
+  <sub>Figura 17 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
   <img src="./assets/diagramaDeClassesArquiteturalGestor.png" width="100%" alt="Diagrama de Classes Arquitetural Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Apresenta o perfil do gestor e sua visão mais ampla sobre os dados institucionais. O GestorController permite buscar o gestor por RM, listar alunos, buscar aluno por RA, filtrar alunos, listar comunicados e enviar ou deletar comunicados. O GestorService depende do GestorRepository e também se relaciona com o AlunoRepository, permitindo acesso a informações consolidadas dos estudantes. O DashboardController e o DashboardService agregam dados de frequência, empregabilidade e alertas de evasão. Na camada Model, AlunoGestor e AlunoDetalhadoGestor concentram informações completas dos alunos, incluindo status, frequência, empregabilidade, empresa, cargo e faixa salarial.
+Apresenta o perfil do gestor e é o diagrama mais abrangente. O GestorService depende do GestorRepository, que expõe findAllAlunos() e findAlunoByRa() retornando objetos do tipo AlunoGestor. Essa classe de dados é a mais completa do sistema: além dos campos de identidade, inclui frequência, empregabilidade, empresa, cargo e faixa salarial — tudo que o gestor precisa para analisar o impacto da instituição. Os relacionamentos pertence a e gerenciado por entre AlunoGestor, Turma e Gestor são explicitados na camada Model.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
@@ -608,7 +611,7 @@ A arquitetura da plataforma foi organizada em camadas, seguindo a separação en
 | **Repository Pattern** | Classes de repositório responsáveis por acesso ao PostgreSQL. | O WAD exige consultas complexas, como histórico da jornada do aluno e frequência consolidada por turma. O Repository isola SQL, JOINs e detalhes de persistência para que a regra de negócio não dependa diretamente do banco. Sua utilização contribui no isolamento da camada de acesso a dados (DAL) com a camada de negócio, mais conhecida como camada de domínio. | SRP, DIP |
 | **Service Layer Pattern** | Classes de serviço entre controller e repository. | Regras como: impedir frequência em data futura (RN006), bloquear mais de um emprego ativo (RN007). Pertencem à lógica de negócio, não ao controller. Esse padrão define um conjunto de serviços para lidar com a lógica de negócios e atuar como intermediário entre diferentes camadas de uma aplicação. | SRP, OCP |
 | **DTO (Data Transfer Object)** | Contratos de entrada e saída dos endpoints definidos na seção de API, por exemplo cadastro de emprego. | O sistema lida com dados sensíveis. Este padrão permite controlar quais campos entram e saem de cada rota. DTOs são usados principalmente para transferir dados entre o backend e o frontend sem expor diretamente as entidades do banco de dados. Isso melhora a segurança, a manutenção do código e a organização dos dados. | SRP, ISP |
-| **Strategy Pattern** | É aplicado na camada de services, especificamente no controle de autorização por perfil de usuário.  | O sistema possui quatro perfis com comportamentos radicalmente diferentes para uma mesma operação. Quando a rota GET /psicologo/alunos/:id/prontuario é acessada, o que o sistema deve retornar depende inteiramente de quem está fazendo a requisição. Sem o Strategy, isso seria resolvido com uma cadeia de if/else dentro do service, tornando o código frágil e difícil de manter. | OCP, DIP |
+| **Strategy Pattern** | É aplicado na camada de services, especificamente no controle de autorização por perfil de usuário.  | O sistema possui quatro perfis com comportamentos radicalmente diferentes para uma mesma operação. Quando a rota GET /psicologa/:rm/alunos/:ra/relatorios é acessada, o que o sistema deve retornar depende inteiramente de quem está fazendo a requisição. Sem o Strategy, isso seria resolvido com uma cadeia de if/else dentro do service, tornando o código frágil e difícil de manter. | OCP, DIP |
 | **Factory Pattern** | Criação centralizada de conexões, repositórios, estratégias e validadores. A configuração do Pool PostgreSQL em `src/database/connection.ts` e `src/config/databaseTeste.ts` já representa o início dessa centralização. | O projeto precisa alternar configurações entre ambiente local, teste e produção, além de instanciar componentes por módulo. A Factory reduz duplicação de configuração e evita criação manual espalhada pela aplicação. Sem a Factory, cada repositório precisaria verificar individualmente o ambiente e montar sua própria configuração de conexão, espalhando lógica de infraestrutura por toda a aplicação. Isso seria especialmente problemático nos testes dos endpoints documentados na RTM, onde o banco de teste precisa ser isolado do banco real para não comprometer dados dos alunos. | SRP, DIP |
 | **Singleton** |  Uma única instância é criada no momento do carregamento do módulo e reutilizada em todas as rotas que a importam. | Componentes sem estado de requisição, como services, repositories e conexão compartilhada, não precisam ser recriados a cada chamada. Isso simplifica o uso nas rotas e evita múltiplas inicializações desnecessárias. | SRP |
 | **Middleware** | Interceptação de requisições antes dos controllers. | Regras de autenticação, autorização por perfil e auditoria de acesso precisam ser aplicadas de forma consistente em rotas de aluno, gestor, coordenador e psicólogo, principalmente nos prontuários e dados de jornada. | SRP, ISP |
@@ -1332,7 +1335,7 @@ Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o mod
 
 <div align="center">
   <sub>Figura 72 — Diagrama de Entidades-Relacionais (DER) lógico</sub><br>
-  <img src="./assets/MER _atualizado.png" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
+  <img src="./assets/diagramaLogico.png" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1966,8 +1969,7 @@ Authorization: Bearer <token>
       "nivel_formacao": "Ensino Superior"
     }
 
-}
-```
+}; 
 
 `404 Not Found`
 ```json
@@ -3757,9 +3759,9 @@ Content-Type: application/json
 
 ---
 
-### `POST /prontuarios/:ra/observacoes`
+### `POST /psicologa/:rm/alunos/:ra/relatorios`
 
-**Descrição:** Retorna permite que a psicóloga registre observações individuais sobre um aluno dentro do prontuário de saúde mental, vinculando o registro ao RA do aluno e ao profissional responsável.
+**Descrição:** Permite que a psicóloga registre um relatório individual sobre um aluno dentro do prontuário de saúde mental, vinculando o registro ao RA do aluno e ao RM da profissional responsável.
 
 **Headers:**
 
@@ -3771,19 +3773,24 @@ Content-Type: application/json
 
 | Param | Tipo    | Descrição                             |
 | ----- | ------- | ------------------------------------- |
-| `ra`  | integer | RA do aluno que receberá a observação |
+| `rm`  | integer | RM da psicóloga responsável pelo registro |
+| `ra`  | integer | RA do aluno que receberá o relatório |
 
 **Body:**
 
-| Campo        | Tipo   | Obrigatório | Descrição                            |
-| ------------ | ------ | ----------- | ------------------------------------ |
-| `observacao` | string | Sim         | Observação registrada pelo psicólogo |
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `info_simplificada` | string | Sim | Síntese liberada para consulta por perfis autorizados |
+| `observacoes` | string | Não | Observações detalhadas do atendimento psicológico |
+| `data` | date | Sim | Data do relatório |
 
 **Exemplo:**
 
 ```json
 {
-  "observacao": "Aluno relatou dificuldades para organizar a rotina acadêmica e relatou sinais de ansiedade durante a execução das atividades."
+  "info_simplificada": "Aluno apresenta sinais de ansiedade.",
+  "observacoes": "Recomendado acompanhamento semanal.",
+  "data": "2026-05-25"
 }
 ```
 
@@ -3793,25 +3800,15 @@ Content-Type: application/json
 
 ```json
 {
-  "mensagem": "Observacao registrada com sucesso.",
-  "observacao": {
-    "id_observacao": 45,
-    "ra": 101,
-    "observacao": "Aluno relatou dificuldades para organizar a rotina acadêmica e relatou sinais de ansiedade durante a execução das atividades.",
-    "data_registro": "2026-06-05T14:30:00Z",
-    "profissional": {
-      "rm": 7,
-      "nome": "Dra. Maria Silva"
-    }
-  }
+  "message": "Prontuário registrado com sucesso."
 }
 ```
 
-`400 Bad Request` — corpo da requisição inválido ou observação não informada
+`400 Bad Request` — campos obrigatórios ausentes
 
 ```json
 {
-  "error": "Campo observacao e obrigatorio."
+  "error": "Campos obrigatórios ausentes."
 }
 ```
 
@@ -3835,7 +3832,7 @@ Content-Type: application/json
 
 ```json
 {
-  "error": "Erro interno ao registrar observacao."
+  "error": "Erro interno ao registrar prontuário."
 }
 ```
 
@@ -3846,7 +3843,7 @@ Content-Type: application/json
 
 ---
 
-### `GET /psicologo/:rm/alunos/:ra/relatorios`
+### `GET /psicologa/:rm/alunos/:ra/relatorios`
 
 **Descrição:** Retorna os relatórios de saúde mental do aluno, incluindo informações simplificadas e observações registradas pela psicóloga. Este endpoint deve ser acessível apenas por profissionais autorizados.
 
@@ -4549,8 +4546,9 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 | RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
 | RF011 | `/gestao/alertas` | GET | Lista alertas de risco de evasão |
 | RF012 | `/aluno/:ra/alertas` | GET | Exibe alertas de frequência no portal do aluno |
-| RF015 | `/gestor/alunos?filtros` | GET | Retorna alunos de acordo com critério |
-| RF016 | `/gestor/comunicados` | POST | Resgistra comunicados |
+| RF015 | `/gestor/:rm/alunos/filtros` | GET | Retorna alunos de acordo com critério |
+| RF015 | `/coordenadora/:rm/alunos/filtros` | GET | Retorna alunos da coordenadora de acordo com critério |
+| RF016 | `/gestor/comunicados` | POST | Registra comunicados |
 | RF017 | `/gestor/importacao` | POST | Importa CSV |
 | RF018 | `/alunos/:ra/anotacoes` | GET | Lista anotações qualitativas do aluno |
 | RF018 | `/alunos/:ra/anotacoes` | POST | Registra anotação qualitativa |
@@ -4580,17 +4578,14 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Evidência |
 |---|---|---|---|---|---|---|---|---|
-| Todos | RF004 | RN001, RN003 | `POST` | `/auth/login` | Tela de Login | Pré-condição (US01–US11) | CT-AU01 | Autenticar com credenciais válidas → 200 e criação de sessão; 401 para credenciais inválidas; senha validada por hash (bcrypt/argon2), nunca em texto plano (RN001/RN003) |
-| Todos | RF004 | RN001 | `GET` | `/auth/me` | Tela de Login | Pré-condição (US01–US11) | CT-AU02 | Retornar perfil do usuário autenticado → 200 com dados da sessão; 401 sem sessão válida |
-| Todos | RF004 | RN003 | `POST` | `/auth/logout` | Global (sessão) | Pré-condição (US01–US11) | CT-AU03 | Encerrar sessão ativa → 200 e invalidação da sessão; acesso posterior a rota protegida retorna 401 |
-| Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno autenticado; 401 sem sessão |
-| Aluno | RF005 | RN010, RN011 | `PATCH` | `/aluno` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
+| Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/alunos/:ra` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno; 404 para RA inexistente |
+| Aluno | RF005 | RN010, RN011 | `PATCH` | `/alunos/:ra` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Retornar turmas, aulas, eventos e status de empregabilidade do aluno |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/certificados` | Portal do Aluno — Jornada | US03 | CT-A04 | Listar certificados conquistados; 404 para RA inexistente |
-| Aluno | RF011, RF012 | RN012, RN016 | `GET` | `/aluno` | Portal do Aluno — Alertas | US11 | CT-A05 | Exibir banner de alerta quando frequência < limite; ausência de banner quando dentro do limite |
-| Gestor, Coordenador | RF002, RF003 | RN001, RN004 | `GET` | `/gestao/alunos` | Lista de Alunos | US01, US02, US06 | CT-G01 | Retornar lista paginada; 403 para perfil sem permissão |
+| Aluno | RF011, RF012 | RN012, RN016 | `GET` | `/aluno/:ra/alertas` | Portal do Aluno — Alertas | US11 | CT-A05 | Exibir banner de alerta quando frequência < limite; ausência de banner quando dentro do limite |
+| Gestor, Coordenador | RF002, RF003 | RN001, RN004 | `GET` | `/gestor/:rm/alunos` e `/coordenadora/:rm/alunos` | Lista de Alunos | US01, US02, US06 | CT-G01 | Retornar lista paginada; 403 para perfil sem permissão |
 | Gestor, Coordenador | RF002, RF003 | RN001 | `POST` | `/gestao/alunos` | Lista de Alunos — Cadastro | US02 | CT-G02 | Criar aluno; 409 para CPF duplicado; 400 para campos obrigatórios ausentes |
-| Gestor, Coordenador | RF002, RF003 | RN004 | `GET` | `/gestao/alunos/:id` | Perfil do Aluno (Gestão) | US02 | CT-G03 | Retornar perfil completo com turma e empregabilidade; 404 para RA inexistente |
+| Gestor, Coordenador | RF002, RF003 | RN004 | `GET` | `/gestor/:rm/alunos/:ra` | Perfil do Aluno (Gestão) | US02 | CT-G03 | Retornar perfil completo com turma e empregabilidade; 404 para RA inexistente |
 | Coordenador | RF006 | RN001 | `GET` | `/gestao/turmas` | Gestão de Turmas | US01 | CT-G04 | Listar turmas com total de alunos vinculados e paginação |
 | Coordenador | RF006 | RN001 | `POST` | `/gestao/turmas` | Gestão de Turmas — Nova Turma | US01 | CT-G05 | Criar turma; 422 quando `data_fim` anterior a `data_inicio`; 404 coordenador inexistente |
 | Coordenador | RF006 | — | `GET` | `/gestao/turmas/:id` | Gestão de Turmas — Detalhe | US01 | CT-G06 | Retornar turma com lista de alunos vinculados; 404 para ID inexistente |
@@ -4607,11 +4602,11 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 | Gestor, Coordenador | RF010 | RN012 | `GET` | `/dashboard/frequencia` | Dashboard — Frequência | US09 | CT-G17 | Retornar frequência consolidada; filtro `apenas_alertas=true` deve retornar só alunos em risco |
 | Gestor, Coordenador | RF010 | RN009, RN019 | `GET` | `/dashboard/empregabilidade` | Dashboard — Empregabilidade | US07 | CT-G18 | Retornar distribuição por faixa salarial e taxas de retenção (3, 6 e 12 meses); marcos só calculados com `data_inicio` preenchida |
 | Gestor, Coordenador | RF011, RF012 | RN012, RN013, RN016 | `GET` | `/gestao/alertas` | Alertas de Evasão | US09 | CT-G19 | Listar alertas ativos gerados automaticamente; filtro por turma; 403 para perfil sem permissão |
-| Psicóloga | RF013 | RN003, RN005, RN014, RN015 | `POST` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Registrar | US05 | CT-P01 | Registrar atendimento; 403 para perfil não-psicólogo (RN003/RN005); registros imutáveis após criação (RN014) |
-| Psicóloga, Gestor | RF013, RF014 | RN002, RN003, RN005 | `GET` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Visualizar | US05 | CT-P02 | Psicóloga recebe histórico completo; Gestor recebe apenas `info_simplificada` (RN002); 403 para outros perfis |
-| Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
-| Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
-| Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do coordenador necessária para salvar |
+| Psicóloga | RF013 | RN003, RN005, RN014, RN015 | `POST` | `/psicologa/:rm/alunos/:ra/relatorios` | Prontuário Psicológico — Registrar | US05 | CT-P01 | Registrar atendimento; 403 para perfil não-psicólogo (RN003/RN005); registros imutáveis após criação (RN014) |
+| Psicóloga, Coordenadora | RF013, RF014 | RN002, RN003, RN005 | `GET` | `/psicologa/:rm/alunos/:ra/relatorios` e `/coordenadora/:rm/alunos/:ra/relatorios` | Prontuário Psicológico — Visualizar | US05 | CT-P02, CT-C03 | Psicóloga recebe histórico completo; Coordenadora recebe apenas `info_simplificada` (RN002); 403 para outros perfis |
+| Gestor, Coordenador | RF015 | — | `GET` | `/gestor/:rm/alunos/filtros` e `/coordenadora/:rm/alunos/filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20, CT-C04 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
+| Gestor, Coordenador | RF016 | — | `POST` | `/gestor/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
+| Gestor | RF017 | — | `POST` | `/gestor/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do gestor necessária para salvar |
 | Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Listar anotações do aluno; 404 para RA inexistente |
 | Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Criar anotação com autor e conteúdo; rejeitar campos obrigatórios ausentes |
 | Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Atualizar anotação existente; rejeitar corpo vazio |
@@ -4743,41 +4738,7 @@ A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard 
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
-
-### (a) O que foi implementado
-
-**Validação manual dos endpoints com Postman**
-
-Cada endpoint foi cadastrado individualmente na coleção, com seu método HTTP, URL, parâmetros de rota, query parameters e body quando necessário. Foram testados os endpoints relacionados aos perfis de aluno, gestor, coordenadora e psicóloga, além dos fluxos de turmas, jornada, frequência, empregabilidade, dashboard, alertas, prontuários, filtros avançados, comunicados e importação CSV.
-
-Para cada requisição, inicialmente foi executado um cenário válido, confirmando o retorno esperado e verificando se operações de escrita realmente alteravam o banco. Em seguida, foram realizados cenários de erro com identificadores inexistentes, campos obrigatórios ausentes, valores inválidos e dados conflitantes. Também foram conferidos os códigos HTTP retornados, principalmente `200`, `201`, `400`, `404`, `409`, `422` e `500`.
-
-<div align="center">
-  <sub>Figura 82 — Coleção de testes individuais dos endpoints no Postman, organizada do RF01 ao RF17</sub><br>
-  <img src="./assets/secao4_2/postman-endpoints.svg" width="85%" alt="Coleção de endpoints organizada por requisito funcional no Postman"><br>
-  <sup>Fonte: Autores, 2026.</sup>
-</div>
-
-**Correções realizadas a partir dos testes**
-
-Os testes individuais permitiram identificar endpoints que estavam definidos no código, mas não funcionavam corretamente quando executados com dados reais. A partir dos erros encontrados, foram corrigidos caminhos de rotas, nomes e leitura de parâmetros, validações dos dados enviados, formatos de resposta e consultas realizadas pelos repositories.
-
-Também foram realizados ajustes relacionados às mudanças do banco de dados. Alguns endpoints utilizavam nomes de colunas, tipos ou relacionamentos diferentes dos disponíveis no schema atualizado, causando respostas `500` ou resultados vazios. Após a identificação pelo Postman, as queries e os modelos envolvidos foram revisados para manter compatibilidade com a estrutura atual do banco.
-
-O processo foi repetido após cada correção: a requisição que havia apresentado erro era executada novamente, seu retorno era comparado com a resposta documentada na WebAPI e, nos métodos de escrita, o resultado era conferido diretamente no banco de dados.
-
-### (b) O que não foi concluído
-
-
-### (c) Dificuldades técnicas enfrentadas e próximos passos
-
-A principal dificuldade foi diferenciar erros do endpoint de erros causados pelos dados utilizados no teste. Em vários casos, uma requisição corretamente estruturada retornava erro porque o banco não possuía os registros relacionados necessários ou porque o schema havia sido alterado. Isso exigiu analisar conjuntamente a resposta do Postman, os logs do servidor e os dados persistidos.
-
-Outra dificuldade foi manter consistência entre endpoints semelhantes. Rotas de perfis diferentes utilizavam convenções distintas para parâmetros como `ra`, `rm` e identificadores internos, além de formatos diferentes para mensagens e respostas. A execução individual de toda a coleção permitiu localizar essas divergências e orientar sua padronização.
-
-### (d) Próximos passos (sprint 5)
-
-
+*Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, com foco no que foi consolidado entre a primeira versão funcional e o sistema operacional integrado. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos.*
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
@@ -4824,7 +4785,7 @@ Para garantir determinismo, os testes:
 
 ### 5.1.2. Testes Unitários de Service (White-box)
 
-Os testes unitários de Service são executados com `npm test -- --coverage` e devem atingir **cobertura mínima de 80%** na camada Service. Cada caso de teste está vinculado à RN que cobre e é ordenado pela prioridade das regras de negócio definidas na seção 3.1.2.
+Os testes unitários de Service são executados com `npm test -- --coverage` e usam **80% de cobertura** como referência de qualidade para a camada Service. Na execução atual, a camada Service ficou em 79,72% de statements e 80,18% de linhas, mantendo-se próxima da meta e indicando os pontos que ainda podem ser reforçados. Cada caso de teste está vinculado à RN que cobre e é ordenado pela prioridade das regras de negócio definidas na seção 3.1.2.
 
 #### Casos de teste prioritários — explicação AAA detalhada
 
@@ -5116,10 +5077,10 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 
 | CT | Endpoint | Método | Cenário | Status | RN/RF |
 |---|---|---|---|---|---|
-| CT-P03-OK | `/prontuarios/:ra/observacoes` | POST | Observação registrada com sucesso para aluno existente | 201 | RF013 |
-| CT-P03-400 | `/prontuarios/:ra/observacoes` | POST | Campo `observacao` ausente ou vazio | 400 | RF013 |
-| CT-P03-403 | `/prontuarios/:ra/observacoes` | POST | Usuário sem permissão tenta registrar observação | 403 | RF013, RN005 |
-| CT-P03-404 | `/prontuarios/:ra/observacoes` | POST | RA inexistente | 404 | RF013 |
+| CT-P03-OK | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Observação registrada com sucesso para aluno existente | 201 | RF013 |
+| CT-P03-400 | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Campo `info_simplificada` ausente ou vazio | 400 | RF013 |
+| CT-P03-403 | `/psicologa/:rm/alunos/:ra/relatorios` | POST | Usuário sem permissão tenta registrar observação | 403 | RF013, RN005 |
+| CT-P03-404 | `/psicologa/:rm/alunos/:ra/relatorios` | POST | RA inexistente | 404 | RF013 |
 
 ---
 
@@ -5129,9 +5090,9 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 
 | CT | Endpoint | Método | Cenário | Status | RN/RF |
 |---|---|---|---|---|---|
-| CT-P04-OK | `/psicologo/:rm/alunos/:ra/relatorios` | GET | Psicóloga acessa relatório completo do aluno | 200 | RF014, RN005 |
-| CT-P04-403 | `/psicologo/:rm/alunos/:ra/relatorios` | GET | Usuário sem autorização tenta acessar relatório | 403 | RF014, RN005 |
-| CT-P04-404 | `/psicologo/:rm/alunos/:ra/relatorios` | GET | Aluno inexistente | 404 | RF014 |
+| CT-P04-OK | `/psicologa/:rm/alunos/:ra/relatorios` | GET | Psicóloga acessa relatório completo do aluno | 200 | RF014, RN005 |
+| CT-P04-403 | `/psicologa/:rm/alunos/:ra/relatorios` | GET | Usuário sem autorização tenta acessar relatório | 403 | RF014, RN005 |
+| CT-P04-404 | `/psicologa/:rm/alunos/:ra/relatorios` | GET | Aluno inexistente | 404 | RF014 |
 
 ##### Endpoint da Coordenadora
 
@@ -5220,10 +5181,10 @@ Os endpoints acima possuem testes unitários nas camadas Controller, Service e R
 
 #### Output de `npm run test`
 
-O comando `npm run test` executa todas as suítes Jest configuradas em `jest.config.ts`. O output ao final da sprint 4 é semelhante ao abaixo:
+O comando `npm run test` executa todas as suítes Jest configuradas em `jest.config.ts`. Na execução atual, todas as 36 suítes passaram, totalizando 330 testes aprovados:
 
 <div align="center">
-  <sub>Figura 83 — Print do terminal de npm run test</sub><br>
+  <sub>Figura 82 — Print do terminal de npm run test</sub><br>
   <img src="./assets/printTest.png" width="80%" alt="Print do output de npm run test"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -5232,30 +5193,30 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
 
 #### Relatório de cobertura — `npm test -- --coverage`
 
-Foram executados 316 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (36 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. Os percentuais de cobertura devem ser atualizados sempre que o comando `npm test -- --coverage` for executado novamente.
+Foram executados 330 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (36 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. A execução de `npm test -- --coverage` registrou cobertura geral de 67,68% em statements, 54,60% em branches, 73,91% em funções e 68,32% em linhas. Os percentuais devem ser atualizados sempre que o comando for executado novamente.
 
 <div align="center">
-  <sub>Figura 84 — Print do terminal de npm -- --coverage</sub><br>
-  <img src="./assets/printCoverage1.png" width="80%" alt="Print do output de npm -- --coverage"><br>
+  <sub>Figura 83 — Print do terminal de npm test -- --coverage</sub><br>
+  <img src="./assets/printCoverage1.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 85 — Continuação de print do terminal de npm -- --coverage</sub><br>
-  <img src="./assets/printCoverage2.png" width="80%" alt="Print do output de npm -- --coverage"><br>
+  <sub>Figura 84 — Continuação de print do terminal de npm test -- --coverage</sub><br>
+  <img src="./assets/printCoverage2.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-As Figuras 83 e 84 apresentam o output do terminal, listando todos os módulos do projeto (config, controllers, database, middlewares, repositories, routes e services) com seus respectivos percentuais de cobertura de statements, branches, funções e linhas, além das linhas não cobertas. Módulos como database e middlewares apresentam 0% de cobertura por não serem diretamente testáveis via testes automatizados da aplicação, enquanto módulos como routes (93.1%) e services (77.35%) demonstram boa cobertura geral.
+As Figuras 83 e 84 apresentam o output do terminal, listando todos os módulos do projeto (config, controllers, database, middlewares, repositories, routes e services) com seus respectivos percentuais de cobertura de statements, branches, funções e linhas, além das linhas não cobertas. Módulos como database e middlewares apresentam 0% de cobertura por não serem diretamente testáveis via testes automatizados da aplicação, enquanto módulos como routes (91,23% de statements) e services (79,72% de statements e 80,18% de linhas) demonstram boa cobertura geral.
 
 
 <div align="center">
-  <sub>Figura 86 — Imagem do HTML de npx jest --coverage</sub><br>
+  <sub>Figura 85 — Imagem do HTML de npx jest --coverage</sub><br>
   <img src="./assets/printHtmlCoverage.png" width="80%" alt="Imagem do HTML de npx jest --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Figura 86 exibe o relatório HTML gerado em `coverage/lcov-report/index.html, com foco no diretório controllers, onde é possível visualizar graficamente o nível de cobertura por arquivo — arquivos com alta cobertura aparecem em verde (ex: aluno.controller.ts com 100%, gestor.controller.ts com 95.55%), enquanto arquivos com cobertura crítica são destacados em vermelho (ex: frequenciaController.ts com 3.57% e turmasController.ts com 3.27%).
+A Figura 85 exibe o relatório HTML gerado em `coverage/lcov-report/index.html`, com foco no diretório controllers, onde é possível visualizar graficamente o nível de cobertura por arquivo — arquivos com alta cobertura aparecem em verde (ex: `aluno.controller.ts` com 100% e `psicologo.controller.ts` com 85,39% de statements), enquanto arquivos com cobertura crítica são destacados em vermelho (ex: `frequenciaController.ts` com 3,57% e `turmasController.ts` com 2,43% de statements).
 
 #### Mapeamento CT → RN → RF (resumido)
 
@@ -5374,45 +5335,10 @@ Em termos mercadológicos, a digitalização da captação de recursos é outra 
 ## 6.4 Público-Alvo
 
 *a) Segmentação de Mercado (até 250 palavras)*
-A segmentação parte do mercado em que a aplicação se insere: o terceiro setor brasileiro
-de capacitação tecnológica de jovens. O problema social que delimita esse mercado é
-dimensionado por fontes oficiais: segundo o IBGE (2025), 8,9 milhões de jovens estão sem
-estudo e trabalho no Brasil, enquanto o Fórum Econômico Mundial (2025) estima que 39%
-das habilidades profissionais precisarão de atualização até 2030 com o avanço da
-inteligência artificial. Nesse mercado, levantamento da Endeavor (2025) identifica 154
-iniciativas sociais de formação em tecnologia no país, das quais 80% oferecem apenas
-cursos de curta duração; a Pulse Mais ocupa o subsegmento minoritário de jornada
-completa, que combina formação, mentoria e apoio psicológico, e é esse acompanhamento
-longitudinal que a plataforma atende.
-
-A aplicação serve a dois segmentos de usuários. O principal é o institucional: a equipe da Pulse Mais, que em 2025 atingiu 605 jovens e acompanha o ciclo de conexão, capacitação
-e transformação de cada um, prestando contas a financiadores que, segundo o Relatório
-BISC 2024, tendem a reduzir aportes, com 62% dos investidores sociais prevendo cortes. O
-segundo é o de usuários finais: jovens de 17 a 26 anos, de baixa renda, de regiões
-periféricas de São Paulo, que acessam o Portal do Aluno. Como segmento potencial futuro,
-destacam-se ONGs de perfil semelhante, que enfrentam a mesma fragmentação de dados
-e poderiam adotar a plataforma em uma eventual expansão.
+Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.*
 
 *b) Perfil do Público-Alvo (até 250 palavras)*
-O público-alvo principal é a equipe interna da Pulse Mais: gestão executiva, coordenação de programas e atendimento psicológico, estrutura enxuta descrita na ficha técnica do
-Relatório de Atividades 2025. No aspecto comportamental, esse grupo administra planilhas
-separadas por projeto e ano e troca informações críticas por WhatsApp, gerando retrabalho
-e dependência da memória individual. Suas necessidades específicas são: acesso rápido
-ao histórico de cada jovem, identificação precoce de risco de evasão — prioridade
-declarada no Eixo Impacto dos Desafios de 2026 da instituição —, registro de frequência,
-mentorias e empregabilidade, e geração ágil de relatórios para financiadores.
-
-O público secundário são os alunos e ex-alunos. Demograficamente, são jovens de 17 a 26
-anos, de baixa renda, de regiões periféricas de São Paulo, perfil consistente com os 8,9
-milhões de jovens sem estudo e trabalho no país (IBGE, 2025); a doação de 46
-computadores em 2025 evidencia a barreira de acesso a equipamentos. No plano
-psicográfico, enxergam a tecnologia como via de mobilidade social e valorizam mentoria,
-autoconfiança e pertencimento à rede, como mostram depoimentos do Relatório de
-Atividades 2025, em que alunos relatam ganho de confiança e orgulho de integrar a
-comunidade. No comportamental, são usuários de smartphone, habituados a WhatsApp e
-redes sociais, o que orienta a interface responsiva do Portal do Aluno. Suas necessidades
-incluem atualizar o próprio cadastro, visualizar a trajetória formativa e dispor de canal ativo
-para retornar como mentores, sustentando o give back.
+*Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias.*
 
 
 ## 6.5 Posicionamento
