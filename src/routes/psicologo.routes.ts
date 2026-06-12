@@ -21,9 +21,10 @@ router.get('/psicologa/:rm/alunos', (req, res, next) => {
 
 router.post('/psicologo/alunos/:id/prontuario', (req, res, next) => {
     aplicarParametrosProntuarioDocumentado(req);
+    const params = req.params as typeof req.params & { rm: string; ra: string };
     console.log('[ROUTE] POST /psicologo/alunos/:id/prontuario - Requisição recebida', {
-        rm: req.params.rm,
-        ra: req.params.ra,
+        rm: params.rm,
+        ra: params.ra,
         body: req.body,
     });
     controller.registrarProntuario(req, res).catch(next);
@@ -31,9 +32,10 @@ router.post('/psicologo/alunos/:id/prontuario', (req, res, next) => {
 
 router.get('/psicologo/alunos/:id/prontuario', (req, res, next) => {
     aplicarParametrosProntuarioDocumentado(req);
+    const params = req.params as typeof req.params & { rm: string; ra: string };
     console.log('[ROUTE] GET /psicologo/alunos/:id/prontuario - Requisição recebida', {
-        rm: req.params.rm,
-        ra: req.params.ra,
+        rm: params.rm,
+        ra: params.ra,
     });
     controller.buscarProntuarios(req, res).catch(next);
 });
