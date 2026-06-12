@@ -746,10 +746,14 @@
   </div>
 
   <div class="sidebar-section">
-    <div class="sidebar-section-title">RF011–014 · Alertas &amp; Saúde</div>
+    <div class="sidebar-section-title">RF011–014 / RF019 · Alertas &amp; Saúde</div>
     <a class="nav-item" href="#get-alertas">
       <span class="nav-method get">GET</span>
       <span class="nav-path">/gestao/alertas</span>
+    </a>
+    <a class="nav-item" href="#patch-resolver-alerta">
+      <span class="nav-method patch">PATCH</span>
+      <span class="nav-path">â€¦/alertas/:id/resolver</span>
     </a>
     <a class="nav-item" href="#get-psi-rm">
       <span class="nav-method get">GET</span>
@@ -820,8 +824,8 @@
     <!-- OVERVIEW — atualizado com novos endpoints -->
     <div class="overview-grid">
       <div class="overview-card"><div class="ov-num">45</div><div class="ov-label">Endpoints</div></div>
-      <div class="overview-card"><div class="ov-num">17</div><div class="ov-label">Req. Funcionais</div></div>
-      <div class="overview-card"><div class="ov-num">19</div><div class="ov-label">Regras de Negócio</div></div>
+      <div class="overview-card"><div class="ov-num">19</div><div class="ov-label">Req. Funcionais</div></div>
+      <div class="overview-card"><div class="ov-num">23</div><div class="ov-label">Regras de Negócio</div></div>
     </div>
 
 
@@ -2332,7 +2336,22 @@
         </div>
       </div>
 
-      <div class="endpoint-card" id="post-prontuario-new">
+      <div class="endpoint-card" id="patch-resolver-alerta">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge patch">PATCH</span>
+          <span class="endpoint-path">/gestao/alertas/:id/resolver</span>
+          <span class="endpoint-summary">Resolver alerta de evasão</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body"><div class="ep-grid">
+          <span class="ep-label">Descrição</span><div class="ep-value">Marca o alerta como resolvido e registra a data de resolução.</div>
+          <span class="ep-label">Body opcional</span><div class="ep-value"><pre>{ <span class="json-key">"data_resolucao"</span>: <span class="json-str">"2026-06-11"</span> }</pre></div>
+          <span class="ep-label">Status codes</span><div class="ep-value">200 · 400 · 404 · 500</div>
+          <span class="ep-label">Vinculações</span><div class="ep-value"><span class="rf-link">RF019</span> <span class="rf-link">RN023</span></div>
+        </div></div>
+      </div>
+
+      <div class="endpoint-card" id="post-prontuario">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
           <span class="endpoint-path">/psicologa/:rm/alunos/:ra/relatorios</span>

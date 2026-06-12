@@ -184,6 +184,7 @@
 }
 
 .bar-group {
+  --bar-height: 8px;
   position: absolute;
   bottom: 0;
   display: grid;
@@ -201,6 +202,7 @@
 
 .bar-value {
   position: absolute;
+  bottom: calc(40px + var(--bar-height) + 6px);
   z-index: 1;
   font-size: var(--texto-base);
   font-weight: var(--peso-medio);
@@ -226,10 +228,6 @@
   background: var(--sucesso);
 }
 
-.employed-bar .bar-value {
-  top: 64px;
-}
-
 .unemployed-bar {
   right: 13%;
 }
@@ -237,10 +235,6 @@
 .unemployed-bar .bar {
   height: 78px;
   background: var(--cor-secundaria);
-}
-
-.unemployed-bar .bar-value {
-  top: 160px;
 }
 
 .chart-caption {

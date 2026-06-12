@@ -29,9 +29,9 @@ export interface AlunoDetalhadoGestor {
   email_secundario?: string | null;
   tel_primario: string;
   tel_secundario?: string | null;
-  cep: string;
-  endereco: string;
-  renda_familiar: string;
+  cep: string | null;
+  endereco: string | null;
+  renda_familiar: string | number | null;
   empregabilidade: {
     empresa: string;
     cargo: string;
@@ -46,6 +46,20 @@ export interface ComunicadoGestor {
   titulo: string;
   conteudo: string;
   destinatarios: DestinatariosComunicado;
+  tipo?: string;
+  enviado_por?: number;
+}
+
+export interface ComunicadoHistorico {
+  id_comunicado: number;
+  titulo: string;
+  conteudo: string;
+  tipo: string;
+  destinatarios: DestinatariosComunicado;
+  total_destinatarios: number;
+  data_envio: Date | string;
+  sede: string | null;
+  data_acontecer: Date | string | null;
 }
 
 export interface AlunoDestinatarioComunicado {
@@ -95,7 +109,6 @@ export interface FiltrosAluno {
   idade_max?: number;
   empregabilidade?: string;
   id_turma?: number;
-  localizacao?: string;
   eventos_min?: number;
   eventos_max?: number;
   genero?: string;

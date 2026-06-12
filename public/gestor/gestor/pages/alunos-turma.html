@@ -57,110 +57,63 @@
           <i data-lucide="search"></i>
         </div>
 
-        <select class="filtro-select" aria-label="Filtrar alunos por situa&ccedil;&atilde;o">
+        <select class="filtro-select" data-filtro="status" aria-label="Filtrar alunos por situa&ccedil;&atilde;o">
           <option value="">Todos</option>
           <option value="ativo">Ativos</option>
           <option value="inativo">Inativos</option>
         </select>
       </div>
 
-      <!-- Grade de alunos: cada card abre o perfil passando nome e matricula na URL -->
-      <section class="alunos-grade" aria-label="Alunos da turma">
-        <a href="#" class="aluno-card">
-          <i data-lucide="circle-user" class="aluno-avatar"></i>
-          <h3 class="aluno-nome">Davi Alencar</h3>
-          <p class="aluno-matricula">Matr&iacute;cula: 2600278</p>
-          <span class="pill pill-ativo">Ativo</span>
-        </a>
+      <form class="filtros-avancados" id="filtros-alunos">
+        <label class="filtro-campo">
+          <span>Idade minima</span>
+          <input type="number" name="idade_min" min="0" placeholder="Ex.: 18">
+        </label>
+        <label class="filtro-campo">
+          <span>Idade maxima</span>
+          <input type="number" name="idade_max" min="0" placeholder="Ex.: 24">
+        </label>
+        <label class="filtro-campo">
+          <span>Empregabilidade</span>
+          <input type="text" name="empregabilidade" placeholder="Cargo ou area">
+        </label>
+        <label class="filtro-campo">
+          <span>Turma</span>
+          <input type="number" name="id_turma" min="1" placeholder="ID da turma">
+        </label>
+        <label class="filtro-campo">
+          <span>Eventos min.</span>
+          <input type="number" name="eventos_min" min="0" placeholder="Ex.: 1">
+        </label>
+        <label class="filtro-campo">
+          <span>Eventos max.</span>
+          <input type="number" name="eventos_max" min="0" placeholder="Ex.: 5">
+        </label>
+        <label class="filtro-campo">
+          <span>Genero</span>
+          <select name="genero">
+            <option value="">Todos</option>
+            <option value="Feminino">Feminino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </label>
+        <div class="filtros-acoes">
+          <button type="submit" class="btn-filtro btn-filtro--primario">Aplicar filtros</button>
+          <button type="button" class="btn-filtro" id="btn-limpar-filtros">Limpar</button>
+        </div>
+      </form>
 
-        <a href="#" class="aluno-card">
-          <i data-lucide="circle-user" class="aluno-avatar"></i>
-          <h3 class="aluno-nome">L&iacute;via Moraes</h3>
-          <p class="aluno-matricula">Matr&iacute;cula: 2600391</p>
-          <span class="pill pill-ativo">Ativo</span>
-        </a>
-
-        <a href="#" class="aluno-card">
-          <i data-lucide="circle-user" class="aluno-avatar"></i>
-          <h3 class="aluno-nome">Valentina Rocha</h3>
-          <p class="aluno-matricula">Matr&iacute;cula: 2600923</p>
-          <span class="pill pill-ativo">Ativo</span>
-        </a>
-
-        <a href="#" class="aluno-card">
-          <i data-lucide="circle-user" class="aluno-avatar"></i>
-          <h3 class="aluno-nome">Isabela Nunes</h3>
-          <p class="aluno-matricula">Matr&iacute;cula: 2600587</p>
-          <span class="pill pill-ativo">Ativo</span>
-        </a>
-
-        <a href="#" class="aluno-card">
-          <i data-lucide="circle-user" class="aluno-avatar"></i>
-          <h3 class="aluno-nome">Miguel &Aacute;vila</h3>
-          <p class="aluno-matricula">Matr&iacute;cula: 2600634</p>
-          <span class="pill pill-ativo">Ativo</span>
-        </a>
-
-        <a href="#" class="aluno-card">
-          <i data-lucide="circle-user" class="aluno-avatar"></i>
-          <h3 class="aluno-nome">Rafael Duarte</h3>
-          <p class="aluno-matricula">Matr&iacute;cula: 2600856</p>
-          <span class="pill pill-ativo">Ativo</span>
-        </a>
-
-        <a href="#" class="aluno-card">
-          <i data-lucide="circle-user" class="aluno-avatar"></i>
-          <h3 class="aluno-nome">Sofia Farias</h3>
-          <p class="aluno-matricula">Matr&iacute;cula: 2400412</p>
-          <span class="pill pill-inativo">Inativo</span>
-        </a>
-
-        <a href="#" class="aluno-card">
-          <i data-lucide="circle-user" class="aluno-avatar"></i>
-          <h3 class="aluno-nome">Clara Monteiro</h3>
-          <p class="aluno-matricula">Matr&iacute;cula: 2600634</p>
-          <span class="pill pill-inativo">Inativo</span>
-        </a>
-
-        <a href="#" class="aluno-card">
-          <i data-lucide="circle-user" class="aluno-avatar"></i>
-          <h3 class="aluno-nome">Theo Albuquerque</h3>
-          <p class="aluno-matricula">Matr&iacute;cula: 2601014</p>
-          <span class="pill pill-inativo">Inativo</span>
-        </a>
-
-        <a href="#" class="aluno-card">
-          <i data-lucide="circle-user" class="aluno-avatar"></i>
-          <h3 class="aluno-nome">Miguel Lopez</h3>
-          <p class="aluno-matricula">Matr&iacute;cula: 2601236</p>
-          <span class="pill pill-inativo">Inativo</span>
-        </a>
+      <section class="alunos-grade" id="alunos-grade" aria-label="Alunos da turma" aria-live="polite">
+        <div class="alunos-estado alunos-estado--carregando">Carregando alunos...</div>
       </section>
     </main>
   </div>
 
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    lucide.createIcons();
-
-    // Le o "turma" da URL e ajusta o breadcrumb (mantem "Geral" se nao houver)
-    document.addEventListener('DOMContentLoaded', function () {
-      const params = new URLSearchParams(window.location.search);
-      const turma = params.get('turma');
-      if (turma) {
-        document.querySelector('.breadcrumb-atual').textContent = turma;
-      }
-      // TODO (back-end): usar o "turma" da URL pra carregar so os alunos dessa turma
-    });
-
-    // Liga cada card ao perfil do aluno, passando nome e matricula na URL
-    // TODO (back-end): se houver um id real do aluno, usar ele no lugar da matricula
-    document.querySelectorAll('.aluno-card').forEach((card) => {
-      const nome = card.querySelector('.aluno-nome').textContent.trim();
-      const matricula = card.querySelector('.aluno-matricula').textContent.replace('Matrícula:', '').trim();
-      card.href = 'perfil-aluno.html?nome=' + encodeURIComponent(nome) + '&ra=' + encodeURIComponent(matricula);
-    });
-  </script>
+  <script src="../js/gestor-api.js"></script>
+  <script src="../js/gestor.js"></script>
+  <script src="../js/alunos-turma.js"></script>
 </body>
 </html>
 

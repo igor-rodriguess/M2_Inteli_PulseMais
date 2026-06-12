@@ -73,6 +73,7 @@ export interface DashboardAlertaEvasao {
   atividades_consecutivas_nao_entregues: number;
   status: string;
   data_alerta: string;
+  data_resolucao?: string | null;
 }
 
 export interface DashboardAlertasEvasaoDados {
@@ -201,7 +202,8 @@ export class DashboardRepository {
          0::int AS total_faltas_modulo,
          0::int AS atividades_consecutivas_nao_entregues,
          CASE WHEN al.status = true THEN 'ativo' ELSE 'resolvido' END AS status,
-         al.data_inicio::text AS data_alerta
+         al.data_inicio::text AS data_alerta,
+         al.data_resolucao::text AS data_resolucao
        FROM alerta al
        JOIN aluno a ON a.ra = al.id_aluno
        LEFT JOIN turma t ON t.id_turma = a.id_turma
@@ -232,6 +234,18 @@ export class DashboardRepository {
     );
 
     return { alertas: resultado.rows };
+  }
+
+  async resolverAlerta(idAlerta: number, dataResolucao: string): Promise<boolean> {
+    const resultado = await pool.query(
+      `UPDATE alerta
+       SET status = false,
+           data_resolucao = $1
+       WHERE id_alerta = $2`,
+      [dataResolucao, idAlerta],
+    );
+
+    return (resultado.rowCount ?? 0) > 0;
   }
 
   private async obterIndicadoresGerais(

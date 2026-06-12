@@ -13,13 +13,15 @@ export class AlunoRepository {
         id_turma,
         status,
         genero,
+        data_ingresso,
+        nivel_formacao,
         email_primario,
         email_secundario,
         tel_primario,
         tel_secundario,
-        NULL::text AS cep,
-        NULL::text AS endereco,
-        NULL::text AS renda_familiar
+        cep,
+        endereco,
+        renda_familiar
        FROM aluno
        WHERE ra = $1`,
       [ra],
@@ -33,9 +35,7 @@ export class AlunoRepository {
 
     if (campos.length === 0) return;
 
-    const camposBanco = campos
-      .map(campo => (campo === 'foto' ? 'fotos' : campo))
-      .filter(campo => !['cep', 'endereco', 'renda_familiar'].includes(String(campo)));
+    const camposBanco = campos.map(campo => (campo === 'foto' ? 'fotos' : campo));
 
     if (camposBanco.length === 0) return;
 

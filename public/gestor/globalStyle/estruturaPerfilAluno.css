@@ -8,6 +8,20 @@
   background-color: var(--cinza-fundo);
 }
 
+.gestor-estado {
+  margin-bottom: var(--espaco-4);
+  border: 1px dashed var(--cinza-borda);
+  border-radius: var(--raio-md);
+  background-color: var(--branco);
+  color: var(--texto-secundario);
+  padding: var(--espaco-4);
+}
+
+.gestor-estado--erro {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
 
 /* ===== Botão Voltar (pill discreto acima do cabeçalho) ===== */
 .perfil-voltar {

@@ -325,6 +325,7 @@ Persona | Denise Soares
 User Story | “Eu, como coordenadora pedagógica, quero registrar e visualizar alertas de risco de evasão de um aluno com base em critérios como faltas consecutivas ou baixo engajamento, para agir preventivamente antes que o jovem abandone o programa.”
 Critério de aceite 1 | CR1: Dado que um aluno atinge mais de 5% de faltas ou deixa de entregar duas ou mais atividades consecutivas, quando o sistema processa os registros de frequência, então um alerta de risco de evasão é gerado automaticamente e exibido para a coordenadora administrativa.
 Critério de aceite 2 | CR2: Dado que uma gestora acesse a plataforma, quando for verificar a presença dos alunos para uma atividade, então o sistema destacará os alunos que não a realizaram.
+Critério de aceite 3 | CR3: Dado que a equipe gestora concluiu o acompanhamento de um alerta, quando o alerta for marcado como resolvido, então o sistema registra a data de resolução e deixa de considerá-lo ativo.
 Critérios INVEST |<ul><li>I: Esta US pode ser construída e testada de forma isolada, consumindo dados de frequência e atividades já estruturados no sistema, sem depender de outros módulos em desenvolvimento.</li><li>N: Os limiares de disparo (5% de faltas e 2 atividades consecutivas não entregues) são parâmetros negociáveis. A forma de exibição dos alertas também pode ser ajustada conforme a realidade do programa sem invalidar a essência da história.</li><li>V: Permite que a coordenadora aja preventivamente antes que o jovem abandone o programa, reduzindo a evasão, indicador crítico para prestação de contas a doadores e para a sustentabilidade do programa.</li><li>E: O escopo é claro e delimitado, com critérios de disparo objetivos e uma tela de visualização bem definida.</li><li>S: Focada na geração automática de alertas por faltas ou baixo engajamento e na visualização consolidada desses alertas. Não inclui ações pós-alerta, histórico de intervenções realizadas nem integração com canais de comunicação com o aluno.</li><li>T: É possível verificar se o sistema gera o alerta ao atingir 5% de faltas, se gera o alerta após 2 atividades consecutivas não entregues e se a coordenadora visualiza a lista de alunos em risco com o motivo e a data do alerta.</li></ul>
 
 Identificação | US10
@@ -371,29 +372,8 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF015 | O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero | Média | Planejado |
 | RF016 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
 | RF017 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
-
-### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
-
-
-| ID    | Descrição | Prioridade | Status |
-|-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------------|
-| RF001 | O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | Alto | Planejado |
-| RF002 | O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | Alto | Planejado |
-| RF003 | O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos | Alto | Planejado |
-| RF004 | O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos | Alto | Planejado |
-| RF005 | O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil | Alto | Planejado |
-| RF006 | O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e professores a cada turma e definindo o período de início e encerramento | Alto | Planejado |
-| RF007 | O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade registrada pela equipe | Alto | Planejado |
-| RF008 | O sistema deve permitir que coordenadores registrem a frequência e a participação dos alunos em aulas e eventos, com obrigatoriedade de informar a data do registro, o responsável e o tipo de atividade | Alto | Planejado |
-| RF009 | O sistema deve permitir que coordenadores registrem a conquista de emprego de um aluno, informando empresa, cargo, data de início e faixa salarial, sendo permitido apenas um emprego ativo registrado por vez | Alto | Planejado |
-| RF010 | O sistema deve atualizar automaticamente o dashboard da equipe gestora com indicadores de frequência por aluno e por turma, total de jovens empregados, taxa de retenção no emprego e total de alunos concluintes por período | Alto | Planejado |
-| RF011 | O sistema deve gerar um alerta para a equipe gestora quando um aluno atingir 1 falta no módulo em uma turma ou deixar de entregar duas ou mais atividades consecutivas, sinalizando risco de evasão | Média | Planejado |
-| RF012 | O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal | Média | Planejado |
-| RF013 | O sistema deve permitir que o psicólogo registre observações individuais sobre o aluno no prontuário de saúde mental, com data e identificação do profissional. | Média | Planejado |
-| RF014 | O sistema deve tornar o prontuário de saúde mental acessível apenas ao psicólogo, exibindo para os gestores somente a informação de dados gerais de condição de estabilidade emocional, sem acesso ao conteúdo das observações | Média | Planejado |
-| RF015 | O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero | Média | Planejado |
-| RF016 | O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno | Baixo | Planejado |
-| RF017 | O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente | Baixo | Planejado |
+| RF018 | O sistema deve permitir que integrantes autorizados da equipe visualizem, registrem, atualizem e removam anotações qualitativas associadas a um aluno, mantendo a identificação do autor e a data do registro | Média | Parcialmente implementado |
+| RF019 | O sistema deve permitir que gestores e coordenadores marquem alertas de evasão como resolvidos, registrando a data da resolução | Média | Parcialmente implementado |
 
 ### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
 
@@ -418,42 +398,50 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RN017 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico | RF009 | 
 | RN018 | Alunos que evadem deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão. | RF009 |
 | RN019 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida. | RF008 |
+| RN020 | Uma anotação deve estar associada a um aluno existente e possuir autor e conteúdo não vazios. Quando a data não for informada, deve ser utilizada a data atual. | RF018 |
+| RN021 | As anotações da equipe são registros qualitativos gerais e não podem conter ou expor informações do prontuário psicológico. | RF018 |
+| RN022 | Somente integrantes autorizados da equipe podem consultar, criar, alterar ou excluir anotações. | RF018 |
+| RN023 | Somente alertas ativos podem ser resolvidos. Ao resolver um alerta, o sistema deve alterar seu status e registrar a data de resolução. | RF019 |
+
+> **Pendências de implementação:** os endpoints de anotações e resolução de alertas já estão implementados e testados, porém ainda precisam aplicar autorização por perfil para atender integralmente à RN022. O endpoint de resolução também deve bloquear alertas já resolvidos para atender integralmente à RN023.
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
-| Eixo                     | Requisito | Métrica / Critério | Como atendido |
-|--------------------------|-----------|--------------------|---------------|
-| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C os elementos e o fundo tem que seguir esse padrão para maior legibilidade           |
-| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Implementação de conformidade ISO/IEC 25010 para qualidade de dados.         |
-| DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Otimização de imagens (WebP), minificação de JS/CSS e uso de CDN.           |
-| SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First Design e Breakpoints do Bootstrap/Material UI.          |
-| SEG — Segurança          | 	Escalabilidade       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
-| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  sem degradação.	Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
-| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost).           |
-| ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile utilizando o framework Scrum.           |
-
+| Eixo | Requisito | Métrica / Critério | Como atendido |
+|------|-----------|--------------------|---------------|
+| USAB — Usabilidade | Visibilidade dos indicadores de dados no dashboard | Indicadores estratégicos (alunos ativos, jovens empregados, alertas de evasão) devem estar acessíveis em no máximo 2 cliques a partir do login | Dashboard unificado com cards de indicadores na tela inicial dos perfis Gestor e Coordenadora; dados consolidados pelo endpoint `GET /dashboard` |
+| CONF — Confiabilidade | Integridade referencial do banco de dados | Zero registros órfãos nas tabelas dependentes (`frequenta`, `empregabilidade`, `alerta`, `relatorio`); violações de FK devem ser rejeitadas pelo banco | Constraints de `FOREIGN KEY` definidas no schema PostgreSQL para todas as relações `aluno → turma`, `frequenta`, `empregabilidade`, `alerta` e `relatorio`; propriedades ACID garantidas pelo driver `pg` com pool de conexões |
+| DES — Desempenho | Tempo de resposta das consultas de dashboard | Queries agregadas de frequência por turma e taxas de retenção de empregabilidade (3/6/12 meses) devem responder em ≤ 800 ms para até 500 alunos ativos | Execução paralela das quatro sub-consultas do dashboard via `Promise.all()` no `DashboardRepository`; queries com `COUNT CASE WHEN` e `GROUP BY` processadas no banco, sem transferência de linhas brutas para a aplicação |
+| SUP — Suportabilidade | Importação de dados cadastrais via CSV | Importação de até 500 registros de alunos por CSV deve concluir em ≤ 30 s com detecção e reporte de conflitos por linha | Endpoint `POST /gestao/importacao` processa o arquivo CSV, detecta conflitos de matrícula (RA duplicado), registra histórico de importação e retorna relatório de sucesso/erro por linha |
+| SEG — Segurança | Isolamento de dados sensíveis de saúde mental por perfil de acesso | Dados de prontuário (tabela `relatorio`) não devem ser acessíveis por nenhum perfil além da psicóloga; tentativas de acesso por outros roles devem retornar HTTP 403 | `RelatorioRepository` é injetado exclusivamente no `PsicologoService`; nenhum outro `Service` ou `Controller` do sistema possui dependência com esse repositório, garantindo isolamento arquitetural na camada de serviço |
+| CAP — Capacidade | Volume de registros de frequência consultados | Consultas de percentual de presença individual devem responder em ≤ 1 000 ms com até 10 000 registros na tabela `frequenta` | Queries de frequência utilizam `COUNT(CASE WHEN frequencia THEN 1 END)` e `ROUND` com `GROUP BY` diretamente no PostgreSQL, evitando carregamento de linhas brutas na memória da aplicação |
+| REST — Restrições de Design | Consistência do contrato de dados por perfil de acesso | Cada endpoint deve retornar exclusivamente os campos previstos no model do perfil correspondente, sem expor atributos de outros roles | Models TypeScript tipados por perfil (`AlunoGestor`, `AlunoDetalhadoGestor`, `AlunoCoordenadora`, `AlunoDetalhado`) com colunas explicitamente declaradas no `SELECT` de cada query, impedindo vazamento de campos sensíveis entre perfis |
+| ORG — Organizacionais | Rastreabilidade dos alertas de evasão | 100% dos alertas registrados devem conter `tipo`, `status` e `data_inicio` não nulos; o `status` deve ser filtrável e atualizável via API | Tabela `alerta` com constraints `NOT NULL` nos campos `tipo`, `status` e `data_inicio`; endpoint `GET /gestao/alertas` aceita filtros por `status` (ativo/resolvido) e `motivo` (frequencia/atividades) |
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
 | RF | RN associadas | Endpoint | Método |
 |---|---|---|---|
-| RF001 | RN001, RN002, RN007 | `/aluno` | GET |
-| RF002 | RN001 | `/gestao/alunos` | GET, POST |
-| RF003 | RN001, RN003 | `/psicologo` | GET |
-| RF004 | RN007 | `/aluno` | PATCH |
-| RF005 | — | `/gestao/turmas` | GET, POST |
-| RF005 | — | `/gestao/turmas/:id` | GET, PUT |
-| RF006 | RN002 | `/aluno` | GET |
-| RF007 | RN004 | `/gestao/alunos/:id/frequencia` | POST |
-| RF008 | RN005, RN006, RN012 | `/gestao/alunos/:id/emprego` | POST, PATCH |
-| RF009 | RN006, RN011 | `/dashboard` | GET |
-| RF010 | RN008, RN010 | `/gestao/alertas` | GET |
-| RF011 | RN008 | `/aluno` | GET |
-| RF012 | RN003, RN009 | `/psicologo/alunos/:id/prontuario` | POST |
-| RF013 | RN003 | `/psicologo/alunos/:id/prontuario` | GET |
-| RF014 | — | `/gestao/alunos` | GET |
-| RF015 | — | `/gestao/comunicados` | POST |
-| RF016 | — | `/gestao/importacao` | POST |
+| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH |
+| RF002, RF003 | RN001, RN003, RN004 | `/gestao/alunos` e `/gestao/alunos/:id` | GET, POST, PATCH |
+| RF004 | RN001, RN003 | `/auth/login`, `/auth/logout` e `/auth/me` | POST, GET |
+| RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT |
+| RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST |
+| RF007 | — | `/aluno/:ra/jornada` e `/aluno/:ra/certificados` | GET |
+| RF008 | RN006, RN012, RN013 | `/gestao/alunos/:ra/frequencia/aulas` | GET, POST |
+| RF008 | RN006 | `/gestao/alunos/:ra/frequencia/eventos` | POST |
+| RF008 | RN012 | `/gestao/turmas/:id/frequencia` | GET |
+| RF009 | RN007, RN008, RN009, RN017, RN019 | `/gestao/alunos/:ra/emprego` e `/gestao/alunos/:ra/emprego/:id_emprego` | GET, POST, PATCH |
+| RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET |
+| RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET |
+| RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET |
+| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologo/alunos/:id/prontuario` | GET, POST |
+| RF015 | — | `/gestao/alunos?filtros` | GET |
+| RF016 | RN003 | `/gestao/comunicados` | POST |
+| RF017 | RN003 | `/gestao/importacao` | POST |
+| RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST |
+| RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE |
+| RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -463,24 +451,23 @@ A arquitetura da plataforma Pulse Mais foi desenvolvida seguindo o padrão de Ar
 
 <div align="center">
   <sub>Figura 10 — Diagrama de Arquitetura em Camadas</sub><br>
-  <img src="./assets/ArquiteturaEmCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
-  <sup>Fonte: Autores, 2026.</sup>
-</div>
-
-<div align="center">
-  <sub>Figura 11 — Diagrama de Arquitetura em Camadas Detalhado</sub><br>
-  <img src="./assets/ArquiteturaEmCamadasDetalhado.png" width="70%" alt="Diagrama de Arquitetura em Camadas Detalhado"><br>
+  <img src="./assets/ArquiteturaCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 
-A camada View representa a interface da aplicação e é responsável pela interação entre os usuários e o sistema. Nela estão presentes as telas utilizadas pelos diferentes perfis da plataforma, como o Portal do Aluno, o Painel da Coordenadora, o Painel da Psicóloga, o Painel do Gestor e os dashboards de acompanhamento institucional. Essa camada tem como objetivo apresentar as informações de forma clara e intuitiva, além de capturar as ações realizadas pelos usuários durante a navegação. 
+A camada View é responsável pelas interfaces apresentadas aos diferentes perfis de usuário da plataforma, incluindo aluno, coordenador, gestor e psicólogo, além dos dashboards gerenciais e do módulo de prontuário. Essas interfaces realizam requisições HTTP para os endpoints REST disponibilizados pela aplicação, permitindo operações como autenticação, cadastro de usuários, registro de frequência, acompanhamento da empregabilidade, visualização de indicadores e gerenciamento de prontuários.
 
-As solicitações realizadas na interface são encaminhadas para a camada Controller, que atua como intermediária entre a visualização e os dados da aplicação. Os controladores recebem as requisições, realizam as validações necessárias e coordenam a execução das funcionalidades do sistema. Entre os principais controladores implementados estão o AlunoController, responsável pelo gerenciamento das informações dos alunos; o CoordenadorController, voltado ao acompanhamento pedagógico; o PsicologoController, responsável pelos registros psicológicos; o GestorController, destinado à visualização de indicadores estratégicos; além dos controladores de Turmas, Frequência, Dashboard, Empregabilidade e Jornada, que atendem funcionalidades específicas da plataforma.
+A camada Controller atua como intermediária entre a interface e a lógica de negócio. Sua responsabilidade é receber as requisições, validar os dados de entrada e encaminhá-los aos serviços apropriados, retornando as respostas ao usuário. Os controladores implementados incluem AlunoController, CoordenadorController, PsicologoController, GestorController, TurmasController, FrequenciaController, DashboardController, EmpregoController e ProntuarioController.
 
-A camada Model é responsável por representar a estrutura dos dados utilizados pela aplicação. Nela estão definidas as entidades que compõem o domínio do sistema, incluindo Aluno, Coordenadora, Psicólogo e Gestor, além de modelos específicos utilizados para consolidação de informações, como AlunoCoordenadora, AlunoGestor e AlunoDetalhado. Também fazem parte dessa camada os modelos relacionados ao registro de frequência, eventos, observações psicológicas e informações de empregabilidade. Essas entidades servem como base para a organização e manipulação dos dados utilizados pelas funcionalidades da plataforma.
+A camada Service concentra as regras de negócio da plataforma, promovendo o desacoplamento entre a interface e a lógica operacional. Nessa camada são executadas validações de permissões por perfil de usuário, cálculos de indicadores de evasão, verificações de frequência mínima, atualização automática de dashboards, gerenciamento de dados de empregabilidade e controle de acesso aos prontuários psicológicos, garantindo que apenas profissionais autorizados possam visualizar informações sensíveis.
 
-Todas as informações processadas pelo sistema são armazenadas em um banco de dados PostgreSQL, responsável por garantir a persistência, integridade e consistência dos registros. A comunicação entre as camadas permite que os dados sejam recuperados, atualizados e apresentados aos usuários de maneira organizada, mantendo uma clara separação de responsabilidades. Dessa forma, a arquitetura adotada contribui para a manutenção do sistema, facilita a implementação de novas funcionalidades e assegura maior escalabilidade para futuras evoluções da plataforma.
+A camada Repository é responsável pelo acesso aos dados persistidos, implementando o padrão Repository para abstrair operações de consulta, inserção, atualização e remoção. Cada entidade do domínio possui seu respectivo repositório, permitindo que alterações na tecnologia ou estrutura de persistência sejam realizadas sem impactar as regras de negócio da aplicação.
+
+A camada Model concentra os componentes responsáveis pela representação e manipulação dos dados da aplicação. Nela estão agrupadas as entidades de domínio, os serviços de negócio e os repositórios de acesso a dados. As entidades modelam os principais conceitos da plataforma, incluindo Aluno, Coordenador, Psicólogo, Gestor, Turma, Frequência, Dashboard, Emprego e Prontuário. Os serviços implementam as regras de negócio relacionadas a essas entidades, enquanto os repositórios realizam as operações de persistência e consulta no banco de dados PostgreSQL.
+
+O banco de dados PostgreSQL atua como repositório central das informações da plataforma, armazenando dados acadêmicos, administrativos e de acompanhamento dos usuários. Dessa forma, o sistema estabelece uma única fonte confiável de dados (Single Source of Truth, SSOT), garantindo consistência e integridade das informações utilizadas pelos diferentes módulos da aplicação.
+
 
 ### 3.2.2. Diagrama de Casos de Uso (sprint 1)
 
@@ -510,7 +497,7 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 
 <div align="center">
   <sub>Figura 13 — Diagrama de Classes do Domínio</sub><br>
-  <img src="./assets/diagramaClasse.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
+  <img src="./assets/diagramaClasseDominio.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1320,6 +1307,10 @@ A tabela a seguir descreve cada relação em linguagem acessível, indicando qua
       <td>Aluno</td><td>1,N</td><td>0,N</td><td>Evento (participa)</td>
       <td>Um aluno pode não ter participado de nenhum ou ter participado de vários eventos, e um evento pode ter nenhum ou vários alunos participantes</td>
     </tr>
+    <tr style="background-color: #eaf4fb; color: #2c2c2c;">
+      <td>Aluno</td><td>1,1</td><td>0,N</td><td>Anotações</td>
+      <td>Um aluno pode ter várias anotações</td>
+    </tr>
   </tbody>
 </table>
 
@@ -1697,8 +1688,7 @@ A Web API (Application Programming Interface) é um conjunto de regras e protoco
 
 Os endpoints são os pontos de acesso disponibilizados pela API, cada um representa uma URL específica que o sistema expõe para receber requisições e retornar respostas, mapeando as operações que o usuário pode realizar, como consultar, registrar ou atualizar dados (Richardson; Ruby, 2007).
 
-Neste primeiro momento, foram mapeados os endpoints referentes aos requisitos funcionais prioritários RF001 a RF012, que serão fundamentais para a arquitetura e o desenvolvimento da solução.
-
+Foram mapeados os endpoints referentes aos requisitos funcionais RF001 a RF019, mantendo cada operação vinculada às regras de negócio e aos casos de teste correspondentes.
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
 # RF001 - Perfil do Aluno (Visualização e edição dos próprios dados)
@@ -3655,6 +3645,32 @@ Authorization: Bearer <token>
 
 ---
 
+### `PATCH /gestao/alertas/:id/resolver`
+
+**Descrição:** Marca um alerta de evasão como resolvido, altera seu status para inativo e registra a data de resolução (RF019 e RN023).
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | Identificador do alerta |
+
+**Body opcional:**
+```json
+{ "data_resolucao": "2026-06-11" }
+```
+
+Quando `data_resolucao` não for informada, o sistema utiliza a data atual.
+
+**Responses:**
+
+- `200 OK`: `{ "message": "Alerta resolvido com sucesso." }`
+- `400 Bad Request`: identificador ou data de resolução inválidos.
+- `404 Not Found`: alerta não encontrado.
+- `500 Internal Server Error`: falha interna ao resolver o alerta.
+
+---
+
 ## RF012 — Alertas de Frequência no Portal do Aluno
 
 > **RF012:** O sistema deve exibir ao aluno seus alertas de frequência de forma visível em seu portal.
@@ -4271,8 +4287,230 @@ file: historico_alunos.csv
 
 ---
 
+## RF018 — Anotações Qualitativas da Equipe
 
-## Resumo dos endpoints RF006–RF012
+> **RF018:** O sistema deve permitir que integrantes autorizados da equipe visualizem, registrem, atualizem e removam anotações qualitativas associadas a um aluno.
+
+As anotações da equipe são registros gerais de acompanhamento e não substituem nem podem expor informações do prontuário psicológico (RN021).
+
+---
+
+### `GET /alunos/:ra/anotacoes`
+
+**Descrição:** Lista todas as anotações qualitativas vinculadas ao aluno informado, incluindo autor, data e conteúdo.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "anotacoes": [
+    {
+      "id_anotacoes": 1,
+      "id_aluno": 101,
+      "nome_autor": "Gabriela Ferreira - Psicóloga",
+      "data": "2026-06-11",
+      "conteudo": "Aluno participou do acompanhamento semanal."
+    }
+  ],
+  "total": 1
+}
+```
+
+`400 Bad Request`
+```json
+{ "error": "RA inválido." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao buscar anotações." }
+```
+
+---
+
+### `POST /alunos/:ra/anotacoes`
+
+**Descrição:** Registra uma nova anotação qualitativa para um aluno existente. O autor e o conteúdo são obrigatórios; quando a data não for informada, o sistema utiliza a data atual (RN020).
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `ra` | integer | RA do aluno |
+
+**Body:**
+```json
+{
+  "nome_autor": "Rafael Santana - Mentor",
+  "data": "2026-06-11",
+  "conteudo": "Aluno demonstrou evolução durante a mentoria."
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `nome_autor` | string | ✅ | Nome e função do integrante responsável pela anotação |
+| `data` | string (date) | Não | Data da anotação no formato `YYYY-MM-DD`; assume a data atual quando omitida |
+| `conteudo` | string | ✅ | Conteúdo da anotação qualitativa |
+
+**Responses:**
+
+`201 Created`
+```json
+{
+  "id_anotacoes": 2,
+  "id_aluno": 101,
+  "nome_autor": "Rafael Santana - Mentor",
+  "data": "2026-06-11",
+  "conteudo": "Aluno demonstrou evolução durante a mentoria."
+}
+```
+
+`400 Bad Request`
+```json
+{ "error": "nome_autor e conteudo são obrigatórios." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Aluno não encontrado." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao registrar anotação." }
+```
+
+---
+
+### `PATCH /anotacoes/:id`
+
+**Descrição:** Atualiza os campos informados de uma anotação existente. A requisição deve conter ao menos um campo atualizável.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da anotação |
+
+**Body:**
+```json
+{
+  "conteudo": "Conteúdo atualizado pela equipe."
+}
+```
+
+| Campo | Tipo | Obrigatório | Descrição |
+|---|---|---|---|
+| `nome_autor` | string | Não | Nome e função do autor |
+| `data` | string (date) | Não | Data da anotação no formato `YYYY-MM-DD` |
+| `conteudo` | string | Não | Conteúdo atualizado da anotação |
+
+**Responses:**
+
+`200 OK`
+```json
+{
+  "id_anotacoes": 2,
+  "id_aluno": 101,
+  "nome_autor": "Rafael Santana - Mentor",
+  "data": "2026-06-11",
+  "conteudo": "Conteúdo atualizado pela equipe."
+}
+```
+
+`400 Bad Request`
+```json
+{ "error": "Informe ao menos um campo para atualização." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Anotação não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao atualizar anotação." }
+```
+
+---
+
+### `DELETE /anotacoes/:id`
+
+**Descrição:** Remove uma anotação qualitativa existente.
+
+**Headers:**
+```
+Content-Type: application/json
+```
+
+**Path Params:**
+
+| Param | Tipo | Descrição |
+|---|---|---|
+| `id` | integer | ID da anotação |
+
+**Body:** Não se aplica.
+
+**Responses:**
+
+`204 No Content`
+
+`400 Bad Request`
+```json
+{ "error": "ID da anotação inválido." }
+```
+
+`404 Not Found`
+```json
+{ "error": "Anotação não encontrada." }
+```
+
+`500 Internal Server Error`
+```json
+{ "error": "Erro interno ao remover anotação." }
+```
+
+---
+
+## RF019 — Resolução de Alertas de Evasão
+
+O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gestao/alertas/:id/resolver`, pois complementa o fluxo de acompanhamento dos alertas de evasão.
+
+---
+
+
+## Resumo dos endpoints RF001–RF019
 
 | RF | Endpoint | Método | Descrição resumida |
 |---|---|---|---|
@@ -4314,6 +4552,11 @@ file: historico_alunos.csv
 | RF015 | `/gestor/alunos?filtros` | GET | Retorna alunos de acordo com critério |
 | RF016 | `/gestor/comunicados` | POST | Resgistra comunicados |
 | RF017 | `/gestor/importacao` | POST | Importa CSV |
+| RF018 | `/alunos/:ra/anotacoes` | GET | Lista anotações qualitativas do aluno |
+| RF018 | `/alunos/:ra/anotacoes` | POST | Registra anotação qualitativa |
+| RF018 | `/anotacoes/:id` | PATCH | Atualiza anotação qualitativa |
+| RF018 | `/anotacoes/:id` | DELETE | Remove anotação qualitativa |
+| RF019 | `/gestao/alertas/:id/resolver` | PATCH | Marca alerta de evasão como resolvido |
 
 ## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
 
@@ -4334,11 +4577,11 @@ file: historico_alunos.csv
 *Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.).*
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
-
-## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
-
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Evidência |
 |---|---|---|---|---|---|---|---|---|
+| Todos | RF004 | RN001, RN003 | `POST` | `/auth/login` | Tela de Login | Pré-condição (US01–US11) | CT-AU01 | Autenticar com credenciais válidas → 200 e criação de sessão; 401 para credenciais inválidas; senha validada por hash (bcrypt/argon2), nunca em texto plano (RN001/RN003) |
+| Todos | RF004 | RN001 | `GET` | `/auth/me` | Tela de Login | Pré-condição (US01–US11) | CT-AU02 | Retornar perfil do usuário autenticado → 200 com dados da sessão; 401 sem sessão válida |
+| Todos | RF004 | RN003 | `POST` | `/auth/logout` | Global (sessão) | Pré-condição (US01–US11) | CT-AU03 | Encerrar sessão ativa → 200 e invalidação da sessão; acesso posterior a rota protegida retorna 401 |
 | Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno autenticado; 401 sem sessão |
 | Aluno | RF005 | RN010, RN011 | `PATCH` | `/aluno` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Retornar turmas, aulas, eventos e status de empregabilidade do aluno |
@@ -4368,6 +4611,11 @@ file: historico_alunos.csv
 | Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
 | Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
 | Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do coordenador necessária para salvar |
+| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Listar anotações do aluno; 404 para RA inexistente |
+| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Criar anotação com autor e conteúdo; rejeitar campos obrigatórios ausentes |
+| Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Atualizar anotação existente; rejeitar corpo vazio |
+| Gestor, Coordenador | RF018 | RN022 | `DELETE` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G26 | Remover anotação; 404 para anotação inexistente |
+| Gestor, Coordenador | RF011, RF019 | RN023 | `PATCH` | `/gestao/alertas/:id/resolver` | Alertas de Evasão | US09 | CT-G27 | Resolver alerta e registrar a data de resolução |
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
@@ -4906,6 +5154,33 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 
 ---
 
+#### RF018 — Anotações Qualitativas da Equipe
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-G23-OK | `/alunos/:ra/anotacoes` | GET | Anotações e total retornados | 200 | RF018, RN020 |
+| CT-G23-404 | `/alunos/:ra/anotacoes` | GET | Aluno não encontrado | 404 | RF018, RN020 |
+| CT-G24-OK | `/alunos/:ra/anotacoes` | POST | Anotação registrada com autor, conteúdo e data | 201 | RF018, RN020 |
+| CT-G24-400 | `/alunos/:ra/anotacoes` | POST | Autor ou conteúdo ausente | 400 | RN020 |
+| CT-G25-OK | `/anotacoes/:id` | PATCH | Anotação atualizada | 200 | RF018 |
+| CT-G25-400 | `/anotacoes/:id` | PATCH | Corpo sem campos atualizáveis | 400 | RF018 |
+| CT-G26-OK | `/anotacoes/:id` | DELETE | Anotação removida | 204 | RF018 |
+| CT-G26-404 | `/anotacoes/:id` | DELETE | Anotação não encontrada | 404 | RF018 |
+
+---
+
+#### RF019 — Resolução de Alertas de Evasão
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-G27-OK | `/gestao/alertas/:id/resolver` | PATCH | Alerta resolvido e data de resolução registrada | 200 | RF019, RN023 |
+| CT-G27-400 | `/gestao/alertas/:id/resolver` | PATCH | Identificador ou data inválidos | 400 | RF019 |
+| CT-G27-404 | `/gestao/alertas/:id/resolver` | PATCH | Alerta não encontrado | 404 | RF019 |
+
+Os endpoints acima possuem testes unitários nas camadas Controller, Service e Repository, testes de integração das rotas e testes end-to-end em `src/test/e2e/novos-endpoints.e2e.spec.ts`.
+
+---
+
 ### 5.1.4. Evidências de Execução
 
 #### Output de `npm run test`
@@ -4922,7 +5197,7 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
 
 #### Relatório de cobertura — `npm test -- --coverage`
 
-Foram executados 273 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (27 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. A execução dos testes resultou em uma cobertura global de 70,01% de statements, 60,68% de branches, 76,39% de funções e 70,61% de linhas de código, evidenciando uma ampla validação dos componentes da aplicação.
+Foram executados 316 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (36 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. Os percentuais de cobertura devem ser atualizados sempre que o comando `npm test -- --coverage` for executado novamente.
 
 <div align="center">
   <sub>Figura 83 — Print do terminal de npm -- --coverage</sub><br>
@@ -4993,6 +5268,11 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 | RF017 | CT-G22-403 | RN003 | `POST /gestor/importacao` | Integration |
 | RF017 | CT-G22-422 | — | `POST /gestor/importacao` | Integration |
 | RF017 | CT-G22-500 | — | `POST /gestor/importacao` | Integration |
+| RF018 | CT-G23-OK, CT-G23-404 | RN020 | `GET /alunos/:ra/anotacoes` | Integration/E2E |
+| RF018 | CT-G24-OK, CT-G24-400 | RN020 | `POST /alunos/:ra/anotacoes` | Integration/E2E |
+| RF018 | CT-G25-OK, CT-G25-400 | RN020 | `PATCH /anotacoes/:id` | Integration/E2E |
+| RF018 | CT-G26-OK, CT-G26-404 | — | `DELETE /anotacoes/:id` | Integration/E2E |
+| RF019 | CT-G27-OK, CT-G27-400, CT-G27-404 | RN023 | `PATCH /gestao/alertas/:id/resolver` | Integration/E2E |
 
 ## 5.2. Testes de usabilidade (sprint 5)
 
@@ -5059,10 +5339,45 @@ Em termos mercadológicos, a digitalização da captação de recursos é outra 
 ## 6.4 Público-Alvo
 
 *a) Segmentação de Mercado (até 250 palavras)*
-Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.*
+A segmentação parte do mercado em que a aplicação se insere: o terceiro setor brasileiro
+de capacitação tecnológica de jovens. O problema social que delimita esse mercado é
+dimensionado por fontes oficiais: segundo o IBGE (2025), 8,9 milhões de jovens estão sem
+estudo e trabalho no Brasil, enquanto o Fórum Econômico Mundial (2025) estima que 39%
+das habilidades profissionais precisarão de atualização até 2030 com o avanço da
+inteligência artificial. Nesse mercado, levantamento da Endeavor (2025) identifica 154
+iniciativas sociais de formação em tecnologia no país, das quais 80% oferecem apenas
+cursos de curta duração; a Pulse Mais ocupa o subsegmento minoritário de jornada
+completa, que combina formação, mentoria e apoio psicológico, e é esse acompanhamento
+longitudinal que a plataforma atende.
+
+A aplicação serve a dois segmentos de usuários. O principal é o institucional: a equipe da Pulse Mais, que em 2025 atingiu 605 jovens e acompanha o ciclo de conexão, capacitação
+e transformação de cada um, prestando contas a financiadores que, segundo o Relatório
+BISC 2024, tendem a reduzir aportes, com 62% dos investidores sociais prevendo cortes. O
+segundo é o de usuários finais: jovens de 17 a 26 anos, de baixa renda, de regiões
+periféricas de São Paulo, que acessam o Portal do Aluno. Como segmento potencial futuro,
+destacam-se ONGs de perfil semelhante, que enfrentam a mesma fragmentação de dados
+e poderiam adotar a plataforma em uma eventual expansão.
 
 *b) Perfil do Público-Alvo (até 250 palavras)*
-*Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias.*
+O público-alvo principal é a equipe interna da Pulse Mais: gestão executiva, coordenação de programas e atendimento psicológico, estrutura enxuta descrita na ficha técnica do
+Relatório de Atividades 2025. No aspecto comportamental, esse grupo administra planilhas
+separadas por projeto e ano e troca informações críticas por WhatsApp, gerando retrabalho
+e dependência da memória individual. Suas necessidades específicas são: acesso rápido
+ao histórico de cada jovem, identificação precoce de risco de evasão — prioridade
+declarada no Eixo Impacto dos Desafios de 2026 da instituição —, registro de frequência,
+mentorias e empregabilidade, e geração ágil de relatórios para financiadores.
+
+O público secundário são os alunos e ex-alunos. Demograficamente, são jovens de 17 a 26
+anos, de baixa renda, de regiões periféricas de São Paulo, perfil consistente com os 8,9
+milhões de jovens sem estudo e trabalho no país (IBGE, 2025); a doação de 46
+computadores em 2025 evidencia a barreira de acesso a equipamentos. No plano
+psicográfico, enxergam a tecnologia como via de mobilidade social e valorizam mentoria,
+autoconfiança e pertencimento à rede, como mostram depoimentos do Relatório de
+Atividades 2025, em que alunos relatam ganho de confiança e orgulho de integrar a
+comunidade. No comportamental, são usuários de smartphone, habituados a WhatsApp e
+redes sociais, o que orienta a interface responsiva do Portal do Aluno. Suas necessidades
+incluem atualizar o próprio cadastro, visualizar a trajetória formativa e dispor de canal ativo
+para retornar como mentores, sustentando o give back.
 
 
 ## 6.5 Posicionamento
@@ -5070,8 +5385,24 @@ Descreva os principais segmentos de mercado a serem atendidos pela aplicação. 
 *a) Proposta de Valor Única (até 250 palavras)*
 *Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado.*
 
+A plataforma desenvolvida para a Pulse Mais entrega, em um único ambiente centralizado, a capacidade de acompanhar toda a trajetória do jovem atendido pela ONG — do primeiro cadastro até a inserção no mercado de trabalho —, eliminando a dependência de planilhas fragmentadas que hoje comprometem a agilidade operacional e a credibilidade institucional da organização.
+ 
+O principal valor gerado pela solução é a transformação de dados dispersos em inteligência acionável. Identificou-se que a equipe da Pulse Mais perde tempo considerável consolidando informações distribuídas em arquivos isolados, sem histórico integrado e sem indicadores automáticos de impacto. A plataforma resolve esse gargalo ao oferecer uma fonte única de verdade (SSOT) que reúne frequência, jornada acadêmica, saúde mental, empregabilidade e comunicados em um só lugar, com controle de acesso por perfil que protege dados sensíveis.
+ 
+Para os gestores, o valor está nos dashboards de impacto social que tornam a prestação de contas a financiadores mais rápida e mais robusta. Para a coordenação pedagógica, o valor está na identificação precoce de riscos de evasão e na agilidade para agir antes que o jovem abandone o programa. Para o psicólogo, o valor está em um prontuário digital seguro e exclusivo. Para o aluno, o valor está em enxergar sua própria jornada e sentir-se acompanhado de forma personalizada ao longo de toda a formação.
+ 
+Concluiu-se que a proposta de valor central da plataforma é: transformar a gestão da Pulse Mais de reativa e fragmentada em proativa e baseada em dados, fortalecendo tanto a eficiência interna quanto a capacidade de captação de recursos da organização.
+
 *b) Estratégia de Diferenciação (até 250 palavras)*
 *Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
+
+A plataforma posiciona-se como a espinha dorsal operacional da Pulse Mais: uma solução de gestão de impacto social desenvolvida sob medida para ONGs de capacitação tecnológica que precisam comprovar resultados mensuráveis para financiadores exigentes e que não dispõem de equipe técnica para manter sistemas de alta complexidade.
+ 
+Identificou-se que os concorrentes diretos são sistemas genéricos de gestão de alunos, como o Classapp e o Escola Digital, que oferecem funcionalidades educacionais básicas mas não foram projetados para o contexto específico de ONGs com múltiplos perfis de acesso, prontuários psicológicos sigilosos e dashboards de impacto social voltados à captação de doadores. Como concorrentes indiretos, situam-se planilhas no Google Sheets e no Excel — solução atualmente adotada pela própria Pulse Mais — e plataformas de CRM social como o Salesforce Nonprofit, que demandam alto custo de implantação e licenciamento incompatível com a realidade financeira de organizações do terceiro setor.
+ 
+Os atributos centrais da marca são confiabilidade, acessibilidade e orientação ao impacto. A identidade visual em tons de azul institucional reforça credibilidade e seriedade, enquanto a interface responsiva — projetada também para dispositivos móveis — garante que os jovens atendidos, muitos sem acesso a computadores, consigam interagir com o portal do aluno.
+ 
+Almeja-se que gestores, coordenadores e financiadores percebam a plataforma como um ativo estratégico da Pulse Mais — e não apenas como uma ferramenta operacional —, associando sua existência diretamente à transparência institucional e à ampliação do impacto social gerado pela organização.
 
 ## 6.6 Estratégia de Marketing 
 

@@ -24,7 +24,7 @@ export interface AlunoCoordenadora {
   nivel_formacao: string;
   ex_aluno?: boolean;
   id_turma: number;
-  frequencia?: boolean; 
+  frequencia?: boolean;
 }
 
 
@@ -58,6 +58,16 @@ export interface RegistrarEvento {
   sede: string;
   data: string;
   categoria: string;
+  descricao?: string;
+}
+
+export interface ComunicadoCoordenadora {
+  id_comunicado: number;
+  tema: string;
+  sede: string;
+  data: string;
+  tipo: string;
+  descricao?: string;
 }
 
 export interface Relatorio {

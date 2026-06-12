@@ -49,6 +49,34 @@ describe('PsicologoRepository', () => {
     expect(resultado).toBeNull();
   });
 
+  it('deve buscar alunos atendidos com filtros parametrizados', async () => {
+    const alunos = [
+      {
+        ra: 2,
+        nome: 'Ana Lima',
+        status: 'Em acompanhamento',
+        id_turma: 1,
+      },
+    ];
+    queryMock.mockResolvedValueOnce({ rows: alunos });
+    const repository = new PsicologoRepository();
+
+    const resultado = await repository.buscarAlunosPorRm(1, {
+      busca: 'Ana',
+      status: 'acompanhamento',
+    });
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('aluno.nome ILIKE $2'),
+      [1, '%Ana%', '%acompanhamento%'],
+    );
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('aluno.status ILIKE $3'),
+      [1, '%Ana%', '%acompanhamento%'],
+    );
+    expect(resultado).toEqual(alunos);
+  });
+
   it('deve registrar prontuario usando query parametrizada', async () => {
     queryMock.mockResolvedValueOnce({ rowCount: 1 });
     const repository = new PsicologoRepository();
@@ -184,5 +212,37 @@ describe('PsicologoRepository', () => {
 
     expect(queryMock).not.toHaveBeenCalled();
     expect(resultado).toBe(false);
+  });
+
+  it('deve atualizar status do atendimento usando query parametrizada', async () => {
+    const aluno = {
+      ra: 1,
+      nome: 'Ana Lima',
+      status: 'Requer atencao',
+      id_turma: 1,
+    };
+    queryMock.mockResolvedValueOnce({ rows: [aluno] });
+    const repository = new PsicologoRepository();
+
+    const resultado = await repository.atualizarStatusAtendimento(1, 1, 'Requer atencao');
+
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('UPDATE aluno'),
+      [1, 1, 'Requer atencao'],
+    );
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('relatorio.id_psicologo = $1'),
+      [1, 1, 'Requer atencao'],
+    );
+    expect(resultado).toEqual(aluno);
+  });
+
+  it('deve retornar null quando nenhum status de atendimento for atualizado', async () => {
+    queryMock.mockResolvedValueOnce({ rows: [] });
+    const repository = new PsicologoRepository();
+
+    const resultado = await repository.atualizarStatusAtendimento(1, 99, 'Estavel');
+
+    expect(resultado).toBeNull();
   });
 });

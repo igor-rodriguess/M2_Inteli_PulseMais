@@ -28,12 +28,44 @@ router.get('/coordenadora/:rm/alunos', (req, res, next) => {
   controller.listarAlunos(req, res).catch(next);
 });
 
+router.get('/coordenadora/:rm/eventos', (req, res, next) => {
+  console.log('[ROUTE] GET /coordenadora/:rm/eventos - Requisicao recebida', { rm: req.params.rm });
+  controller.listarComunicados(req, res).catch(next);
+});
+
 router.post('/coordenadora/:rm/eventos', (req, res, next) => {
   console.log('[ROUTE] POST /coordenadora/:rm/eventos - Requisicao recebida', {
     rm: req.params.rm,
     body: req.body,
   });
   controller.registrarEvento(req, res).catch(next);
+});
+
+router.delete('/coordenadora/:rm/eventos/:id_comunicado', (req, res, next) => {
+  console.log('[ROUTE] DELETE /coordenadora/:rm/eventos/:id_comunicado - Requisicao recebida', {
+    rm: req.params.rm,
+    id_comunicado: req.params.id_comunicado,
+  });
+  controller.excluirComunicado(req, res).catch(next);
+});
+
+router.post('/coordenadora/:rm/alunos/:ra/modulos/:modulo/conclusao', (req, res, next) => {
+  console.log('[ROUTE] POST /coordenadora/:rm/alunos/:ra/modulos/:modulo/conclusao - Requisicao recebida', {
+    rm: req.params.rm,
+    ra: req.params.ra,
+    modulo: req.params.modulo,
+    body: req.body,
+  });
+  controller.concluirModuloAluno(req, res).catch(next);
+});
+
+router.delete('/coordenadora/:rm/alunos/:ra/modulos/:modulo/conclusao', (req, res, next) => {
+  console.log('[ROUTE] DELETE /coordenadora/:rm/alunos/:ra/modulos/:modulo/conclusao - Requisicao recebida', {
+    rm: req.params.rm,
+    ra: req.params.ra,
+    modulo: req.params.modulo,
+  });
+  controller.desfazerConclusaoModuloAluno(req, res).catch(next);
 });
 
 router.post('/coordenadora/:rm/alunos/:ra/frequencias', (req, res, next) => {

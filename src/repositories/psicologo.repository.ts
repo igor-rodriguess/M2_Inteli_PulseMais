@@ -1,5 +1,5 @@
 import pool from '../config/databaseTeste';
-import { AlunoAtendido, Psicologo, Prontuario, RegistrarProntuario, AtualizarProntuario } from '../database/models/psicologo.model';
+import { AlunoAtendido, Psicologo, Prontuario, RegistrarProntuario, AtualizarProntuario, FiltrosAlunosAtendidos } from '../database/models/psicologo.model';
 
 export class PsicologoRepository {
   async buscarRmPsi(rm: number): Promise<Psicologo | null> {
@@ -11,14 +11,27 @@ export class PsicologoRepository {
     return result.rows[0] ?? null;
   }
 
-  async buscarAlunosPorRm(rm: number): Promise<AlunoAtendido[]> {
+  async buscarAlunosPorRm(rm: number, filtros: FiltrosAlunosAtendidos = {}): Promise<AlunoAtendido[]> {
+    const valores: (number | string)[] = [rm];
+    const condicoes = ['relatorio.id_psicologo = $1'];
+
+    if (filtros.busca?.trim()) {
+      valores.push(`%${filtros.busca.trim()}%`);
+      condicoes.push(`(aluno.nome ILIKE $${valores.length} OR CAST(aluno.ra AS TEXT) ILIKE $${valores.length})`);
+    }
+
+    if (filtros.status?.trim()) {
+      valores.push(`%${filtros.status.trim()}%`);
+      condicoes.push(`aluno.status ILIKE $${valores.length}`);
+    }
+
     const result = await pool.query<AlunoAtendido>(
       `SELECT DISTINCT aluno.ra, aluno.nome, aluno.status, aluno.id_turma
        FROM aluno
        INNER JOIN relatorio ON relatorio.id_aluno = aluno.ra
-       WHERE relatorio.id_psicologo = $1
+       WHERE ${condicoes.join(' AND ')}
        ORDER BY aluno.ra`,
-      [rm],
+      valores,
     );
 
     return result.rows;
@@ -61,7 +74,8 @@ export class PsicologoRepository {
     idRelatorio: number,
     dados: AtualizarProntuario,
   ): Promise<boolean> {
-    const campos = Object.keys(dados) as (keyof AtualizarProntuario)[];
+    const camposPermitidos: (keyof AtualizarProntuario)[] = ['info_simplificada', 'observacoes'];
+    const campos = camposPermitidos.filter(campo => dados[campo] !== undefined);
 
     if (campos.length === 0) {
       return false;
@@ -81,5 +95,23 @@ export class PsicologoRepository {
     );
 
     return (result.rowCount ?? 0) > 0;
+  }
+
+  async atualizarStatusAtendimento(rm: number, ra: number, status: string): Promise<AlunoAtendido | null> {
+    const result = await pool.query<AlunoAtendido>(
+      `UPDATE aluno
+       SET status = $3
+       WHERE ra = $2
+       AND EXISTS (
+         SELECT 1
+         FROM relatorio
+         WHERE relatorio.id_psicologo = $1
+         AND relatorio.id_aluno = aluno.ra
+       )
+       RETURNING ra, nome, status, id_turma`,
+      [rm, ra, status],
+    );
+
+    return result.rows[0] ?? null;
   }
 }

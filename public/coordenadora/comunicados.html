@@ -151,24 +151,32 @@
                 <option>Turma 3</option>
               </select>
             </label>
+            <label class="form-campo">
+              <span class="form-label">Data</span>
+              <input type="date" name="data" required>
+            </label>
           </div>
 
           <div class="com-editor">
             <!-- Barra de formatação: visual por enquanto (editor rico fica fora do escopo) -->
             <div class="com-toolbar">
-              <button type="button" aria-label="Negrito"><i data-lucide="bold"></i></button>
-              <button type="button" aria-label="Itálico"><i data-lucide="italic"></i></button>
-              <button type="button" aria-label="Sublinhado"><i data-lucide="underline"></i></button>
-              <button type="button" aria-label="Lista"><i data-lucide="list"></i></button>
-              <button type="button" aria-label="Link"><i data-lucide="link"></i></button>
-              <button type="button" aria-label="Anexar"><i data-lucide="paperclip"></i></button>
-              <button type="button" aria-label="Imagem"><i data-lucide="image"></i></button>
-              <button type="button" aria-label="Emoji"><i data-lucide="smile"></i></button>
+              <button type="button" aria-label="Negrito" title="Negrito" data-acao-editor="negrito"><i data-lucide="bold"></i></button>
+              <button type="button" aria-label="Itálico" title="Itálico" data-acao-editor="italico"><i data-lucide="italic"></i></button>
+              <button type="button" aria-label="Sublinhado" title="Sublinhado" data-acao-editor="sublinhado"><i data-lucide="underline"></i></button>
+              <button type="button" aria-label="Lista" title="Lista" data-acao-editor="lista"><i data-lucide="list"></i></button>
+              <button type="button" aria-label="Link" title="Link" data-acao-editor="link"><i data-lucide="link"></i></button>
+              <button type="button" aria-label="Anexar" title="Anexar" data-acao-editor="anexo"><i data-lucide="paperclip"></i></button>
+              <button type="button" aria-label="Imagem" title="Imagem" data-acao-editor="imagem"><i data-lucide="image"></i></button>
+              <button type="button" aria-label="Emoji" title="Emoji" data-acao-editor="emoji"><i data-lucide="smile"></i></button>
             </div>
-            <textarea name="conteudo" placeholder="Escreva o conteúdo do comunicado aqui..."></textarea>
+            <input type="hidden" name="conteudo">
+            <div class="com-editor-area" id="com-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Escreva o conteúdo do comunicado aqui..."></div>
+            <input type="file" name="anexo" id="com-anexo-input" class="com-arquivo-input">
+            <input type="file" name="imagem" id="com-imagem-input" class="com-arquivo-input" accept="image/*">
           </div>
 
           <div class="com-form-acoes">
+            <p class="com-feedback" id="com-feedback" aria-live="polite"></p>
             <button type="submit" class="btn-publicar">Publicar comunicado</button>
           </div>
         </form>
@@ -177,6 +185,20 @@
     </main>
   </div>
 
+
+  <!-- Modal: confirmar exclusão -->
+  <div class="modal com-confirmacao" id="com-confirmar-exclusao" hidden>
+    <div class="modal-overlay" data-cancelar-exclusao></div>
+    <div class="modal-caixa com-confirmacao-caixa" role="dialog" aria-modal="true" aria-labelledby="com-confirmacao-titulo">
+      <div class="com-confirmacao-icone"><i data-lucide="trash-2"></i></div>
+      <h3 class="com-confirmacao-titulo" id="com-confirmacao-titulo">Excluir comunicado?</h3>
+      <p class="com-confirmacao-texto">Essa ação remove o comunicado do banco de dados e ele não aparecerá ao recarregar a página.</p>
+      <div class="com-confirmacao-acoes">
+        <button type="button" class="btn-confirmacao btn-confirmacao--cancelar" data-cancelar-exclusao>Cancelar</button>
+        <button type="button" class="btn-confirmacao btn-confirmacao--excluir" data-confirmar-exclusao>Excluir comunicado</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Modal: comunicado completo -->
   <div class="modal" id="com-modal" hidden>
@@ -204,10 +226,11 @@
   </div>
 
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/coordenadora-api.js"></script>
   <script src="js/fluxos.js"></script>
 
   <!-- Publicar comunicado, menu dos cards e modal -->
-  <script>
+  <script type="text/plain" data-script-legado-comunicados>
     lucide.createIcons();
 
     const formCom = document.getElementById('form-comunicado');
@@ -369,6 +392,7 @@
       if (e.key === 'Escape' && !modal.hidden) fecharModalComunicado();
     });
   </script>
+  <script src="js/comunicados.js"></script>
 
 </body>
 </html>

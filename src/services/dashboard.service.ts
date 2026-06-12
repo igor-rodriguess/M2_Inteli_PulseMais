@@ -104,6 +104,27 @@ export class DashboardService {
     return repository.obterAlertasEvasao(filtros);
   }
 
+  async resolverAlerta(idAlerta: number, dataResolucao: string): Promise<void> {
+    if (!Number.isInteger(idAlerta) || idAlerta <= 0) {
+      const erro: any = new Error('id_alerta invalido.');
+      erro.status = 400;
+      throw erro;
+    }
+
+    if (Number.isNaN(Date.parse(dataResolucao))) {
+      const erro: any = new Error('data_resolucao invalida.');
+      erro.status = 400;
+      throw erro;
+    }
+
+    const resolvido = await this.dashboardRepository.resolverAlerta(idAlerta, dataResolucao);
+    if (!resolvido) {
+      const erro: any = new Error('Alerta nao encontrado.');
+      erro.status = 404;
+      throw erro;
+    }
+  }
+
   //valida periodo inicio e fim  de turma, impedindo periodos contraditórios
   private validarPeriodo(filtros: DashboardFiltros): void {
     const { periodo_inicio, periodo_fim } = filtros;

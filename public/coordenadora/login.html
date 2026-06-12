@@ -24,15 +24,15 @@
     <section class="login-form-area">
       <div class="login-card">
         <h2>Boas-vindas</h2>
-        <p>Entre com suas credenciais para acessar a plataforma.</p>
+        <p>Selecione o perfil para acessar a demonstração da plataforma.</p>
         <form id="form-login">
           <label class="campo-form">
             <span>E-mail ou RA</span>
-            <input name="usuario" autocomplete="username" placeholder="nome@pulsemais.org.br" required>
+            <input name="usuario" autocomplete="username" placeholder="Opcional na demonstração">
           </label>
           <label class="campo-form">
             <span>Senha</span>
-            <input type="password" name="senha" autocomplete="current-password" placeholder="Digite sua senha" required minlength="6">
+            <input type="password" name="senha" autocomplete="current-password" placeholder="Opcional na demonstração">
           </label>
           <label class="campo-form">
             <span>Perfil de acesso</span>
@@ -51,11 +51,48 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     lucide.createIcons();
+    const acessosDemo = {
+      coordenadora: {
+        destino: 'dashboard.html',
+        storage: {
+          rmCoordenadora: '1001',
+          perfilAcesso: 'coordenadora',
+        },
+      },
+      gestor: {
+        destino: '../gestor/gestor/pages/dashboard.html',
+        storage: {
+          rmGestor: '1010',
+          perfilAcesso: 'gestor',
+        },
+      },
+      psicologa: {
+        destino: '../psicologa/atendimentos.html?rm=1',
+        storage: {
+          psicologaRm: '1',
+          perfilAcesso: 'psicologa',
+        },
+      },
+      aluno: {
+        destino: '../aluno/index.html',
+        storage: {
+          alunoRa: '101',
+          raAluno: '101',
+          perfilAcesso: 'aluno',
+        },
+      },
+    };
+
     document.getElementById('form-login').addEventListener('submit', function (event) {
       event.preventDefault();
-      const perfil = this.perfil.value;
-      if (perfil === 'psicologa') window.location.href = '../psicologa/atendimentos.html';
-      else window.location.href = 'dashboard.html';
+      const acesso = acessosDemo[this.perfil.value] || acessosDemo.coordenadora;
+
+      Object.entries(acesso.storage).forEach(([chave, valor]) => {
+        localStorage.setItem(chave, valor);
+        sessionStorage.setItem(chave, valor);
+      });
+
+      window.location.href = acesso.destino;
     });
   </script>
 </body>
