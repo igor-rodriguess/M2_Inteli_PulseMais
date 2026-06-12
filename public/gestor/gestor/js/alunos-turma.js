@@ -222,9 +222,22 @@
     });
   }
 
+  function aplicarBuscaInicial() {
+    const params = window.GestorApp.getParams();
+    const busca = params.get('busca');
+    if (!busca) return;
+
+    const input = document.querySelector('.busca-input');
+    if (input) {
+      input.value = busca;
+      state.termoBusca = busca;
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     setBreadcrumb();
     preencherTurmaInicial();
+    aplicarBuscaInicial();
     configurarEventos();
     carregarAlunos();
   });
