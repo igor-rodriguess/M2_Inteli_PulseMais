@@ -14,7 +14,6 @@ const app = express();
 
 app.use(express.json());
 app.use(express.static('public'));
-app.use('/', exemploRoutes);
 app.get('/', (_req: Request, res: Response) => {
     res.redirect('/coordenadora/login.html');
 });

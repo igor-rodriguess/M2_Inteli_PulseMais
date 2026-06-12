@@ -4,8 +4,6 @@ export interface Coordenadora {
   cargo?: string | null;
   setor?: string | null;
   email: string;
-  cargo?: string | null;
-  setor?: string | null;
 }
 
 export interface AlunoCoordenadora {
