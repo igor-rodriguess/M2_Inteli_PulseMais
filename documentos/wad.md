@@ -1976,7 +1976,8 @@ Authorization: Bearer <token>
       "nivel_formacao": "Ensino Superior"
     }
 
-}; 
+}
+```
 
 `404 Not Found`
 ```json
@@ -4493,7 +4494,41 @@ A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard 
 
 ## 4.2. Segunda versão da aplicação web (sprint 4)
 
-*Descreva e ilustre aqui o desenvolvimento da segunda versão do sistema web, com foco no que foi consolidado entre a primeira versão funcional e o sistema operacional integrado. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi implementado, (b) o que não foi concluído, (c) dificuldades técnicas enfrentadas e próximos passos.*
+
+### (a) O que foi implementado
+
+**Validação manual dos endpoints com Postman**
+
+Cada endpoint foi cadastrado individualmente na coleção, com seu método HTTP, URL, parâmetros de rota, query parameters e body quando necessário. Foram testados os endpoints relacionados aos perfis de aluno, gestor, coordenadora e psicóloga, além dos fluxos de turmas, jornada, frequência, empregabilidade, dashboard, alertas, prontuários, filtros avançados, comunicados e importação CSV.
+
+Para cada requisição, inicialmente foi executado um cenário válido, confirmando o retorno esperado e verificando se operações de escrita realmente alteravam o banco. Em seguida, foram realizados cenários de erro com identificadores inexistentes, campos obrigatórios ausentes, valores inválidos e dados conflitantes. Também foram conferidos os códigos HTTP retornados, principalmente `200`, `201`, `400`, `404`, `409`, `422` e `500`.
+
+<div align="center">
+  <sub>Figura 82 — Coleção de testes individuais dos endpoints no Postman, organizada do RF01 ao RF17</sub><br>
+  <img src="./assets/secao4_2/postman-endpoints.svg" width="85%" alt="Coleção de endpoints organizada por requisito funcional no Postman"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Correções realizadas a partir dos testes**
+
+Os testes individuais permitiram identificar endpoints que estavam definidos no código, mas não funcionavam corretamente quando executados com dados reais. A partir dos erros encontrados, foram corrigidos caminhos de rotas, nomes e leitura de parâmetros, validações dos dados enviados, formatos de resposta e consultas realizadas pelos repositories.
+
+Também foram realizados ajustes relacionados às mudanças do banco de dados. Alguns endpoints utilizavam nomes de colunas, tipos ou relacionamentos diferentes dos disponíveis no schema atualizado, causando respostas `500` ou resultados vazios. Após a identificação pelo Postman, as queries e os modelos envolvidos foram revisados para manter compatibilidade com a estrutura atual do banco.
+
+O processo foi repetido após cada correção: a requisição que havia apresentado erro era executada novamente, seu retorno era comparado com a resposta documentada na WebAPI e, nos métodos de escrita, o resultado era conferido diretamente no banco de dados.
+
+### (b) O que não foi concluído
+
+
+### (c) Dificuldades técnicas enfrentadas e próximos passos
+
+A principal dificuldade foi diferenciar erros do endpoint de erros causados pelos dados utilizados no teste. Em vários casos, uma requisição corretamente estruturada retornava erro porque o banco não possuía os registros relacionados necessários ou porque o schema havia sido alterado. Isso exigiu analisar conjuntamente a resposta do Postman, os logs do servidor e os dados persistidos.
+
+Outra dificuldade foi manter consistência entre endpoints semelhantes. Rotas de perfis diferentes utilizavam convenções distintas para parâmetros como `ra`, `rm` e identificadores internos, além de formatos diferentes para mensagens e respostas. A execução individual de toda a coleção permitiu localizar essas divergências e orientar sua padronização.
+
+### (d) Próximos passos (sprint 5)
+
+
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
@@ -4912,7 +4947,7 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 O comando `npm run test` executa todas as suítes Jest configuradas em `jest.config.ts`. O output ao final da sprint 4 é semelhante ao abaixo:
 
 <div align="center">
-  <sub>Figura 82 — Print do terminal de npm run test</sub><br>
+  <sub>Figura 83 — Print do terminal de npm run test</sub><br>
   <img src="./assets/printTest.png" width="80%" alt="Print do output de npm run test"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -4924,13 +4959,13 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
 Foram executados 273 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (27 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. A execução dos testes resultou em uma cobertura global de 70,01% de statements, 60,68% de branches, 76,39% de funções e 70,61% de linhas de código, evidenciando uma ampla validação dos componentes da aplicação.
 
 <div align="center">
-  <sub>Figura 83 — Print do terminal de npm -- --coverage</sub><br>
+  <sub>Figura 84 — Print do terminal de npm -- --coverage</sub><br>
   <img src="./assets/printCoverage1.png" width="80%" alt="Print do output de npm -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 84 — Continuação de print do terminal de npm -- --coverage</sub><br>
+  <sub>Figura 85 — Continuação de print do terminal de npm -- --coverage</sub><br>
   <img src="./assets/printCoverage2.png" width="80%" alt="Print do output de npm -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -4939,12 +4974,12 @@ As Figuras 83 e 84 apresentam o output do terminal, listando todos os módulos d
 
 
 <div align="center">
-  <sub>Figura 85 — Imagem do HTML de npx jest --coverage</sub><br>
+  <sub>Figura 86 — Imagem do HTML de npx jest --coverage</sub><br>
   <img src="./assets/printHtmlCoverage.png" width="80%" alt="Imagem do HTML de npx jest --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Figura 85 exibe o relatório HTML gerado em `coverage/lcov-report/index.html, com foco no diretório controllers, onde é possível visualizar graficamente o nível de cobertura por arquivo — arquivos com alta cobertura aparecem em verde (ex: aluno.controller.ts com 100%, gestor.controller.ts com 95.55%), enquanto arquivos com cobertura crítica são destacados em vermelho (ex: frequenciaController.ts com 3.57% e turmasController.ts com 3.27%).
+A Figura 86 exibe o relatório HTML gerado em `coverage/lcov-report/index.html, com foco no diretório controllers, onde é possível visualizar graficamente o nível de cobertura por arquivo — arquivos com alta cobertura aparecem em verde (ex: aluno.controller.ts com 100%, gestor.controller.ts com 95.55%), enquanto arquivos com cobertura crítica são destacados em vermelho (ex: frequenciaController.ts com 3.57% e turmasController.ts com 3.27%).
 
 #### Mapeamento CT → RN → RF (resumido)
 
