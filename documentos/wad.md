@@ -521,7 +521,7 @@ Como um Diagrama contendo toda estrutura implementada ficaria muito extenso, foi
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Cobre as operações do aluno e da sua jornada na instituição. O AlunoController delega para o AlunoService, que acessa dados cadastrais completos do jovem — contatos, endereço, renda familiar, nível de formação. O JornadaController e JornadaService gerenciam a trajetória do aluno na Pulse Mais, com operações de busca, registro e atualização via JornadaRepository. O EmpregoController registra e encerra vínculos profissionais; o EmpregoRepository também expõe countAlivos() e calcularRetencao() para alimentar o dashboard. O FrequenciaRepository distingue frequência de aula de frequência de evento, e expõe consultas para o dashboard via findAllForDashboard. Na camada Model, AlunoModel e AlunoDetalhadoModel definem os campos do perfil, e RegistrarFrequencia define os campos mínimos para registrar uma presença.
+Cobre as operações relacionadas ao perfil do aluno e à sua trajetória na instituição. O AlunoController delega para o AlunoService, que acessa os dados cadastrais completos do estudante, incluindo contatos, endereço, renda familiar, nível de formação e status. O JornadaController e o JornadaService gerenciam os registros da jornada do aluno, com operações de busca, registro e atualização por meio do JornadaRepository. O EmpregoController trata o registro, encerramento e listagem de vínculos profissionais, enquanto o FrequenciaController permite registrar frequências em aulas e eventos. Na camada Model, o AlunoModel centraliza os principais campos do perfil do estudante.
 
 #### Coordenador
 <div align="center">
@@ -530,7 +530,7 @@ Cobre as operações do aluno e da sua jornada na instituição. O AlunoControll
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Cobre o perfil da coordenadora e os indicadores institucionais. O CoordenadorService é o de maior número de dependências do sistema: acessa CoordenadoraRepository, AlunoRepository, FrequenciaRepository, ObservacaoRepository e EventoRepository, refletindo o papel central da coordenadora no acompanhamento diário. O DashboardService agrega dados de quatro repositories — AlunoRepository, EmpregoRepository, FrequenciaRepository e TurmaRepository — para gerar os indicadores do período. Na camada Model, as classes Coordenadora, AlunoCoordenadora, RegistrarObservacao, RegistrarEvento e Turma definem as estruturas de dados específicas para esse perfil.
+Cobre o perfil da coordenadora e suas ações de acompanhamento pedagógico e institucional. O CoordenadorController concentra operações como busca por RM, listagem de alunos, registro de frequência, observações, eventos, comunicados, conclusão de módulos e geração de relatórios. O CoordenadorService se relaciona com diferentes operações do sistema, refletindo o papel central da coordenadora no acompanhamento dos alunos. Também há controllers e services específicos para turmas, jornadas, frequência, dashboard e empregabilidade. Na camada Model, aparecem estruturas como Coordenadora, AlunoCoordenadora, RegistrarObservacao, RegistrarEvento, ComunicadoCoordenadora, NovoEmprego, EmpregoAtivo e HistoricoEmprego.
 
 #### Psicólogo
 <div align="center">
@@ -539,17 +539,16 @@ Cobre o perfil da coordenadora e os indicadores institucionais. O CoordenadorSer
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-O mais enxuto dos quatro e o mais restrito em termos de acesso. O PsicologoService depende de três repositories: PsicologaRepository para autenticação por RM, AlunoRepository para listar alunos e RelatorioRepository para criar, buscar e atualizar prontuários. O RelatorioRepository não é acessado por nenhum outro service do sistema — essa separação implementa no nível do código a restrição de privacidade dos dados de saúde mental. O Model apresenta apenas a classe Psicologo com ID, RM, nome, cargo e email.
-Vale ressaltar que ainda não foi implementado a funcionalidade dos relatórios, portanto não foi implementada no diagrama.
+Cobre as funcionalidades relacionadas ao acompanhamento psicológico dos alunos. O PsicologoController permite buscar a psicóloga por RM, buscar alunos, registrar prontuários, consultar prontuários e atualizar o status de atendimento. O PsicologoService depende do PsicologaRepository e do AlunoRepository, mantendo esse fluxo separado dos demais perfis do sistema. O PsicologoRepository realiza as operações de busca e atualização de prontuários. Na camada Model, aparecem entidades como Psicologo, AlunoAtendido, FiltrosAlunosAtendidos, RegistrarProntuario, Prontuario, AtualizarProntuario e AtualizarStatusAtendimento.
 
 #### Gestor
 <div align="center">
-  <sub>Figura 17 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
+  <sub>Figura 17 — Diagrama de Classes Arquitetural Gestor</sub><br>
   <img src="./assets/diagramaDeClassesArquiteturalGestor.png" width="100%" alt="Diagrama de Classes Arquitetural Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Apresenta o perfil do gestor e é o diagrama mais abrangente. O GestorService depende do GestorRepository, que expõe findAllAlunos() e findAlunoByRa() retornando objetos do tipo AlunoGestor. Essa classe de dados é a mais completa do sistema: além dos campos de identidade, inclui frequência, empregabilidade, empresa, cargo e faixa salarial — tudo que o gestor precisa para analisar o impacto da instituição. Os relacionamentos pertence a e gerenciado por entre AlunoGestor, Turma e Gestor são explicitados na camada Model.
+Apresenta o perfil do gestor e sua visão mais ampla sobre os dados institucionais. O GestorController permite buscar o gestor por RM, listar alunos, buscar aluno por RA, filtrar alunos, listar comunicados e enviar ou deletar comunicados. O GestorService depende do GestorRepository e também se relaciona com o AlunoRepository, permitindo acesso a informações consolidadas dos estudantes. O DashboardController e o DashboardService agregam dados de frequência, empregabilidade e alertas de evasão. Na camada Model, AlunoGestor e AlunoDetalhadoGestor concentram informações completas dos alunos, incluindo status, frequência, empregabilidade, empresa, cargo e faixa salarial.
 
 ### 3.2.4. Diagrama de Sequência UML (sprint 3)
 
