@@ -2,6 +2,13 @@
   const state = {
     comunicados: [],
   };
+
+  function setFeedback(mensagem, tipo) {
+    const feedback = document.getElementById('com-feedback');
+    if (!feedback) return;
+    feedback.textContent = mensagem || '';
+    feedback.className = `com-feedback${tipo ? ` com-feedback--${tipo}` : ''}`;
+  }
   const classePorTipo = { Eventos: 'evento', Informativo: 'info', Aviso: 'aviso' };
   const rotuloDestinatario = {
     todos: 'Todos os alunos',
@@ -219,13 +226,14 @@
     const botao = form.querySelector('.btn-publicar');
 
     if (!titulo || !extrairTexto(conteudo) || !destinatarios) {
-      alert('Preencha titulo, destinatarios e conteudo do comunicado.');
+      setFeedback('Preencha titulo, destinatarios e conteudo do comunicado.', 'erro');
       return;
     }
 
     campoConteudo.value = conteudo;
     botao.disabled = true;
     botao.textContent = 'Publicando...';
+    setFeedback('Publicando comunicado...', 'carregando');
 
     try {
       const resposta = await window.GestorAPI.enviarComunicado({
@@ -244,10 +252,10 @@
       }
       form.reset();
       editor.innerHTML = '';
-      alert('Comunicado enviado e registrado com sucesso.');
+      setFeedback('Comunicado publicado e registrado com sucesso.', 'sucesso');
     } catch (error) {
       console.error('[Comunicados Gestor]', error);
-      alert(error.message || 'Nao foi possivel enviar o comunicado.');
+      setFeedback(error.message || 'Nao foi possivel enviar o comunicado.', 'erro');
     } finally {
       botao.disabled = false;
       botao.textContent = 'Publicar comunicado';
@@ -462,10 +470,11 @@
             state.comunicados = state.comunicados
               .filter((comunicado) => comunicado.id_comunicado !== idComunicado);
             renderizarHistorico();
+            setFeedback('Comunicado excluido com sucesso.', 'sucesso');
           })
           .catch((error) => {
             console.error('[Comunicados Gestor]', error);
-            alert(error.message || 'Nao foi possivel excluir o comunicado.');
+            setFeedback(error.message || 'Nao foi possivel excluir o comunicado.', 'erro');
             btnExcluir.disabled = false;
           });
         return;

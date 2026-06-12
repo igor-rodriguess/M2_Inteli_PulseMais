@@ -108,5 +108,36 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', carregarDashboard);
+  function configurarBuscaDashboard() {
+    const input = document.querySelector('.search-field input[type="search"]');
+    const form = document.querySelector('.toolbar');
+
+    if (!input) return;
+
+    const redirecionar = () => {
+      const termo = input.value.trim();
+      if (termo) {
+        window.location.href = `./alunos-turma.html?busca=${encodeURIComponent(termo)}`;
+      }
+    };
+
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        redirecionar();
+      }
+    });
+
+    if (form) {
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        redirecionar();
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    carregarDashboard();
+    configurarBuscaDashboard();
+  });
 })(window, document);
