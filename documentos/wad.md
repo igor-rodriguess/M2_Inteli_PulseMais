@@ -5338,10 +5338,45 @@ Em termos mercadológicos, a digitalização da captação de recursos é outra 
 ## 6.4 Público-Alvo
 
 *a) Segmentação de Mercado (até 250 palavras)*
-Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.*
+A segmentação parte do mercado em que a aplicação se insere: o terceiro setor brasileiro
+de capacitação tecnológica de jovens. O problema social que delimita esse mercado é
+dimensionado por fontes oficiais: segundo o IBGE (2025), 8,9 milhões de jovens estão sem
+estudo e trabalho no Brasil, enquanto o Fórum Econômico Mundial (2025) estima que 39%
+das habilidades profissionais precisarão de atualização até 2030 com o avanço da
+inteligência artificial. Nesse mercado, levantamento da Endeavor (2025) identifica 154
+iniciativas sociais de formação em tecnologia no país, das quais 80% oferecem apenas
+cursos de curta duração; a Pulse Mais ocupa o subsegmento minoritário de jornada
+completa, que combina formação, mentoria e apoio psicológico, e é esse acompanhamento
+longitudinal que a plataforma atende.
+
+A aplicação serve a dois segmentos de usuários. O principal é o institucional: a equipe da Pulse Mais, que em 2025 atingiu 605 jovens e acompanha o ciclo de conexão, capacitação
+e transformação de cada um, prestando contas a financiadores que, segundo o Relatório
+BISC 2024, tendem a reduzir aportes, com 62% dos investidores sociais prevendo cortes. O
+segundo é o de usuários finais: jovens de 17 a 26 anos, de baixa renda, de regiões
+periféricas de São Paulo, que acessam o Portal do Aluno. Como segmento potencial futuro,
+destacam-se ONGs de perfil semelhante, que enfrentam a mesma fragmentação de dados
+e poderiam adotar a plataforma em uma eventual expansão.
 
 *b) Perfil do Público-Alvo (até 250 palavras)*
-*Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias.*
+O público-alvo principal é a equipe interna da Pulse Mais: gestão executiva, coordenação de programas e atendimento psicológico, estrutura enxuta descrita na ficha técnica do
+Relatório de Atividades 2025. No aspecto comportamental, esse grupo administra planilhas
+separadas por projeto e ano e troca informações críticas por WhatsApp, gerando retrabalho
+e dependência da memória individual. Suas necessidades específicas são: acesso rápido
+ao histórico de cada jovem, identificação precoce de risco de evasão — prioridade
+declarada no Eixo Impacto dos Desafios de 2026 da instituição —, registro de frequência,
+mentorias e empregabilidade, e geração ágil de relatórios para financiadores.
+
+O público secundário são os alunos e ex-alunos. Demograficamente, são jovens de 17 a 26
+anos, de baixa renda, de regiões periféricas de São Paulo, perfil consistente com os 8,9
+milhões de jovens sem estudo e trabalho no país (IBGE, 2025); a doação de 46
+computadores em 2025 evidencia a barreira de acesso a equipamentos. No plano
+psicográfico, enxergam a tecnologia como via de mobilidade social e valorizam mentoria,
+autoconfiança e pertencimento à rede, como mostram depoimentos do Relatório de
+Atividades 2025, em que alunos relatam ganho de confiança e orgulho de integrar a
+comunidade. No comportamental, são usuários de smartphone, habituados a WhatsApp e
+redes sociais, o que orienta a interface responsiva do Portal do Aluno. Suas necessidades
+incluem atualizar o próprio cadastro, visualizar a trajetória formativa e dispor de canal ativo
+para retornar como mentores, sustentando o give back.
 
 
 ## 6.5 Posicionamento
