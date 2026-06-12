@@ -174,11 +174,13 @@
   <script>
     lucide.createIcons();
 
-    const RM_PADRAO_PSICOLOGA = 1;
+    const RM_PADRAO_PSICOLOGA = 3001;
     const paramsPagina = new URLSearchParams(window.location.search);
-    const rmPsicologa = paramsPagina.get('rm') || sessionStorage.getItem('psicologaRm') || localStorage.getItem('psicologaRm') || RM_PADRAO_PSICOLOGA;
+    const rmSalvoPsicologa = paramsPagina.get('rm') || sessionStorage.getItem('psicologaRm') || localStorage.getItem('psicologaRm');
+    const rmPsicologa = rmSalvoPsicologa && rmSalvoPsicologa !== '1' ? rmSalvoPsicologa : RM_PADRAO_PSICOLOGA;
     const raAluno = paramsPagina.get('ra') || paramsPagina.get('id');
     const relatorioInicial = paramsPagina.get('relatorio');
+    const abrirNovoRegistro = paramsPagina.get('novo') === '1';
     const statusProntuario = document.getElementById('prontuario-status');
     const listaRelatorios = document.getElementById('lista-relatorios');
     const buscaAtendimentos = document.getElementById('busca-atendimentos');
@@ -424,6 +426,11 @@
         const relatorioSelecionado = relatoriosAluno.find((relatorio) => Number(relatorio.id_relatorio) === Number(relatorioSelecionadoId));
         if (relatorioSelecionado) {
           selecionarRelatorio(relatorioSelecionado);
+        }
+
+        if (abrirNovoRegistro) {
+          limparFormulario();
+          resumoProntuario.focus();
         }
 
         definirEstado(resultadoRelatorios.status === 'rejected' ? 'Nenhum atendimento encontrado para este aluno.' : '', 'vazio');

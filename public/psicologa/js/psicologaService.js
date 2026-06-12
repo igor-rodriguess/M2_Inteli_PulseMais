@@ -1,5 +1,7 @@
 (function () {
-  const API_BASE_URL = window.PULSE_API_BASE_URL || '';
+  const LIVE_SERVER_PORTS = ['5500', '5501'];
+  const API_BASE_URL = window.PULSE_API_BASE_URL
+    || (LIVE_SERVER_PORTS.includes(window.location.port) ? 'http://localhost:3000' : '');
 
   function montarQueryString(params = {}) {
     const query = new URLSearchParams();
@@ -52,12 +54,15 @@
   }
 
   function listarRelatoriosAluno(rm, ra) {
-    return request(`/psicologa/${rm}/alunos/${ra}/relatorios`);
+    return request(`/psicologo/alunos/${ra}/prontuario`, {
+      params: { rm },
+    });
   }
 
   function criarRelatorioAluno(rm, ra, dadosRelatorio) {
-    return request(`/psicologa/${rm}/alunos/${ra}/relatorios`, {
+    return request(`/psicologo/alunos/${ra}/prontuario`, {
       method: 'POST',
+      params: { rm },
       body: JSON.stringify(dadosRelatorio),
     });
   }

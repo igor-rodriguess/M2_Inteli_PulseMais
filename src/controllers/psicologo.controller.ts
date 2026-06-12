@@ -8,6 +8,37 @@ const STATUS_ATENDIMENTO: Record<string, string> = {
     estavel: 'Estavel',
 }
 
+function bancoConfigurado(): boolean {
+    if (process.env.NODE_ENV === 'test') {
+        return true
+    }
+
+    const databaseUrl = process.env.DATABASE_URL
+    const senhaBanco = process.env.DB_PASSWORD
+
+    return Boolean(
+        (databaseUrl && !databaseUrl.includes('SUA_SENHA_DO_SUPABASE')) ||
+        (
+            process.env.DB_HOST &&
+            process.env.DB_PORT &&
+            process.env.DB_NAME &&
+            process.env.DB_USER &&
+            senhaBanco &&
+            !senhaBanco.includes('SUA_SENHA_DO_SUPABASE')
+        ),
+    )
+}
+
+function responderErroBanco(res: Response): Response | null {
+    if (bancoConfigurado()) {
+        return null
+    }
+
+    return res.status(503).json({
+        error: 'Banco de dados nao configurado. Substitua SUA_SENHA_DO_SUPABASE no arquivo .env pela senha real.',
+    })
+}
+
 function normalizarStatus(status: unknown): string | null {
     if (typeof status !== 'string') {
         return null
@@ -67,6 +98,9 @@ export class PsicologoController {
             return res.status(200).json(alunos)
         }
         catch {
+            const erroBanco = responderErroBanco(res)
+            if (erroBanco) return erroBanco
+
             return res.status(500).json({ error: 'Erro interno ao buscar alunos.' })
         }
     }
@@ -76,6 +110,10 @@ export class PsicologoController {
             const rm = Number(req.params.rm)
             const ra = Number(req.params.ra)
             const { info_simplificada, observacoes, data } = req.body ?? {}
+
+            if (!Number.isInteger(rm) || rm <= 0 || !Number.isInteger(ra) || ra <= 0) {
+                return res.status(400).json({ error: 'Parametros invalidos.' })
+            }
 
             if (!info_simplificada || !data) {
                 return res.status(400).json({ error: 'Campos obrigatórios ausentes.' })
@@ -93,6 +131,9 @@ export class PsicologoController {
         }
 
         catch {
+            const erroBanco = responderErroBanco(res)
+            if (erroBanco) return erroBanco
+
             return res.status(500).json({
                 error: 'Erro interno ao registrar prontuário.',
             })
@@ -117,6 +158,9 @@ export class PsicologoController {
             return res.status(200).json(prontuarios)
         }
         catch {
+            const erroBanco = responderErroBanco(res)
+            if (erroBanco) return erroBanco
+
             return res.status(500).json({
                 error: 'Erro interno ao buscar prontuários.',
             })
@@ -129,6 +173,10 @@ export class PsicologoController {
             const ra = Number(req.params.ra)
             const idRelatorio = Number(req.params.id_relatorio)
             const dados = req.body ?? {}
+
+            if (!Number.isInteger(rm) || rm <= 0 || !Number.isInteger(ra) || ra <= 0 || !Number.isInteger(idRelatorio) || idRelatorio <= 0) {
+                return res.status(400).json({ error: 'Parametros invalidos.' })
+            }
 
             const atualizado = await this.psicologoService.atualizarProntuario(
                 rm,

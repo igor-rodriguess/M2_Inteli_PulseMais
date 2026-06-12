@@ -301,6 +301,15 @@ body {
 
 .btn-info:hover { background: #eef4ff; }
 
+.btn-info--novo {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-info--novo:hover {
+  background: #1d4ed8;
+}
+
 /* ===== RODAPÉ ===== */
 
 .atend-rodape {
