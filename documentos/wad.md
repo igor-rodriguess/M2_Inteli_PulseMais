@@ -545,7 +545,7 @@ Vale ressaltar que ainda não foi implementado a funcionalidade dos relatórios,
 
 #### Gestor
 <div align="center">
-  <sub>Figura 17 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
+  <sub>Figura 17 — Diagrama de Classes Arquitetural Gestor</sub><br>
   <img src="./assets/diagramaDeClassesArquiteturalGestor.png" width="100%" alt="Diagrama de Classes Arquitetural Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
