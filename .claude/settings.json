@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(git -C \"c:\\\\Users\\\\Melissa D Angelo\\\\Documents\\\\inteli\\\\g04\" status)",
-      "Bash(git -C \"c:\\\\Users\\\\Melissa D Angelo\\\\Documents\\\\inteli\\\\g04\" branch --show-current)"
-    ]
-  }
-}
