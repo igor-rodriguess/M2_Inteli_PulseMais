@@ -133,6 +133,10 @@
       return patch(`/alunos/${ra}`, dados);
     },
 
+    registrarEmpregoAluno(ra, dados) {
+      return post(`/gestao/alunos/${ra}/emprego`, dados);
+    },
+
     buscarJornadaAluno(ra) {
       return get(`/aluno/${ra}/jornada`);
     },
@@ -151,6 +155,14 @@
 
     buscarFrequenciaAluno(ra) {
       return get(`/gestao/alunos/${ra}/frequencia/aulas`);
+    },
+
+    registrarFrequenciaAula(ra, dados) {
+      return post(`/gestao/alunos/${ra}/frequencia/aulas`, dados);
+    },
+
+    registrarParticipacaoEvento(ra, dados) {
+      return post(`/gestao/alunos/${ra}/frequencia/eventos`, dados);
     },
 
     registrarObservacao(rm, ra, dados) {

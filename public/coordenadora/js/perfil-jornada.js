@@ -10,11 +10,12 @@
 
   function getRmCoordenadora() {
     const params = new URLSearchParams(window.location.search);
-
-    return params.get('rm')
+    const rmSalvo = params.get('rm')
       || window.localStorage.getItem('rmCoordenadora')
       || window.PULSE_COORDENADORA_RM
       || DEFAULT_RM_COORDENADORA;
+
+    return String(rmSalvo) === '1011' ? DEFAULT_RM_COORDENADORA : rmSalvo;
   }
 
   function formatarData(valor) {
