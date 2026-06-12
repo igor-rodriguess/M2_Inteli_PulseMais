@@ -173,6 +173,46 @@ describe('PsicologoRoutes', () => {
     );
   });
 
+  it('POST /psicologo/alunos/:id/prontuario deve seguir endpoint documentado', async () => {
+    const body = {
+      info_simplificada: 'Atendimento inicial.',
+      observacoes: 'Aluno demonstrou melhora na ansiedade.',
+      data: '2026-05-25',
+    };
+    queryMock.mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .post('/psicologo/alunos/1/prontuario')
+      .query({ rm: 1 })
+      .send(body);
+
+    expect(response.status).toBe(201);
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('INSERT INTO relatorio'),
+      [
+        'Atendimento inicial.',
+        'Aluno demonstrou melhora na ansiedade.',
+        '2026-05-25',
+        1,
+        1,
+      ],
+    );
+  });
+
+  it('POST /psicologo/alunos/:id/prontuario deve validar id do aluno', async () => {
+    const response = await request(app)
+      .post('/psicologo/alunos/abc/prontuario')
+      .query({ rm: 1 })
+      .send({
+        info_simplificada: 'Atendimento inicial.',
+        data: '2026-05-25',
+      });
+
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'Parametros invalidos.' });
+    expect(queryMock).not.toHaveBeenCalled();
+  });
+
   it('POST /psicologa/:rm/alunos/:ra/relatorios deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
     const response = await request(app)
       .post('/psicologa/1/alunos/1/relatorios')
@@ -216,6 +256,29 @@ describe('PsicologoRoutes', () => {
     queryMock.mockResolvedValueOnce({ rows: prontuarios });
 
     const response = await request(app).get('/psicologa/1/alunos/1/relatorios');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(prontuarios);
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('FROM relatorio'),
+      [1, 1],
+    );
+  });
+
+  it('GET /psicologo/alunos/:id/prontuario deve seguir endpoint documentado', async () => {
+    const prontuarios = [
+      {
+        id_relatorio: 1,
+        info_simplificada: 'Estavel',
+        observacoes: 'Aluno demonstrou melhora na ansiedade.',
+        data: '2026-05-25',
+      },
+    ];
+    queryMock.mockResolvedValueOnce({ rows: prontuarios });
+
+    const response = await request(app)
+      .get('/psicologo/alunos/1/prontuario')
+      .query({ rm: 1 });
 
     expect(response.status).toBe(200);
     expect(response.body).toEqual(prontuarios);
@@ -293,5 +356,15 @@ describe('PsicologoRoutes', () => {
 
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao atualizar prontuário.' });
+  });
+
+  it('PATCH /psicologa/:rm/alunos/:ra/relatorios/:id_relatorio deve ignorar campos fora do contrato', async () => {
+    const response = await request(app)
+      .patch('/psicologa/1/alunos/1/relatorios/1')
+      .send({ data: '2026-06-12' });
+
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({ error: 'Prontuário não encontrado.' });
+    expect(queryMock).not.toHaveBeenCalled();
   });
 });

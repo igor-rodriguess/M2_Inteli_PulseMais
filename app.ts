@@ -22,6 +22,19 @@ interface ErroBanco {
 const app = express();
 const porta = Number(process.env.PORT || process.env.SERVER_PORT) || 3000;
 
+const valorConfigBancoValido = (valor?: string): boolean =>
+    Boolean(valor && !valor.includes('SUA_SENHA_DO_SUPABASE'));
+
+const bancoConfigurado = (): boolean =>
+    valorConfigBancoValido(process.env.DATABASE_URL) ||
+    Boolean(
+        process.env.DB_HOST &&
+        process.env.DB_PORT &&
+        process.env.DB_NAME &&
+        process.env.DB_USER &&
+        valorConfigBancoValido(process.env.DB_PASSWORD),
+    );
+
 const origensPermitidas = new Set([
     process.env.CORS_ORIGIN,
     'http://localhost:5500',
@@ -63,6 +76,18 @@ app.get('/health', (_req: Request, res: Response) => {
 });
 
 app.get('/health/db', async (req: Request, res: Response) => {
+    if (!bancoConfigurado()) {
+        res.status(503).json({
+            status: 'error',
+            error: 'Banco de dados nao configurado.',
+            debug: {
+                message:
+                    'Crie um arquivo .env com DATABASE_URL ou substitua SUA_SENHA_DO_SUPABASE pela senha real do banco.',
+            },
+        });
+        return;
+    }
+
     try {
         const conexao = await pool.query(
             'SELECT current_database() AS database, current_user AS usuario',

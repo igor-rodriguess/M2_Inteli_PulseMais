@@ -74,7 +74,8 @@ export class PsicologoRepository {
     idRelatorio: number,
     dados: AtualizarProntuario,
   ): Promise<boolean> {
-    const campos = Object.keys(dados) as (keyof AtualizarProntuario)[];
+    const camposPermitidos: (keyof AtualizarProntuario)[] = ['info_simplificada', 'observacoes'];
+    const campos = camposPermitidos.filter(campo => dados[campo] !== undefined);
 
     if (campos.length === 0) {
       return false;
