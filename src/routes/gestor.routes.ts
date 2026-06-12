@@ -101,10 +101,18 @@ const arquivoCsvMultipart = (req: Request, _res: Response, next: NextFunction): 
   req.on('error', next);
 };
 
+router.get('/gestor/comunicados', (req, res, next) => {
+  controller.listarComunicados(req, res).catch(next);
+});
+
 // POST /gestor/comunicados - RF016
 router.post('/gestor/comunicados', (req, res, next) => {
   console.log('[ROUTE] POST /gestor/comunicados - Requisicao recebida');
   controller.enviarComunicado(req, res).catch(next);
+});
+
+router.delete('/gestor/comunicados/:id', (req, res, next) => {
+  controller.excluirComunicado(req, res).catch(next);
 });
 
 // POST /gestor/importacao - RF017

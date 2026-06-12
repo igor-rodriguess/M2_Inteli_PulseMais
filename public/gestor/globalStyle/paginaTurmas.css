@@ -69,6 +69,37 @@
   gap: var(--espaco-3);
 }
 
+.gestor-estado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
+  min-height: 120px;
+  border: 1px dashed var(--cinza-borda);
+  border-radius: var(--raio-md);
+  background-color: var(--branco);
+  color: var(--texto-secundario);
+  text-align: center;
+  padding: var(--espaco-5);
+}
+
+.gestor-estado--erro {
+  border-color: var(--erro);
+  color: var(--erro);
+}
+
+.btn-estado {
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-4);
+  background-color: var(--branco);
+  color: var(--texto-principal);
+  font: inherit;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  cursor: pointer;
+}
+
 .turma-linha {
   display: flex;
   align-items: stretch;
