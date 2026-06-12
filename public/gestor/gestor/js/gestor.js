@@ -86,6 +86,9 @@
       const primeiroNome = String(gestor.nome || 'Gestor').split(' ')[0];
       card.innerHTML = `Ola, Gestor<br>${primeiroNome}`;
     } catch (error) {
+      if (error && error.status === 404) {
+        window.localStorage.removeItem('rmGestor');
+      }
       console.warn('[Gestor] Nao foi possivel carregar o gestor logado.', error);
     }
   }
