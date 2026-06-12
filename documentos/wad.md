@@ -407,17 +407,16 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
 
-| Eixo                     | Requisito | Métrica / Critério | Como atendido |
-|--------------------------|-----------|--------------------|---------------|
-| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C os elementos e o fundo tem que seguir esse padrão para maior legibilidade           |
-| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Implementação de conformidade ISO/IEC 25010 para qualidade de dados.         |
-| DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Otimização de imagens (WebP), minificação de JS/CSS e uso de CDN.           |
-| SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First Design e Breakpoints do Bootstrap/Material UI.          |
-| SEG — Segurança          | 	Escalabilidade       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
-| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  sem degradação.	Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
-| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost).           |
-| ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile utilizando o framework Scrum.           |
-
+| Eixo | Requisito | Métrica / Critério | Como atendido |
+|------|-----------|--------------------|---------------|
+| USAB — Usabilidade | Visibilidade dos indicadores de dados no dashboard | Indicadores estratégicos (alunos ativos, jovens empregados, alertas de evasão) devem estar acessíveis em no máximo 2 cliques a partir do login | Dashboard unificado com cards de indicadores na tela inicial dos perfis Gestor e Coordenadora; dados consolidados pelo endpoint `GET /dashboard` |
+| CONF — Confiabilidade | Integridade referencial do banco de dados | Zero registros órfãos nas tabelas dependentes (`frequenta`, `empregabilidade`, `alerta`, `relatorio`); violações de FK devem ser rejeitadas pelo banco | Constraints de `FOREIGN KEY` definidas no schema PostgreSQL para todas as relações `aluno → turma`, `frequenta`, `empregabilidade`, `alerta` e `relatorio`; propriedades ACID garantidas pelo driver `pg` com pool de conexões |
+| DES — Desempenho | Tempo de resposta das consultas de dashboard | Queries agregadas de frequência por turma e taxas de retenção de empregabilidade (3/6/12 meses) devem responder em ≤ 800 ms para até 500 alunos ativos | Execução paralela das quatro sub-consultas do dashboard via `Promise.all()` no `DashboardRepository`; queries com `COUNT CASE WHEN` e `GROUP BY` processadas no banco, sem transferência de linhas brutas para a aplicação |
+| SUP — Suportabilidade | Importação de dados cadastrais via CSV | Importação de até 500 registros de alunos por CSV deve concluir em ≤ 30 s com detecção e reporte de conflitos por linha | Endpoint `POST /gestao/importacao` processa o arquivo CSV, detecta conflitos de matrícula (RA duplicado), registra histórico de importação e retorna relatório de sucesso/erro por linha |
+| SEG — Segurança | Isolamento de dados sensíveis de saúde mental por perfil de acesso | Dados de prontuário (tabela `relatorio`) não devem ser acessíveis por nenhum perfil além da psicóloga; tentativas de acesso por outros roles devem retornar HTTP 403 | `RelatorioRepository` é injetado exclusivamente no `PsicologoService`; nenhum outro `Service` ou `Controller` do sistema possui dependência com esse repositório, garantindo isolamento arquitetural na camada de serviço |
+| CAP — Capacidade | Volume de registros de frequência consultados | Consultas de percentual de presença individual devem responder em ≤ 1 000 ms com até 10 000 registros na tabela `frequenta` | Queries de frequência utilizam `COUNT(CASE WHEN frequencia THEN 1 END)` e `ROUND` com `GROUP BY` diretamente no PostgreSQL, evitando carregamento de linhas brutas na memória da aplicação |
+| REST — Restrições de Design | Consistência do contrato de dados por perfil de acesso | Cada endpoint deve retornar exclusivamente os campos previstos no model do perfil correspondente, sem expor atributos de outros roles | Models TypeScript tipados por perfil (`AlunoGestor`, `AlunoDetalhadoGestor`, `AlunoCoordenadora`, `AlunoDetalhado`) com colunas explicitamente declaradas no `SELECT` de cada query, impedindo vazamento de campos sensíveis entre perfis |
+| ORG — Organizacionais | Rastreabilidade dos alertas de evasão | 100% dos alertas registrados devem conter `tipo`, `status` e `data_inicio` não nulos; o `status` deve ser filtrável e atualizável via API | Tabela `alerta` com constraints `NOT NULL` nos campos `tipo`, `status` e `data_inicio`; endpoint `GET /gestao/alertas` aceita filtros por `status` (ativo/resolvido) e `motivo` (frequencia/atividades) |
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
@@ -4581,6 +4580,9 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Evidência |
 |---|---|---|---|---|---|---|---|---|
+| Todos | RF004 | RN001, RN003 | `POST` | `/auth/login` | Tela de Login | Pré-condição (US01–US11) | CT-AU01 | Autenticar com credenciais válidas → 200 e criação de sessão; 401 para credenciais inválidas; senha validada por hash (bcrypt/argon2), nunca em texto plano (RN001/RN003) |
+| Todos | RF004 | RN001 | `GET` | `/auth/me` | Tela de Login | Pré-condição (US01–US11) | CT-AU02 | Retornar perfil do usuário autenticado → 200 com dados da sessão; 401 sem sessão válida |
+| Todos | RF004 | RN003 | `POST` | `/auth/logout` | Global (sessão) | Pré-condição (US01–US11) | CT-AU03 | Encerrar sessão ativa → 200 e invalidação da sessão; acesso posterior a rota protegida retorna 401 |
 | Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno autenticado; 401 sem sessão |
 | Aluno | RF005 | RN010, RN011 | `PATCH` | `/aluno` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Retornar turmas, aulas, eventos e status de empregabilidade do aluno |
@@ -5338,10 +5340,45 @@ Em termos mercadológicos, a digitalização da captação de recursos é outra 
 ## 6.4 Público-Alvo
 
 *a) Segmentação de Mercado (até 250 palavras)*
-Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.*
+A segmentação parte do mercado em que a aplicação se insere: o terceiro setor brasileiro
+de capacitação tecnológica de jovens. O problema social que delimita esse mercado é
+dimensionado por fontes oficiais: segundo o IBGE (2025), 8,9 milhões de jovens estão sem
+estudo e trabalho no Brasil, enquanto o Fórum Econômico Mundial (2025) estima que 39%
+das habilidades profissionais precisarão de atualização até 2030 com o avanço da
+inteligência artificial. Nesse mercado, levantamento da Endeavor (2025) identifica 154
+iniciativas sociais de formação em tecnologia no país, das quais 80% oferecem apenas
+cursos de curta duração; a Pulse Mais ocupa o subsegmento minoritário de jornada
+completa, que combina formação, mentoria e apoio psicológico, e é esse acompanhamento
+longitudinal que a plataforma atende.
+
+A aplicação serve a dois segmentos de usuários. O principal é o institucional: a equipe da Pulse Mais, que em 2025 atingiu 605 jovens e acompanha o ciclo de conexão, capacitação
+e transformação de cada um, prestando contas a financiadores que, segundo o Relatório
+BISC 2024, tendem a reduzir aportes, com 62% dos investidores sociais prevendo cortes. O
+segundo é o de usuários finais: jovens de 17 a 26 anos, de baixa renda, de regiões
+periféricas de São Paulo, que acessam o Portal do Aluno. Como segmento potencial futuro,
+destacam-se ONGs de perfil semelhante, que enfrentam a mesma fragmentação de dados
+e poderiam adotar a plataforma em uma eventual expansão.
 
 *b) Perfil do Público-Alvo (até 250 palavras)*
-*Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias.*
+O público-alvo principal é a equipe interna da Pulse Mais: gestão executiva, coordenação de programas e atendimento psicológico, estrutura enxuta descrita na ficha técnica do
+Relatório de Atividades 2025. No aspecto comportamental, esse grupo administra planilhas
+separadas por projeto e ano e troca informações críticas por WhatsApp, gerando retrabalho
+e dependência da memória individual. Suas necessidades específicas são: acesso rápido
+ao histórico de cada jovem, identificação precoce de risco de evasão — prioridade
+declarada no Eixo Impacto dos Desafios de 2026 da instituição —, registro de frequência,
+mentorias e empregabilidade, e geração ágil de relatórios para financiadores.
+
+O público secundário são os alunos e ex-alunos. Demograficamente, são jovens de 17 a 26
+anos, de baixa renda, de regiões periféricas de São Paulo, perfil consistente com os 8,9
+milhões de jovens sem estudo e trabalho no país (IBGE, 2025); a doação de 46
+computadores em 2025 evidencia a barreira de acesso a equipamentos. No plano
+psicográfico, enxergam a tecnologia como via de mobilidade social e valorizam mentoria,
+autoconfiança e pertencimento à rede, como mostram depoimentos do Relatório de
+Atividades 2025, em que alunos relatam ganho de confiança e orgulho de integrar a
+comunidade. No comportamental, são usuários de smartphone, habituados a WhatsApp e
+redes sociais, o que orienta a interface responsiva do Portal do Aluno. Suas necessidades
+incluem atualizar o próprio cadastro, visualizar a trajetória formativa e dispor de canal ativo
+para retornar como mentores, sustentando o give back.
 
 
 ## 6.5 Posicionamento
