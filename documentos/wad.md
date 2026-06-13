@@ -4762,24 +4762,111 @@ Também foram adicionados e refinados fluxos complementares relacionados aos RF0
 | Psicóloga | Telas de atendimentos e prontuário, com listagem de alunos atendidos, status e relatórios |
 | Testes | Suíte ampliada para controllers, services, repositories, integração e E2E |
 
+**Implementação do protótipo de alta fidelidade em HTML/CSS**
+
+Durante a sprint 4, parte importante do trabalho foi transformar o protótipo de alta fidelidade em telas reais desenvolvidas com HTML, CSS e JavaScript. A equipe buscou manter a identidade visual definida anteriormente no guia de estilos, preservando elementos como paleta de cores, tipografia, cards de indicadores, navegação lateral, tabelas de alunos, formulários, abas e modais. Com isso, o protótipo deixou de ser apenas uma referência visual estática e passou a compor uma interface navegável dentro da aplicação.
+
+Além das telas previstas no protótipo, também foi criada uma tela de login para funcionar como ponto inicial de entrada no sistema. Essa tela ainda não representa a autenticação definitiva da plataforma, planejada para a sprint 5, mas já organiza a experiência de acesso e prepara a separação dos fluxos por perfil de usuário.
+
+Para documentar essa transformação do protótipo em interface funcional, os prints das telas implementadas serão acompanhados pelas seguintes descrições:
+
+**Tela de login:** a tela de login foi desenvolvida como porta de entrada da aplicação, reunindo a identidade visual da Pulse Mais e um fluxo inicial de acesso para os usuários. Embora não estivesse prevista no protótipo de alta fidelidade, sua criação foi necessária para organizar a experiência de entrada no sistema e preparar a futura autenticação por perfil.
+
+<div align="center">
+  <sub>Figura 82 — Tela de Login da Plataforma</sub><br>
+  <img src="./assets/secao4_2/telaLogin.png" width="85%" alt="Tela de Login da Plataforma"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Persona Aluno:** a tela do aluno representa a adaptação do protótipo para um portal individual, no qual o estudante pode visualizar seus dados, acompanhar sua jornada na Pulse Mais e acessar comunicados importantes. Essa interface reforça o protagonismo do aluno ao permitir que ele consulte sua própria trajetória e atualize informações cadastrais permitidas.
+
+<div align="center">
+  <sub>Figura 82 — Tela de Meus Dados - Aluno</sub><br>
+  <img src="./assets/secao4_2/telaAluno.png" width="85%" alt="Tela de Meus Dados - Aluno"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 82 — Tela de Jornada - Aluno</sub><br>
+  <img src="./assets/secao4_2/telaAluno2.png" width="85%" alt="Tela de Jornada - Aluno"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 82 — Tela de Comunicados - Aluno</sub><br>
+  <img src="./assets/secao4_2/telaAluno3.png" width="85%" alt="Tela de Comunicados - Aluno"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Persona Coordenadora:** as telas da coordenadora foram implementadas com foco no acompanhamento operacional dos estudantes. A interface reúne dashboard, listagem de turmas, consulta de alunos, perfil individual, registros de frequência, jornada e relatórios, aproximando o protótipo das tarefas reais de monitoramento pedagógico.
+
+<div align="center">
+  <sub>Figura 82 — Tela de Dashboard - Coordenadora</sub><br>
+  <img src="./assets/secao4_2/telaCoord1.png" width="85%" alt="Tela de Dashboard - Coordenadora"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 82 — Tela de Turmas - Coordenadora</sub><br>
+  <img src="./assets/secao4_2/telaCoord2.png" width="85%" alt="Tela de Turmas - Coordenadora"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 82 — Tela de Registros de Frequência de uma turma - Coordenadora</sub><br>
+  <img src="./assets/secao4_2/telaCoord4.png" width="85%" alt="Tela de Registros de Frequência de uma turma - Coordenadora"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 82 — Tela de Comunicados - Coordenadora</sub><br>
+  <img src="./assets/secao4_2/telaCoord5.png" width="85%" alt="Tela de Comunicados - Coordenadora"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Persona Gestor:** as telas do gestor traduzem o protótipo para uma visão mais estratégica da plataforma, com acesso a indicadores, turmas, alunos por turma, comunicados e importação de dados. Essa interface apoia a análise institucional e facilita o acompanhamento dos resultados da Pulse Mais.
+
+<div align="center">
+  <sub>Figura 82 — Tela de Dashboard - Gestor</sub><br>
+  <img src="./assets/secao4_2/telaGestor1.png" width="85%" alt="Tela de Dashboard - Gestor"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 82 — Tela de Turmas - Gestor</sub><br>
+  <img src="./assets/secao4_2/telaGestor2.png" width="85%" alt="Tela de Turmas - Gestor"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 82 — Tela de Comunicados - Gestor</sub><br>
+  <img src="./assets/secao4_2/telaGestor3.png" width="85%" alt="Tela de Comunicados - Gestor"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+**Persona Psicóloga:** as telas da psicóloga foram implementadas para apoiar o acompanhamento dos alunos atendidos, com foco na consulta de atendimentos, registro de relatórios e organização do prontuário. A interface preserva a separação desse fluxo em relação aos demais perfis, considerando a sensibilidade das informações psicológicas.
+
+<div align="center">
+  <sub>Figura 82 — Tela de Meus Atendimentos - Psicóloga</sub><br>
+  <img src="./assets/secao4_2/telaPsi.png" width="85%" alt="Tela de Meus Atendimentos - Psicóloga"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+<div align="center">
+  <sub>Figura 82 — Tela de Registrar Prontuário - Psicóloga</sub><br>
+  <img src="./assets/secao4_2/telaPsi2.png" width="85%" alt="Tela de Registrar Prontuário - Psicóloga"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
 **Integração entre front-end e back-end**
 
-O servidor passou a disponibilizar os arquivos estáticos do diretório `public`, permitindo que as telas dos diferentes perfis fossem acessadas diretamente pela aplicação Express. Para melhorar a organização do front-end, foram criados serviços JavaScript específicos para centralizar as chamadas HTTP, como `coordenadora-api.js`, `gestor-api.js`, `psicologa-api.js` e `aluno-api.js`. Essa abordagem reduziu a duplicação de código relacionada ao uso de `fetch`, padronizou o tratamento das respostas da API e facilitou a integração entre as interfaces e os endpoints definidos na WebAPI.
+O servidor passou a disponibilizar os arquivos estáticos do diretório `public`, permitindo que as telas dos diferentes perfis fossem acessadas diretamente pela aplicação Express. Para melhorar a organização do front-end, foram criados serviços JavaScript específicos para centralizar as chamadas HTTP, como `coordenadora-api.js`, `gestor-api.js`, `psicologaService.js` e `aluno-script.js`. Essa abordagem reduziu a duplicação de código relacionada ao uso de `fetch`, padronizou o tratamento das respostas da API e facilitou a integração entre as interfaces e os endpoints definidos na WebAPI.
 
 No portal do aluno, a integração permitiu o consumo dos endpoints responsáveis pela consulta de dados cadastrais, jornada e comunicados, além da atualização dos campos cadastrais permitidos ao usuário. No fluxo da coordenadora, foram conectadas as funcionalidades de dashboard, gestão de turmas e alunos, filtros, frequência, jornada, relatórios e comunicados.
 
 Para o perfil de gestor, foram integradas as páginas de dashboard, turmas, alunos por turma, perfil do aluno, comunicados e importação de histórico por meio de arquivos CSV. Já no fluxo da psicóloga, as telas de atendimentos e prontuário passaram a consumir os endpoints relacionados à consulta de alunos atendidos, gerenciamento de relatórios e prontuários, bem como à atualização do status dos atendimentos.
 
 Com essas integrações, os principais fluxos da aplicação passaram a operar de forma conectada ao back-end, aproximando o sistema da sua versão funcional completa e reduzindo a dependência de dados simulados no front-end.
-
-**Prints recomendados para inserir nesta subseção**
-
-1. Dashboard da coordenadora com cards de indicadores, gráfico e lista de alertas de frequência.
-2. Portal do aluno mostrando a jornada ou a tela de dados com edição dos campos permitidos.
-3. Perfil individual do aluno pela coordenadora, preferencialmente com as abas de jornada, frequência ou relatórios.
-4. Área do gestor mostrando turmas/alunos por turma ou o fluxo de comunicados/importação CSV.
-5. Tela da psicóloga com lista de atendimentos e/ou prontuário de um aluno.
-6. Execução da suíte Jest mostrando `36` suítes e `330` testes aprovados.
 
 **Validação manual dos endpoints com Postman**
 
