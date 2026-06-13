@@ -26,14 +26,24 @@ class JornadaRepository {
       [ra]
     );
 
-    const eventosRes = await pool.query(
-      `SELECT p.id_evento, e.tema, p.data, e.categoria, p.frequencia
-       FROM participa p
-       JOIN evento e ON e.id_evento = p.id_evento
-       WHERE p.id_aluno = $1
-       ORDER BY p.data`,
-      [ra]
-    );
+    let eventos = [];
+
+    try {
+      const eventosRes = await pool.query(
+        `SELECT p.id_evento, e.tema, p.data, e.categoria, p.frequencia
+         FROM participa p
+         JOIN evento e ON e.id_evento = p.id_evento
+         WHERE p.id_aluno = $1
+         ORDER BY p.data`,
+        [ra]
+      );
+
+      eventos = eventosRes.rows;
+    } catch (error: any) {
+      if (error?.code !== '42P01') {
+        throw error;
+      }
+    }
 
     const certRes = await pool.query(
       `SELECT id_certificado, nome, data FROM certificado WHERE id_aluno = $1 ORDER BY data`,
@@ -54,7 +64,7 @@ class JornadaRepository {
     return {
       turmas: turmasRes.rows,
       aulas: aulasRes.rows,
-      eventos: eventosRes.rows,
+      eventos,
       certificados: certRes.rows,
       empregabilidade: emprego,
     };
@@ -66,6 +76,44 @@ class JornadaRepository {
       [ra]
     );
     return result.rows;
+  }
+
+  async findAlertas(ra: number) {
+    const frequenciaRes = await pool.query(
+      `SELECT
+         COUNT(id_aula)::int AS total_aulas,
+         COUNT(CASE WHEN frequencia THEN 1 END)::int AS presencas
+       FROM frequenta
+       WHERE id_aluno = $1`,
+      [ra]
+    );
+
+    const { total_aulas, presencas } = frequenciaRes.rows[0];
+    const frequenciaPercentual = total_aulas > 0
+      ? parseFloat(((presencas / total_aulas) * 100).toFixed(1))
+      : 0;
+
+    const alertasRes = await pool.query(
+      `SELECT
+         id_alerta,
+         'frequencia' AS tipo,
+         CASE WHEN status = true THEN 'ativo' ELSE 'resolvido' END AS status,
+         COALESCE(motivo, 'Frequencia abaixo do limite exigido.') AS descricao,
+         data_inicio::text AS data_alerta
+       FROM alerta
+       WHERE id_aluno = $1
+         AND (
+           tipo = 1
+           OR LOWER(COALESCE(motivo, '')) LIKE '%frequ%'
+         )
+       ORDER BY data_inicio DESC, id_alerta DESC`,
+      [ra]
+    );
+
+    return {
+      frequencia_percentual: frequenciaPercentual,
+      alertas: alertasRes.rows,
+    };
   }
 }
 

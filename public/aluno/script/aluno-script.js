@@ -1,0 +1,297 @@
+const prototypeStudent = {
+  ra: '101',
+  nome: 'Aluno',
+  status: 'ativo',
+  turma: 'Turma 1',
+  ingresso: '2024',
+  email_primario: '',
+  email_secundario: '',
+  tel_primario: '',
+  tel_secundario: '',
+  genero: '',
+  cep: '',
+  id_turma: '',
+  renda_familiar: '',
+  data_nasc: '',
+  endereco: '',
+  cpf: '',
+};
+
+let alunoAtual = null;
+let comunicadosAtuais = [];
+
+function byId(id) {
+  return document.getElementById(id);
+}
+
+function getRaAluno() {
+  const params = new URLSearchParams(window.location.search);
+
+  return params.get('ra')
+    || localStorage.getItem('alunoRa')
+    || localStorage.getItem('raAluno')
+    || '101';
+}
+
+function formatarData(valor) {
+  if (!valor) return '';
+
+  const data = new Date(valor);
+
+  if (Number.isNaN(data.getTime())) {
+    return String(valor);
+  }
+
+  return data.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
+}
+
+function formatarAno(valor) {
+  if (!valor) return '';
+
+  const data = new Date(valor);
+
+  return Number.isNaN(data.getTime()) ? '' : String(data.getUTCFullYear());
+}
+
+function setText(id, value) {
+  const element = byId(id);
+  if (element) element.textContent = value || '';
+}
+
+function setValue(id, value) {
+  const element = byId(id);
+  if (element) element.value = value || '';
+}
+
+function setAllText(selector, value) {
+  document.querySelectorAll(selector).forEach((element) => {
+    element.textContent = value || '';
+  });
+}
+
+function renderStudent(student = prototypeStudent) {
+  const data = { ...prototypeStudent, ...student };
+  const turma = data.id_turma ? `Turma ${data.id_turma}` : data.turma;
+  const ingresso = formatarAno(data.data_ingresso) || data.ingresso;
+  const nascimento = formatarData(data.data_nasc || data.data_nascimento);
+
+  alunoAtual = data;
+
+  setText('studentName', data.nome);
+  setText('studentRa', data.ra);
+  setText('studentEmail', data.email_primario);
+  setText('studentEmail2', data.email_secundario);
+  setText('studentPhone', data.tel_primario);
+  setText('studentPhone2', data.tel_secundario);
+  setText('gender', data.genero);
+  setText('cep', data.cep);
+  setText('studentClass', turma);
+  setText('income', data.renda_familiar);
+  setText('birthDate', nascimento);
+  setText('street', data.endereco || data.rua);
+  setText('cpf', data.cpf);
+  setText('district', data.bairro_estado || data.endereco || '');
+  setValue('editEmail', data.email_primario);
+  setValue('editEmail2', data.email_secundario);
+  setValue('editPhone', data.tel_primario);
+  setValue('editPhone2', data.tel_secundario);
+
+  setAllText('.student-chip span', `Olá, ${String(data.nome || 'Aluno').split(' ')[0]}`);
+  setAllText('.perfil-tags .perfil-tag:first-child', turma);
+  setAllText('.perfil-tags .perfil-tag:nth-child(2)', ingresso ? `Ingresso: ${ingresso}` : '');
+  setAllText('.perfil-status', data.status || '');
+  setAllText('.ra-top', `RA: ${data.ra}`);
+
+  const editarTitulo = byId('editarTitle');
+  if (editarTitulo) editarTitulo.textContent = data.nome || 'Aluno';
+
+  document.querySelectorAll('.perfil-ra').forEach((element) => {
+    if (element.querySelector('strong')) return;
+    element.textContent = `RA: ${data.ra}`;
+  });
+}
+
+function selectScreen(screenName) {
+  document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(button => button.classList.remove('active'));
+  const screen = byId(`screen-${screenName}`);
+  const button = document.querySelector(`[data-screen="${screenName}"]`);
+  if (screen) screen.classList.add('active');
+  if (button) button.classList.add('active');
+}
+
+function renderNotices(items = comunicadosAtuais) {
+  const container = byId('noticeCards');
+
+  if (!container) return;
+
+  if (!items.length) {
+    container.innerHTML = '<p class="event-description">Nenhum comunicado encontrado.</p>';
+    return;
+  }
+
+  container.innerHTML = items.map(notice => `
+    <article class="event-card">
+      <div class="event-image pulsar"><strong>${notice.tipo || 'Comunicado'}</strong><span>${formatarData(notice.data)}</span><small>${notice.sede || 'Pulse Mais'}</small></div>
+      <div class="event-content">
+        <span class="event-deadline">${formatarData(notice.data)}</span>
+        <h3>${notice.tema || notice.titulo || 'Comunicado'}</h3>
+        <p class="event-promoter">${notice.sede || 'Pulse Mais'}</p>
+        <p class="event-description">${notice.descricao || notice.conteudo || ''}</p>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderJornada(jornada) {
+  const trilha = document.querySelector('.trilha');
+
+  if (!trilha) return;
+
+  const aulas = Array.isArray(jornada?.aulas) ? jornada.aulas : [];
+  const certificados = Array.isArray(jornada?.certificados) ? jornada.certificados : [];
+  const itens = [
+    ...aulas.map((aula) => ({
+      titulo: aula.tema,
+      data: aula.data,
+      status: aula.frequencia ? 'Concluído' : 'Em andamento',
+      classe: aula.frequencia ? 'concluido' : 'andamento',
+      descricao: aula.frequencia ? 'Presença registrada no backend.' : 'Aula registrada sem presença.',
+    })),
+    ...certificados.map((certificado) => ({
+      titulo: certificado.nome,
+      data: certificado.data,
+      status: 'Concluído',
+      classe: 'concluido',
+      descricao: 'Certificado disponível na jornada do aluno.',
+    })),
+  ].sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
+
+  if (!itens.length) {
+    trilha.innerHTML = '<li class="trilha-item"><div class="trilha-modulo"><h3 class="trilha-titulo">Nenhum registro de jornada encontrado.</h3></div></li>';
+    return;
+  }
+
+  trilha.innerHTML = itens.map((item) => `
+    <li class="trilha-item trilha-item--${item.classe}">
+      <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
+      <div class="trilha-modulo">
+        <div class="trilha-modulo-topo">
+          <time class="trilha-data">${formatarData(item.data)}</time>
+          <span class="pill-status">${item.status}</span>
+        </div>
+        <h3 class="trilha-titulo">${item.titulo || 'Registro da jornada'}</h3>
+        <p class="trilha-desc">${item.descricao}</p>
+      </div>
+    </li>
+  `).join('');
+
+  window.lucide?.createIcons();
+}
+
+async function carregarAluno() {
+  const ra = getRaAluno();
+
+  try {
+    const response = await fetch(`/alunos/${encodeURIComponent(ra)}`);
+    if (!response.ok) throw new Error('API indisponivel');
+    const student = await response.json();
+    renderStudent(student);
+  } catch (error) {
+    console.error('[Aluno] carregar perfil', error);
+    renderStudent({ ...prototypeStudent, ra });
+  }
+}
+
+async function carregarJornada() {
+  const ra = getRaAluno();
+
+  try {
+    const response = await fetch(`/aluno/${encodeURIComponent(ra)}/jornada`);
+    if (!response.ok) throw new Error('Jornada indisponivel');
+    renderJornada(await response.json());
+  } catch (error) {
+    console.error('[Aluno] carregar jornada', error);
+  }
+}
+
+async function carregarComunicados() {
+  try {
+    const response = await fetch('/coordenadora/1001/eventos');
+    if (!response.ok) throw new Error('Comunicados indisponiveis');
+    comunicadosAtuais = await response.json();
+    renderNotices(comunicadosAtuais);
+  } catch (error) {
+    console.error('[Aluno] carregar comunicados', error);
+    comunicadosAtuais = [];
+    renderNotices([]);
+  }
+}
+
+async function salvarEdicao() {
+  const ra = alunoAtual?.ra || getRaAluno();
+  const botao = byId('saveEditButton');
+  const textoOriginal = botao?.textContent || 'Salvar';
+  const dados = {
+    email_primario: byId('editEmail').value.trim(),
+    email_secundario: byId('editEmail2').value.trim(),
+    tel_primario: byId('editPhone').value.trim(),
+    tel_secundario: byId('editPhone2').value.trim(),
+  };
+
+  if (botao) {
+    botao.disabled = true;
+    botao.textContent = 'Salvando...';
+  }
+
+  try {
+    const response = await fetch(`/alunos/${encodeURIComponent(ra)}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(dados),
+    });
+
+    if (!response.ok) {
+      const erro = await response.json().catch(() => ({}));
+      throw new Error(erro.error || 'Nao foi possivel salvar.');
+    }
+
+    renderStudent({ ...alunoAtual, ...dados });
+    selectScreen('dados');
+  } catch (error) {
+    console.error('[Aluno] salvar perfil', error);
+    window.alert(error.message || 'Nao foi possivel salvar os dados.');
+  } finally {
+    if (botao) {
+      botao.disabled = false;
+      botao.textContent = textoOriginal;
+    }
+  }
+}
+
+function configurarEventos() {
+  document.querySelectorAll('.nav-item').forEach(button => {
+    button.addEventListener('click', () => selectScreen(button.dataset.screen));
+  });
+
+  byId('editProfileButton')?.addEventListener('click', () => selectScreen('editar'));
+  byId('cancelEditButton')?.addEventListener('click', () => selectScreen('dados'));
+  byId('saveEditButton')?.addEventListener('click', salvarEdicao);
+
+  byId('searchNotice')?.addEventListener('input', event => {
+    const query = event.target.value.trim().toLowerCase();
+    const filtered = comunicadosAtuais.filter(notice => `${notice.tema || ''} ${notice.sede || ''} ${notice.descricao || ''}`.toLowerCase().includes(query));
+    renderNotices(query ? filtered : comunicadosAtuais);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  configurarEventos();
+  carregarAluno();
+  carregarJornada();
+  carregarComunicados();
+  window.lucide?.createIcons();
+});

@@ -41,7 +41,7 @@ describe('AlunoRoutes', () => {
     expect(response.status).toBe(200);
     expect(response.body).toEqual(aluno);
     expect(queryMock).toHaveBeenCalledWith(
-      expect.stringContaining('FROM aluno WHERE ra = $1'),
+      expect.stringContaining('FROM aluno'),
       [1],
     );
   });

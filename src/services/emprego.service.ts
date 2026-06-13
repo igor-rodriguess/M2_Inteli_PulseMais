@@ -78,6 +78,7 @@ export class EmpregoService {
       cargo: string;
       data_inicio: string;
       data_encerramento: string | null;
+      data_termino?: string | null;
       faixa_salarial: string;
       ativo: boolean;
     }>;

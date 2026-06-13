@@ -1,20 +1,44 @@
 import 'dotenv/config';
 import { Pool } from 'pg';
 
-const { DATABASE_URL, NODE_ENV } = process.env;
+const {
+  DATABASE_URL,
+  NODE_ENV,
+  DB_HOST,
+  DB_PORT,
+  DB_NAME,
+  DB_USER,
+  DB_PASSWORD,
+  DB_SSL,
+} = process.env;
 
-if (!DATABASE_URL) {
-  throw new Error('DATABASE_URL is not defined in the environment variables');
+if (!DATABASE_URL && !DB_HOST) {
+  throw new Error('Database connection is not defined in the environment variables');
 }
 
-const isProduction = NODE_ENV === 'production';
+const usarSsl =
+  NODE_ENV === 'production' ||
+  DB_SSL === 'true' ||
+  Boolean(DATABASE_URL?.includes('supabase')) ||
+  Boolean(DB_HOST?.includes('supabase'));
 
-export const pool = new Pool({
-  connectionString: DATABASE_URL,
-  max: 10, // limite de conexões
+const opcoesComuns = {
+  max: 10,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
-  ssl: isProduction
-    ? { rejectUnauthorized: false }
-    : false,
-});
+  ssl: usarSsl ? { rejectUnauthorized: false } : false,
+};
+
+export const pool = DATABASE_URL
+  ? new Pool({
+      connectionString: DATABASE_URL,
+      ...opcoesComuns,
+    })
+  : new Pool({
+      host: DB_HOST,
+      port: Number(DB_PORT ?? 5432),
+      database: DB_NAME,
+      user: DB_USER,
+      password: DB_PASSWORD,
+      ...opcoesComuns,
+    });

@@ -85,6 +85,7 @@ export class EmpregoRepository {
          cargo,
          data_inicio,
          data_encerramento,
+         data_encerramento AS data_termino,
          faixa_salarial,
          (data_encerramento IS NULL) AS ativo
        FROM empregabilidade
