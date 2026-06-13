@@ -569,7 +569,7 @@
   <div class="sidebar-brand">
     <span class="brand-tag">Pulse Mais · Nexus</span>
     <div class="brand-name">API Docs</div>
-    <div class="brand-sub">Documentação WebAPI — Sprint 3–4</div>
+    <div class="brand-sub">Documentação WebAPI — Sprint 1–5</div>
   </div>
 
   <!-- RF001–005 incluindo autenticação -->
@@ -591,33 +591,65 @@
 
   <div class="sidebar-section">
     <div class="sidebar-section-title">RF001–005 · Alunos</div>
-    <a class="nav-item" href="#rf001-005">
+    <a class="nav-item" href="#get-aluno-ra">
       <span class="nav-method get">GET</span>
-      <span class="nav-path">/aluno</span>
+      <span class="nav-path">/alunos/:ra</span>
     </a>
-    <a class="nav-item" href="#patch-aluno">
+    <a class="nav-item" href="#patch-aluno-ra">
       <span class="nav-method patch">PATCH</span>
-      <span class="nav-path">/aluno</span>
+      <span class="nav-path">/alunos/:ra</span>
+    </a>
+    <a class="nav-item" href="#get-gestor-rm">
+      <span class="nav-method get">GET</span>
+      <span class="nav-path">/gestor/:rm</span>
     </a>
     <a class="nav-item" href="#get-gestor-alunos">
       <span class="nav-method get">GET</span>
-      <span class="nav-path">/gestor/alunos</span>
+      <span class="nav-path">/gestor/:rm/alunos</span>
     </a>
-    <a class="nav-item" href="#post-gestor-alunos">
-      <span class="nav-method post">POST</span>
-      <span class="nav-path">/gestor/alunos</span>
-    </a>
-    <a class="nav-item" href="#get-gestor-alunos-id">
+    <a class="nav-item" href="#get-gestor-alunos-ra">
       <span class="nav-method get">GET</span>
-      <span class="nav-path">/gestor/alunos/:id</span>
+      <span class="nav-path">/gestor/:rm/alunos/:ra</span>
     </a>
-    <a class="nav-item" href="#patch-gestor-alunos-id">
-      <span class="nav-method patch">PATCH</span>
-      <span class="nav-path">/gestor/alunos/:id</span>
+    <a class="nav-item" href="#get-gestor-filtros">
+      <span class="nav-method get">GET</span>
+      <span class="nav-path">/gestor/:rm/alunos/filtros</span>
     </a>
-    <a class="nav-item" href="#patch-gestor-alunos-status">
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-title">Coordenadora</div>
+    <a class="nav-item" href="#get-coord-rm">
+      <span class="nav-method get">GET</span>
+      <span class="nav-path">/coordenadora/:rm</span>
+    </a>
+    <a class="nav-item" href="#get-coord-alunos">
+      <span class="nav-method get">GET</span>
+      <span class="nav-path">/coordenadora/:rm/alunos</span>
+    </a>
+    <a class="nav-item" href="#get-coord-filtros">
+      <span class="nav-method get">GET</span>
+      <span class="nav-path">/coordenadora/:rm/alunos/filtros</span>
+    </a>
+    <a class="nav-item" href="#post-coord-eventos">
+      <span class="nav-method post">POST</span>
+      <span class="nav-path">/coordenadora/:rm/eventos</span>
+    </a>
+    <a class="nav-item" href="#post-coord-freq">
+      <span class="nav-method post">POST</span>
+      <span class="nav-path">…/frequencias</span>
+    </a>
+    <a class="nav-item" href="#patch-coord-freq">
       <span class="nav-method patch">PATCH</span>
-      <span class="nav-path">/gestor/alunos/:id/status</span>
+      <span class="nav-path">…/frequencias/:id_aula</span>
+    </a>
+    <a class="nav-item" href="#post-coord-obs">
+      <span class="nav-method post">POST</span>
+      <span class="nav-path">…/observações</span>
+    </a>
+    <a class="nav-item" href="#get-coord-relatorios">
+      <span class="nav-method get">GET</span>
+      <span class="nav-path">…/relatórios</span>
     </a>
   </div>
 
@@ -625,28 +657,28 @@
     <div class="sidebar-section-title">RF006 · Turmas</div>
     <a class="nav-item" href="#get-turmas">
       <span class="nav-method get">GET</span>
-      <span class="nav-path">/gestor/turmas</span>
-    </a>
-    <a class="nav-item" href="#post-turmas">
-      <span class="nav-method post">POST</span>
-      <span class="nav-path">/gestor/turmas</span>
+      <span class="nav-path">/gestao/turmas</span>
     </a>
     <a class="nav-item" href="#get-turmas-id">
       <span class="nav-method get">GET</span>
-      <span class="nav-path">/gestor/turmas/:id</span>
+      <span class="nav-path">/gestao/turmas/:id</span>
+    </a>
+    <a class="nav-item" href="#post-turmas">
+      <span class="nav-method post">POST</span>
+      <span class="nav-path">/gestao/turmas</span>
     </a>
     <a class="nav-item" href="#put-turmas-id">
       <span class="nav-method put">PUT</span>
-      <span class="nav-path">/gestor/turmas/:id</span>
+      <span class="nav-path">/gestao/turmas/:id</span>
     </a>
     <a class="nav-item" href="#post-turmas-alunos">
       <span class="nav-method post">POST</span>
-      <span class="nav-path">/gestor/turmas/:id/alunos</span>
+      <span class="nav-path">/gestao/turmas/:id/alunos</span>
     </a>
   </div>
 
   <div class="sidebar-section">
-    <div class="sidebar-section-title">RF007 · Jornada do Aluno</div>
+    <div class="sidebar-section-title">RF007 / RF012 · Jornada &amp; Alertas Aluno</div>
     <a class="nav-item" href="#get-jornada">
       <span class="nav-method get">GET</span>
       <span class="nav-path">/aluno/:ra/jornada</span>
@@ -655,25 +687,29 @@
       <span class="nav-method get">GET</span>
       <span class="nav-path">/aluno/:ra/certificados</span>
     </a>
+    <a class="nav-item" href="#get-aluno-alertas">
+      <span class="nav-method get">GET</span>
+      <span class="nav-path">/aluno/:ra/alertas</span>
+    </a>
   </div>
 
   <div class="sidebar-section">
     <div class="sidebar-section-title">RF008 · Frequência</div>
     <a class="nav-item" href="#post-freq-aulas">
       <span class="nav-method post">POST</span>
-      <span class="nav-path">…/frequencia/aulas</span>
+      <span class="nav-path">/gestao/alunos/:ra/frequencia/aulas</span>
     </a>
     <a class="nav-item" href="#get-freq-aulas">
       <span class="nav-method get">GET</span>
-      <span class="nav-path">…/frequencia/aulas</span>
+      <span class="nav-path">/gestao/alunos/:ra/frequencia/aulas</span>
     </a>
     <a class="nav-item" href="#post-freq-eventos">
       <span class="nav-method post">POST</span>
-      <span class="nav-path">…/frequencia/eventos</span>
+      <span class="nav-path">/gestao/alunos/:ra/frequencia/eventos</span>
     </a>
     <a class="nav-item" href="#get-freq-turma">
       <span class="nav-method get">GET</span>
-      <span class="nav-path">/gestor/turmas/:id/frequencia</span>
+      <span class="nav-path">/gestao/turmas/:id/frequencia</span>
     </a>
   </div>
 
@@ -681,15 +717,15 @@
     <div class="sidebar-section-title">RF009 · Empregabilidade</div>
     <a class="nav-item" href="#post-emprego">
       <span class="nav-method post">POST</span>
-      <span class="nav-path">…/emprego</span>
+      <span class="nav-path">/alunos/:ra/emprego</span>
     </a>
     <a class="nav-item" href="#patch-emprego">
       <span class="nav-method patch">PATCH</span>
-      <span class="nav-path">…/emprego/:id</span>
+      <span class="nav-path">/alunos/:ra/emprego/:id_emprego</span>
     </a>
     <a class="nav-item" href="#get-emprego">
       <span class="nav-method get">GET</span>
-      <span class="nav-path">…/emprego</span>
+      <span class="nav-path">/alunos/:ra/emprego</span>
     </a>
   </div>
 
@@ -717,24 +753,32 @@
     </a>
     <a class="nav-item" href="#patch-resolver-alerta">
       <span class="nav-method patch">PATCH</span>
-      <span class="nav-path">…/alertas/:id/resolver</span>
+      <span class="nav-path">â€¦/alertas/:id/resolver</span>
+    </a>
+    <a class="nav-item" href="#get-psi-rm">
+      <span class="nav-method get">GET</span>
+      <span class="nav-path">/psicologa/:rm</span>
+    </a>
+    <a class="nav-item" href="#get-psi-alunos">
+      <span class="nav-method get">GET</span>
+      <span class="nav-path">/psicologa/:rm/alunos</span>
     </a>
     <a class="nav-item" href="#post-prontuario">
       <span class="nav-method post">POST</span>
-      <span class="nav-path">…/prontuario</span>
+      <span class="nav-path">…/relatorios</span>
     </a>
     <a class="nav-item" href="#get-prontuario">
       <span class="nav-method get">GET</span>
-      <span class="nav-path">…/prontuario</span>
+      <span class="nav-path">…/relatorios</span>
+    </a>
+    <a class="nav-item" href="#patch-prontuario">
+      <span class="nav-method patch">PATCH</span>
+      <span class="nav-path">…/relatorios/:id</span>
     </a>
   </div>
 
   <div class="sidebar-section">
-    <div class="sidebar-section-title">RF015–017 · Extras</div>
-    <a class="nav-item" href="#get-filtros">
-      <span class="nav-method get">GET</span>
-      <span class="nav-path">/gestor/alunos (filtros)</span>
-    </a>
+    <div class="sidebar-section-title">RF015–017 · Comunicados &amp; CSV</div>
     <a class="nav-item" href="#post-comunicados">
       <span class="nav-method post">POST</span>
       <span class="nav-path">/gestor/comunicados</span>
@@ -743,14 +787,6 @@
       <span class="nav-method post">POST</span>
       <span class="nav-path">/gestor/importacao</span>
     </a>
-  </div>
-
-  <div class="sidebar-section">
-    <div class="sidebar-section-title">RF018–019 · Acompanhamento</div>
-    <a class="nav-item" href="#get-anotacoes"><span class="nav-method get">GET</span><span class="nav-path">/alunos/:ra/anotacoes</span></a>
-    <a class="nav-item" href="#post-anotacoes"><span class="nav-method post">POST</span><span class="nav-path">/alunos/:ra/anotacoes</span></a>
-    <a class="nav-item" href="#patch-anotacoes"><span class="nav-method patch">PATCH</span><span class="nav-path">/anotacoes/:id</span></a>
-    <a class="nav-item" href="#delete-anotacoes"><span class="nav-method delete">DELETE</span><span class="nav-path">/anotacoes/:id</span></a>
   </div>
 </aside>
 
@@ -787,7 +823,7 @@
 
     <!-- OVERVIEW — atualizado com novos endpoints -->
     <div class="overview-grid">
-      <div class="overview-card"><div class="ov-num">38</div><div class="ov-label">Endpoints</div></div>
+      <div class="overview-card"><div class="ov-num">45</div><div class="ov-label">Endpoints</div></div>
       <div class="overview-card"><div class="ov-num">19</div><div class="ov-label">Req. Funcionais</div></div>
       <div class="overview-card"><div class="ov-num">23</div><div class="ov-label">Regras de Negócio</div></div>
     </div>
@@ -960,7 +996,7 @@
     <!-- ════════════════════════════════════════ -->
     <div class="section-divider">Alunos · RF001–005</div>
 
-    <div class="rf-section" id="rf001-005">
+    <div class="rf-section" id="rf001-005-alunos">
       <div class="rf-header">
         <div class="rf-badge">RF001 / RF002 / RF003 / RF005</div>
         <div>
@@ -970,11 +1006,11 @@
       </div>
 
       <!-- GET /aluno -->
-      <div class="endpoint-card" id="rf001-get-aluno">
+      <div class="endpoint-card" id="get-aluno-ra">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/aluno</span>
-          <span class="endpoint-summary">Dados do aluno autenticado</span>
+          <span class="endpoint-path">/alunos/:ra</span>
+          <span class="endpoint-summary">Buscar aluno por RA</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="endpoint-body">
@@ -1023,11 +1059,11 @@
       </div>
 
       <!-- PATCH /aluno -->
-      <div class="endpoint-card" id="patch-aluno">
+      <div class="endpoint-card" id="patch-aluno-ra">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge patch">PATCH</span>
-          <span class="endpoint-path">/aluno</span>
-          <span class="endpoint-summary">Atualizar contatos do aluno (self)</span>
+          <span class="endpoint-path">/alunos/:ra</span>
+          <span class="endpoint-summary">Atualizar dados do aluno</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="endpoint-body">
@@ -1081,8 +1117,8 @@
       <div class="endpoint-card" id="get-gestor-alunos">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/gestor/alunos</span>
-          <span class="endpoint-summary">Listar todos os alunos</span>
+          <span class="endpoint-path">/gestor/:rm/alunos</span>
+          <span class="endpoint-summary">Listar alunos do gestor</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="endpoint-body">
@@ -1140,7 +1176,7 @@
       <div class="endpoint-card" id="post-gestor-alunos">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
-          <span class="endpoint-path">/gestor/alunos</span>
+          <span class="endpoint-path">/gestor/:rm/alunos</span>
           <span class="endpoint-summary">Cadastrar novo aluno</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1187,10 +1223,10 @@
       </div>
 
       <!-- GET /gestor/alunos/:id -->
-      <div class="endpoint-card" id="get-gestor-alunos-id">
+      <div class="endpoint-card" id="get-gestor-alunos-ra">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/gestor/alunos/:id</span>
+          <span class="endpoint-path">/gestor/:rm/alunos/:ra</span>
           <span class="endpoint-summary">Perfil completo do aluno</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1225,12 +1261,11 @@
         </div>
       </div>
 
-      <!-- PATCH /gestor/alunos/:id  (NEW — RF005 pelo gestor/coord) -->
-      <div class="endpoint-card" id="patch-gestor-alunos-id">
+      <div class="endpoint-card" id="get-gestor-filtros-dup" style="display:none">
         <div class="endpoint-head" onclick="toggle(this)">
-          <span class="method-badge patch">PATCH</span>
-          <span class="endpoint-path">/gestor/alunos/:id</span>
-          <span class="endpoint-summary">Editar dados do aluno (gestor/coord) <span class="new-badge">NEW</span></span>
+          <span class="method-badge get">GET</span>
+          <span class="endpoint-path">/gestor/:rm/alunos/filtros</span>
+          <span class="endpoint-summary">Filtrar alunos (gestor)</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="endpoint-body">
@@ -1291,10 +1326,10 @@
       </div>
 
       <!-- PATCH /gestor/alunos/:id/status (NEW — RF003 ativar/desativar) -->
-      <div class="endpoint-card" id="patch-gestor-alunos-status">
+      <div class="endpoint-card" id="get-gestor-rm">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge patch">PATCH</span>
-          <span class="endpoint-path">/gestor/alunos/:id/status</span>
+          <span class="endpoint-path">/gestor/:rm</span>
           <span class="endpoint-summary">Ativar / desativar aluno <span class="new-badge">NEW</span></span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1357,6 +1392,198 @@
 
 
     <!-- ════════════════════════════════════════ -->
+    <!-- COORDENADORA                             -->
+    <!-- ════════════════════════════════════════ -->
+    <div class="section-divider">Coordenadora</div>
+
+    <div class="rf-section" id="rf-coordenadora">
+      <div class="rf-header">
+        <div class="rf-badge">Coordenadora</div>
+        <div>
+          <div class="rf-title">Endpoints da Coordenadora</div>
+          <div class="rf-desc">Consulta, filtragem de alunos, registro de frequências, observações e relatórios individuais.</div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="get-coord-rm">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge get">GET</span>
+          <span class="endpoint-path">/coordenadora/:rm</span>
+          <span class="endpoint-summary">Buscar dados da coordenadora</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Parâmetros</span>
+            <div class="ep-value"><table class="params-table"><thead><tr><th>Param</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody><tr><td class="param-name">rm</td><td class="param-type">integer</td><td>Registro da coordenadora</td></tr></tbody></table></div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Dados da coordenadora retornados</span></div>
+              <div class="status-row"><span class="status-code s40">400</span><span class="status-text">RM inválido</span></div>
+              <div class="status-row"><span class="status-code s40">404</span><span class="status-text">Coordenadora não encontrada</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="get-coord-alunos">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge get">GET</span>
+          <span class="endpoint-path">/coordenadora/:rm/alunos</span>
+          <span class="endpoint-summary">Listar alunos da coordenadora</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">Retorna todos os alunos vinculados à coordenadora.</div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Lista de alunos retornada</span></div>
+              <div class="status-row"><span class="status-code s40">400</span><span class="status-text">RM inválido</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="get-coord-filtros">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge get">GET</span>
+          <span class="endpoint-path">/coordenadora/:rm/alunos/filtros</span>
+          <span class="endpoint-summary">Filtrar alunos (coordenadora)</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Query params</span>
+            <div class="ep-value"><table class="params-table"><thead><tr><th>Param</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>
+              <tr><td class="param-name">id_turma</td><td class="param-type">integer</td><td>Filtrar por turma</td></tr>
+              <tr><td class="param-name">genero</td><td class="param-type">string</td><td>Masculino | Feminino | Outro</td></tr>
+              <tr><td class="param-name">empregabilidade</td><td class="param-type">string</td><td>Empregado | Desempregado</td></tr>
+            </tbody></table></div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Alunos filtrados retornados</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="post-coord-eventos">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge post">POST</span>
+          <span class="endpoint-path">/coordenadora/:rm/eventos</span>
+          <span class="endpoint-summary">Registrar evento</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Body</span>
+            <div class="ep-value"><pre>{ <span class="json-key">"nome"</span>: <span class="json-str">"Workshop IA"</span>, <span class="json-key">"data"</span>: <span class="json-str">"2026-07-10"</span>, <span class="json-key">"descricao"</span>: <span class="json-str">"..."</span> }</pre></div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">201</span><span class="status-text">Evento registrado</span></div>
+              <div class="status-row"><span class="status-code s40">400</span><span class="status-text">Dados inválidos</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="post-coord-freq">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge post">POST</span>
+          <span class="endpoint-path">/coordenadora/:rm/alunos/:ra/frequencias</span>
+          <span class="endpoint-summary">Registrar frequência (coordenadora)</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Parâmetros</span>
+            <div class="ep-value"><table class="params-table"><thead><tr><th>Param</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>
+              <tr><td class="param-name">rm</td><td class="param-type">integer</td><td>RM da coordenadora</td></tr>
+              <tr><td class="param-name">ra</td><td class="param-type">integer</td><td>RA do aluno</td></tr>
+            </tbody></table></div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">201</span><span class="status-text">Frequência registrada</span></div>
+              <div class="status-row"><span class="status-code s40">400</span><span class="status-text">Dados inválidos</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="patch-coord-freq">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge patch">PATCH</span>
+          <span class="endpoint-path">/coordenadora/:rm/alunos/:ra/frequencias/:id_aula</span>
+          <span class="endpoint-summary">Atualizar frequência</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Parâmetros</span>
+            <div class="ep-value"><table class="params-table"><thead><tr><th>Param</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>
+              <tr><td class="param-name">id_aula</td><td class="param-type">integer</td><td>ID da aula a corrigir</td></tr>
+            </tbody></table></div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Frequência atualizada</span></div>
+              <div class="status-row"><span class="status-code s40">404</span><span class="status-text">Aula não encontrada</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="post-coord-obs">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge post">POST</span>
+          <span class="endpoint-path">/coordenadora/:rm/alunos/:ra/observações</span>
+          <span class="endpoint-summary">Registrar observação sobre aluno</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Body</span>
+            <div class="ep-value"><pre>{ <span class="json-key">"texto"</span>: <span class="json-str">"Aluno apresentou dificuldades de adaptação."</span>, <span class="json-key">"data"</span>: <span class="json-str">"2026-06-01"</span> }</pre></div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">201</span><span class="status-text">Observação registrada</span></div>
+              <div class="status-row"><span class="status-code s40">400</span><span class="status-text">Dados inválidos</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="get-coord-relatorios">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge get">GET</span>
+          <span class="endpoint-path">/coordenadora/:rm/alunos/:ra/relatórios</span>
+          <span class="endpoint-summary">Listar relatórios do aluno</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">Retorna relatórios/prontuários associados a um aluno específico, visíveis à coordenadora.</div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Relatórios retornados</span></div>
+              <div class="status-row"><span class="status-code s40">404</span><span class="status-text">Aluno não encontrado</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════ -->
     <!-- RF006  TURMAS                            -->
     <!-- ════════════════════════════════════════ -->
     <div class="section-divider">Turmas · RF006</div>
@@ -1373,7 +1600,7 @@
       <div class="endpoint-card" id="get-turmas">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/gestor/turmas</span>
+          <span class="endpoint-path">/gestao/turmas</span>
           <span class="endpoint-summary">Listar turmas</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1423,7 +1650,7 @@
       <div class="endpoint-card" id="post-turmas">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
-          <span class="endpoint-path">/gestor/turmas</span>
+          <span class="endpoint-path">/gestao/turmas</span>
           <span class="endpoint-summary">Criar nova turma</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1461,7 +1688,7 @@
       <div class="endpoint-card" id="get-turmas-id">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/gestor/turmas/:id</span>
+          <span class="endpoint-path">/gestao/turmas/:id</span>
           <span class="endpoint-summary">Detalhes da turma</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1493,7 +1720,7 @@
       <div class="endpoint-card" id="put-turmas-id">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge put">PUT</span>
-          <span class="endpoint-path">/gestor/turmas/:id</span>
+          <span class="endpoint-path">/gestao/turmas/:id</span>
           <span class="endpoint-summary">Atualizar turma</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1520,7 +1747,7 @@
       <div class="endpoint-card" id="post-turmas-alunos">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
-          <span class="endpoint-path">/gestor/turmas/:id/alunos</span>
+          <span class="endpoint-path">/gestao/turmas/:id/alunos</span>
           <span class="endpoint-summary">Associar aluno à turma</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1549,14 +1776,14 @@
     <!-- ════════════════════════════════════════ -->
     <!-- RF007  JORNADA                           -->
     <!-- ════════════════════════════════════════ -->
-    <div class="section-divider">Jornada do Aluno · RF007</div>
+    <div class="section-divider">Jornada do Aluno · RF007 / RF012</div>
 
     <div class="rf-section" id="rf007">
       <div class="rf-header">
-        <div class="rf-badge">RF007</div>
+        <div class="rf-badge">RF007 / RF012</div>
         <div>
-          <div class="rf-title">Jornada e Certificados</div>
-          <div class="rf-desc">Histórico completo da trajetória do aluno: programas, eventos, certificados e empregabilidade</div>
+          <div class="rf-title">Jornada, Certificados e Alertas do Aluno</div>
+          <div class="rf-desc">Histórico completo da trajetória do aluno: programas, eventos, certificados, empregabilidade e alertas de frequência (RF012, RN012)</div>
         </div>
       </div>
 
@@ -1628,8 +1855,40 @@
           </div>
         </div>
       </div>
-    </div>
 
+      <div class="endpoint-card" id="get-aluno-alertas">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge get">GET</span>
+          <span class="endpoint-path">/aluno/:ra/alertas</span>
+          <span class="endpoint-summary">Alertas de frequência do aluno</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">Retorna os alertas de frequência ativos para o aluno. Visível no portal do aluno (RF012).</div>
+            <span class="ep-label">Parâmetros</span>
+            <div class="ep-value"><table class="params-table"><thead><tr><th>Param</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>
+              <tr><td class="param-name">ra</td><td class="param-type">integer</td><td>RA do aluno</td></tr>
+            </tbody></table></div>
+            <span class="ep-label">Resposta 200</span>
+            <div class="ep-value"><pre>{
+  <span class="json-key">"alertas"</span>: [
+    { <span class="json-key">"tipo"</span>: <span class="json-num">1</span>, <span class="json-key">"motivo"</span>: <span class="json-str">"Mais de 1 falta no módulo"</span>, <span class="json-key">"status"</span>: <span class="json-bool">true</span> }
+  ]
+}</pre></div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Alertas retornados</span></div>
+              <div class="status-row"><span class="status-code s40">400</span><span class="status-text">RA inválido</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+            <span class="ep-label">Vinculações</span>
+            <div class="ep-value"><span class="rf-link">RF012</span> <span class="rf-link">RN012</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- ════════════════════════════════════════ -->
     <!-- RF008  FREQUÊNCIA                        -->
@@ -1648,7 +1907,7 @@
       <div class="endpoint-card" id="post-freq-aulas">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
-          <span class="endpoint-path">/gestor/alunos/:ra/frequencia/aulas</span>
+          <span class="endpoint-path">/gestao/alunos/:ra/frequencia/aulas</span>
           <span class="endpoint-summary">Registrar presença em aula</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1685,7 +1944,7 @@
       <div class="endpoint-card" id="get-freq-aulas">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/gestor/alunos/:ra/frequencia/aulas</span>
+          <span class="endpoint-path">/gestao/alunos/:ra/frequencia/aulas</span>
           <span class="endpoint-summary">Histórico de frequência em aulas</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1719,7 +1978,7 @@
       <div class="endpoint-card" id="post-freq-eventos">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
-          <span class="endpoint-path">/gestor/alunos/:ra/frequencia/eventos</span>
+          <span class="endpoint-path">/gestao/alunos/:ra/frequencia/eventos</span>
           <span class="endpoint-summary">Registrar participação em evento</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1754,7 +2013,7 @@
       <div class="endpoint-card" id="get-freq-turma">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/gestor/turmas/:id/frequencia</span>
+          <span class="endpoint-path">/gestao/turmas/:id/frequencia</span>
           <span class="endpoint-summary">Frequência consolidada da turma</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1795,7 +2054,7 @@
       <div class="endpoint-card" id="post-emprego">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
-          <span class="endpoint-path">/gestor/alunos/:ra/emprego</span>
+          <span class="endpoint-path">/alunos/:ra/emprego</span>
           <span class="endpoint-summary">Registrar emprego</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1833,7 +2092,7 @@
       <div class="endpoint-card" id="patch-emprego">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge patch">PATCH</span>
-          <span class="endpoint-path">/gestor/alunos/:ra/emprego/:id_emprego</span>
+          <span class="endpoint-path">/alunos/:ra/emprego/:id_emprego</span>
           <span class="endpoint-summary">Encerrar emprego ativo</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -1862,7 +2121,7 @@
       <div class="endpoint-card" id="get-emprego">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/gestor/alunos/:ra/emprego</span>
+          <span class="endpoint-path">/alunos/:ra/emprego</span>
           <span class="endpoint-summary">Histórico de empregos</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
@@ -2015,11 +2274,11 @@
     <!-- ════════════════════════════════════════ -->
     <!-- RF011–014  ALERTAS & SAÚDE MENTAL        -->
     <!-- ════════════════════════════════════════ -->
-    <div class="section-divider">Alertas &amp; Saúde Mental · RF011–014 / RF019</div>
+    <div class="section-divider">Alertas &amp; Saúde Mental · RF011–014</div>
 
     <div class="rf-section" id="rf011-014">
       <div class="rf-header">
-        <div class="rf-badge">RF011 / RF012 / RF013 / RF014 / RF019</div>
+        <div class="rf-badge">RF011 / RF012 / RF013 / RF014</div>
         <div>
           <div class="rf-title">Alertas de Evasão e Prontuário Psicológico</div>
           <div class="rf-desc">Alertas automáticos (RN016) e prontuário restrito ao psicólogo (RN003, RN005, RN014)</div>
@@ -2095,8 +2354,8 @@
       <div class="endpoint-card" id="post-prontuario">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge post">POST</span>
-          <span class="endpoint-path">/psicologo/alunos/:id/prontuario</span>
-          <span class="endpoint-summary">Registrar atendimento psicológico</span>
+          <span class="endpoint-path">/psicologa/:rm/alunos/:ra/relatorios</span>
+          <span class="endpoint-summary">Registrar prontuário (relatorio)</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="endpoint-body">
@@ -2130,8 +2389,8 @@
       <div class="endpoint-card" id="get-prontuario">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/psicologo/alunos/:id/prontuario</span>
-          <span class="endpoint-summary">Consultar prontuário</span>
+          <span class="endpoint-path">/psicologa/:rm/alunos/:ra/relatorios</span>
+          <span class="endpoint-summary">Consultar prontuários</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="endpoint-body">
@@ -2155,6 +2414,81 @@
           </div>
         </div>
       </div>
+
+      <div class="endpoint-card" id="patch-prontuario">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge patch">PATCH</span>
+          <span class="endpoint-path">/psicologa/:rm/alunos/:ra/relatorios/:id_relatorio</span>
+          <span class="endpoint-summary">Atualizar prontuário</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">Atualiza um prontuário existente. Acesso restrito à psicóloga (RN003, RN015).</div>
+            <span class="ep-label">Parâmetros</span>
+            <div class="ep-value"><table class="params-table"><thead><tr><th>Param</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>
+              <tr><td class="param-name">rm</td><td class="param-type">integer</td><td>RM da psicóloga</td></tr>
+              <tr><td class="param-name">ra</td><td class="param-type">integer</td><td>RA do aluno</td></tr>
+              <tr><td class="param-name">id_relatorio</td><td class="param-type">integer</td><td>ID do prontuário</td></tr>
+            </tbody></table></div>
+            <span class="ep-label">Body</span>
+            <div class="ep-value"><pre>{ <span class="json-key">"info_simplificada"</span>: <span class="json-str">"Melhora"</span>, <span class="json-key">"observacoes"</span>: <span class="json-str">"Sessão positiva."</span> }</pre></div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Prontuário atualizado</span></div>
+              <div class="status-row"><span class="status-code s40">404</span><span class="status-text">Prontuário não encontrado</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+            <span class="ep-label">Vinculações</span>
+            <div class="ep-value"><span class="rf-link">RF013</span> <span class="rf-link">RN003</span> <span class="rf-link">RN015</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="get-psi-rm">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge get">GET</span>
+          <span class="endpoint-path">/psicologa/:rm</span>
+          <span class="endpoint-summary">Buscar dados da psicóloga</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">Retorna os dados da psicóloga pelo RM. Também disponível como <span class="inline-code">GET /psicologo/:rm</span>.</div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Dados retornados</span></div>
+              <div class="status-row"><span class="status-code s40">404</span><span class="status-text">Psicóloga não encontrada</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint-card" id="get-psi-alunos">
+        <div class="endpoint-head" onclick="toggle(this)">
+          <span class="method-badge get">GET</span>
+          <span class="endpoint-path">/psicologa/:rm/alunos</span>
+          <span class="endpoint-summary">Listar alunos da psicóloga</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="endpoint-body">
+          <div class="ep-grid">
+            <span class="ep-label">Descrição</span>
+            <div class="ep-value">Retorna a lista de alunos sob acompanhamento da psicóloga (RN003).</div>
+            <span class="ep-label">Status codes</span>
+            <div class="ep-value"><div class="status-list">
+              <div class="status-row"><span class="status-code s2">200</span><span class="status-text">Lista retornada</span></div>
+              <div class="status-row"><span class="status-code s40">404</span><span class="status-text">Nenhum aluno encontrado</span></div>
+              <div class="status-row"><span class="status-code s5">500</span><span class="status-text">Erro interno</span></div>
+            </div></div>
+            <span class="ep-label">Vinculações</span>
+            <div class="ep-value"><span class="rf-link">RF013</span> <span class="rf-link">RN003</span></div>
+          </div>
+        </div>
+      </div>
     </div>
 
 
@@ -2175,8 +2509,8 @@
       <div class="endpoint-card" id="get-filtros">
         <div class="endpoint-head" onclick="toggle(this)">
           <span class="method-badge get">GET</span>
-          <span class="endpoint-path">/gestor/alunos?filtros</span>
-          <span class="endpoint-summary">Filtrar alunos por critérios</span>
+          <span class="endpoint-path">/gestor/:rm/alunos/filtros</span>
+          <span class="endpoint-summary">Filtrar alunos (gestor) — RF015</span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </div>
         <div class="endpoint-body">
@@ -2284,42 +2618,6 @@
             <div class="ep-value"><span class="rf-link">RF017</span></div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="section-divider">Anotações da Equipe · RF018</div>
-
-    <div class="rf-section" id="rf018">
-      <div class="rf-header">
-        <div class="rf-badge">RF018</div>
-        <div>
-          <div class="rf-title">Anotações qualitativas da equipe</div>
-          <div class="rf-desc">Registros gerais de acompanhamento separados do prontuário psicológico (RN020–RN022)</div>
-        </div>
-      </div>
-
-      <div class="endpoint-card" id="get-anotacoes">
-        <div class="endpoint-head" onclick="toggle(this)"><span class="method-badge get">GET</span><span class="endpoint-path">/alunos/:ra/anotacoes</span><span class="endpoint-summary">Listar anotações do aluno</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-        <div class="endpoint-body"><div class="ep-grid"><span class="ep-label">Descrição</span><div class="ep-value">Retorna as anotações e o total de registros associados ao aluno.</div><span class="ep-label">Status codes</span><div class="ep-value">200 · 400 · 404 · 500</div><span class="ep-label">Vinculações</span><div class="ep-value"><span class="rf-link">RF018</span> <span class="rf-link">RN020</span> <span class="rf-link">RN021</span></div></div></div>
-      </div>
-
-      <div class="endpoint-card" id="post-anotacoes">
-        <div class="endpoint-head" onclick="toggle(this)"><span class="method-badge post">POST</span><span class="endpoint-path">/alunos/:ra/anotacoes</span><span class="endpoint-summary">Registrar anotação</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-        <div class="endpoint-body"><div class="ep-grid"><span class="ep-label">Body</span><div class="ep-value"><pre>{
-  <span class="json-key">"nome_autor"</span>: <span class="json-str">"Gabriela Ferreira"</span>,
-  <span class="json-key">"data"</span>: <span class="json-str">"2026-06-11"</span>,
-  <span class="json-key">"conteudo"</span>: <span class="json-str">"Acompanhamento semanal."</span>
-}</pre></div><span class="ep-label">Status codes</span><div class="ep-value">201 · 400 · 404 · 500</div><span class="ep-label">Vinculações</span><div class="ep-value"><span class="rf-link">RF018</span> <span class="rf-link">RN020</span></div></div></div>
-      </div>
-
-      <div class="endpoint-card" id="patch-anotacoes">
-        <div class="endpoint-head" onclick="toggle(this)"><span class="method-badge patch">PATCH</span><span class="endpoint-path">/anotacoes/:id</span><span class="endpoint-summary">Atualizar anotação</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-        <div class="endpoint-body"><div class="ep-grid"><span class="ep-label">Descrição</span><div class="ep-value">Atualiza ao menos um dos campos: nome_autor, data ou conteudo.</div><span class="ep-label">Status codes</span><div class="ep-value">200 · 400 · 404 · 500</div><span class="ep-label">Vinculações</span><div class="ep-value"><span class="rf-link">RF018</span> <span class="rf-link">RN020</span></div></div></div>
-      </div>
-
-      <div class="endpoint-card" id="delete-anotacoes">
-        <div class="endpoint-head" onclick="toggle(this)"><span class="method-badge delete">DELETE</span><span class="endpoint-path">/anotacoes/:id</span><span class="endpoint-summary">Remover anotação</span><svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
-        <div class="endpoint-body"><div class="ep-grid"><span class="ep-label">Descrição</span><div class="ep-value">Remove uma anotação existente.</div><span class="ep-label">Status codes</span><div class="ep-value">204 · 400 · 404 · 500</div><span class="ep-label">Vinculações</span><div class="ep-value"><span class="rf-link">RF018</span> <span class="rf-link">RN022</span></div></div></div>
       </div>
     </div>
 
