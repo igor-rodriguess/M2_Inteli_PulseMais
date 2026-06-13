@@ -4904,7 +4904,15 @@ Além disso, algumas telas ainda necessitam de refinamentos visuais, revisão de
 
 **Principais dificuldades técnicas**
 
-Preencher pela equipe.
+A principal dificuldade enfrentada durante a sprint foi a transposição dos protótipos de alta fidelidade para interfaces funcionais em HTML, CSS e JavaScript. Como os protótipos já haviam sido previamente validados junto ao parceiro, foi necessário preservar a identidade visual aprovada, respeitando a disposição dos elementos, a hierarquia das informações, a paleta de cores, a tipografia e os componentes definidos no guia de estilos. Ao mesmo tempo, algumas adaptações precisaram ser realizadas para adequar as telas às limitações e requisitos da implementação web.
+
+Outro desafio relevante foi garantir a responsividade das interfaces sem comprometer a experiência visual proposta no protótipo. Componentes como dashboards, cards de indicadores, menus laterais, tabelas, formulários e áreas de perfil exigiram ajustes para diferentes resoluções e tamanhos de tela, mantendo a legibilidade e a organização das informações.
+
+A manutenção de um padrão visual e estrutural entre os diferentes perfis da plataforma também representou um desafio significativo. Como os fluxos de aluno, coordenadora, gestor e psicóloga possuem necessidades específicas, foi necessário equilibrar a personalização de cada interface com a consistência global do sistema. Para isso, a equipe trabalhou na padronização de elementos como espaçamentos, tipografia, botões, cartões informativos, títulos, componentes de navegação e comportamentos visuais, garantindo uma experiência unificada independentemente do perfil acessado.
+
+A integração entre o back-end e o front-end também apresentou desafios importantes durante a sprint. Como as interfaces e os endpoints foram desenvolvidos simultaneamente, foi necessário realizar constantes alinhamentos para garantir a compatibilidade entre contratos de API, estruturas de dados e regras de negócio. Além disso, alterações em rotas, parâmetros e formatos de resposta exigiram adaptações frequentes nas telas já implementadas, demandando testes contínuos para validar os fluxos integrados e assegurar a consistência das informações apresentadas aos usuários.
+
+Por fim, a resolução de conflitos de merge exigiu atenção especial da equipe. Como vários integrantes atuaram simultaneamente em arquivos de HTML, CSS, JavaScript e documentação, ocorreram conflitos entre diferentes versões dos mesmos componentes e páginas. A solução desses conflitos demandou análise manual das alterações, comparação entre implementações e validação conjunta das correções, assegurando tanto a integridade funcional quanto a consistência visual da aplicação antes da integração final ao repositório.
 
 ### (d) Próximos passos (sprint 5)
 
