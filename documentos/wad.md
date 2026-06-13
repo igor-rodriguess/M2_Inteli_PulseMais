@@ -29,7 +29,7 @@
 
 [7. Conclusões e trabalhos futuros](#c7)
 
-[8. Referências](c#8)
+[8. Referências](#c8)
 
 [Anexos](#c9)
 
@@ -380,24 +380,24 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
 | RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada (Gestor, coordenador, psicólogo e aluno), e não por escolha de cargo | RF001, RF002, RF003 |
-| RN002 | Gestores podem visualizar apenas o indicador geral de estabilidade emocional do aluno (ex.: estável / atenção / crítico), sem acesso ao conteúdo das observações clínicas registradas pelo psicólogo | RF013 |
+| RN002 | Gestores podem visualizar apenas o indicador geral de estabilidade emocional do aluno (ex.: estável / atenção / crítico), sem acesso ao conteúdo das observações clínicas registradas pelo psicólogo | RF014 |
 | RN003 | Caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação e exibir uma mensagem de "Acesso Negado". | RF001, RF002, RF003 |
 | RN004 | O gestor tem a permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | RF002 |
-| RN005 | Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos. | RF012, RF013 |
-| RN006 | Não é possível registrar uma presença em data futura. | RF007 |
-| RN007 | Um aluno só pode ter um emprego registrado com status ativo por vez no sistema. | RF008 |
+| RN005 | Apenas o usuário com perfil de psicólogo pode ter acesso para visualizar, inserir ou editar os dados de saúde mental dos alunos. | RF013, RF014 |
+| RN006 | Não é possível registrar uma presença em data futura. | RF008 |
+| RN007 | Um aluno só pode ter um emprego registrado com status ativo por vez no sistema. | RF009 |
 | RN008 | Considera-se um vínculo ativo apenas aquele que possui data de início preenchida e status de "Empregado", caso contrário esta empregabilidade é rejeitada | RF009 |
 | RN009 | O dashboard deve realizar a contagem de jovens empregados ignorando registros marcados como históricos (inativos) | RF009 |
 | RN010 | O aluno só pode atualizar seus dados cadastrais básicos (endereço, telefone e e-mail). | RF001 |
 | RN011 | Dados de jornada, frequência ou empregabilidade são bloqueados para edição pelo aluno, sendo geridos exclusivamente pela equipe. | RF001 |
-| RN012 | O aluno pode faltar em apenas uma aula do módulo, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor | RF010 |
-| RN013 | O aluno deve entregar as atividades propostas, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor | RF010 |
-| RN014 | O prontuário de evolução do aluno é imutável após o registro. | RF012 |
-| RN015 | Novas informações ou atualizações clínicas devem ser feitas por meio de novas entradas, nunca editando ou apagando registros anteriores. | RF012 |
-| RN016 | Quando o aluno atingir o critério de alerta de evasão, o sistema enviará uma notificação à equipe gestora para que ela entre em contato. | RF010 |
+| RN012 | O aluno pode faltar em apenas uma aula do módulo, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor | RF010, RF011 |
+| RN013 | O aluno deve entregar as atividades propostas, caso contrário é considerado módulo incompleto, gerando um alerta para o coordenador e gestor | RF010, RF011 |
+| RN014 | O prontuário de evolução do aluno é imutável após o registro. | RF013 |
+| RN015 | Novas informações ou atualizações clínicas devem ser feitas por meio de novas entradas, nunca editando ou apagando registros anteriores. | RF013 |
+| RN016 | Quando o aluno atingir o critério de alerta de evasão, o sistema enviará uma notificação à equipe gestora para que ela entre em contato. | RF011 |
 | RN017 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico | RF009 | 
-| RN018 | Alunos que evadem deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão. | RF009 |
-| RN019 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida. | RF008 |
+| RN018 | Alunos que evadem deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão. | RF010 |
+| RN019 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida. | RF009, RF010 |
 | RN020 | Uma anotação deve estar associada a um aluno existente e possuir autor e conteúdo não vazios. Quando a data não for informada, deve ser utilizada a data atual. | RF018 |
 | RN021 | As anotações da equipe são registros qualitativos gerais e não podem conter ou expor informações do prontuário psicológico. | RF018 |
 | RN022 | Somente integrantes autorizados da equipe podem consultar, criar, alterar ou excluir anotações. | RF018 |
@@ -405,7 +405,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 > **Pendências de implementação:** os endpoints de anotações e resolução de alertas já estão implementados e testados, porém ainda precisam aplicar autorização por perfil para atender integralmente à RN022. O endpoint de resolução também deve bloquear alertas já resolvidos para atender integralmente à RN023.
 
-### 3.1.3. Requisitos Não Funcionais — 8 Eixos ISO/IEC 25010 (sprints 1 a 5)
+### 3.1.3. Requisitos Não Funcionais — baseados em ISO/IEC 25010 e FURPS+ (sprints 1 a 5)
 
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
 |--------------------------|-----------|--------------------|---------------|
@@ -413,8 +413,8 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Implementação de conformidade ISO/IEC 25010 para qualidade de dados.         |
 | DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Otimização de imagens (WebP), minificação de JS/CSS e uso de CDN.           |
 | SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First Design e Breakpoints do Bootstrap/Material UI.          |
-| SEG — Segurança          | 	Escalabilidade       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
-| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  sem degradação.	Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
+| SEG — Segurança          | 	Proteção contra vulnerabilidades       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
+| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
 | REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost).           |
 | ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile utilizando o framework Scrum.           |
 
@@ -423,9 +423,8 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 | RF | RN associadas | Endpoint | Método |
 |---|---|---|---|
-| RF001, RF005 | RN001, RN010, RN011 | `/alunos/:ra` | GET, PATCH |
-| RF002 | RN001, RN003, RN004 | `/gestor/:rm`, `/gestor/:rm/alunos` e `/gestor/:rm/alunos/:ra` | GET |
-| RF003 | RN001, RN003, RN004, RN006 | `/coordenadora/:rm`, `/coordenadora/:rm/alunos`, `/coordenadora/:rm/alunos/:ra/frequencias`, `/coordenadora/:rm/alunos/:ra/frequencias/:id_aula` e `/coordenadora/:rm/alunos/:ra/observações` | GET, POST, PATCH |
+| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH |
+| RF002, RF003 | RN001, RN003, RN004 | `/gestao/alunos` e `/gestao/alunos/:id` | GET, POST, PATCH |
 | RF004 | RN001, RN003 | `/auth/login`, `/auth/logout` e `/auth/me` | POST, GET |
 | RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT |
 | RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST |
@@ -437,10 +436,10 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET |
 | RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET |
 | RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET |
-| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologa/:rm/alunos/:ra/relatorios`, `/psicologa/:rm/alunos/:ra/relatorios/:id_relatorio` e `/coordenadora/:rm/alunos/:ra/relatorios` | GET, POST, PATCH |
-| RF015 | — | `/gestor/:rm/alunos/filtros` e `/coordenadora/:rm/alunos/filtros` | GET |
-| RF016 | RN003 | `/gestor/comunicados` | GET, POST, DELETE |
-| RF017 | RN003 | `/gestor/importacao` | POST |
+| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologo/alunos/:id/prontuario` | GET, POST |
+| RF015 | — | `/gestao/alunos?filtros` | GET |
+| RF016 | RN003 | `/gestao/comunicados` | POST |
+| RF017 | RN003 | `/gestao/importacao` | POST |
 | RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST |
 | RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE |
 | RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH |
@@ -584,7 +583,7 @@ O fluxo destinado ao Aluno foca na autonomia para a manutenção de seus própri
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-### 3.2.4.3 - Diagrama de Sequência - Gestor
+### 3.2.4.4 - Diagrama de Sequência - Gestor
 Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gerar relatórios de empregabilidade. Este fluxo diferencia-se dos demais por lidar com conjuntos de dados em larga escala, utilizando operações de junção (JOIN) entre tabelas para extrair uma lista completa de alunos e seus respectivos status profissionais. O sistema foi projetado para ser resiliente a ausência de dados, utilizando o lançamento de exceções controladas para interromper o processo caso a busca não retorne registros, garantindo que o gestor receba apenas informações válidas e processadas.
 
 <div align="center">
@@ -730,7 +729,7 @@ Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os card
 
 Versão mobile da tela "Comunicados", com os cards reorganizados em grade de duas colunas para aproveitar o espaço da tela. Cada card mantém imagem, descrição e botão de ação, preservando a estrutura visual da versão desktop.
 
-### 3.3.2 - Coordenadora Pedagógica
+### 3.3.3 - Coordenadora Pedagógica
 
 Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá acesso a um dashboard, lista de alunos, incluindo a sua edição e uma tela de comunicados.
 
@@ -790,7 +789,7 @@ Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo poss
 
 Ao clicar em “Comunicados”, o usuário poderá visualizar o histórico de comunicados, cada um com uma imagem e descrição. Além disso, haverá uma caixa de texto, em que a coordenadora poderá criar comunicados gerais, os quais os alunos poderão acessar.
 
-### 3.3.3 - Psicóloga
+### 3.3.4 - Psicóloga
 Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades de acompanhamento dos alunos, partindo da listagem de estudantes até o detalhamento das consultas. Cada tela será explicada individualmente a seguir.
 
 <div align="center">
@@ -817,7 +816,7 @@ Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alu
 </div>
 Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, onde são exibidas informações pessoais. Essa tela centraliza os dados do acompanhamento psicológico, facilitando o acesso ao histórico de consultas do estudante. Dentro do prontuário, destaca-se a seção de Relatório da Consulta, que apresenta informações detalhadas do atendimento realizado, incluindo data e hora, profissional responsável, motivo da consulta e a análise ou diagnóstico elaborado. Também há a seção de Descrição da Consulta, que permite registrar, de forma estruturada e resumida, o que foi observado durante o atendimento. Essas informações também poderão ficar disponíveis para outros funcionários autorizados. Além disso, há a seção de Principais Tópicos, que resume os pontos mais relevantes discutidos na consulta. Essa visão simplificada auxilia na rápida compreensão do caso.
 
-### 3.3.4 - Gestor
+### 3.3.5 - Gestor
 Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro da aplicação web. Esse fluxo representa o caminho que a profissional percorre para acessar as funcionalidades como deshboard, turmas, visão de cada aluno entre outras funcionalidades.
 
 <div align="center">
@@ -1193,7 +1192,7 @@ A Tela Jornada foi criada para apresentar ao aluno seu histórico completo dentr
 
 A Tela Comunicados centraliza os eventos, oportunidades e avisos enviados pela equipe da Pulse Mais, permitindo que os alunos acompanhem as informações mais recentes da instituição. Os comunicados são exibidos em formato de cards contendo imagem, título, descrição resumida e ações para obter mais detalhes ou realizar inscrições quando necessário. A interface também conta com mecanismos de busca e filtros para facilitar a localização do conteúdo desejado, estando diretamente relacionada à US08, responsável pelo acesso aos comunicados enviados pela organização.
 
-#### 3.5.5 Protótipo do Aluno (Mobile)
+### 3.5.5 Protótipo do Aluno (Mobile)
 
 O protótipo mobile do aluno foi desenvolvido para garantir acesso às principais funcionalidades da plataforma por meio de dispositivos móveis, oferecendo uma experiência adaptada para telas menores sem comprometer a usabilidade. As interfaces foram projetadas com foco em acessibilidade, praticidade e navegação intuitiva, permitindo que os alunos acompanhem sua jornada, consultem informações pessoais, atualizem dados cadastrais e visualizem comunicados da instituição de forma rápida e eficiente.
 
@@ -4546,9 +4545,8 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 | RF010 | `/dashboard/empregabilidade` | GET | Detalhamento de empregabilidade |
 | RF011 | `/gestao/alertas` | GET | Lista alertas de risco de evasão |
 | RF012 | `/aluno/:ra/alertas` | GET | Exibe alertas de frequência no portal do aluno |
-| RF015 | `/gestor/:rm/alunos/filtros` | GET | Retorna alunos de acordo com critério |
-| RF015 | `/coordenadora/:rm/alunos/filtros` | GET | Retorna alunos da coordenadora de acordo com critério |
-| RF016 | `/gestor/comunicados` | POST | Registra comunicados |
+| RF015 | `/gestor/alunos?filtros` | GET | Retorna alunos de acordo com critério |
+| RF016 | `/gestor/comunicados` | POST | Resgistra comunicados |
 | RF017 | `/gestor/importacao` | POST | Importa CSV |
 | RF018 | `/alunos/:ra/anotacoes` | GET | Lista anotações qualitativas do aluno |
 | RF018 | `/alunos/:ra/anotacoes` | POST | Registra anotação qualitativa |
@@ -4602,11 +4600,11 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 | Gestor, Coordenador | RF010 | RN012 | `GET` | `/dashboard/frequencia` | Dashboard — Frequência | US09 | CT-G17 | Retornar frequência consolidada; filtro `apenas_alertas=true` deve retornar só alunos em risco |
 | Gestor, Coordenador | RF010 | RN009, RN019 | `GET` | `/dashboard/empregabilidade` | Dashboard — Empregabilidade | US07 | CT-G18 | Retornar distribuição por faixa salarial e taxas de retenção (3, 6 e 12 meses); marcos só calculados com `data_inicio` preenchida |
 | Gestor, Coordenador | RF011, RF012 | RN012, RN013, RN016 | `GET` | `/gestao/alertas` | Alertas de Evasão | US09 | CT-G19 | Listar alertas ativos gerados automaticamente; filtro por turma; 403 para perfil sem permissão |
-| Psicóloga | RF013 | RN003, RN005, RN014, RN015 | `POST` | `/psicologa/:rm/alunos/:ra/relatorios` | Prontuário Psicológico — Registrar | US05 | CT-P01 | Registrar atendimento; 403 para perfil não-psicólogo (RN003/RN005); registros imutáveis após criação (RN014) |
-| Psicóloga, Coordenadora | RF013, RF014 | RN002, RN003, RN005 | `GET` | `/psicologa/:rm/alunos/:ra/relatorios` e `/coordenadora/:rm/alunos/:ra/relatorios` | Prontuário Psicológico — Visualizar | US05 | CT-P02, CT-C03 | Psicóloga recebe histórico completo; Coordenadora recebe apenas `info_simplificada` (RN002); 403 para outros perfis |
-| Gestor, Coordenador | RF015 | — | `GET` | `/gestor/:rm/alunos/filtros` e `/coordenadora/:rm/alunos/filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20, CT-C04 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
-| Gestor, Coordenador | RF016 | — | `POST` | `/gestor/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
-| Gestor | RF017 | — | `POST` | `/gestor/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do gestor necessária para salvar |
+| Psicóloga | RF013 | RN003, RN005, RN014, RN015 | `POST` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Registrar | US05 | CT-P01 | Registrar atendimento; 403 para perfil não-psicólogo (RN003/RN005); registros imutáveis após criação (RN014) |
+| Psicóloga, Gestor | RF013, RF014 | RN002, RN003, RN005 | `GET` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Visualizar | US05 | CT-P02 | Psicóloga recebe histórico completo; Gestor recebe apenas `info_simplificada` (RN002); 403 para outros perfis |
+| Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
+| Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
+| Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do coordenador necessária para salvar |
 | Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Listar anotações do aluno; 404 para RA inexistente |
 | Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Criar anotação com autor e conteúdo; rejeitar campos obrigatórios ausentes |
 | Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Atualizar anotação existente; rejeitar corpo vazio |
@@ -4617,7 +4615,7 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 
 ## 4.1. Primeira versão da aplicação web (sprint 3)
 
-A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-end da aplicação. O time configurou o servidor em Node.js com TypeScript, modelou o banco PostgreSQL conforme a seção 3.6 e implementou 9 dos 10 requisitos funcionais definidos na seção 3.1.1. A arquitetura segue o padrão MVC em camadas (routes → controller → service → repository → model), usa Jest para os testes automatizados e Git para versionamento.
+A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-end da aplicação. O time configurou o servidor em Node.js com TypeScript, modelou o banco PostgreSQL conforme a seção 3.6 e implementou 9 dos 10 requisitos funcionais previstos à época da sprint 3 (posteriormente refinados e expandidos para os 19 RFs da seção 3.1.1). A arquitetura segue o padrão MVC em camadas (routes → controller → service → repository → model), usa Jest para os testes automatizados e Git para versionamento.
 
 ### (a) O que foi implementado
 
@@ -4680,7 +4678,7 @@ A conexão foi validada com um script de teste que roda uma consulta simples e r
 
 **Endpoints REST**
 
-Dos 10 requisitos funcionais previstos na seção 3.1.1, 9 foram entregues nesta sprint:
+Dos 10 requisitos funcionais previstos à época da sprint 3, 9 foram entregues nesta sprint:
 
 | RF | Descrição | Status |
 |----|-----------|--------|
@@ -5193,7 +5191,7 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
 
 #### Relatório de cobertura — `npm test -- --coverage`
 
-Foram executados 330 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (36 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. A execução de `npm test -- --coverage` registrou cobertura geral de 67,68% em statements, 54,60% em branches, 73,91% em funções e 68,32% em linhas. Os percentuais devem ser atualizados sempre que o comando for executado novamente.
+Foram executados 316 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (36 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. Os percentuais de cobertura devem ser atualizados sempre que o comando `npm test -- --coverage` for executado novamente.
 
 <div align="center">
   <sub>Figura 83 — Print do terminal de npm test -- --coverage</sub><br>
@@ -5280,17 +5278,15 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 
 *Posicione aqui o relatório dos testes SUS realizados.*
 
-# <a name="c6"></a>
-
-## 6. Estudo de Mercado e Plano de Marketing (sprint 4)
+# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
 ## 6.1 Resumo Executivo
 
-O projeto Nexus foi realizado para atender a uma expressiva demanda de mercado por soluções de organização e integração de dados em ONGs e empresas no Brasil, em um contexto em que o país conta com cerca de 879 mil organizações da sociedade civil ativas, evidenciando a relevância econômica e social desse setor (Mapa das OSC, 2023; Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023). Foi identificada uma crescente necessidade de integração dos dados e das métricas das organizações, visando maior eficiência na visualização, na tomada de decisão e na rastreabilidade das informações mapeadas, em linha com estudos que apontam a dificuldade das organizações brasileiras em tratar dados de forma adequada (Bússola Social, 2025; IDIS, 2026). Diante desse cenário, foi desenvolvida uma aplicação web para a gestão e visualização dos principais dados dessas instituições.
+A Pulse Mais é uma organização do terceiro setor que prepara jovens das periferias de São Paulo para o mercado de tecnologia. Hoje, os dados de seus alunos vivem espalhados em planilhas separadas por projeto e ano, o que trava a consulta ao histórico, gera retrabalho e dificulta comprovar impacto a quem financia a operação. A Nexus nasce para resolver esse gargalo: uma aplicação web que reúne a trajetória de cada jovem — da entrada na formação à inserção no trabalho — em uma única base de dados.
 
-O diferencial competitivo da solução é a individualidade levada a cada cliente. Enquanto plataformas de gerenciamento mais genéricas utilizam um mesmo software para diversos clientes, a solução é pensada e direcionada para cada organização, com uma modelagem completa do banco de dados relacional que permite maior integração e rastreabilidade das informações. A visibilidade também é outro diferencial: a solução conta com dashboards que permitem a visualização específica do que cada membro da equipe deseja acompanhar, modelando de forma clara o que precisa ser visto.
+O problema não é só da Pulse Mais. O Brasil tem cerca de 879 mil organizações da sociedade civil ativas (IPEA, 2023), e apenas cerca de um terço delas declara ter estrutura de tecnologia (Cetic.br, 2022) — tudo isso num momento em que os financiadores cobram mais transparência e evidências de resultado. Identificou-se, portanto, espaço real para soluções que organizem dados e gerem indicadores de impacto.
 
-Dessa forma, a solução viabiliza a coordenação da equipe de maneira simplificada e o registro centralizado de informações, garantindo controle rigoroso e mapeamento completo das atividades realizadas dentro da empresa. O objetivo estratégico da Nexus é se posicionar como uma ferramenta essencial para a análise e integração de dados de empresas, ONGs e demais organizações que dependem de registros estruturados. A estratégia de crescimento será focada em canais digitais, com um modelo de negócio baseado na venda de aplicações web personalizadas para cada empresa, visando à penetração no mercado e ao crescimento sustentável.
+O diferencial da Nexus está em ser feita sob medida. Em vez de um software genérico, igual para todos, ela parte da modelagem do banco de dados e dos fluxos reais da instituição e entrega a cada perfil — gestor, coordenação, psicólogo e aluno — apenas a visão de que precisa. O objetivo estratégico é tirar a gestão da Pulse Mais da dependência de planilhas e da memória de cada colaborador e, no futuro, oferecer a mesma ferramenta a outras ONGs que enfrentam o mesmo problema.
 
 
 
@@ -5298,149 +5294,137 @@ Dessa forma, a solução viabiliza a coordenação da equipe de maneira simplifi
 
 *a) Visão Geral do Setor (até 250 palavras)*
 
-A aplicação Nexus atua diretamente na Pulse Mais, organização do terceiro setor que trabalha para inserir jovens periféricos no mercado de trabalho na área de tecnologia. O terceiro setor brasileiro reúne cerca de 879 mil organizações da sociedade civil ativas, respondendo por 4,27% do PIB, o que corresponde a aproximadamente R$ 423 bilhões em 2022 e cerca de 6 milhões de empregos, evidenciando sua crescente relevância econômica (Mapa das OSC; Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023).
+A Nexus atende a Pulse Mais, organização do terceiro setor voltada a inserir jovens periféricos na área de tecnologia. Esse setor tem peso real na economia: as organizações da sociedade civil respondem por 4,27% do PIB, cerca de R$ 423 bilhões em 2022, e ocupam por volta de 6 milhões de postos de trabalho (Sitawi; Fipe, 2023).
 
-Do ponto de vista tecnológico, muitas ONGs ainda dependem de processos manuais, planilhas, documentos dispersos ou informações perdidas em conversas do WhatsApp para organizar dados de beneficiários e projetos, reflexo do fato de que apenas cerca de um terço das organizações declara possuir área ou serviços estruturados de tecnologia da informação (Cetic.br, 2022). Esse cenário dificulta a transparência, a análise de resultados e a demonstração de impacto. Em contrapartida, cresce a demanda por soluções web que centralizem informações e ofereçam dashboards customizados para a tomada de decisão e para o uso mais estratégico de dados no terceiro setor (Inspabra, 2026).
+No campo tecnológico, o atraso ainda é grande. Boa parte das ONGs administra beneficiários e projetos em planilhas, arquivos soltos e conversas de WhatsApp, em parte porque apenas cerca de um terço delas declara ter área ou serviço estruturado de TI (Cetic.br, 2022). O resultado é dificuldade para dar transparência, analisar resultados e comprovar impacto — justamente o que os financiadores passaram a exigir.
 
 
-Em termos regulatórios, as organizações do terceiro setor são regidas pelo Marco Regulatório das Organizações da Sociedade Civil (Lei 13.019/2014), que estabelece regras para parcerias com o poder público e exige transparência, prestação de contas e governança (Brasil, 2014). Esse contexto torna ainda mais fundamental a existência de plataformas capazes de garantir integridade, rastreabilidade e organização dos dados, exatamente o que a Nexus se propõe a oferecer.
+No plano regulatório, o setor segue o Marco Regulatório das Organizações da Sociedade Civil (Lei nº 13.019/2014), que cobra prestação de contas e governança nas parcerias com o poder público (Brasil, 2014). Observou-se que esse conjunto de exigências reforça a necessidade de plataformas capazes de manter os dados íntegros e rastreáveis — espaço em que a Nexus se encaixa.
 
 *b) Tamanho e Crescimento do Mercado (até 250 palavras)*
-*Apresente dados quantitativos sobre o tamanho atual e projeções de crescimento do mercado. Utilize fontes confiáveis.*
 
-O terceiro setor brasileiro vem ganhando uma dimensão cada vez mais expressiva. A atualização do Mapa das OSC indica que o país conta com 879.326 organizações da sociedade civil ativas em 2023, um aumento de 7,8% em relação às 815.677 registradas em 2021, o que demonstra uma expansão consistente desse segmento (Mapa das OSC, 2023). Estudos recentes apontam que as atividades do terceiro setor contribuem com 4,27% do PIB brasileiro, o que corresponde a aproximadamente R$ 423 bilhões em 2022, além de gerar cerca de 6 milhões de postos de trabalho, reforçando o peso econômico desse mercado (Movimento por uma Cultura de Doação; FIPE; Sitawi, 2023).
+O terceiro setor brasileiro cresce de forma consistente. O Mapa das OSCs registrou 879.326 organizações ativas em 2023, contra 815.677 em 2021 — alta de 7,8% em dois anos (IPEA, 2023). Em peso econômico, suas atividades equivalem a 4,27% do PIB, cerca de R$ 423 bilhões em 2022, e geram por volta de 6 milhões de empregos (Sitawi; Fipe, 2023).
 
-Em termos de fluxo de recursos, o campo também apresenta crescimento relevante. A 18ª edição da pesquisa BISC mostra que o investimento social corporativo chegou a R$ 6,2 bilhões em 2024, representando crescimento real de 19,4% em relação a 2023 e consolidando o investimento social em um patamar superior ao período pré‑pandemia (Comunitas, 2025). Já o Censo GIFE 2024–2025 registra um volume de R$ 5,8 bilhões em investimento social privado, segundo maior valor da série histórica, com aumento contínuo nos últimos anos (GIFE, 2025). Esses dados mostram um mercado que cresce e se profissionaliza, mas ainda é fortemente concentrado em grandes financiadores, o que mantém o desafio de construir estratégias mais sustentáveis e diversificadas de captação de recursos. Essa dependência reduz o poder de barganha das organizações e pode limitar o ritmo de expansão do setor, cenário em que soluções como a Nexus podem apoiar as OSCs a demonstrar resultados e fortalecer sua posição competitiva no terceiro setor.
+O dinheiro que circula no setor também aumentou. A pesquisa BISC apontou R$ 6,2 bilhões em investimento social corporativo em 2024, crescimento real de 19,4% sobre 2023 (Comunitas, 2025), e o Censo GIFE 2024–2025 mediu R$ 5,8 bilhões em investimento social privado, o segundo maior valor da série histórica (GIFE, 2025). Há, porém, um detalhe que define a oportunidade da Nexus: esse recurso está concentrado em poucos grandes financiadores. Concluiu-se que, nesse arranjo, ganha vantagem na disputa por verba a organização que consegue demonstrar resultado com dados confiáveis — e é essa comprovação que a plataforma ajuda a produzir.
 
 *c) Tendências de Mercado (até 300 palavras)*
-*Identifique e analise tendências relevantes (tecnológicas, comportamentais e mercadológicas) que influenciam o setor. Utilize fontes confiáveis.*
 
-O terceiro setor depende fortemente de investidores e pessoas que possam doar recursos para manter esse mercado ativo. Dentro desse cenário, uma das principais tendências é a tecnológica: organizações que antes trabalhavam com planilhas dispersas, documentos e processos manuais estão sendo pressionadas a adotar sistemas integrados, automação de rotinas e uma governança de dados mais séria (VYM, 2025; HYB, 2026). A tecnologia passa a ser vista como aliada direta da transparência e da captação de recursos, por meio de CRMs, dashboards e relatórios de impacto para demonstrar resultados (Bússola Social, 2024; Bússola Social, 2025). Projetos como o Nexus se encaixam nessa tendência ao centralizar informações, diminuir retrabalho e permitir uma leitura mais clara dos resultados que cada organização entrega. ONGs que demorarem a investir em tecnologia e gestão de dados tendem a perder eficiência e competitividade na disputa por editais e parcerias.
-
-
-Do ponto de vista comportamental, cresce a cobrança por transparência, profissionalização e evidências de impacto. Estudos recentes mostram que sustentabilidade financeira, mensuração de resultados e qualidade da gestão são hoje preocupações centrais das organizações do terceiro setor (Volunt.me, 2025; IDIS, 2026). Como resposta, muitas ONGs ampliam sua presença em mídias sociais e canais digitais, usando histórias reais e dados para explicar o valor do seu trabalho e se aproximar de doadores e parceiros.
-
-Em termos mercadológicos, a digitalização da captação de recursos é outra tendência forte. A doação online, as campanhas em redes sociais e os modelos de contribuição recorrente vêm ganhando espaço, impulsionados por plataformas digitais e automação (TIInside, 2017; Arredondar, 2023; Captadores, 2025; Trackmob, 2024; T4CH, 2025). Isso torna ainda mais importante que as organizações tenham estruturas tecnológicas e de comunicação bem montadas e abre espaço para soluções como a Nexus apoiarem o terceiro setor na organização de dados e na construção de indicadores que fortaleçam sua posição nesse mercado em transformação.
+Três movimentos vêm redesenhando a forma como as ONGs operam. O primeiro é tecnológico. Organizações que dependiam de planilhas e processos manuais estão sendo empurradas para sistemas integrados e para uma governança de dados mais séria, pressão que aumenta com o avanço da inteligência artificial e a mudança no perfil das competências exigidas pelo trabalho (Fórum Econômico Mundial, 2025). O baixo nível de estruturação de TI no setor (Cetic.br, 2022) mostra o tamanho do espaço a ser ocupado por ferramentas como a Nexus.
 
 
-## 6.3 Análise da Concorrência
+O segundo é comportamental. Cresceu a cobrança por transparência e por evidências de impacto, e medir resultado deixou de ser diferencial para virar exigência de quem financia. Em resposta, muitas organizações passaram a usar dashboards e relatórios para mostrar, com números, o valor do que entregam — um dos motivos por trás da alta contínua do investimento social privado (GIFE, 2025).
 
-*a) Principais Concorrentes (até 250 palavras)*
-*Liste os concorrentes diretos e indiretos, destacando suas principais características e posicionamento no mercado.*
-
-*b) Vantagens Competitivas da Aplicação Web (até 250 palavras)*
-*Descreva os diferenciais da sua aplicação em relação aos concorrentes, sem necessidade de citação de fontes.*
+O terceiro é mercadológico. A captação de recursos migrou para o digital: doação online, campanhas em redes sociais e contribuição recorrente ganharam espaço e só funcionam com estrutura tecnológica por trás. Observou-se que essas tendências convergem para o mesmo ponto — a organização que trata dado como ativo sai na frente —, e a Nexus se posiciona para apoiar a Pulse Mais nesse movimento.
 
 
-## 6.4 Público-Alvo
+## 6.3 Público-Alvo
 
 *a) Segmentação de Mercado (até 250 palavras)*
-Descreva os principais segmentos de mercado a serem atendidos pela aplicação. Utilize bases de dados e fontes confiáveis.*
+A segmentação parte do mercado em que a aplicação se insere: o terceiro setor de capacitação tecnológica de jovens. O problema social que sustenta esse mercado é grande — o IBGE estima 8,9 milhões de jovens fora da escola e do trabalho no país (IBGE, 2025), e o Fórum Econômico Mundial projeta que 39% das habilidades profissionais precisarão de atualização até 2030 (Fórum Econômico Mundial, 2025). Dentro dele, a Endeavor mapeou 154 iniciativas de formação em tecnologia, das quais 80% se limitam a cursos de curta duração (Endeavor, 2023). A Pulse Mais ocupa o subsegmento minoritário da jornada completa, que une formação, mentoria e apoio psicológico — e é esse acompanhamento de longo prazo que a plataforma precisa registrar.
+
+A Nexus atende dois segmentos. O principal é institucional: a equipe da Pulse Mais, que em 2025 acompanhou 605 jovens e presta contas a financiadores cada vez mais exigentes quanto à comprovação de resultados, num cenário de recursos concentrados em poucos grandes doadores (Censo GIFE, 2024–2025). O segundo são os usuários finais — jovens de 17 a 26 anos, de baixa renda, das periferias de São Paulo — que acessam o Portal do Aluno. Identificou-se ainda um terceiro segmento em potencial para o futuro: ONGs de perfil parecido, que sofrem com a mesma fragmentação de dados e poderiam adotar a plataforma numa expansão.
 
 *b) Perfil do Público-Alvo (até 250 palavras)*
-*Caracterize o público-alvo com dados demográficos, psicográficos e comportamentais, incluindo necessidades específicas. Utilize fontes obrigatórias.*
+O público principal é a equipe interna da Pulse Mais — gestão, coordenação de programas e atendimento psicológico —, uma estrutura enxuta descrita na ficha técnica do Relatório de Atividades 2025. No dia a dia, esse grupo administra planilhas separadas por projeto e ano e troca informações críticas por WhatsApp, o que gera retrabalho e prende o conhecimento na memória de cada pessoa. Suas necessidades são concretas: achar rápido o histórico de um jovem, identificar cedo quem corre risco de evadir — prioridade declarada no Eixo Impacto dos Desafios de 2026 da instituição — e montar relatórios de impacto sem perder horas consolidando dados.
+
+O público secundário são alunos e ex-alunos: jovens de 17 a 26 anos, de baixa renda, das periferias de São Paulo, perfil coerente com os 8,9 milhões de jovens sem estudo e trabalho no país (IBGE, 2025). A doação de 46 computadores em 2025 mostra que muitos sequer têm acesso fácil a equipamento. Eles veem a tecnologia como caminho de mobilidade social e valorizam mentoria e pertencimento à rede, como relatam depoimentos do mesmo relatório. São usuários de smartphone, acostumados a WhatsApp — o que justifica a interface responsiva do Portal —, e querem atualizar o próprio cadastro, ver a trajetória e ter um canal para voltar como mentores, sustentando a cultura de give back.
 
 
-## 6.5 Posicionamento
+## 6.4 Posicionamento
 
 *a) Proposta de Valor Única (até 250 palavras)*
-*Defina de maneira clara o que torna a sua aplicação única e valiosa para o mercado.*
 
-A plataforma desenvolvida para a Pulse Mais entrega, em um único ambiente centralizado, a capacidade de acompanhar toda a trajetória do jovem atendido pela ONG — do primeiro cadastro até a inserção no mercado de trabalho —, eliminando a dependência de planilhas fragmentadas que hoje comprometem a agilidade operacional e a credibilidade institucional da organização.
+A Nexus reúne num só lugar toda a trajetória do jovem atendido pela Pulse Mais — do primeiro cadastro à entrada no mercado de trabalho. Com isso, encerra a dependência das planilhas fragmentadas que hoje atrasam a operação e enfraquecem a prestação de contas da organização.
  
-O principal valor gerado pela solução é a transformação de dados dispersos em inteligência acionável. Identificou-se que a equipe da Pulse Mais perde tempo considerável consolidando informações distribuídas em arquivos isolados, sem histórico integrado e sem indicadores automáticos de impacto. A plataforma resolve esse gargalo ao oferecer uma fonte única de verdade (SSOT) que reúne frequência, jornada acadêmica, saúde mental, empregabilidade e comunicados em um só lugar, com controle de acesso por perfil que protege dados sensíveis.
+O ganho central é deixar de perder tempo. Identificou-se que a equipe gasta horas juntando informações espalhadas em arquivos isolados, sem histórico integrado nem indicadores prontos. A Nexus resolve isso ao manter frequência, jornada acadêmica, empregabilidade, saúde mental e comunicados na mesma base, com acesso controlado por perfil para proteger o que é sensível.
  
-Para os gestores, o valor está nos dashboards de impacto social que tornam a prestação de contas a financiadores mais rápida e mais robusta. Para a coordenação pedagógica, o valor está na identificação precoce de riscos de evasão e na agilidade para agir antes que o jovem abandone o programa. Para o psicólogo, o valor está em um prontuário digital seguro e exclusivo. Para o aluno, o valor está em enxergar sua própria jornada e sentir-se acompanhado de forma personalizada ao longo de toda a formação.
+O valor muda conforme quem usa. O gestor ganha dashboards que agilizam a prestação de contas. A coordenação enxerga cedo o risco de evasão e age antes que o jovem abandone o programa. O psicólogo tem um prontuário digital reservado só a ele. E o aluno passa a acompanhar a própria jornada e a se sentir parte do processo.
  
-Concluiu-se que a proposta de valor central da plataforma é: transformar a gestão da Pulse Mais de reativa e fragmentada em proativa e baseada em dados, fortalecendo tanto a eficiência interna quanto a capacidade de captação de recursos da organização.
+Concluiu-se que a proposta de valor da Nexus é uma só: tirar a gestão da Pulse Mais do modo reativo, preso às planilhas, e colocá-la para funcionar a partir de dados confiáveis — o que melhora tanto a eficiência interna quanto a capacidade de captar recursos.
 
-*b) Estratégia de Diferenciação (até 250 palavras)*
-*Explique como sua aplicação se destacará da concorrência, evidenciando a lógica por trás do posicionamento.*
+*b) Posicionamento e Diferenciação (até 250 palavras)*
 
-A plataforma posiciona-se como a espinha dorsal operacional da Pulse Mais: uma solução de gestão de impacto social desenvolvida sob medida para ONGs de capacitação tecnológica que precisam comprovar resultados mensuráveis para financiadores exigentes e que não dispõem de equipe técnica para manter sistemas de alta complexidade.
+A Nexus se posiciona como o sistema central de gestão da Pulse Mais: uma solução de impacto social feita sob medida para ONGs de capacitação tecnológica que precisam comprovar resultados a financiadores exigentes e não têm equipe técnica para manter sistemas complexos.
  
-Identificou-se que os concorrentes diretos são sistemas genéricos de gestão de alunos, como o Classapp e o Escola Digital, que oferecem funcionalidades educacionais básicas mas não foram projetados para o contexto específico de ONGs com múltiplos perfis de acesso, prontuários psicológicos sigilosos e dashboards de impacto social voltados à captação de doadores. Como concorrentes indiretos, situam-se planilhas no Google Sheets e no Excel — solução atualmente adotada pela própria Pulse Mais — e plataformas de CRM social como o Salesforce Nonprofit, que demandam alto custo de implantação e licenciamento incompatível com a realidade financeira de organizações do terceiro setor.
+Os concorrentes diretos são sistemas genéricos de gestão escolar, como Classapp e Escola Digital. Eles cobrem funções educacionais básicas, mas não foram pensados para uma ONG — com vários perfis de acesso, prontuário psicológico sigiloso e indicadores voltados à captação de doadores. Como concorrentes indiretos aparecem as planilhas de Google Sheets e Excel, hoje usadas pela própria Pulse Mais, e plataformas de CRM social como o Salesforce Nonprofit, cujo custo de implantação e licenciamento não cabe no orçamento do terceiro setor.
  
-Os atributos centrais da marca são confiabilidade, acessibilidade e orientação ao impacto. A identidade visual em tons de azul institucional reforça credibilidade e seriedade, enquanto a interface responsiva — projetada também para dispositivos móveis — garante que os jovens atendidos, muitos sem acesso a computadores, consigam interagir com o portal do aluno.
+A marca se apoia em três atributos: confiabilidade, acessibilidade e foco no impacto. O azul institucional passa seriedade, e a interface responsiva garante que jovens sem computador consigam usar o Portal pelo celular.
  
-Almeja-se que gestores, coordenadores e financiadores percebam a plataforma como um ativo estratégico da Pulse Mais — e não apenas como uma ferramenta operacional —, associando sua existência diretamente à transparência institucional e à ampliação do impacto social gerado pela organização.
+Almeja-se que gestores, coordenadores e financiadores enxerguem a Nexus como um ativo estratégico da Pulse Mais, ligado à transparência e ao impacto social — e não como mais uma ferramenta operacional.
 
-## 6.6 Estratégia de Marketing 
+## 6.5 Estratégia de Marketing 
 
 *a) Produto/Serviço (até 200 palavras)*
 
-O produto consiste em uma plataforma web que centraliza os dados da jornada dos jovens atendidos pela Pulse Mais, do ingresso na formação ao acompanhamento após a conclusão, substituindo as planilhas atuais e atuando como fonte única de dados da instituição (Single Source of Truth). A plataforma reúne quatro funcionalidades principais: dashboard de métricas de impacto social, com totais de alunos ativos, formados, empregados e em risco de evasão; módulo de registro de jornada, no qual coordenadores lançam frequência, desempenho e empregabilidade; Portal do Aluno, em que o jovem atualiza seus dados, acompanha sua trajetória e mantém vínculo com a rede após a formação, operacionalizando a cultura de give back da Pulse Mais; e prontuário digital sigiloso, restrito ao psicólogo.
+A Nexus é uma aplicação web que centraliza os dados da jornada dos jovens da Pulse Mais, do ingresso na formação ao acompanhamento depois de formados, e passa a ser a fonte única de informação da instituição no lugar das planilhas. São quatro funções principais: um dashboard de impacto, com totais de alunos ativos, formados, empregados e em risco de evasão; o registro de jornada, em que a coordenação lança frequência, desempenho e empregabilidade; o Portal do Aluno, onde o jovem atualiza seus dados, acompanha a trajetória e mantém vínculo com a rede após a formação; e um prontuário digital restrito ao psicólogo.
 
-Diferentemente das planilhas e de ferramentas genéricas de gestão, que não distinguem perfis de usuário nem protegem informações sensíveis, a plataforma combina controle de acesso por papel, sigilo clínico e indicadores automatizados voltados à prestação de contas do terceiro setor. O principal benefício é a eliminação da fragmentação de dados, que reduz retrabalho e perda de informações, com meta mensurável de diminuir em pelo menos 45% o tempo de geração do relatório mensal de impacto para financiadores.
+A diferença para as planilhas e para ferramentas genéricas está no que elas não fazem: separar perfis de usuário e proteger dado sensível. A Nexus combina acesso por papel, sigilo do prontuário e indicadores automáticos para a prestação de contas. O benefício mais direto é acabar com a fragmentação dos dados, com a meta de reduzir em pelo menos 45% o tempo gasto para montar o relatório mensal de impacto.
 
 
 *b) Preço (até 200 palavras)*
-*Explique o modelo de precificação adotado e justifique com base nas análises anteriores.*
 
-A plataforma adota um modelo de custo zero de licenciamento: por se tratar de um projeto acadêmico desenvolvido para uma organização sem fins lucrativos, não há cobrança pela aplicação, e os custos operacionais se restringem à hospedagem em nuvem e ao banco de dados PostgreSQL, mantidos em planos gratuitos ou de baixo custo.
+A Nexus adota custo zero de licenciamento. Por ser um projeto acadêmico feito para uma organização sem fins lucrativos, não há cobrança pela aplicação; os custos se resumem à hospedagem em nuvem e ao banco PostgreSQL, mantidos em planos gratuitos ou baratos.
 
-Essa escolha se justifica pelas análises anteriores. A análise das Cinco Forças de Porter (seção 2.1.1) evidenciou o alto poder de barganha dos financiadores, agravado pela previsão de redução de aportes apontada no Relatório BISC 2024; nesse cenário, qualquer mensalidade de software comprometeria a sustentabilidade da ONG. Além disso, o público atendido depende de iniciativas gratuitas, o que inviabiliza repassar custos aos usuários finais. Na prática, o preço pago pela Pulse Mais é o custo de adoção: o esforço de migração das planilhas e de treinamento da equipe, mitigado pelos scripts de importação e pela interface construída a partir do fluxo de trabalho real da instituição. Como retorno, a economia de horas na geração de relatórios e a maior capacidade de comprovar impacto fortalecem a captação de recursos.
+A escolha vem das análises anteriores. As Cinco Forças de Porter (seção 2.1.1) mostraram o alto poder de barganha dos financiadores, num setor em que o recurso está concentrado em poucos grandes doadores (Censo GIFE, 2024–2025); qualquer mensalidade de software pesaria sobre a sustentabilidade da ONG. Também não há como repassar custo ao público atendido, que depende de iniciativas gratuitas. Na prática, o que a Pulse Mais "paga" é o esforço de adoção — migrar as planilhas e treinar a equipe —, reduzido pelos scripts de importação e por uma interface desenhada a partir do trabalho real da instituição. Em troca, economiza horas de relatório e ganha capacidade de comprovar impacto, o que fortalece a captação.
 
 
 *c) Praça (Distribuição) (até 200 palavras)*
-*Apresente os canais digitais utilizados para distribuir e entregar a aplicação ao público.*
 
-A distribuição da aplicação é integralmente digital. O canal principal é a própria plataforma web, hospedada em nuvem e acessível por navegador, sem necessidade de instalação, com interface responsiva que se adapta a desktop e dispositivos móveis. Essa escolha reflete o perfil dos usuários: a equipe da Pulse Mais acessa o sistema pelos computadores da instituição durante a rotina de trabalho, enquanto alunos e ex-alunos, majoritariamente usuários de smartphone, acessam o Portal do Aluno pelo celular.
+A distribuição é toda digital. O canal principal é a própria plataforma web, hospedada em nuvem e aberta pelo navegador, sem instalação, com layout que se ajusta a computador e celular. Isso acompanha o uso real: a equipe acessa pelos computadores da Pulse Mais na rotina de trabalho, enquanto alunos e ex-alunos entram no Portal pelo smartphone.
 
-A entrega ocorre em camadas. Para gestores, coordenadores e psicólogo, o acesso se dá por login com permissões diferenciadas por papel, garantindo que cada usuário visualize apenas as informações pertinentes à sua função. Para os jovens, o link do Portal é divulgado nos canais já consolidados da ONG, como o WhatsApp institucional e os comunicados em aula, o que reduz a barreira de adoção ao aproveitar hábitos digitais existentes. Complementarmente, o repositório no GitHub, com código documentado, funciona como canal de distribuição técnica, permitindo que a instituição mantenha e evolua a plataforma com autonomia. A hospedagem em nuvem assegura disponibilidade contínua e escalabilidade conforme o crescimento da base de alunos.
+A entrega é dividida por perfil. Gestores, coordenadores e psicólogo acessam por login com permissões próprias, de modo que cada um veja apenas o que lhe cabe. Para os jovens, o link do Portal circula nos canais que a ONG já usa — o WhatsApp institucional e os avisos em aula —, o que reduz a barreira de adoção por aproveitar um hábito existente. O código fica versionado no GitHub e documentado, o que permite à instituição manter e evoluir a plataforma por conta própria. A hospedagem em nuvem garante que o sistema fique disponível e acompanhe o crescimento da base de alunos.
 
 
 *d) Promoção (até 200 palavras)*
-*Descreva as estratégias digitais planejadas, como SEO, redes sociais, marketing de conteúdo e campanhas pagas.*
 
-Como a plataforma é de uso interno e direcionado, a estratégia de promoção prioriza a adoção pelos usuários e o fortalecimento institucional da Pulse Mais, em vez de aquisição massiva de público. Internamente, o lançamento será apoiado por sessões de onboarding com a equipe, tutoriais curtos em vídeo e guias rápidos de uso, mitigando o risco de baixo engajamento identificado na matriz de riscos. Para os alunos, a divulgação do Portal ocorrerá nos canais já ativos da ONG, como grupos de WhatsApp e comunicados em aula, com mensagens centradas no benefício de acompanhar a própria trajetória.
+Por ser uma ferramenta de uso interno, a promoção mira a adoção pela equipe e o fortalecimento da Pulse Mais, não a conquista de público em massa. Dentro da instituição, o lançamento será apoiado por sessões de onboarding, tutoriais curtos em vídeo e guias rápidos — uma forma de conter o risco de baixo engajamento mapeado na matriz de riscos. Para os alunos, a divulgação do Portal acontece nos canais já ativos da ONG, como os grupos de WhatsApp e os avisos em aula, com foco no benefício de acompanhar a própria trajetória.
 
-Externamente, a plataforma alimenta o marketing de conteúdo da instituição: os indicadores do dashboard geram publicações para o LinkedIn e o Instagram institucionais, relatórios para financiadores e apresentações em eventos do terceiro setor, transformando dados de impacto em narrativa de captação de recursos. Práticas de SEO no site da ONG, com palavras-chave como capacitação gratuita de jovens em tecnologia, ampliam a visibilidade orgânica para potenciais doadores e parceiros. Campanhas pagas não são prioritárias dado o orçamento restrito; caso adotadas, o canal indicado é o Google Ad Grants, que oferece crédito gratuito de anúncios para organizações sem fins lucrativos.
+Para fora, a plataforma abastece a comunicação institucional: os números do dashboard viram posts no LinkedIn e no Instagram, relatórios para financiadores e material para eventos do setor. No site da ONG, palavras-chave como "capacitação gratuita de jovens em tecnologia" ampliam o alcance orgânico junto a possíveis doadores. Campanhas pagas não são prioridade diante do orçamento restrito; se forem usadas, o caminho é o Google Ad Grants, que dá crédito gratuito de anúncios para organizações sem fins lucrativos.
 
 
-## 6.7 Business Model Canvas
+## 6.6 Business Model Canvas
 
-O Business Model Canvas, proposto por Osterwalder e Pigneur (2010), é uma ferramenta estratégica utilizada para representar a lógica de criação, entrega e captura de valor de um negócio por meio de nove blocos fundamentais. Neste projeto, o Canvas foi elaborado para representar o funcionamento da plataforma Nexus, desenvolvida para apoiar a gestão da jornada dos jovens atendidos pela Pulse Mais. A análise permitiu compreender como a solução gera valor para seus usuários, quais recursos são necessários para sua operação e quais atividades sustentam seu funcionamento. Diferentemente da atuação institucional da ONG, o modelo foi construído considerando a Nexus como uma solução digital independente, voltada à centralização de dados, ao acompanhamento da trajetória dos mais de 180 jovens atendidos pela organização e ao suporte à tomada de decisão baseada em informações confiáveis e atualizadas.
+O Business Model Canvas, proposto por Osterwalder e Pigneur (2010), é uma ferramenta estratégica utilizada para representar a lógica de criação, entrega e captura de valor de um negócio por meio de nove blocos fundamentais. Neste projeto, o Canvas foi elaborado para representar o funcionamento da plataforma Nexus, desenvolvida para apoiar a gestão da jornada dos jovens atendidos pela Pulse Mais. A análise ajudou a entender como a Nexus gera valor, de que recursos depende e quais atividades a sustentam. O modelo foi construído tratando a plataforma como uma solução digital própria — voltada a centralizar dados, acompanhar a trajetória dos jovens atendidos pela organização e apoiar decisões com base em informação confiável e atualizada.
 
 <div align="center">
-  <sub>Figura x — Business Model Canvas — Oportunidades</sub><br>
-  <img src="./assets/businessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
+  <sub>Figura 86 — Business Model Canvas</sub><br>
+  <img src="./assets/BusinessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-### 6.7.1 Segmentos de Clientes
+### 6.6.1 Segmentos de Clientes
 
 O segmento principal da plataforma é composto pela equipe gestora da Pulse Mais, incluindo coordenação pedagógica, psicólogos, gestores de projetos e diretoria. Esses usuários utilizam a Nexus para registrar, consultar e analisar informações relacionadas à trajetória dos jovens, apoiando processos de acompanhamento, monitoramento de indicadores e tomada de decisões estratégicas. Como segmento secundário, foram considerados os alunos ativos e ex-alunos da organização, que acessam o Portal do Aluno para acompanhar sua jornada formativa, atualizar informações cadastrais e manter vínculo com a instituição após a conclusão dos programas. Esse público possui papel relevante na estratégia da Pulse Mais, uma vez que contribui para a cultura de give back, na qual ex-alunos retornam à rede como mentores, parceiros ou divulgadores de oportunidades para novos participantes. Embora parceiros institucionais possam se beneficiar dos indicadores gerados pela plataforma, eles não constituem o público-alvo principal da solução.
 
-### 6.7.2 Proposta de Valor
+### 6.6.2 Proposta de Valor
 
 A Nexus oferece uma plataforma centralizada para a gestão da jornada dos alunos da Pulse Mais, substituindo processos fragmentados baseados em planilhas dispersas, registros descentralizados e informações armazenadas em diferentes meios de comunicação. A solução atua como uma Single Source of Truth (SSOT), consolidando dados acadêmicos, sociais e profissionais em um único ambiente digital, proporcionando maior controle, rastreabilidade e confiabilidade das informações institucionais. Além de eliminar retrabalho e reduzir inconsistências nos registros, a plataforma disponibiliza dashboards gerenciais e indicadores automatizados que apoiam a tomada de decisão e facilitam a geração de relatórios de impacto social. A Nexus também permite a identificação precoce de situações de risco, como evasão ou baixa participação, possibilitando intervenções preventivas por parte da equipe. Como diferencial, a solução conta com prontuário digital com controle de acesso por perfil, garantindo que informações sensíveis sejam acessadas apenas por profissionais autorizados, em conformidade com a Lei Geral de Proteção de Dados (LGPD). Para os alunos e ex-alunos, o Portal do Aluno oferece acesso contínuo à própria trajetória formativa, promovendo autonomia, engajamento e fortalecimento do relacionamento com a organização.
 
-### 6.7.3. Canais
+### 6.6.3. Canais
 
 A entrega de valor da Nexus ocorre principalmente por meio da própria plataforma web. A equipe gestora acessa a solução através de uma interface administrativa desenvolvida para atender às necessidades operacionais e estratégicas da organização, enquanto alunos e ex-alunos utilizam o Portal do Aluno para consulta e atualização de informações. Complementarmente, a adoção da plataforma é apoiada por treinamentos e processos de onboarding realizados de forma presencial ou remota, garantindo que os usuários compreendam corretamente as funcionalidades disponíveis. Relatórios analíticos, dashboards gerenciais e comunicados institucionais também atuam como mecanismos de distribuição de informações relevantes para os diferentes perfis de usuários.
 
-### 6.7.4. Relacionamento com Clientes
+### 6.6.4. Relacionamento com Clientes
 
 O relacionamento promovido pela Nexus é baseado em uma combinação de autoatendimento, assistência dedicada e comunicação automatizada. A equipe gestora utiliza a plataforma de forma autônoma para registrar e consultar informações, enquanto alunos e ex-alunos acessam diretamente o Portal do Aluno para acompanhar sua trajetória sem necessidade de intermediação constante. O suporte técnico e os treinamentos fornecem assistência especializada quando necessário, contribuindo para a adoção adequada da solução. Além disso, notificações automáticas auxiliam no acompanhamento contínuo dos participantes, alertando sobre pendências, registros incompletos ou situações que demandem atenção da equipe, fortalecendo a gestão proativa dos dados e dos processos institucionais.
 
-### 6.7.5. Fontes de Receita
+### 6.6.5. Fontes de Receita
 
 Por se tratar de uma solução desenvolvida para uso interno da Pulse Mais, a Nexus não possui atualmente um modelo de comercialização direta. Dessa forma, o bloco de fontes de receita é tratado sob a perspectiva da sustentabilidade financeira da iniciativa. Os recursos necessários para sua manutenção são provenientes principalmente de projetos financiados por editais, doações institucionais e orçamento operacional da própria organização. Embora não gere receita direta, a plataforma produz valor econômico indireto ao reduzir retrabalho, otimizar processos administrativos e aumentar a eficiência operacional. A disponibilidade de indicadores confiáveis fortalece a prestação de contas junto a financiadores e parceiros, ampliando a capacidade de captação de recursos e contribuindo para a sustentabilidade institucional da Pulse Mais. Como oportunidade futura, identifica-se a possibilidade de adaptação e licenciamento da solução para outras organizações do terceiro setor, permitindo a criação de uma fonte complementar de receita baseada em um modelo de software reutilizável.
 
-### 6.7.6. Recursos Principais
+### 6.6.6. Recursos Principais
 
 Os recursos essenciais para o funcionamento da Nexus incluem a própria aplicação web, o banco de dados centralizado, o Portal do Aluno e a infraestrutura de hospedagem em nuvem responsável por garantir disponibilidade, desempenho e segurança da informação. Também constituem recursos estratégicos os dados históricos dos participantes, as regras de negócio relacionadas ao acompanhamento da jornada dos jovens e o conhecimento operacional acumulado pela equipe da Pulse Mais ao longo dos anos de atuação. Além disso, a equipe técnica responsável pelo desenvolvimento, manutenção e evolução da plataforma desempenha papel fundamental para assegurar a continuidade e a adequação da solução às necessidades da organização.
 
-### 6.7.7. Atividades Principais
+### 6.6.7. Atividades Principais
 
 As atividades-chave da Nexus estão diretamente relacionadas à geração de valor para a gestão institucional da Pulse Mais. Entre elas destacam-se o acompanhamento da jornada dos alunos, o monitoramento de frequência e participação em atividades, o registro de mentorias e atendimentos realizados pela equipe multidisciplinar e a geração de indicadores de impacto social. A plataforma também apoia a identificação preventiva de situações que demandem intervenção, como riscos de evasão ou baixa participação, permitindo ações mais rápidas e assertivas. Essas atividades transformam dados operacionais em informações estratégicas capazes de apoiar a tomada de decisão e a melhoria contínua dos programas oferecidos pela organização.
 
-### 6.7.8. Parcerias Principais
+### 6.6.8. Parcerias Principais
 
 As parcerias associadas à Nexus abrangem tanto aspectos tecnológicos quanto institucionais. No âmbito tecnológico, destacam-se os provedores de infraestrutura em nuvem, responsáveis por garantir disponibilidade, escalabilidade e segurança da plataforma, além das ferramentas de análise de dados e dos serviços voltados à conformidade com a LGPD. No âmbito institucional, a solução é fortalecida pelas parcerias mantidas pela Pulse Mais com instituições de ensino, empresas apoiadoras, mentores voluntários e organizações parceiras que contribuem para a formação, o acompanhamento e a empregabilidade dos jovens atendidos. Essas relações ampliam a qualidade dos dados registrados na plataforma e fortalecem o ecossistema de apoio que sustenta a jornada dos participantes.
 
-### 6.7.9. Estrutura de Custos
+### 6.6.9. Estrutura de Custos
 
 A estrutura de custos da Nexus é orientada à manutenção da qualidade, confiabilidade e disponibilidade da solução. Os custos tecnológicos incluem hospedagem em nuvem, banco de dados, ferramentas de desenvolvimento, monitoramento e mecanismos de segurança da informação. Os custos operacionais abrangem manutenção evolutiva da plataforma, suporte aos usuários, gestão da qualidade dos dados e atividades relacionadas ao desenvolvimento contínuo da solução. Já os custos administrativos envolvem treinamentos, documentação técnica, governança das informações institucionais e adequação às exigências da LGPD. Essa estrutura garante a continuidade operacional da plataforma e assegura seu alinhamento às necessidades estratégicas da Pulse Mais, permitindo que a organização utilize dados confiáveis para potencializar seu impacto social.
 
@@ -5464,6 +5448,26 @@ Booch, Grady; Rumbaugh, James; Jacobson, Ivar. UML: Guia do Usuário ed. 3, 2007
 DevMedia. MER e DER: Modelagem de Banco de Dados. Disponível em: https://www.devmedia.com.br/mer-e-der-modelagem-de-bancos-de-dados/14332#:~:text=O%20Modelo%20Entidade%20Relacionamento%20(tamb%C3%A9m,elas%20se%20relacionam%20entre%20si%20(. Acesso em 07 mai 2026.
 
 FROST, Brad. Atomic Design. Brad Frost, 2016. Disponível em: https://atomicdesign.bradfrost.com. Acesso em: mai. 2026.
+
+BRASIL. Lei nº 13.019, de 31 de julho de 2014. Marco Regulatório das Organizações da Sociedade Civil (MROSC). Brasília: Presidência da República, 2014. Disponível em: http://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019.htm. Acesso em: jun. 2026.
+
+CETIC.BR. TIC Organizações Sem Fins Lucrativos 2022. São Paulo: Comitê Gestor da Internet no Brasil, 2022. Disponível em: https://cetic.br/. Acesso em: jun. 2026.
+
+COMUNITAS. Benchmarking do Investimento Social Corporativo (BISC) 2024. São Paulo: Comunitas, 2025. Disponível em: https://bisc.org.br/. Acesso em: jun. 2026.
+
+ENDEAVOR BRASIL. Futuros possíveis: profissionais de tecnologia em empresas e organizações. São Paulo: Endeavor, 2023. Disponível em: https://endeavor.org.br/estudos/capital-humano/futuros-possiveis-profissionais-de-tecnologia-em-empresas-e-organizacoes/. Acesso em: jun. 2026.
+
+FÓRUM ECONÔMICO MUNDIAL (WEF). Future of Jobs Report 2025. Genebra: World Economic Forum, 2025. Disponível em: https://reports.weforum.org/docs/WEF_Future_of_Jobs_2025_Press_Release_PTBR.pdf. Acesso em: jun. 2026.
+
+GIFE. Censo GIFE 2024–2025: Investimento Social Privado atinge R$ 5,8 bilhões. São Paulo: GIFE, 2025. Disponível em: https://gife.org.br/especial-redegife-investimento-social-privado-atinge-r5-8-bilhoes-censogife-2024-2025/. Acesso em: jun. 2026.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua): jovens que não estudam nem trabalham. Rio de Janeiro: IBGE, 2025. Disponível em: https://www.ibge.gov.br/. Acesso em: jun. 2026.
+
+INSTITUTO DE PESQUISA ECONÔMICA APLICADA (IPEA). Mapa das Organizações da Sociedade Civil: Brasil tem 879.326 organizações ativas até 2023. Brasília: Ipea, 2023. Disponível em: https://mapaosc.ipea.gov.br/post/186/mapa-brasil-tem-879.326-organizacoes-ativas-ate-2023. Acesso em: jun. 2026.
+
+OSTERWALDER, Alexander; PIGNEUR, Yves. Business Model Generation: inovação em modelos de negócios. Rio de Janeiro: Alta Books, 2011.
+
+SITAWI FINANÇAS DO BEM; FIPE. A importância do Terceiro Setor para o PIB no Brasil. São Paulo: Sitawi, 2023. Disponível em: https://info.sitawi.net/terceiro-setor-pib-brasil. Acesso em: jun. 2026.
 
 # <a name="c9"></a>Anexos
 
