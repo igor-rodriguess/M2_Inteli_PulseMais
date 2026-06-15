@@ -1,6 +1,6 @@
 import request from 'supertest';
 import pool from '../../config/databaseTeste';
-import app from '../../../app';
+import app from '../../app';
 import { AlunoCoordenadora, Coordenadora, Relatorio } from '../../database/models/coordenadora.model';
 
 jest.mock('../../config/databaseTeste', () => ({

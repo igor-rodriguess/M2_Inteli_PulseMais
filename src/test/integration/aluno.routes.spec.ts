@@ -1,6 +1,6 @@
 import request from 'supertest';
 import pool from '../../config/databaseTeste';
-import app from '../../../app';
+import app from '../../app';
 import { Aluno } from '../../database/models/aluno.model';
 
 jest.mock('../../config/databaseTeste', () => ({
