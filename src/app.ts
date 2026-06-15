@@ -1,16 +1,16 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
-import alunoRoutes from './src/routes/aluno.routes';
-import psicologoRoutes from './src/routes/psicologo.routes';
-import empregoRoutes from './src/routes/emprego.routes';
-import pool from './src/config/databaseTeste';
-import coordenadoraRoutes from './src/routes/coordenadora.routes';
-import gestorRoutes from './src/routes/gestor.routes';
-import turmasRoutes from './src/routes/turmasRoutes';
-import jornadaRoutes from './src/routes/jornadaRoutes';
-import frequenciaRoutes from './src/routes/frequenciaRoutes';
-import dashboardRoutes from './src/routes/dashboard.routes';
-import anotacaoRoutes from './src/routes/anotacao.routes';
+import alunoRoutes from './routes/aluno.routes';
+import psicologoRoutes from './routes/psicologo.routes';
+import empregoRoutes from './routes/emprego.routes';
+import pool from './config/databaseTeste';
+import coordenadoraRoutes from './routes/coordenadora.routes';
+import gestorRoutes from './routes/gestor.routes';
+import turmasRoutes from './routes/turmasRoutes';
+import jornadaRoutes from './routes/jornadaRoutes';
+import frequenciaRoutes from './routes/frequenciaRoutes';
+import dashboardRoutes from './routes/dashboard.routes';
+import anotacaoRoutes from './routes/anotacao.routes';
 
 interface ErroBanco {
     message?: string;

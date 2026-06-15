@@ -1,7 +1,7 @@
 import request from 'supertest';
 import pool from '../../config/databaseTeste';
 import { AlunoDetalhadoGestor, AlunoGestor } from '../../database/models/gestor.model';
-import app from '../../../app';
+import app from '../../app';
 
 jest.mock('../../config/databaseTeste', () => ({
   __esModule: true,
