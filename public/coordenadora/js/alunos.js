@@ -321,6 +321,43 @@
         carregarAlunos();
       });
     }
+
+    const botaoDropdown = document.getElementById('btn-adicionar-alunos');
+    const menuDropdown = document.getElementById('menu-adicionar-alunos');
+    const btnImportarCsv = document.getElementById('btn-importar-csv');
+    const inputCsv = document.getElementById('input-csv-alunos');
+    const dropdownContainer = document.getElementById('btn-dropdown-alunos');
+
+    if (botaoDropdown && menuDropdown) {
+      botaoDropdown.addEventListener('click', () => {
+        const aberto = menuDropdown.hasAttribute('hidden');
+        menuDropdown.toggleAttribute('hidden', !aberto);
+      });
+    }
+
+    if (btnImportarCsv && inputCsv) {
+      btnImportarCsv.addEventListener('click', () => inputCsv.click());
+      inputCsv.addEventListener('change', function () {
+        const arquivo = this.files[0];
+        if (!arquivo) {
+          return;
+        }
+        window.location.href = `importacao-csv.html?arquivo=${encodeURIComponent(arquivo.name)}`;
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      if (!dropdownContainer || !menuDropdown || !botaoDropdown) {
+        return;
+      }
+
+      const alvo = event.target;
+      if (dropdownContainer.contains(alvo)) {
+        return;
+      }
+
+      menuDropdown.setAttribute('hidden', '');
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
