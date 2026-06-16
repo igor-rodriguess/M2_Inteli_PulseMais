@@ -8,25 +8,32 @@
 
 ## Nome do grupo
 
-## :student: Integrantes: 
-- <a href="www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a">Enzo Ferrer Campoi/a>
-- <a href="https://www.linkedin.com/in/lucas-andrade-sva?utm_source=share_via&utm_content=profile&utm_medium=member_android">Lucas Andrade Silva </a>
-- <a href="www.linkedin.com/in/melissa-leonel-d-angelo-389845405">Melissa Leonel D'Angelo</a> 
-- <a href="https://www.linkedin.com/">Ana Camily Figueiredo dos Santos ADD LINK </a> 
-- <a href="www.linkedin.com/in/miguel-rodrigues-1b72863b0">Miguel Augusto Evelin Freire Rodrigues</a>
-- <a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/">Igor da Silva Rodrigues</a> 
-- <a href="www.linkedin.com/in/samuel-chen-7244893b6">Samuel Yenyu Chen </a>
-- <a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/">Raphaela Rodrigues Luvizotto</a>
+## 👨‍🎓 Integrantes:
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/erika-vieira-tech/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/erika.jpeg" width="100" height="100" alt="Ana Camily  - Foto" /><br><sub><b>Ana Camily Figueiredo dos Santos</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/felipe-sodr%C3%A9-pess%C3%B4a/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/felipe.jpeg" width="100" height="100" alt="Enzo Campoi- Foto"/><br><sub><b>Enzo Ferreira Campoi</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/igor.jpeg" width="100" height="100" alt="Igor Rodrigues - Foto"/><br><sub><b>Igor da Silva Rodrigues</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/lucas-andrade-sva/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/gabi.jpeg" width="100" height="100" alt="Lucas Silva - Foto"/><br><sub><b>Lucas Andrade Silva</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/melissa-leonel-dangelo/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/julia.jpeg" width="100" height="100" alt="Melissa D'Angelo - Foto"/><br><sub><b>Melissa Leonel D'Angelo</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/miguel-rodrigues-1b72863b0/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/maria.jpeg" width="100" height="100" alt="Miguel Rodrigues- Foto"/><br><sub><b>Miguel Rodrigues</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/matheus.jpeg" width="100" height="100" alt="Raphaela Luvizotto - Foto"/><br><sub><b>Raphaela Rodrigues Luvizotto</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/samuel-chen-7244893b6/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/vini.jpeg" width="100" height="100" alt="Samuel Chen - Foto"/><br><sub><b> Samuel Yenyu Chen</b></sub></a></td>
+    </tr>
+  </table>
+</div>
 
 ## :teacher: Professores:
 ### Orientador(a) 
-- <a href="https://www.linkedin.com/">Julia Stateri </a>
+- <a href="https://www.linkedin.com/in/juliastateri/?locale=pt">Julia Stateri </a>
 ### Instrutores
 - <a href="https://www.linkedin.com/in/zotovici/">Andrea Zotovici </a>
 - <a href="https://www.linkedin.com/in/fabiocassiosouza/">Fabio Cassio </a> 
 - <a href="https://www.linkedin.com/in/fernando-pizzo-208b526a/">Fernando Pizzo </a> 
 - <a href="https://www.linkedin.com/in/vanunes/">Vanessa Nunes </a>
-- <a href="https://www.linkedin.com/">Ana Cristina </a>
+- <a href="https://www.linkedin.com/in/anacristinadossantos/">Ana Cristina dos Santos</a>
 
 
 ## 📝 Descrição
