@@ -13,19 +13,19 @@
 <div align="center">
   <table>
     <tr>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/erika-vieira-tech/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/erika.jpeg" width="100" height="100" alt="Ana Camily  - Foto" /><br><sub><b>Ana Camily Figueiredo dos Santos</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/felipe-sodr%C3%A9-pess%C3%B4a/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/felipe.jpeg" width="100" height="100" alt="Enzo Campoi- Foto"/><br><sub><b>Enzo Ferreira Campoi</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/igor.jpeg" width="100" height="100" alt="Igor Rodrigues - Foto"/><br><sub><b>Igor da Silva Rodrigues</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/lucas-andrade-sva/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/gabi.jpeg" width="100" height="100" alt="Lucas Silva - Foto"/><br><sub><b>Lucas Andrade Silva</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/melissa-leonel-dangelo/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/julia.jpeg" width="100" height="100" alt="Melissa D'Angelo - Foto"/><br><sub><b>Melissa Leonel D'Angelo</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/miguel-rodrigues-1b72863b0/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/maria.jpeg" width="100" height="100" alt="Miguel Rodrigues- Foto"/><br><sub><b>Miguel Rodrigues</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/matheus.jpeg" width="100" height="100" alt="Raphaela Luvizotto - Foto"/><br><sub><b>Raphaela Rodrigues Luvizotto</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/samuel-chen-7244893b6/"><img style="border-radius: 10%; object-fit: cover;" src="documents/assets/vini.jpeg" width="100" height="100" alt="Samuel Chen - Foto"/><br><sub><b> Samuel Yenyu Chen</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/erika-vieira-tech/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/Ana.jpeg" width="100" height="100" alt="Ana Camily - Foto" /><br><sub><b>Ana Figueiredo </b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/felipe-sodr%C3%A9-pess%C3%B4a/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/Enzo.jpeg" width="100" height="100" alt="Enzo Campoi - Foto"/><br><sub><b>Enzo Campoi</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/igor.jpeg" width="100" height="100" alt="Igor Rodrigues - Foto"/><br><sub><b>Igor Rodrigues</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/lucas-andrade-sva/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/Lucas.jpeg" width="100" height="100" alt="Lucas Silva - Foto"/><br><sub><b>Lucas Andrade </b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/melissa-leonel-dangelo/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/Melissa.jpeg" width="100" height="100" alt="Melissa D'Angelo - Foto"/><br><sub><b>Melissa D'Angelo</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/miguel-rodrigues-1b72863b0/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/Miguel.jpeg" width="100" height="100" alt="Miguel Rodrigues - Foto"/><br><sub><b>Miguel Rodrigues</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/Rapha.jpeg" width="100" height="100" alt="Raphaela Luvizotto - Foto"/><br><sub><b>Raphaela  Luvizotto</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/samuel-chen-7244893b6/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/Samuel.jpeg" width="100" height="100" alt="Samuel Chen - Foto"/><br><sub><b> Samuel Chen</b></sub></a></td>
     </tr>
   </table>
 </div>
 
-## :teacher: Professores:
+## Professores:
 ### Orientador(a) 
 - <a href="https://www.linkedin.com/in/juliastateri/?locale=pt">Julia Stateri </a>
 ### Instrutores
