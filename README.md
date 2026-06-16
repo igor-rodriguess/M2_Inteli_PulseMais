@@ -9,10 +9,10 @@
 ## Nome do grupo
 
 ## :student: Integrantes: 
-- <a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/">Enzo Ferrer Campoi</a>
+- <a href="www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a">Enzo Ferrer Campoi/a>
 - <a href="https://www.linkedin.com/in/lucas-andrade-sva?utm_source=share_via&utm_content=profile&utm_medium=member_android">Lucas Andrade Silva </a>
 - <a href="www.linkedin.com/in/melissa-leonel-d-angelo-389845405">Melissa Leonel D'Angelo</a> 
-- <a href="https://www.linkedin.com/in/ana-camily-figueiredo-1125a83b1?utm_source=share_via&utm_content=profile&utm_medium=member_ios">Ana Camily Figueiredo dos Santos</a> 
+- <a href="https://www.linkedin.com/">Ana Camily Figueiredo dos Santos ADD LINK </a> 
 - <a href="www.linkedin.com/in/miguel-rodrigues-1b72863b0">Miguel Augusto Evelin Freire Rodrigues</a>
 - <a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/">Igor da Silva Rodrigues</a> 
 - <a href="www.linkedin.com/in/samuel-chen-7244893b6">Samuel Yenyu Chen </a>
@@ -20,36 +20,22 @@
 
 ## :teacher: Professores:
 ### Orientador(a) 
-- <a href="https://www.linkedin.com/in/juliastateri/?locale=pt">Julia Stateri </a>
+- <a href="https://www.linkedin.com/">Julia Stateri </a>
 ### Instrutores
 - <a href="https://www.linkedin.com/in/zotovici/">Andrea Zotovici </a>
 - <a href="https://www.linkedin.com/in/fabiocassiosouza/">Fabio Cassio </a> 
 - <a href="https://www.linkedin.com/in/fernando-pizzo-208b526a/">Fernando Pizzo </a> 
 - <a href="https://www.linkedin.com/in/vanunes/">Vanessa Nunes </a>
-- <a href="hps://www.linkedin.com/in/anacristinadossantos/">Ana Cristina </a>
+- <a href="https://www.linkedin.com/">Ana Cristina </a>
 
 
 ## 📝 Descrição
 
-A Pulse Mais é uma organização da sociedade civil, sem fins lucrativos, que capacita jovens de baixa renda para carreiras em tecnologia por meio de cursos, mentorias, bolsas de estudo e uma rede de empregabilidade. Desde 2022, mais de 1.100 jovens passaram por suas iniciativas, e 74 conquistaram emprego na área até o final de 2025. Trata-se de um impacto crescente, que precisa ser medido, planejado e comprovado junto a parceiros e doadores.
+O Nexus é uma aplicação web desenvolvida para a Pulse Mais, organização sem fins lucrativos que capacita jovens de baixa renda em tecnologia por meio de aulas, mentorias, apoio psicológico e bolsas de estudo. O projeto nasceu de um problema concreto: as informações de mais de 1000 alunos e ex-alunos estavam dispersas em múltiplas planilhas separadas por projeto e ano, sem integração entre si, o que dificultava e aumentava a duração das análises estratégicas, gerava dependência da memória individual da equipe e compromete a capacidade da instituição de apresentar dados de impacto para parceiros e financiadores.
 
-Apesar dos resultados, a instituição enfrenta um desafio crítico na gestão de seus dados internos. As informações de alunos e ex-alunos encontram-se fragmentadas em múltiplas planilhas, organizadas por projeto e ano, sem integração entre si. Essa estrutura dificulta o acesso rápido às informações, aumenta a dependência do conhecimento individual dos colaboradores e compromete a análise histórica dos indicadores de impacto, reduzindo a capacidade de tomar decisões estratégicas baseadas em dados confiáveis.
+Para resolver isso, o Nexus funciona como uma Single Source of Truth (SSOT) da Pulse Mais, centralizando em um único ambiente toda a jornada do aluno: do cadastro e frequência nas aulas e eventos, ao registro de empregabilidade, certificados e acompanhamento psicológico. A plataforma atende a quatro perfis distintos, cada um com permissões e funcionalidades específicas.
 
-Para solucionar esse problema, a equipe Nexus desenvolveu uma aplicação web que funciona como Single Source of Truth (SSOT) da instituição: um ambiente único que centraliza toda a jornada do estudante, incluindo frequência em aulas e eventos, desempenho, certificados e situação de empregabilidade, desde o ingresso até a inserção no mercado de trabalho. A plataforma substitui as planilhas atuais e passa a ser o registro oficial da organização.
-
-O acesso à aplicação é dividido em quatro perfis, cada um com permissões específicas:
-
-- **Gestor:** acompanha métricas e indicadores de impacto em um dashboard consolidado;
-- **Coordenador(a):** registra desempenho, frequência e dados de empregabilidade dos alunos;
-- **Psicólogo(a):** mantém o prontuário de acompanhamento dos alunos;
-- **Aluno:** visualiza sua jornada no portal e mantém seus dados cadastrais atualizados.
-
-Destaca-se o tratamento dado às informações sensíveis: o prontuário psicológico é isolado dos demais perfis e acessível exclusivamente pela psicóloga, preservando o sigilo desses registros. A plataforma conta ainda com filtros avançados de segmentação e alertas de risco de evasão, que permitem à equipe atuar de forma preventiva antes do abandono do programa.
-
-A solução foi desenvolvida com HTML, CSS e JavaScript no front-end, Node.js no back-end e banco de dados relacional SQL. A migração das planilhas existentes para o banco de dados é realizada por meio de scripts de importação, garantindo a preservação de todo o histórico da instituição.
-
-O sucesso do projeto é avaliado por critérios mensuráveis: migração de 100% dos dados críticos sem perda de integridade, redução de pelo menos 45% no tempo de geração do relatório mensal de impacto e zero registros duplicados após a consolidação das planilhas. Dessa forma, a plataforma contribui para a eficiência operacional, a sustentabilidade da ONG e a ampliação do impacto social promovido pela Pulse Mais.
-
+O Gestor acessa um dashboard com indicadores consolidados de impacto: total de jovens ativos, empregados, concluintes e em risco de evasão, sinalizado automaticamente quando um aluno registra uma falta dentro de um mesmo módulo. Esses indicadores embasam decisões estratégicas e relatórios a investidores. Ele também tem acesso às métricas individuais de cada aluno e consegue enviar comunicados gerais. A Coordenadora atua no dia a dia da operação: registra frequências, acompanha a jornada individual de cada aluno, documenta conquistas de emprego e recebe alertas automáticos de evasão, além de poder visualizar todos os indicadores principais em um dashboard que contém os alunos ativos, a frequência média, o risco de evasão e a evolução da jornada. A Psicóloga acessa um prontuário digital exclusivo, com controle de acesso por perfil: gestores visualizam apenas um indicador geral de estabilidade, sem acesso ao conteúdo clínico. O Aluno tem um portal próprio onde consulta sua trajetória completa na Pulse Mais, atualiza dados de contato e acompanha os comunicados da equipe.
 
 ## 📝 Link de demonstração
 
