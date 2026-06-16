@@ -342,7 +342,18 @@
         if (!arquivo) {
           return;
         }
-        window.location.href = `importacao-csv.html?arquivo=${encodeURIComponent(arquivo.name)}`;
+
+        const leitor = new FileReader();
+        leitor.onload = (evento) => {
+          const conteudo = evento.target.result;
+          sessionStorage.setItem('csvDados', conteudo);
+          sessionStorage.setItem('csvNome', arquivo.name);
+          window.location.href = 'importacao-csv.html';
+        };
+        leitor.onerror = () => {
+          alert('Erro ao ler o arquivo. Tente novamente.');
+        };
+        leitor.readAsText(arquivo);
       });
     }
 
