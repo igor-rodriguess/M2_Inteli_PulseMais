@@ -120,7 +120,7 @@ app.get('/health/db', async (_req: Request, res: Response, next) => {
         const colunaStatus = colunas.rows.find(
             coluna => coluna.table_name === 'aluno' && coluna.column_name === 'status',
         );
-
+ 
         res.status(200).json({
             success: true,
             data: {
