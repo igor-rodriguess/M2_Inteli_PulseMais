@@ -91,7 +91,12 @@ export const autorizarRota = (req: RequisicaoAutenticada, res: Response, next: N
 export const protegerPaginaHtml = (req: RequisicaoAutenticada, res: Response, next: NextFunction): void => {
   const entradaDePasta = /^\/(aluno|coordenadora|gestor|psicologa)\/?$/.test(req.path);
 
-  if ((!req.path.endsWith('.html') && !entradaDePasta) || req.path === '/login.html') {
+  if (
+    (!req.path.endsWith('.html') && !entradaDePasta)
+    || req.path === '/login.html'
+    || req.path === '/login-standby.html'
+    || req.path === '/login/standby.html'
+  ) {
     next();
     return;
   }

@@ -62,6 +62,13 @@ app.use(cors({
 app.use(express.json({ limit: '5mb' }));
 app.use(identificarSessao);
 app.use('/auth', authRoutes);
+app.use('/assets', express.static('assets'));
+app.get('/login.html', (_req: Request, res: Response) => {
+    res.sendFile('index.html', { root: 'public/login' });
+});
+app.get('/login-standby.html', (_req: Request, res: Response) => {
+    res.redirect('/login/standby.html');
+});
 app.get('/', (_req: Request, res: Response) => {
     res.redirect('/login.html');
 });
