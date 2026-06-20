@@ -48,6 +48,23 @@ Para resolver isso, o Nexus funciona como uma Single Source of Truth (SSOT) da P
 
 O Gestor acessa um dashboard com indicadores consolidados de impacto: total de jovens ativos, empregados, concluintes e em risco de evasão, sinalizado automaticamente quando um aluno registra uma falta dentro de um mesmo módulo. Esses indicadores embasam decisões estratégicas e relatórios a investidores. Ele também tem acesso às métricas individuais de cada aluno e consegue enviar comunicados gerais. A Coordenadora atua no dia a dia da operação: registra frequências, acompanha a jornada individual de cada aluno, documenta conquistas de emprego e recebe alertas automáticos de evasão, além de poder visualizar todos os indicadores principais em um dashboard que contém os alunos ativos, a frequência média, o risco de evasão e a evolução da jornada. A Psicóloga acessa um prontuário digital exclusivo, com controle de acesso por perfil: gestores visualizam apenas um indicador geral de estabilidade, sem acesso ao conteúdo clínico. O Aluno tem um portal próprio onde consulta sua trajetória completa na Pulse Mais, atualiza dados de contato e acompanha os comunicados da equipe.
 
+## Stack Tecnológica
+
+A Nexus foi desenvolvida com uma stack web simples, organizada e adequada para uma aplicação com interface estática, API própria e banco de dados relacional.
+
+- **HTML:** estrutura das telas e páginas da aplicação.
+- **CSS:** estilização, responsividade e padronização visual da interface.
+- **JavaScript:** interações do front-end e consumo dos fluxos da aplicação.
+- **TypeScript:** tipagem e organização do código do back-end, aumentando a segurança durante o desenvolvimento.
+- **Node.js:** ambiente de execução utilizado para construir o servidor da aplicação.
+- **Express:** framework responsável pela criação das rotas, middlewares e endpoints da API.
+- **PostgreSQL:** banco de dados relacional usado para armazenar as informações da plataforma.
+- **Supabase:** serviço utilizado como infraestrutura para o banco PostgreSQL em nuvem.
+- **Jest:** ferramenta de testes automatizados, utilizada para validar controllers, services, repositories, rotas e fluxos de integração.
+- **pg:** biblioteca de conexão entre o back-end em Node.js e o banco PostgreSQL.
+- **dotenv:** gerenciamento de variáveis de ambiente, como credenciais e configurações do banco.
+- **cors:** configuração de acesso entre o front-end e a API.
+
 ## 📝 Link de demonstração
 
 _Coloque aqui o link para o vídeo de demonstração do projeto_
