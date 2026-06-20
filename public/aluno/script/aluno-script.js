@@ -25,12 +25,9 @@ function byId(id) {
 }
 
 function getRaAluno() {
-  const params = new URLSearchParams(window.location.search);
-
-  return params.get('ra')
-    || localStorage.getItem('alunoRa')
+  return localStorage.getItem('alunoRa')
     || localStorage.getItem('raAluno')
-    || '101';
+    || '';
 }
 
 function formatarData(valor) {

@@ -1,17 +1,10 @@
 (function (window, document) {
-  const DEFAULT_RM_GESTOR = '2001';
-
   function getParams() {
     return new URLSearchParams(window.location.search);
   }
 
   function getRmGestor() {
-    const params = getParams();
-
-    return params.get('rm')
-      || window.localStorage.getItem('rmGestor')
-      || window.PULSE_GESTOR_RM
-      || DEFAULT_RM_GESTOR;
+    return window.localStorage.getItem('rmGestor') || '';
   }
 
   function normalizarTexto(valor) {

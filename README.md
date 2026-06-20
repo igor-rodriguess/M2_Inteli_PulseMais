@@ -88,8 +88,21 @@ Isso instalará todas as dependências definidas no arquivo <b>package.json</b> 
 ```sh
 npm start
 ```
-5. Agora você pode acessar a aplicação através do link http://localhost:1234/
+5. Agora você pode acessar a tela de login compartilhada pelos quatro perfis através do link http://localhost:3000/login.html
 6. O servidor está online.
+
+### Credenciais iniciais
+
+O acesso exige o perfil, o e-mail ou a chave primária (RA para aluno e RM para os demais perfis) e a senha. Após executar `npm run migrate`, os registros existentes recebem uma senha inicial individual no formato `Nexus@<RA/RM>`. Exemplos para a base de desenvolvimento:
+
+| Perfil | Identificador | Senha inicial |
+|---|---:|---|
+| Aluno | `101` | `Nexus@101` |
+| Coordenadora | `1001` | `Nexus@1001` |
+| Gestor | `2001` | `Nexus@2001` |
+| Psicóloga | `3001` | `Nexus@3001` |
+
+As senhas são persistidas somente como hash bcrypt pelo PostgreSQL/`pgcrypto`. Configure `AUTH_SECRET` no `.env` com um valor longo e aleatório; o servidor recusa o segredo padrão em produção.
 
 ## 🗃 Histórico de lançamentos
 
