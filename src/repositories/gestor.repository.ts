@@ -363,6 +363,59 @@ export class GestorRepository {
     return resultado;
   }
 
+  async cadastrarAluno(dados: {
+    ra: number;
+    nome: string;
+    cpf: string;
+    email_primario: string;
+    tel_primario?: string;
+    genero?: string;
+    data_nasc?: string;
+    data_ingresso?: string;
+    categoria?: string;
+  }): Promise<number> {
+    // Verifica conflitos por RA, CPF ou e-mail
+    const conflito = await pool.query(
+      `SELECT ra, cpf, email_primario FROM aluno WHERE ra = $1 OR cpf = $2 OR email_primario = $3`,
+      [dados.ra, dados.cpf, dados.email_primario],
+    );
+
+    if (conflito.rows.length > 0) {
+      const err: any = new Error('CPF ou e-mail já cadastrado');
+      err.statusCode = 409;
+      throw err;
+    }
+
+    const result = await pool.query(
+      `INSERT INTO aluno (
+        ra,
+        nome,
+        cpf,
+        email_primario,
+        tel_primario,
+        genero,
+        data_nasc,
+        data_ingresso,
+        categoria,
+        status
+      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING ra`,
+      [
+        dados.ra,
+        dados.nome,
+        dados.cpf,
+        dados.email_primario,
+        dados.tel_primario ?? null,
+        dados.genero ?? null,
+        dados.data_nasc ?? null,
+        dados.data_ingresso ?? null,
+        dados.categoria ?? null,
+        true,
+      ],
+    );
+
+    return result.rows?.[0]?.ra ?? dados.ra;
+  }
+
   private extrairRegistrosCsv(arquivo: ArquivoImportacaoCsv): Array<RegistroHistoricoCsv | null> {
     const conteudo = arquivo.buffer.toString('utf-8').replace(/^\uFEFF/, '');
     const linhas = conteudo
