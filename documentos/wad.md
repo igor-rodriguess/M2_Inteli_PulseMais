@@ -5483,17 +5483,31 @@ A análise abaixo considera os registros da planilha de teste de casos críticos
 
 ---
 
-A estabilização do produto deverá ser realizada na Sprint 5 e não apenas como ajustes visuais isolados. A sprint deve ser orientada por quatro frentes: confiabilidade dos fluxos críticos, consistência dos dados, rastreabilidade das ações e validação por perfil de usuário.
+#### 5.2.1.3. Classificação dos problemas identificados
 
-Na frente de confiabilidade, os fluxos de comunicados, alertas, frequência e anotações devem ser revisados de ponta a ponta. Isso inclui conferir se o botão dispara a ação correta, se o back-end recebe os parâmetros esperados, se o banco persiste o registro e se a interface retorna feedback claro de sucesso ou erro. No caso dos comunicados, a correção deve abranger criação pela coordenadora, exibição para aluno, clique no comunicado, renderização de imagem e listagem cronológica.
+Classificando os problemas identificados nos testes utilizando uma escala de prioridade de 0 a 4, considerando seu impacto, gravidade e urgência de correção.
 
-Na frente de consistência dos dados, os blocos superiores de dashboard devem aceitar filtro por tempo e atualizar os valores exibidos. Também é necessário revisar a importação das planilhas, documentando de quais planilhas os dados vêm, quais colunas são aceitas, quais validações são aplicadas e como inconsistências como gênero incorreto, aluno inativo ou frequência ausente são tratadas antes de entrar no banco.
+| Perfil | Erro crítico consolidado | Impacto | Prioridade Sprint 5 |
+| --- | --- | --- | --- |
+| Coordenadora | Criação/publicação de comunicados inconsistente | Coordenadora não consegue acionar alunos ativos | 4 |
+| Gestor | Filtros, refresh e indicadores inconsistentes | Decisão gerencial baseada em dado incompleto | 4 |
+| Gestor | Alertas de evasão parcialmente funcionais | Risco de evasão pode não ser tratado a tempo | 4 |
+| Psicóloga | Autoria das anotações não exibida | Prontuário perde rastreabilidade e auditabilidade | 4 |
+| Aluno | Aviso de baixa frequência falha ou aparece parcialmente | Aluno perde visibilidade sobre risco de frequência | 3 |
+| Aluno | Comunicados com problemas de clique e imagem | Comunicação institucional não chega de forma confiável ao aluno | 3 |
+| Coordenadora | Registro de frequência e validações incompletas | Frequência pode ser registrada com erro ou sem bloqueio de regra | 3 |
+| Coordenadora | Filtros e dados importados inconsistentes | Segmentação de alunos perde confiabilidade | 3 |
+| Gestor | Anotações e frequência indisponíveis ou sem funcionamento | Gestor perde visão operacional do acompanhamento | 3 |
+| Aluno | Navegação de jornada/programas pouco clara | Acesso ao histórico formativo fica confuso | 2 |
+| Psicóloga | Lista/status de alunos pouco encontrável | Psicóloga demora para localizar alunos em atenção | 2 |
 
-Na frente de rastreabilidade, toda anotação deve exibir autor, perfil, data e horário de criação. Para a psicóloga, isso garante histórico auditável sem permitir edição indevida do prontuário. Para gestor e coordenadora, as anotações operacionais devem funcionar de forma separada das anotações clínicas, respeitando permissões e deixando claro o tipo de registro.
+**Conclusão dos testes:**
 
-Na frente de validação por perfil, a Sprint 5 deve conceber que acoordenadora crie comunicado com imagem; aluno abre comunicado e visualiza imagem; aluno visualiza alerta de baixa frequência; gestor filtra dashboard por período; gestor visualiza frequência; gestor aciona ou resolve alerta de evasão; psicóloga cria anotação com autoria visível; coordenadora registra frequência sem permitir data futura; importação rejeita ou sinaliza dados inválidos. O critério de aceite é que nenhum desses fluxos termine sem feedback visual e sem verificação no banco.
+Os testes indicam que a Sprint 5 deve priorizar a estabilização operacional em quatro frentes: confiabilidade dos fluxos críticos, consistência dos dados, rastreabilidade das ações e validação por perfil. Comunicados, alertas, frequência e anotações devem funcionar de ponta a ponta, com persistência correta e feedback visual. Dashboards e importações devem aplicar filtros e validações consistentes, enquanto as anotações devem exibir autoria, perfil, data e horário, respeitando as permissões e a separação entre registros clínicos e operacionais.
 
-Com essa mudança de foco, a Sprint 5 deixa de ser apenas uma sprint de acabamento e passa a ser uma sprint de entrega operacional.
+Os principais critérios de aceite são: publicação e visualização de comunicados com imagem; exibição de alertas de baixa frequência; filtros e indicadores gerenciais funcionais; consulta de frequência e tratamento de alertas de evasão; anotações com autoria visível; bloqueio de frequência em data futura; e rejeição ou sinalização de dados inválidos. 
+
+Assim, a Sprint 5 passa de uma etapa de acabamento para uma entrega operacional confiável.
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
