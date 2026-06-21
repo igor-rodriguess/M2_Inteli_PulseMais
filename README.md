@@ -17,8 +17,8 @@
 <div align="center">
   <table>
     <tr>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/erika-vieira-tech/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Ana.jpeg" width="100" height="100" alt="Ana Camily - Foto" /><br><sub><b>Ana Figueiredo</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/felipe-sodr%C3%A9-pess%C3%B4a/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Enzo.jpeg" width="100" height="100" alt="Enzo Campoi - Foto" /><br><sub><b>Enzo Campoi</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/ana-camily-figueiredo-1125a83b1/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Ana.jpeg" width="100" height="100" alt="Ana Camily - Foto" /><br><sub><b>Ana Figueiredo</b></sub></a></td>
+      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Enzo.jpeg" width="100" height="100" alt="Enzo Campoi - Foto" /><br><sub><b>Enzo Campoi</b></sub></a></td>
       <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/igor.jpeg" width="100" height="100" alt="Igor Rodrigues - Foto" /><br><sub><b>Igor Rodrigues</b></sub></a></td>
       <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/lucas-andrade-sva/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Lucas.jpeg" width="100" height="100" alt="Lucas Silva - Foto" /><br><sub><b>Lucas Andrade</b></sub></a></td>
       <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/melissa-leonel-dangelo/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Melissa.jpeg" width="100" height="100" alt="Melissa D'Angelo - Foto" /><br><sub><b>Melissa D'Angelo</b></sub></a></td>
@@ -350,23 +350,38 @@ Se a rota `/health` funcionar, mas `/health/db` retornar erro, o servidor está 
 
 ## 🗃 Histórico de lançamentos
 
-* 0.5.0 - XX/XX/2024
-    * 
-* 0.4.0 - XX/XX/2024
-    * 
-* 0.3.0 - XX/XX/2024
-    * 
-* 0.2.0 - XX/XX/2024
-    * 
-* 0.1.0 - XX/XX/2024
-    *
+* 1.0.0 - 30/04/2026
+    * Desenvolvimento básico do projeto: definição do minimundo, personas, user stories, requisitos funcionais e não funcionais, regras de negócio, casos de uso e matriz inicial de rastreabilidade.
+* 2.0.0 - 15/05/2026
+    * Desenvolvimento da modelagem visual e estrutural: criação dos wireframes e fluxos de navegação das user stories priorizadas, além dos diagramas UML, modelo entidade-relacionamento, DER e modelo físico do banco de dados.
+* 3.0.0 - 29/05/2026
+    * Desenvolvimento intermediário do projeto: criação do guia de estilos, protótipo de alta fidelidade, primeira versão funcional da WebAPI, documentação dos endpoints e atualização da arquitetura, modelagem de dados e rastreabilidade.
+* 4.0.0 - 12/06/2026
+    * Segunda versão funcional da aplicação web: desenvolvimento do front-end, integração com o back-end, fluxos principais ponta a ponta, suíte de testes automatizados da WebAPI e atualização da arquitetura, banco de dados, endpoints e rastreabilidade no WAD.
+* 5.0.0 - 26/06/2026
+    * Entrega final do projeto: realização de atualizações pontuais, correções de bugs e ajustes na aplicação com base nos feedbacks obtidos durante os testes de usabilidade.
 
 ## 📋 Licença/License
-```
-Alunos inteli (remover essa observação do readme.md após leitura e execução, junto com o link para o tutorial):
 
-1. Siga o tutorial para criação da licença: https://drive.google.com/file/d/1hXWLHUhjBkPVuGqeE2LZKozFntnJZzlx/view
-```
+<p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
+  <a property="dct:title" rel="cc:attributionURL" href="https://git.inteli.edu.br/graduacao/2026-1b/t29/g04">Nexus</a>
+  by
+  <span property="cc:attributionName">
+    <a href="https://www.inteli.edu.br/" target="_blank" rel="noopener noreferrer">Inteli</a>,
+    <a href="https://www.linkedin.com/in/ana-camily-figueiredo-1125a83b1/" target="_blank" rel="noopener noreferrer">Ana Camily Figueiredo</a>,
+    <a href="https://www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a/" target="_blank" rel="noopener noreferrer">Enzo Ferrer Campoi</a>,
+    <a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/" target="_blank" rel="noopener noreferrer">Igor da Silva Rodrigues</a>,
+    <a href="https://www.linkedin.com/in/lucas-andrade-sva/" target="_blank" rel="noopener noreferrer">Lucas Andrade Silva</a>,
+    <a href="https://www.linkedin.com/in/melissa-leonel-dangelo/" target="_blank" rel="noopener noreferrer">Melissa Leonel D’Angelo</a>,
+    <a href="https://www.linkedin.com/in/miguel-rodrigues-1b72863b0/" target="_blank" rel="noopener noreferrer">Miguel Augusto Evelin Freire Rodrigues</a>,
+    <a href="https://www.linkedin.com/in/samuel-chen-7244893b6/" target="_blank" rel="noopener noreferrer">Samuel Yenyu Chen</a> e
+    <a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/" target="_blank" rel="noopener noreferrer">Raphaela Rodrigues Luvizotto</a>
+  </span>
+  is licensed under
+  <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer">Attribution 4.0 International</a>.
+</p>
 
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/Intelihub/Template_M2/">MODELO GIT INTELI</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://www.yggbrasil.com.br/vr">Inteli, Nome do integrante 1, Nome do integrante 2, Nome do integrante 3, Nome do integrante 4, Nome do integrante 5, Nome do integrante 6, Nome do integrante 7</a> is licensed under <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
-
+<p>
+  <img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1" alt="Creative Commons">
+  <img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1" alt="Atribuição">
+</p>
