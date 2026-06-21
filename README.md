@@ -71,15 +71,50 @@ _Coloque aqui o link para o vídeo de demonstração do projeto_
 
 ## 📁 Estrutura de pastas
 
-Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
+A estrutura do repositório foi organizada para separar documentação, interfaces, back-end, banco de dados e testes automatizados.
 
-- <b>assets</b>: aqui estão os arquivos relacionados a elementos não-estruturados deste repositório, como imagens.
+```text
+g04/
+├── assets/
+├── documentos/
+│   ├── assets/
+│   ├── outros/
+│   ├── rascunhos/
+│   └── wad.md
+├── public/
+│   ├── aluno/
+│   ├── coordenadora/
+│   ├── gestor/
+│   └── psicologa/
+├── src/
+│   ├── config/
+│   ├── controllers/
+│   ├── database/
+│   ├── middlewares/
+│   ├── repositories/
+│   ├── routes/
+│   ├── services/
+│   ├── test/
+│   └── index.html
+├── app.ts
+├── server.ts
+├── jest.config.ts
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── .env.example
+├── .gitattributes
+├── .gitignore
+└── README.md
+```
 
-- <b>document</b>: aqui estão todos os documentos do projeto, como o Web Application  Document (WAD) bem como documentos complementares, na pasta "other".
+Na raiz do projeto, a pasta `assets/` reúne imagens e recursos gerais utilizados no README. A pasta `documentos/` concentra a documentação do projeto, incluindo o `wad.md`, documentos complementares, rascunhos e recursos visuais como diagramas, wireframes e imagens de apoio.
 
-- <b>src</b>: Todo o código fonte criado para o desenvolvimento do projeto de aplicação web.
+A pasta `public/` contém as interfaces da aplicação, separadas pelos perfis de uso: aluno, coordenadora, gestor e psicóloga. Já a pasta `src/` reúne o back-end da plataforma, organizado em rotas, controllers, services, repositories, middlewares, conexão com banco de dados, configurações e testes automatizados.
 
-- <b>README.md</b>: arquivo que serve como guia introdutório e explicação geral sobre o projeto e a aplicação (o mesmo arquivo que você está lendo agora).
+Os arquivos `app.ts` e `server.ts` configuram e inicializam o servidor Express. Os arquivos `package.json`, `package-lock.json`, `tsconfig.json` e `jest.config.ts` controlam dependências, scripts, TypeScript e testes. O `.env.example` apresenta as variáveis de ambiente esperadas. O `.gitignore` define quais arquivos e pastas não devem ser versionados, como `node_modules/`, `dist/`, arquivos `.env`, logs e relatórios de cobertura. Já o `.gitattributes` auxilia na normalização dos arquivos de texto dentro do Git.
+
+As pastas `node_modules/` e `dist/` podem aparecer no ambiente local, mas não fazem parte da estrutura principal documentada: `node_modules/` é gerada após `npm install` e `dist/` é gerada após o build do TypeScript.
 
 ## 💻 Configuração para desenvolvimento e execução do código
 
