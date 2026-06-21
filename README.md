@@ -118,22 +118,108 @@ As pastas `node_modules/` e `dist/` podem aparecer no ambiente local, mas não f
 
 ## 💻 Configuração para desenvolvimento e execução do código
 
-Para executar o projeto localmente, é necessário ter o Node.js e o npm instalados. Recomenda-se utilizar uma versão atual do Node.js, preferencialmente a partir da versão 20, por compatibilidade com as dependências do projeto.
+Esta seção explica como preparar o ambiente local para instalar, configurar e executar a aplicação Nexus.
 
-1. Clone o repositório e acesse a pasta do projeto:
+### Pré-requisitos
+
+Antes de iniciar, verifique se as seguintes ferramentas estão instaladas no computador:
+
+- **Visual Studio Code:** editor recomendado para visualizar, editar e organizar os arquivos do projeto.
+- **Git:** ferramenta utilizada para clonar o repositório e versionar o código.
+- **Node.js:** ambiente necessário para executar o back-end em JavaScript/TypeScript.
+- **npm:** gerenciador de pacotes instalado junto com o Node.js.
+- **Banco PostgreSQL/Supabase:** banco de dados utilizado pela aplicação para persistir as informações.
+
+Também é recomendado ter acesso às credenciais do banco de dados do projeto, pois elas serão necessárias para preencher o arquivo `.env`.
+
+### Passo 1 — Instalar o Visual Studio Code
+
+O Visual Studio Code será utilizado para abrir a pasta do projeto, editar arquivos e executar comandos pelo terminal integrado. Caso ainda não tenha o VS Code instalado, acesse:
+
+```text
+https://code.visualstudio.com/
+```
+
+Baixe a versão correspondente ao seu sistema operacional e conclua a instalação.
+
+### Passo 2 — Instalar o Git
+
+O Git será utilizado para baixar o código do repositório. Caso ainda não tenha o Git instalado, acesse:
+
+```text
+https://git-scm.com/
+```
+
+Após a instalação, abra o terminal e verifique se o Git está disponível:
+
+```sh
+git --version
+```
+
+Se o terminal retornar a versão instalada, o Git foi configurado corretamente.
+
+Exemplo de resposta esperada:
+
+```text
+git version 2.x.x
+```
+
+### Passo 3 — Instalar o Node.js
+
+O Node.js permite executar o servidor do projeto. O npm, instalado junto com o Node.js, permite instalar as bibliotecas necessárias. Caso ainda não tenha o Node.js instalado, acesse:
+
+```text
+https://nodejs.org/
+```
+
+Recomenda-se utilizar uma versão atual do Node.js, preferencialmente a partir da versão 20. Após instalar, verifique as versões do Node.js e do npm:
+
+```sh
+node -v
+npm -v
+```
+
+Exemplo de resposta esperada:
+
+```text
+v20.x.x
+10.x.x
+```
+
+### Passo 4 — Clonar o repositório
+
+Escolha uma pasta do seu computador para armazenar o projeto. Em seguida, abra o terminal nessa pasta e execute:
 
 ```sh
 git clone https://git.inteli.edu.br/graduacao/2026-1b/t29/g04.git
 cd g04
 ```
 
-2. Instale as dependências:
+Caso o Git solicite autenticação, utilize suas credenciais de acesso ao GitLab/Inteli. Em alguns casos, especialmente ao clonar via HTTPS, pode ser necessário usar um **Access Token** no lugar da senha da conta. Esse token deve ser gerado no GitLab/Inteli e usado apenas como credencial de acesso ao repositório.
+
+Depois do clone, abra a pasta `g04` no VS Code pelo menu:
+
+```text
+File > Open Folder
+```
+
+Dentro do VS Code, abra o terminal integrado e confirme que ele está apontando para a pasta do projeto. O caminho exibido no terminal deve terminar em `g04`.
+
+### Passo 5 — Instalar as dependências
+
+Dentro da pasta do projeto, execute:
 
 ```sh
 npm install
 ```
 
-3. Crie o arquivo de variáveis de ambiente a partir do exemplo:
+Esse comando instala todas as dependências necessárias para executar a aplicação, incluindo Express, TypeScript, Jest e o driver `pg` para conexão com PostgreSQL. Ao final, uma pasta `node_modules/` será criada automaticamente.
+
+Se o comando terminar sem mensagens de erro, a instalação foi concluída.
+
+### Passo 6 — Configurar as variáveis de ambiente
+
+O projeto usa variáveis de ambiente para guardar configurações sensíveis, como dados de conexão com o banco. Crie o arquivo `.env` a partir do arquivo de exemplo:
 
 ```sh
 cp .env.example .env
@@ -145,15 +231,43 @@ No Windows, caso o comando acima não funcione no terminal utilizado, execute:
 copy .env.example .env
 ```
 
-4. Configure o arquivo `.env` com as credenciais do banco PostgreSQL/Supabase. A opção recomendada é preencher a variável `DATABASE_URL` e manter `DB_SSL=true`. Também é possível usar as variáveis separadas `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`.
+Depois, abra o arquivo `.env` e preencha as credenciais reais do banco PostgreSQL/Supabase. A opção recomendada é utilizar:
 
-5. Execute as migrações do banco de dados:
+```env
+DATABASE_URL=postgresql://postgres:SENHA_DO_BANCO@HOST_DO_BANCO:5432/postgres
+DB_SSL=true
+```
+
+Também é possível configurar o banco usando variáveis separadas:
+
+```env
+DB_HOST=HOST_DO_BANCO
+DB_PORT=5432
+DB_NAME=postgres
+DB_USER=postgres
+DB_PASSWORD=SENHA_DO_BANCO
+DB_SSL=true
+```
+
+O arquivo `.env` não deve ser enviado para o Git, pois contém informações sensíveis.
+
+Se você ainda não tiver acesso ao banco de dados, o servidor pode até iniciar, mas as rotas que dependem do banco e o comando de migração não funcionarão corretamente.
+
+### Passo 7 — Executar as migrações do banco
+
+Com o `.env` configurado, execute:
 
 ```sh
 npm run migrate
 ```
 
-6. Inicie o servidor localmente em modo de desenvolvimento:
+Esse comando cria ou atualiza as tabelas necessárias no banco de dados, de acordo com os scripts de migração do projeto.
+
+Se o comando exibir mensagens de erro relacionadas a senha, host ou SSL, revise as informações preenchidas no arquivo `.env`.
+
+### Passo 8 — Rodar o projeto localmente
+
+Para iniciar a aplicação em modo de desenvolvimento, execute:
 
 ```sh
 npm run dev
@@ -161,13 +275,27 @@ npm run dev
 
 Esse é o comando principal para rodar o projeto localmente. Ele executa o `app.ts` com recarregamento automático durante o desenvolvimento.
 
+Enquanto estiver usando a aplicação no navegador, mantenha esse terminal aberto. Se o terminal for fechado ou o processo for interrompido, a aplicação deixará de responder.
+
+Quando o servidor iniciar corretamente, o terminal deverá exibir uma mensagem semelhante a:
+
+```text
+Servidor rodando na porta 3000
+```
+
 Por padrão, a aplicação ficará disponível em:
 
 ```text
 http://localhost:3000
 ```
 
-Ao acessar a rota principal, o servidor redireciona para a tela de login da coordenadora. Também é possível verificar se a API está rodando pela rota:
+Ao acessar a rota principal, o servidor redireciona para a tela de login da coordenadora:
+
+```text
+http://localhost:3000/coordenadora/login.html
+```
+
+Também é possível verificar se a API está rodando pela rota:
 
 ```text
 http://localhost:3000/health
@@ -179,6 +307,28 @@ Para verificar a conexão com o banco de dados, utilize:
 http://localhost:3000/health/db
 ```
 
+Para parar o servidor local, volte ao terminal onde o `npm run dev` está rodando e pressione:
+
+```text
+Ctrl + C
+```
+
+### Passo 9 — Rodar os testes
+
+Para executar os testes automatizados, utilize:
+
+```sh
+npm test
+```
+
+Para gerar o relatório de cobertura dos testes:
+
+```sh
+npm run test:coverage
+```
+
+### Passo 10 — Executar a versão compilada
+
 Opcionalmente, para gerar a versão compilada em JavaScript e executar uma versão de produção local, utilize:
 
 ```sh
@@ -188,17 +338,15 @@ npm start
 
 Nesse fluxo, o `npm run build` gera a pasta `dist/` e o `npm start` executa o arquivo compilado `dist/app.js`.
 
-Para rodar os testes automatizados:
+### Problemas comuns
 
-```sh
-npm test
-```
+Se o comando `git --version`, `node -v` ou `npm -v` não for reconhecido, feche e abra o terminal novamente. Caso o problema continue, reinstale a ferramenta correspondente e verifique se ela foi adicionada ao PATH do sistema.
 
-Para gerar o relatório de cobertura:
+Se o `npm install` falhar, confirme que o terminal está dentro da pasta `g04` e tente executar o comando novamente. Também vale verificar se a conexão com a internet está ativa.
 
-```sh
-npm run test:coverage
-```
+Se a aplicação não abrir em `http://localhost:3000`, confira se o terminal ainda está executando o `npm run dev`. Caso a porta `3000` já esteja em uso, encerre o processo antigo ou altere a porta no arquivo `.env` usando a variável `SERVER_PORT`.
+
+Se a rota `/health` funcionar, mas `/health/db` retornar erro, o servidor está rodando corretamente, porém a conexão com o banco precisa ser revisada no arquivo `.env`.
 
 ## 🗃 Histórico de lançamentos
 
