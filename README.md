@@ -112,33 +112,93 @@ Na raiz do projeto, a pasta `assets/` reúne imagens e recursos gerais utilizado
 
 A pasta `public/` contém as interfaces da aplicação, separadas pelos perfis de uso: aluno, coordenadora, gestor e psicóloga. Já a pasta `src/` reúne o back-end da plataforma, organizado em rotas, controllers, services, repositories, middlewares, conexão com banco de dados, configurações e testes automatizados.
 
-Os arquivos `app.ts` e `server.ts` configuram e inicializam o servidor Express. Os arquivos `package.json`, `package-lock.json`, `tsconfig.json` e `jest.config.ts` controlam dependências, scripts, TypeScript e testes. O `.env.example` apresenta as variáveis de ambiente esperadas. O `.gitignore` define quais arquivos e pastas não devem ser versionados, como `node_modules/`, `dist/`, arquivos `.env`, logs e relatórios de cobertura. Já o `.gitattributes` auxilia na normalização dos arquivos de texto dentro do Git.
+O arquivo `app.ts` configura a aplicação Express, registra middlewares, rotas e também inicializa o servidor quando executado diretamente pelos scripts do projeto. O `server.ts` funciona como um ponto de entrada alternativo para importar o app e subir o servidor. Os arquivos `package.json`, `package-lock.json`, `tsconfig.json` e `jest.config.ts` controlam dependências, scripts, TypeScript e testes. O `.env.example` apresenta as variáveis de ambiente esperadas. O `.gitignore` define quais arquivos e pastas não devem ser versionados, como `node_modules/`, `dist/`, arquivos `.env`, logs e relatórios de cobertura. Já o `.gitattributes` auxilia na normalização dos arquivos de texto dentro do Git.
 
 As pastas `node_modules/` e `dist/` podem aparecer no ambiente local, mas não fazem parte da estrutura principal documentada: `node_modules/` é gerada após `npm install` e `dist/` é gerada após o build do TypeScript.
 
 ## 💻 Configuração para desenvolvimento e execução do código
 
-*Acrescentar as informações necessárias sobre pré-requisitos (IDEs, bibliotecas, serviços etc.) e instalação básica do projeto, descrevendo eventuais versões utilizadas. Colocar um passo a passo de como o leitor pode baixar o código e executar a aplicação a partir de sua máquina local.*
+Para executar o projeto localmente, é necessário ter o Node.js e o npm instalados. Recomenda-se utilizar uma versão atual do Node.js, preferencialmente a partir da versão 20, por compatibilidade com as dependências do projeto.
 
-*exemplo de instruções*
+1. Clone o repositório e acesse a pasta do projeto:
 
-Aqui encontram-se todas as instruções necessárias para a instalação de todos os programas, bibliotecas e ferramentas imprescindíveis para a configuração do ambiente de desenvolvimento.
+```sh
+git clone https://git.inteli.edu.br/graduacao/2026-1b/t29/g04.git
+cd g04
+```
 
-1. Baixar e instalar o node.js: [https://nodejs.org/pt-br/](https://nodejs.org/pt-br/) (versão 16.15.1 LTS)
-2. Clone o repositório em questão.
-3. No modo administrador, abra o "prompt de comando" ou o "terminal" e, após, abra a pasta "src/backend" no diretório raiz do repositório clonado e digite o segundo comando:
+2. Instale as dependências:
 
 ```sh
 npm install
 ```
 
-Isso instalará todas as dependências definidas no arquivo <b>package.json</b> que são necessárias para rodar o projeto. Agora o projeto já está pronto para ser modificado. Caso ainda deseje iniciar a aplicação, digite o comando abaixo no terminal:
+3. Crie o arquivo de variáveis de ambiente a partir do exemplo:
 
 ```sh
+cp .env.example .env
+```
+
+No Windows, caso o comando acima não funcione no terminal utilizado, execute:
+
+```sh
+copy .env.example .env
+```
+
+4. Configure o arquivo `.env` com as credenciais do banco PostgreSQL/Supabase. A opção recomendada é preencher a variável `DATABASE_URL` e manter `DB_SSL=true`. Também é possível usar as variáveis separadas `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`.
+
+5. Execute as migrações do banco de dados:
+
+```sh
+npm run migrate
+```
+
+6. Inicie o servidor localmente em modo de desenvolvimento:
+
+```sh
+npm run dev
+```
+
+Esse é o comando principal para rodar o projeto localmente. Ele executa o `app.ts` com recarregamento automático durante o desenvolvimento.
+
+Por padrão, a aplicação ficará disponível em:
+
+```text
+http://localhost:3000
+```
+
+Ao acessar a rota principal, o servidor redireciona para a tela de login da coordenadora. Também é possível verificar se a API está rodando pela rota:
+
+```text
+http://localhost:3000/health
+```
+
+Para verificar a conexão com o banco de dados, utilize:
+
+```text
+http://localhost:3000/health/db
+```
+
+Opcionalmente, para gerar a versão compilada em JavaScript e executar uma versão de produção local, utilize:
+
+```sh
+npm run build
 npm start
 ```
-5. Agora você pode acessar a aplicação através do link http://localhost:1234/
-6. O servidor está online.
+
+Nesse fluxo, o `npm run build` gera a pasta `dist/` e o `npm start` executa o arquivo compilado `dist/app.js`.
+
+Para rodar os testes automatizados:
+
+```sh
+npm test
+```
+
+Para gerar o relatório de cobertura:
+
+```sh
+npm run test:coverage
+```
 
 ## 🗃 Histórico de lançamentos
 
