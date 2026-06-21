@@ -1,7 +1,7 @@
-# Inteli - Instituto de Tecnologia e Liderança 
+## Inteli - Instituto de Tecnologia e Liderança 
 
 <p align="center">
-<a href= "https://www.inteli.edu.br/"><img src="assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" width="320" border="0"></a>
+<a href= "https://www.inteli.edu.br/"><img src="assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" width="220" border="0"></a>
 </p>
 
 <hr>
