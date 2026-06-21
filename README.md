@@ -1,33 +1,41 @@
 # Inteli - Instituto de Tecnologia e Liderança 
 
 <p align="center">
-<a href= "https://www.inteli.edu.br/"><img src="assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" border="0"></a>
+<a href= "https://www.inteli.edu.br/"><img src="assets/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" width="320" border="0"></a>
 </p>
+
+<hr>
 
 <p align="center">
   <img src="documentos/assets/banner-nexus.svg" alt="Olá, sejam bem-vindos ao nosso projeto! Nosso grupo se chama NEXUS! Leia nosso WAD para entender mais sobre nossa proposta">
 </p>
 
-# Nome do projeto
+<hr>
 
-## Nome do grupo
+## NEXUS
 
-## 👨‍🎓 Integrantes:
+### Grupo NEXUS
+
+<hr>
+
+## Integrantes:
 
 <div align="center">
-  <table>
+  <table style="border-collapse: collapse;">
     <tr>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/ana-camily-figueiredo-1125a83b1/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Ana.jpeg" width="100" height="100" alt="Ana Camily - Foto" /><br><sub><b>Ana Figueiredo</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Enzo.jpeg" width="100" height="100" alt="Enzo Campoi - Foto" /><br><sub><b>Enzo Campoi</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/igor.jpeg" width="100" height="100" alt="Igor Rodrigues - Foto" /><br><sub><b>Igor Rodrigues</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/lucas-andrade-sva/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Lucas.jpeg" width="100" height="100" alt="Lucas Silva - Foto" /><br><sub><b>Lucas Andrade</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/melissa-leonel-dangelo/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Melissa.jpeg" width="100" height="100" alt="Melissa D'Angelo - Foto" /><br><sub><b>Melissa D'Angelo</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/miguel-rodrigues-1b72863b0/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Miguel.jpeg" width="100" height="100" alt="Miguel Rodrigues - Foto" /><br><sub><b>Miguel Rodrigues</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Rapha.jpeg" width="100" height="100" alt="Raphaela Luvizotto - Foto" /><br><sub><b>Raphaela Luvizotto</b></sub></a></td>
-      <td align="center" valign="bottom"><a href="https://www.linkedin.com/in/samuel-chen-7244893b6/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Samuel.jpeg" width="100" height="100" alt="Samuel Chen - Foto" /><br><sub><b>Samuel Chen</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/ana-camily-figueiredo-1125a83b1/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Ana.jpeg" width="110" height="110" alt="Ana Camily - Foto" /><br><sub><b>Ana Figueiredo</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Enzo.jpeg" width="110" height="110" alt="Enzo Campoi - Foto" /><br><sub><b>Enzo Campoi</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/igor.jpeg" width="110" height="110" alt="Igor Rodrigues - Foto" /><br><sub><b>Igor Rodrigues</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/lucas-andrade-sva/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Lucas.jpeg" width="110" height="110" alt="Lucas Silva - Foto" /><br><sub><b>Lucas Andrade</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/melissa-leonel-dangelo/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Melissa.jpeg" width="110" height="110" alt="Melissa D'Angelo - Foto" /><br><sub><b>Melissa D'Angelo</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/miguel-rodrigues-1b72863b0/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Miguel.jpeg" width="110" height="110" alt="Miguel Rodrigues - Foto" /><br><sub><b>Miguel Rodrigues</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Rapha.jpeg" width="110" height="110" alt="Raphaela Luvizotto - Foto" /><br><sub><b>Raphaela Luvizotto</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/samuel-chen-7244893b6/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Samuel.jpeg" width="110" height="110" alt="Samuel Chen - Foto" /><br><sub><b>Samuel Chen</b></sub></a></td>
     </tr>
   </table>
 </div>
+
+<hr>
 
 ## Professores:
 ### Orientador(a) 
