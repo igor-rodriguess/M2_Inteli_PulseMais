@@ -78,7 +78,7 @@ export const autorizarRota = (req: RequisicaoAutenticada, res: Response, next: N
   }
 
   if (req.method === 'POST' && /^\/alunos\/\d+\/anotacoes$/.test(req.path)) {
-    req.body.nome_autor = usuario.nome;
+    req.body.nome_autor = req.body.nome_autor || usuario.nome;
   }
 
   if (req.path.startsWith('/gestor/comunicados') && req.method === 'POST') {

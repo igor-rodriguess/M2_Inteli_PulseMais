@@ -41,8 +41,8 @@
   }
 
   function getAutorRelatorio(relatorio) {
-    if (relatorio.id_psicologo) {
-      return 'Psicóloga';
+    if (relatorio.nome_autor) {
+      return relatorio.nome_autor;
     }
 
     const nome = String(coordenadoraLogada?.nome || '').trim();
@@ -108,6 +108,16 @@
     return estado;
   }
 
+  function extrairPartesConteudo(conteudo) {
+    const texto = String(conteudo || '').trim();
+    const [resumo, ...resto] = texto.split(/\r?\n/);
+
+    return {
+      resumo: resumo || 'Anotação sem resumo disponível.',
+      detalhes: resto.join('\n').trim(),
+    };
+  }
+
   function criarRelatorio(relatorio) {
     const item = document.createElement('article');
     item.className = 'anotacao relatorio-item';
@@ -122,13 +132,17 @@
     autor.className = 'relatorio-resumo';
     autor.textContent = getAutorRelatorio(relatorio);
 
+    const partes = extrairPartesConteudo(
+      relatorio.conteudo || [relatorio.info_simplificada, relatorio.observacoes].filter(Boolean).join('\n'),
+    );
+
     const resumo = document.createElement('p');
     resumo.className = 'relatorio-resumo';
-    resumo.textContent = relatorio.info_simplificada || 'Relatório sem resumo disponível.';
+    resumo.textContent = partes.resumo;
 
     const observacoes = document.createElement('p');
     observacoes.className = 'relatorio-observacoes';
-    observacoes.textContent = relatorio.observacoes || 'Sem observações completas registradas.';
+    observacoes.textContent = partes.detalhes || 'Sem observações completas registradas.';
 
     const meta = document.createElement('span');
     meta.className = 'relatorio-meta';
@@ -183,8 +197,8 @@
 
     try {
       coordenadoraLogada = await window.CoordenadoraAPI.buscarCoordenadora(rm);
-      const relatorios = await window.CoordenadoraAPI.listarRelatorios(rm, ra);
-      renderizarRelatorios(relatorios);
+      const resposta = await window.CoordenadoraAPI.listarAnotacoesAluno(ra);
+      renderizarRelatorios(Array.isArray(resposta?.anotacoes) ? resposta.anotacoes : []);
     } catch (error) {
       if (error.status === 404) {
         renderizarRelatorios([]);
@@ -275,10 +289,13 @@
     setFeedbackAnotacao('Salvando anotacao...', 'carregando');
 
     try {
-      await window.CoordenadoraAPI.registrarObservacao(rm, ra, {
-        info_simplificada: infoSimplificada,
-        observacoes,
+      const nome = String(coordenadoraLogada?.nome || '').trim();
+      const cargo = String(coordenadoraLogada?.cargo || 'Coordenadora').trim();
+
+      await window.CoordenadoraAPI.criarAnotacaoAluno(ra, {
+        nome_autor: nome ? `${nome} - ${cargo}` : cargo,
         data,
+        conteudo: [infoSimplificada, observacoes].filter(Boolean).join('\n'),
       });
 
       await carregarRelatorios();

@@ -108,8 +108,8 @@
 
     try {
       const gestor = await window.GestorAPI.buscarGestor(getRmGestor());
-      const primeiroNome = String(gestor.nome || 'Gestor').split(' ')[0];
-      card.innerHTML = `Ola, Gestor<br>${primeiroNome}`;
+      const nomeCompleto = String(gestor.nome || 'Gestor').trim();
+      card.innerHTML = `Ola, ${nomeCompleto}<br>Gestor`;
     } catch (error) {
       if (error && error.status === 404) {
         window.localStorage.removeItem('rmGestor');

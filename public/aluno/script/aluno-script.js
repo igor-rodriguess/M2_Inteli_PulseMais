@@ -93,7 +93,7 @@ function renderStudent(student = prototypeStudent) {
   setValue('editPhone', data.tel_primario);
   setValue('editPhone2', data.tel_secundario);
 
-  setAllText('.student-chip span', `Olá, ${String(data.nome || 'Aluno').split(' ')[0]}`);
+  setAllText('.student-chip span', `Olá, ${String(data.nome || 'Aluno').trim()}`);
   setAllText('.perfil-tags .perfil-tag:first-child', turma);
   setAllText('.perfil-tags .perfil-tag:nth-child(2)', ingresso ? `Ingresso: ${ingresso}` : '');
   setAllText('.perfil-status', data.status || '');
