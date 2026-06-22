@@ -56,7 +56,7 @@ As Cinco Forças de Porter são utilizadas para analisar a competitividade de um
 
 <div align="center">
   <sub>Figura 1 — Modelo de 5 Forças de Porter</sub><br>
-  <img src="./assets/cincoForcas.png" width="100%" alt="Modelo de 5 Forças de Porter"><br>
+  <img src="../assets/cincoForcas.png" width="100%" alt="Modelo de 5 Forças de Porter"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -83,7 +83,7 @@ A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuit
 
 <div align="center">
   <sub>Figura 2 — Análise SWOT da Pulse Mais</sub><br>
-  <img src="./assets/AnaliseSwot.png" width="600" alt="Análise SWOT da Pulse Mais"><br>
+  <img src="../assets/AnaliseSwot.png" width="600" alt="Análise SWOT da Pulse Mais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -119,7 +119,7 @@ O sucesso será medido pela entrega de uma plataforma centralizada que execute t
 
 <div align="center">
   <sub>Figura 3 — Canvas de Proposta de Valor da Pulse Mais</sub><br>
-  <img src="./assets/proposta-de-valor.png" width="600" alt="Canvas de Proposta de Valor da Pulse Mais"><br>
+  <img src="../assets/proposta-de-valor.png" width="600" alt="Canvas de Proposta de Valor da Pulse Mais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -160,7 +160,7 @@ A Matriz de Riscos é uma ferramenta visual utilizada para priorizar os riscos d
 
 <div align="center">
   <sub>Figura 4 — Matriz de Riscos — Ameaças</sub><br>
-  <img src="./assets/matrizAmeacas.png" width="600" alt="Matriz de Riscos — Ameaças"><br>
+  <img src="../assets/matrizAmeacas.png" width="600" alt="Matriz de Riscos — Ameaças"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -188,7 +188,7 @@ Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrênci
 
 <div align="center">
   <sub>Figura 5 — Matriz de Riscos — Oportunidades</sub><br>
-  <img src="./assets/matrizOportunidades.png" width="600" alt="Matriz de Riscos — Oportunidades"><br>
+  <img src="../assets/matrizOportunidades.png" width="600" alt="Matriz de Riscos — Oportunidades"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -220,7 +220,7 @@ Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pel
 
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
-  <img src="./assets/personacoordenadora.png" width="70%" alt="Persona Coordenadora"><br>
+  <img src="../assets/personacoordenadora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -229,7 +229,7 @@ Mariana atua como psicóloga na Pulse Mais. É responsável pelo acompanhamento 
 
 <div align="center">
   <sub>Figura 7 — Persona Psicóloga</sub><br>
-  <img src="./assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
+  <img src="../assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -238,7 +238,7 @@ Carlos é aluno ativo da Pulse Mais. Vem de família de baixa renda e enxerga na
 
 <div align="center">
   <sub>Figura 8 — Persona Aluno</sub><br>
-  <img src="./assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
+  <img src="../assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -247,7 +247,7 @@ Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica
 
 <div align="center">
   <sub>Figura 9 — Persona Gestor</sub><br>
-  <img src="./assets/personaGestor (2).png" width="70%" alt="Persona Gestor"><br>
+  <img src="../assets/personaGestor (2).png" width="70%" alt="Persona Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -452,7 +452,7 @@ A arquitetura da plataforma Pulse Mais foi desenvolvida seguindo o padrão de Ar
 
 <div align="center">
   <sub>Figura 10 — Diagrama de Arquitetura em Camadas</sub><br>
-  <img src="./assets/ArquiteturaCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
+  <img src="../assets/ArquiteturaCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -474,7 +474,7 @@ O banco de dados PostgreSQL atua como repositório central das informações da 
 
 <div align="center">
   <sub>Figura 11 — Diagrama de Caso de Uso</sub><br>
-  <img src="./assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <img src="../assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -498,7 +498,7 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 
 <div align="center">
   <sub>Figura 12 — Diagrama de Classes do Domínio</sub><br>
-  <img src="./assets/diagramaClasseDominio.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
+  <img src="../assets/diagramaClasseDominio.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -518,7 +518,7 @@ Como um Diagrama contendo toda estrutura implementada ficaria muito extenso, foi
 #### Aluno
 <div align="center">
   <sub>Figura 13 — Diagrama de Classes Arquitetural Aluno</sub><br>
-  <img src="./assets/diagramaDeClassesArquiteturalAluno.png" width="100%" alt="Diagrama de Classes Arquitetural Aluno"><br>
+  <img src="../assets/diagramaDeClassesArquiteturalAluno.png" width="100%" alt="Diagrama de Classes Arquitetural Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -527,7 +527,7 @@ Cobre as operações do aluno e da sua jornada na instituição. O AlunoControll
 #### Coordenador
 <div align="center">
   <sub>Figura 14 — Diagrama de Classes Arquitetural Coordenador</sub><br>
-  <img src="./assets/diagramaDeClassesArquiteturalCoordenadora.png" width="100%" alt="Diagrama de Classes Arquitetural Coordenador"><br>
+  <img src="../assets/diagramaDeClassesArquiteturalCoordenadora.png" width="100%" alt="Diagrama de Classes Arquitetural Coordenador"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -536,7 +536,7 @@ Cobre o perfil da coordenadora e os indicadores institucionais. O CoordenadorSer
 #### Psicólogo
 <div align="center">
   <sub>Figura 15 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
-  <img src="./assets/diagramaDeClassesArquiteturalPsicologo.png" width="100%" alt="Diagrama de Classes Arquitetural Psicologo"><br>
+  <img src="../assets/diagramaDeClassesArquiteturalPsicologo.png" width="100%" alt="Diagrama de Classes Arquitetural Psicologo"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -546,7 +546,7 @@ Vale ressaltar que ainda não foi implementado a funcionalidade dos relatórios,
 #### Gestor
 <div align="center">
   <sub>Figura 16 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
-  <img src="./assets/diagramaDeClassesArquiteturalGestor.png" width="100%" alt="Diagrama de Classes Arquitetural Gestor"><br>
+  <img src="../assets/diagramaDeClassesArquiteturalGestor.png" width="100%" alt="Diagrama de Classes Arquitetural Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -561,7 +561,7 @@ No fluxo da Coordenadora, o foco principal é a visualização de dados da "Jorn
 
 <div align="center">
   <sub>Figura 17 — Diagrama de Sequência — Coordenadora</sub><br>
-  <img src="./assets/diagramaSequenciaCoordenadora.png" width="70%" alt="Diagrama de Sequência — Coordenadora"><br>
+  <img src="../assets/diagramaSequenciaCoordenadora.png" width="70%" alt="Diagrama de Sequência — Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -570,7 +570,7 @@ Para a Psicóloga, o sistema prioriza a integridade e o registro de novas inform
 
 <div align="center">
   <sub>Figura 18 — Diagrama de Sequência — Psicóloga</sub><br>
-  <img src="./assets/diagramaSequenciaPsicologa.png" width="70%" alt="Diagrama de Sequência — Psicóloga"><br>
+  <img src="../assets/diagramaSequenciaPsicologa.png" width="70%" alt="Diagrama de Sequência — Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -579,7 +579,7 @@ O fluxo destinado ao Aluno foca na autonomia para a manutenção de seus própri
 
 <div align="center">
   <sub>Figura 19 — Diagrama de Sequência — Aluno</sub><br>
-  <img src="./assets/diagramaSequenciaAluno.png" width="70%" alt="Diagrama de Sequência — Aluno"><br>
+  <img src="../assets/diagramaSequenciaAluno.png" width="70%" alt="Diagrama de Sequência — Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -588,7 +588,7 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 
 <div align="center">
   <sub>Figura 20 — Diagrama de Sequência — Gestor</sub><br>
-  <img src="./assets/diagramaSequenciaGestor.png" width="70%" alt="Diagrama de Sequência — Gestor"><br>
+  <img src="../assets/diagramaSequenciaGestor.png" width="70%" alt="Diagrama de Sequência — Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -642,7 +642,7 @@ Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a p
 
 <div align="center">
   <sub>Figura 21 — Wireflow do Portal do Aluno</sub><br>
-  <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do Portal do Aluno" width="600"><br>
+  <img src="../assets/wireframePortalDoAluno.jpeg" alt="Wireflow do Portal do Aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -650,7 +650,7 @@ Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a p
 
 <div align="center">
   <sub>Figura 22 — Wireframe Portal do aluno — Dados</sub><br>
-  <img src="./assets/PortalDoAluno-Dados.png" alt="Wireframe Portal do aluno — Dados" width="600"><br>
+  <img src="../assets/PortalDoAluno-Dados.png" alt="Wireframe Portal do aluno — Dados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -660,7 +660,7 @@ Após realizar o login, o aluno é direcionado à tela "Meus Dados", em que fica
 
 <div align="center">
   <sub>Figura 23 — Wireframe Portal do aluno — Edição de dados</sub><br>
-  <img src="./assets/PortalDoAluno-Editar.png" alt="Wireframe Portal do aluno — Edição de dados" width="600"><br>
+  <img src="../assets/PortalDoAluno-Editar.png" alt="Wireframe Portal do aluno — Edição de dados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -670,7 +670,7 @@ Ao clicar em "Editar Perfil", o aluno é direcionado à tela de edição, na qua
 
 <div align="center">
   <sub>Figura 24 — Wireframe Portal do aluno — Jornada</sub><br>
-  <img src="./assets/PortalDoAluno-Jornada.png" alt="Wireframe Portal do aluno — Jornada" width="600"><br>
+  <img src="../assets/PortalDoAluno-Jornada.png" alt="Wireframe Portal do aluno — Jornada" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -680,7 +680,7 @@ Ao clicar em "Jornada" no menu lateral, o aluno é direcionado para a tela em qu
 
 <div align="center">
   <sub>Figura 25 — Wireframe Portal do aluno — Comunicados</sub><br>
-  <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireframe Portal do aluno — Comunicados" width="600"><br>
+  <img src="../assets/PortalDoAluno-Comunicados.png" alt="Wireframe Portal do aluno — Comunicados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -693,7 +693,7 @@ Após uma longa analise do nosso grupo, criação de personas e mapeamento dos p
 
 <div align="center">
   <sub>Figura 26 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
-  <img src="./assets/meusDadosMobile.png" alt="Wireframe Portal do Aluno Mobile — Meus Dados" width="30%" height="30%"><br>
+  <img src="../assets/meusDadosMobile.png" alt="Wireframe Portal do Aluno Mobile — Meus Dados" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -703,7 +703,7 @@ Versão mobile da tela "Meus Dados", com o menu de navegação reorganizado hori
 
 <div align="center">
   <sub>Figura 27 — Wireframe Portal do aluno mobile — Edição de perfil</sub><br>
-  <img src="./assets/EditarMobile.png" alt="Wireframe Portal do aluno mobile — Edição de perfil" width="30%" height="30%"><br>
+  <img src="../assets/EditarMobile.png" alt="Wireframe Portal do aluno mobile — Edição de perfil" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -713,7 +713,7 @@ Versão mobile da tela de edição, em que o aluno atualiza seus e-mails e telef
 
 <div align="center">
   <sub>Figura 28 — Wireframe Portal do aluno mobile — Jornada</sub><br>
-  <img src="./assets/jornadaMobile.png" alt="Wireframe Portal do aluno mobile — Jornada" width="30%" height="30%"><br>
+  <img src="../assets/jornadaMobile.png" alt="Wireframe Portal do aluno mobile — Jornada" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -723,7 +723,7 @@ Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os card
 
 <div align="center">
   <sub>Figura 29 — Wireframe Portal do aluno mobile — Comunicados</sub><br>
-  <img src="./assets/comunicadosMobile.png" alt="Wireframe Portal do aluno mobile — Comunicados" width="30%" height="30%"><br>
+  <img src="../assets/comunicadosMobile.png" alt="Wireframe Portal do aluno mobile — Comunicados" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -735,7 +735,7 @@ Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá
 
 <div align="center">
   <sub>Figura 30 — Wireflow da Coordenadora</sub><br>
-  <img src="./assets/wireflowCoordenadora.jpeg" alt="Wireflow da Coordenadora" width="600"><br>
+  <img src="../assets/wireflowCoordenadora.jpeg" alt="Wireflow da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -743,7 +743,7 @@ Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá
 
 <div align="center">
   <sub>Figura 31 — Wireframe do Dashboard da Coordenadora</sub><br>
-  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard da Coordenadora" width="600"><br>
+  <img src="../assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -753,7 +753,7 @@ Caso o usuário seja a coordenadora pedagógica, após realizar o login, ele ser
 
 <div align="center">
   <sub>Figura 32 — Wireframe das Turmas da Coordenadora</sub><br>
-  <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe das Turmas da Coordenadora" width="600"><br>
+  <img src="../assets/wireframeTurmasCoordenadora.png" alt="Wireframe das Turmas da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -763,7 +763,7 @@ Ao clicar em “Turmas”, o coordenador será direcionado para uma área que ap
 
 <div align="center">
   <sub>Figura 33 — Wireframe Alunos da Coordenadora</sub><br>
-  <img src="./assets/wireframeAlunosCoordenadora.png" alt="Wireframe Alunos da Coordenadora" width="600"><br>
+  <img src="../assets/wireframeAlunosCoordenadora.png" alt="Wireframe Alunos da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -773,7 +773,7 @@ Ao selecionar uma turma específica, o sistema exibirá os estudantes correspond
 
 <div align="center">
   <sub>Figura 34 — Wireframe Perfil de aluno da Coordenadora</sub><br>
-  <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireframe Perfil de aluno da Coordenadora" width="600"><br>
+  <img src="../assets/wireframePerfilAlunoCoordenadora.png" alt="Wireframe Perfil de aluno da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -783,7 +783,7 @@ Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo poss
 
 <div align="center">
   <sub>Figura 35 — Wireframe Comunicados da Coordenadora</sub><br>
-  <img src="./assets/wireframeComunicadosCoordenadora.png" alt="Wireframe Comunicados da Coordenadora" width="600"><br>
+  <img src="../assets/wireframeComunicadosCoordenadora.png" alt="Wireframe Comunicados da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -794,7 +794,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga de
 
 <div align="center">
   <sub>Figura 36 — Wireflow da Psicóloga</sub><br>
-  <img src="./assets/wireflowPsicologa.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <img src="../assets/wireflowPsicologa.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -802,7 +802,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga de
 
 <div align="center">
   <sub>Figura 37 — Wireframe lista de alunos da Psicóloga</sub><br>
-  <img src="./assets/wireframeListaAlunosPsicologa.png" alt="Wireframe lista de alunos da Psicóloga" width="600"><br>
+  <img src="../assets/wireframeListaAlunosPsicologa.png" alt="Wireframe lista de alunos da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alunos é iniciado pela tela de Relatório de Alunos. Nessa interface, é apresentada uma listagem com os estudantes cadastrados, incluindo informações como nome e status. A tela também disponibiliza funcionalidades de organização e busca, como ordenação alfabética, filtro por registros recentes e uma barra de pesquisa, permitindo localizar os alunos de forma rápida e eficiente.
@@ -811,7 +811,7 @@ Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alu
 
 <div align="center">
   <sub>Figura 38 — Wireframe Prontuários de alunos Psicóloga</sub><br>
-  <img src="./assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuários de alunos Psicóloga" width="600"><br>
+  <img src="../assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuários de alunos Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, onde são exibidas informações pessoais. Essa tela centraliza os dados do acompanhamento psicológico, facilitando o acesso ao histórico de consultas do estudante. Dentro do prontuário, destaca-se a seção de Relatório da Consulta, que apresenta informações detalhadas do atendimento realizado, incluindo data e hora, profissional responsável, motivo da consulta e a análise ou diagnóstico elaborado. Também há a seção de Descrição da Consulta, que permite registrar, de forma estruturada e resumida, o que foi observado durante o atendimento. Essas informações também poderão ficar disponíveis para outros funcionários autorizados. Além disso, há a seção de Principais Tópicos, que resume os pontos mais relevantes discutidos na consulta. Essa visão simplificada auxilia na rápida compreensão do caso.
@@ -821,7 +821,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro
 
 <div align="center">
   <sub>Figura 39 — Wireflow do Gestor</sub><br>
-  <img src="./assets/wireflowGestor.jpeg" alt="Wireflow do Gestor" width="600"><br>
+  <img src="../assets/wireflowGestor.jpeg" alt="Wireflow do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -829,7 +829,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro
 
 <div align="center">
   <sub>Figura 40 — Wireframe do Dashboard do Gestor</sub><br>
-  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard do Gestor" width="600"><br>
+  <img src="../assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -839,7 +839,7 @@ Ao realizar o login, o gestor é direcionado para o dashboard principal, que exi
 
 <div align="center">
   <sub>Figura 41 — Wireframe Turmas do Gestor</sub><br>
-  <img src="./assets/gestorTurmas.png" alt="Wireframe Turmas do Gestor" width="600"><br>
+  <img src="../assets/gestorTurmas.png" alt="Wireframe Turmas do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -849,7 +849,7 @@ Ao acessar "Turmas" no menu lateral, o gestor visualiza a lista de turmas cadast
 
 <div align="center">
   <sub>Figura 42 — Wireframe Turma Geral do Gestor</sub><br>
-  <img src="./assets/gestorTurmaGeral.png" alt="Wireframe Turma Geral do Gestor" width="600"><br>
+  <img src="../assets/gestorTurmaGeral.png" alt="Wireframe Turma Geral do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -859,7 +859,7 @@ Ao selecionar "Geral", o gestor visualiza todos os alunos da instituição em um
 
 <div align="center">
   <sub>Figura 43 — Wireframe Turma Específica do Gestor</sub><br>
-  <img src="./assets/gestorTurmaX.png" alt="Wireframe Turma Específica do Gestor" width="600"><br>
+  <img src="../assets/gestorTurmaX.png" alt="Wireframe Turma Específica do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -868,7 +868,7 @@ Ao selecionar uma turma específica, o gestor acessa os alunos pertencentes a el
 #### Perfil do aluno para o Gestor
 <div align="center">
   <sub>Figura 44 — Wireframe Perfil Individual do Gestor</sub><br>
-  <img src="./assets/gestorIndividdual.png" alt="Wireframe Perfil Individual do Gestor" width="600"><br>
+  <img src="../assets/gestorIndividdual.png" alt="Wireframe Perfil Individual do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -877,7 +877,7 @@ Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e statu
 #### Comunicados para o Gestor
 <div align="center">
   <sub>Figura 45 — Wireframe Comunicados do Gestor</sub><br>
-  <img src="./assets/wireframeGestorComunicados.jpeg" alt="Wireframe Comunicados do Gestor" width="600"><br>
+  <img src="../assets/wireframeGestorComunicados.jpeg" alt="Wireframe Comunicados do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -894,7 +894,7 @@ Para utilizá-lo, o leitor deve consultar cada seção como uma referência a se
 
 <div align="center">
   <sub>Figura 46 — Paleta de cores</sub><br>
-  <img src="./assets/paletaDeCores.png" alt="Paleta de cores" width="600"><br>
+  <img src="../assets/paletaDeCores.png" alt="Paleta de cores" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -978,7 +978,7 @@ A aplicação utiliza exclusivamente a família tipográfica Poppins, fonte geom
 
 <div align="center">
   <sub>Figura 47 — Tipografia da plataforma</sub><br>
-  <img src="./assets/tipografiaPulse.png" alt="Tipografia da plataforma" width="1200"><br>
+  <img src="../assets/tipografiaPulse.png" alt="Tipografia da plataforma" width="1200"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -990,7 +990,7 @@ A iconografia do projeto desempenha um papel essencial na construção da identi
 
 <div align="center">
   <sub>Figura 48 — Iconografia da plataforma</sub><br>
-  <img src="./assets/iconografia.png" alt="Iconografia da plataforma" width="1100"><br>
+  <img src="../assets/iconografia.png" alt="Iconografia da plataforma" width="1100"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1008,7 +1008,7 @@ O protótipo do gestor foi desenvolvido com o objetivo de centralizar as princip
 
 <div align="center">
   <sub>Figura 49 — Protótipo inicial e dashboard do Gestor</sub><br>
-  <img src="./assets/prototiposGestor/dashboard.png" alt="Protótipo inicial e dashboard do Gestor" width="900"><br>
+  <img src="../assets/prototiposGestor/dashboard.png" alt="Protótipo inicial e dashboard do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1018,7 +1018,7 @@ A Tela de Dashboard do Gestor foi desenvolvida para centralizar os principais in
 ### 3.5.1.2  Tela de turmas do Gestor
 <div align="center">
   <sub>Figura 50 — Protótipo turmas do Gestor</sub><br>
-  <img src="./assets/prototiposGestor/turmas.png" alt="Protótipo turmas do Gestor" width="900"><br>
+  <img src="../assets/prototiposGestor/turmas.png" alt="Protótipo turmas do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1028,7 +1028,7 @@ A Tela de Turmas do Gestor foi criada para organizar visualmente todas as turmas
 ### 3.5.1.3  Tela de turma específica do Gestor
 <div align="center">
   <sub>Figura 51 — Protótipo turma específica do Gestor</sub><br>
-  <img src="./assets/prototiposGestor/turma.png" alt="Protótipo turma específica do Gestor" width="900"><br>
+  <img src="../assets/prototiposGestor/turma.png" alt="Protótipo turma específica do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1038,7 +1038,7 @@ A Tela de Turma Específica apresenta detalhadamente os alunos pertencentes a um
 ### 3.5.1.4  Tela de Perfil Individual do Gestor
 <div align="center">
   <sub>Figura 52 — Protótipo perfil individual do Gestor</sub><br>
-  <img src="./assets/prototiposGestor/perfil.png" alt="Protótipo perfil individual do Gestor" width="900"><br>
+  <img src="../assets/prototiposGestor/perfil.png" alt="Protótipo perfil individual do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1048,7 +1048,7 @@ A Tela de Perfil Individual do Gestor centraliza todas as informações relacion
 ### 3.5.1.5  Tela de Comunicados do Gestor
 <div align="center">
   <sub>Figura 53 — Protótipo comunicados do Gestor</sub><br>
-  <img src="./assets/prototiposGestor/comunicados.png" alt="Protótipo comunicados do Gestor" width="900"><br>
+  <img src="../assets/prototiposGestor/comunicados.png" alt="Protótipo comunicados do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1065,7 +1065,7 @@ As seis telas apresentadas cobrem o fluxo completo de navegação da Coordenador
 
 <div align="center">
   <sub>Figura 54 — Protótipo de Alta da Coordenadora Pedagógica - Dashboard</sub><br>
-  <img src="./assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1075,7 +1075,7 @@ O Dashboard de Impacto é a primeira tela que a Coordenadora Pedagógica vê ap�
 
 <div align="center">
   <sub>Figura 55 — Protótipo de Alta da Coordenadora Pedagógica - Turmas</sub><br>
-  <img src="./assets/prototipoCoordenadoraTurmas.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraTurmas.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1085,7 +1085,7 @@ A Tela de Turmas funciona como ponto de partida para o acompanhamento dos grupos
 
 <div align="center">
   <sub>Figura 56 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Geral</sub><br>
-  <img src="./assets/prototipoCoordenadoraTurmaGeral.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraTurmaGeral.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1095,7 +1095,7 @@ Acessada pela seção "Geral" na Tela de Turmas, essa visão reúne todos os alu
 
 <div align="center">
   <sub>Figura 57 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Específica</sub><br>
-  <img src="./assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1106,7 +1106,7 @@ Ao selecionar uma turma específica, a Coordenadora chega à listagem dos alunos
 
 <div align="center">
   <sub>Figura 58 — Protótipo de Alta da Coordenadora Pedagógica - Perfil do Aluno Individual</sub><br>
-  <img src="./assets/prototipoCoordenadoraPerfilIndividual.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraPerfilIndividual.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1117,7 +1117,7 @@ A Tela de Perfil Individual abre quando a Coordenadora seleciona um aluno na lis
 
 <div align="center">
   <sub>Figura 59 — Protótipo de Alta da Coordenadora Pedagógica - Comunicados</sub><br>
-  <img src="./assets/prototipoCoordenadoraComunicados.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraComunicados.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1131,7 +1131,7 @@ O protótipo de alta fidelidade desenvolvido para a psicóloga tem como objetivo
 
 <div align="center">
   <sub>Figura 60 — Protótipo de Alta da piscóloga - lista geral de alunos</sub><br>
-  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa1.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototiposAluno/protótipoAltaFidelidadePiscologa1.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1141,7 +1141,7 @@ A Tela de Listagem de Alunos foi desenvolvida para fornecer à psicóloga uma vi
 
 <div align="center">
   <sub>Figura 61 — Protótipo de Alta da piscóloga - Visualização específica de um aluno</sub><br>
-  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa2.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototiposAluno/protótipoAltaFidelidadePiscologa2.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1156,7 +1156,7 @@ O protótipo do aluno foi desenvolvido com o objetivo de oferecer uma experiênc
 
 <div align="center">
   <sub>Figura 62 — Protótipo de Alta do Aluno - Meus Dados</sub><br>
-  <img src="./assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1166,7 +1166,7 @@ A Tela Meus Dados foi desenvolvida para centralizar as principais informações 
 
 <div align="center">
   <sub>Figura 63 — Protótipo de Alta do Aluno - Altera Dados</sub><br>
-  <img src="./assets/prototiposAluno/prototipoAluno2.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno2.png" alt="Prototipo do Aluno 1" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1176,7 +1176,7 @@ A Tela Alteração de Dados permite que o aluno atualize suas informações de c
 
 <div align="center">
   <sub>Figura 64 — Protótipo de Alta do Aluno - Jornada</sub><br>
-  <img src="./assets/prototiposAluno/prototipoAluno3.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno3.png" alt="Prototipo do Aluno 1" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1186,7 +1186,7 @@ A Tela Jornada foi criada para apresentar ao aluno seu histórico completo dentr
 
 <div align="center">
   <sub>Figura 65 — Protótipo de Alta do Aluno - Comunicados</sub><br>
-  <img src="./assets/prototiposAluno/prototipoAluno4.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno4.png" alt="Prototipo do Aluno 1" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1200,7 +1200,7 @@ O protótipo mobile do aluno foi desenvolvido para garantir acesso às principai
 
 <div align="center">
   <sub>Figura 66 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1210,7 +1210,7 @@ A Tela Meus Dados (Mobile) foi desenvolvida para permitir que o aluno visualize 
 
 <div align="center">
   <sub>Figura 67 — Wireframe Portal do Aluno Mobile — Meus Dados Editar</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1220,7 +1220,7 @@ A Tela Editar Dados (Mobile) permite que o aluno atualize suas informações de 
 
 <div align="center">
   <sub>Figura 68 — Wireframe Portal do Aluno - Jornada</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1231,7 +1231,7 @@ A Tela Jornada (Mobile) apresenta ao aluno sua trajetória dentro da Pulse Mais 
 
 <div align="center">
   <sub>Figura 69 — Wireframe Portal do Aluno - Comunicados</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileComunicados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileComunicados.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1324,7 +1324,7 @@ Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dado
 
 <div align="center">
   <sub>Figura 70 — Modelo de Entidade-Relacionamento (ER)</sub><br>
-  <img src="./assets/diagramaConceitual.jpg" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
+  <img src="../assets/diagramaConceitual.jpg" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1334,7 +1334,7 @@ Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o mod
 
 <div align="center">
   <sub>Figura 71 — Diagrama de Entidades-Relacionais (DER) lógico</sub><br>
-  <img src="./assets/DiagramaLogico.png" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
+  <img src="../assets/DiagramaLogico.png" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1723,7 +1723,7 @@ Authorization: Bearer <token>
   "ra": 1,
   "nome": "Carlos Sales",
   "cpf": "202.090.459-50",
-  "foto": "assets/fotoPerfilCarlosSales.png",
+  "foto": "../assets/fotoPerfilCarlosSales.png",
   "data_nasc": "29-08-2007",
   "idTurma": 1,
   "status": "Capacitado",
@@ -1950,7 +1950,7 @@ Authorization: Bearer <token>
  {
   "ra": 1,
   "nome": "Carlos Sales",
-  "foto": "assets/fotoPerfilCarlosSales.png",
+  "foto": "../assets/fotoPerfilCarlosSales.png",
   "idTurma": 1,
   "status": "Capacitado",
   "genero": "Masculino",
@@ -4627,13 +4627,13 @@ O servidor foi montado em Node.js com Express, tendo TypeScript como linguagem p
 
 <div align="center">
   <sub>Figura 72 — Estrutura de pastas do projeto seguindo o padrão MVC</sub><br>
-  <img src="./assets/secao4_1/estruturaPastas.png" width="35%" alt="Estrutura MVC"><br>
+  <img src="../assets/secao4_1/estruturaPastas.png" width="35%" alt="Estrutura MVC"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 73 — Arquivo app.ts com as rotas registradas e health check</sub><br>
-  <img src="./assets/secao4_1/appTs.png" width="85%" alt="app.ts"><br>
+  <img src="../assets/secao4_1/appTs.png" width="85%" alt="app.ts"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4643,7 +4643,7 @@ A conexão com o PostgreSQL usa o driver oficial pg, com um Pool configurado par
 
 <div align="center">
   <sub>Figura 74 — Configuração da conexão com o banco PostgreSQL</sub><br>
-  <img src="./assets/secao4_1/connectionDB.png" width="80%" alt="connection.ts"><br>
+  <img src="../assets/secao4_1/connectionDB.png" width="80%" alt="connection.ts"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4652,19 +4652,19 @@ A modelagem física foi escrita em um script de migração que cria as 14 tabela
 
 <div align="center">
   <sub>Figura 75 — Script de migração (parte 1): tabelas alerta, aluno, aula e certificado</sub><br>
-  <img src="./assets/secao4_1/migrationSQL1.png" width="80%" alt="migration parte 1"><br>
+  <img src="../assets/secao4_1/migrationSQL1.png" width="80%" alt="migration parte 1"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 76 — Script de migração (parte 2): tabelas contem, coordenador, empregabilidade, evento, frequenta e gestor</sub><br>
-  <img src="./assets/secao4_1/migrationSQL2.png" width="80%" alt="migration parte 2"><br>
+  <img src="../assets/secao4_1/migrationSQL2.png" width="80%" alt="migration parte 2"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 77 — Script de migração (parte 3): tabelas participa, psicologo, relatorio e turma</sub><br>
-  <img src="./assets/secao4_1/migrationSQL3.png" width="80%" alt="migration parte 3"><br>
+  <img src="../assets/secao4_1/migrationSQL3.png" width="80%" alt="migration parte 3"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4672,7 +4672,7 @@ A conexão foi validada com um script de teste que roda uma consulta simples e r
 
 <div align="center">
   <sub>Figura 78 — Teste de conexão com o banco bem-sucedido</sub><br>
-  <img src="./assets/secao4_1/testConnection.png" width="80%" alt="Conexão OK"><br>
+  <img src="../assets/secao4_1/testConnection.png" width="80%" alt="Conexão OK"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4697,7 +4697,7 @@ Os endpoints retornam os status HTTP adequados a cada cenário (200 para sucesso
 
 <div align="center">
   <sub>Figura 79 — Endpoints REST implementados na sprint 3</sub><br>
-  <img src="./assets/secao4_1/endpoints.png" width="90%" alt="Tabela de endpoints"><br>
+  <img src="../assets/secao4_1/endpoints.png" width="90%" alt="Tabela de endpoints"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4711,7 +4711,7 @@ A suíte de testes foi montada com Jest e cobre as quatro camadas do back-end: c
 
 <div align="center">
   <sub>Figura 80 — Suíte de testes Jest executada com 26 testes aprovados</sub><br>
-  <img src="./assets/secao4_1/testesJest.png" width="80%" alt="26 testes passando"><br>
+  <img src="../assets/secao4_1/testesJest.png" width="80%" alt="26 testes passando"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4767,7 +4767,7 @@ Para documentar essa transformação do protótipo em interface funcional, os pr
 
 <div align="center">
   <sub>Figura 81 — Tela de Login da Plataforma</sub><br>
-  <img src="./assets/secao4_2/telaLogin.png" width="85%" alt="Tela de Login da Plataforma"><br>
+  <img src="../assets/secao4_2/telaLogin.png" width="85%" alt="Tela de Login da Plataforma"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4775,19 +4775,19 @@ Para documentar essa transformação do protótipo em interface funcional, os pr
 
 <div align="center">
   <sub>Figura 82 — Tela de Meus Dados - Aluno</sub><br>
-  <img src="./assets/secao4_2/telaAluno.png" width="85%" alt="Tela de Meus Dados - Aluno"><br>
+  <img src="../assets/secao4_2/telaAluno.png" width="85%" alt="Tela de Meus Dados - Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 83 — Tela de Jornada - Aluno</sub><br>
-  <img src="./assets/secao4_2/telaAluno2.png" width="85%" alt="Tela de Jornada - Aluno"><br>
+  <img src="../assets/secao4_2/telaAluno2.png" width="85%" alt="Tela de Jornada - Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 84 — Tela de Comunicados - Aluno</sub><br>
-  <img src="./assets/secao4_2/telaAluno3.png" width="85%" alt="Tela de Comunicados - Aluno"><br>
+  <img src="../assets/secao4_2/telaAluno3.png" width="85%" alt="Tela de Comunicados - Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4795,25 +4795,25 @@ Para documentar essa transformação do protótipo em interface funcional, os pr
 
 <div align="center">
   <sub>Figura 85 — Tela de Dashboard - Coordenadora</sub><br>
-  <img src="./assets/secao4_2/telaCoord1.png" width="85%" alt="Tela de Dashboard - Coordenadora"><br>
+  <img src="../assets/secao4_2/telaCoord1.png" width="85%" alt="Tela de Dashboard - Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 86 — Tela de Turmas - Coordenadora</sub><br>
-  <img src="./assets/secao4_2/telaCoord2.png" width="85%" alt="Tela de Turmas - Coordenadora"><br>
+  <img src="../assets/secao4_2/telaCoord2.png" width="85%" alt="Tela de Turmas - Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 87 — Tela de Registros de Frequência de uma turma - Coordenadora</sub><br>
-  <img src="./assets/secao4_2/telaCoord4.png" width="85%" alt="Tela de Registros de Frequência de uma turma - Coordenadora"><br>
+  <img src="../assets/secao4_2/telaCoord4.png" width="85%" alt="Tela de Registros de Frequência de uma turma - Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 88 — Tela de Comunicados - Coordenadora</sub><br>
-  <img src="./assets/secao4_2/telaCoord5.png" width="85%" alt="Tela de Comunicados - Coordenadora"><br>
+  <img src="../assets/secao4_2/telaCoord5.png" width="85%" alt="Tela de Comunicados - Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4821,19 +4821,19 @@ Para documentar essa transformação do protótipo em interface funcional, os pr
 
 <div align="center">
   <sub>Figura 89 — Tela de Dashboard - Gestor</sub><br>
-  <img src="./assets/secao4_2/telaGestor1.png" width="85%" alt="Tela de Dashboard - Gestor"><br>
+  <img src="../assets/secao4_2/telaGestor1.png" width="85%" alt="Tela de Dashboard - Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 90 — Tela de Turmas - Gestor</sub><br>
-  <img src="./assets/secao4_2/telaGestor2.png" width="85%" alt="Tela de Turmas - Gestor"><br>
+  <img src="../assets/secao4_2/telaGestor2.png" width="85%" alt="Tela de Turmas - Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 91 — Tela de Comunicados - Gestor</sub><br>
-  <img src="./assets/secao4_2/telaGestor3.png" width="85%" alt="Tela de Comunicados - Gestor"><br>
+  <img src="../assets/secao4_2/telaGestor3.png" width="85%" alt="Tela de Comunicados - Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4841,13 +4841,13 @@ Para documentar essa transformação do protótipo em interface funcional, os pr
 
 <div align="center">
   <sub>Figura 92 — Tela de Meus Atendimentos - Psicóloga</sub><br>
-  <img src="./assets/secao4_2/telaPsi.png" width="85%" alt="Tela de Meus Atendimentos - Psicóloga"><br>
+  <img src="../assets/secao4_2/telaPsi.png" width="85%" alt="Tela de Meus Atendimentos - Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 93 — Tela de Registrar Prontuário - Psicóloga</sub><br>
-  <img src="./assets/secao4_2/telaPsi2.png" width="85%" alt="Tela de Registrar Prontuário - Psicóloga"><br>
+  <img src="../assets/secao4_2/telaPsi2.png" width="85%" alt="Tela de Registrar Prontuário - Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4869,7 +4869,7 @@ Para cada requisição, inicialmente foi executado um cenário válido, confirma
 
 <div align="center">
   <sub>Figura 94 — Coleção de testes individuais dos endpoints no Postman, organizada por requisito funcional</sub><br>
-  <img src="./assets/secao4_2/postman-endpoints.svg" width="85%" alt="Coleção de endpoints organizada por requisito funcional no Postman"><br>
+  <img src="../assets/secao4_2/postman-endpoints.svg" width="85%" alt="Coleção de endpoints organizada por requisito funcional no Postman"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -5362,7 +5362,7 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
 
 <div align="center">
   <sub>Figura 95 — Print do terminal de npm run test</sub><br>
-  <img src="./assets/printTest.png" width="80%" alt="Print do output de npm run test"><br>
+  <img src="../assets/printTest.png" width="80%" alt="Print do output de npm run test"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -5374,13 +5374,13 @@ Foram executados 316 testes automatizados utilizando Jest e Supertest, abrangend
 
 <div align="center">
   <sub>Figura 96 — Print do terminal de npm test -- --coverage</sub><br>
-  <img src="./assets/printCoverage1.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
+  <img src="../assets/printCoverage1.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 97 — Continuação de print do terminal de npm test -- --coverage</sub><br>
-  <img src="./assets/printCoverage2.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
+  <img src="../assets/printCoverage2.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -5389,7 +5389,7 @@ As Figuras 96 e 97 apresentam o output do terminal, listando todos os módulos d
 
 <div align="center">
   <sub>Figura 98 — Imagem do HTML de npx jest --coverage</sub><br>
-  <img src="./assets/printHtmlCoverage.png" width="80%" alt="Imagem do HTML de npx jest --coverage"><br>
+  <img src="../assets/printHtmlCoverage.png" width="80%" alt="Imagem do HTML de npx jest --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -5569,7 +5569,7 @@ O Business Model Canvas, proposto por Osterwalder e Pigneur (2010), é uma ferra
 
 <div align="center">
   <sub>Figura 99 — Business Model Canvas</sub><br>
-  <img src="./assets/BusinessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
+  <img src="../assets/BusinessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
