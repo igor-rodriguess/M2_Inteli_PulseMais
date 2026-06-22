@@ -20,6 +20,26 @@
       return status ? 'Ativo' : 'Inativo';
     }
 
+    const statusNormalizado = normalizarTexto(status);
+
+    if (
+      statusNormalizado === 'formado'
+      || statusNormalizado === 'capacitado'
+      || statusNormalizado === 'concluido'
+      || statusNormalizado === 'concluida'
+      || statusNormalizado === 'egresso'
+    ) {
+      return 'Formado';
+    }
+
+    if (statusNormalizado === 'true') {
+      return 'Ativo';
+    }
+
+    if (statusNormalizado === 'false') {
+      return 'Inativo';
+    }
+
     const texto = String(status || '').trim();
 
     if (!texto) {
@@ -37,6 +57,7 @@
     const statusNormalizado = normalizarTexto(status);
 
     if (
+      statusNormalizado === 'true' ||
       statusNormalizado === 'ativo'
       || statusNormalizado === 'ativa'
       || statusNormalizado === 'capacitado'
@@ -46,12 +67,23 @@
     }
 
     if (
+      statusNormalizado === 'false' ||
       statusNormalizado === 'inativo'
       || statusNormalizado === 'inativa'
       || statusNormalizado === 'evadido'
       || statusNormalizado === 'desligado'
     ) {
       return 'pill-inativo';
+    }
+
+    if (
+      statusNormalizado === 'formado'
+      || statusNormalizado === 'capacitado'
+      || statusNormalizado === 'concluido'
+      || statusNormalizado === 'concluida'
+      || statusNormalizado === 'egresso'
+    ) {
+      return 'pill-neutro';
     }
 
     return 'pill-neutro';

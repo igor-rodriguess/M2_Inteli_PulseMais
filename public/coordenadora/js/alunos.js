@@ -3,6 +3,7 @@
 
   const state = {
     alunos: [],
+    turmas: [],
     termoBusca: '',
     carregando: false,
   };
@@ -44,6 +45,30 @@
   }
 
   function formatarStatus(status) {
+    if (typeof status === 'boolean') {
+      return status ? 'Ativo' : 'Inativo';
+    }
+
+    const statusNormalizado = normalizarTexto(status);
+
+    if (
+      statusNormalizado === 'formado'
+      || statusNormalizado === 'capacitado'
+      || statusNormalizado === 'concluido'
+      || statusNormalizado === 'concluida'
+      || statusNormalizado === 'egresso'
+    ) {
+      return 'Formado';
+    }
+
+    if (statusNormalizado === 'true') {
+      return 'Ativo';
+    }
+
+    if (statusNormalizado === 'false') {
+      return 'Inativo';
+    }
+
     const texto = String(status || '').trim();
 
     if (!texto) {
@@ -56,17 +81,34 @@
   function getClasseStatus(status) {
     const statusNormalizado = normalizarTexto(status);
 
-    if (statusNormalizado === 'ativo' || statusNormalizado === 'ativa') {
+    if (
+      status === true
+      || statusNormalizado === 'true'
+      || statusNormalizado === 'ativo'
+      || statusNormalizado === 'ativa'
+    ) {
       return 'pill-ativo';
     }
 
     if (
-      statusNormalizado === 'inativo'
+      status === false
+      || statusNormalizado === 'false'
+      || statusNormalizado === 'inativo'
       || statusNormalizado === 'inativa'
       || statusNormalizado === 'evadido'
       || statusNormalizado === 'desligado'
     ) {
       return 'pill-inativo';
+    }
+
+    if (
+      statusNormalizado === 'formado'
+      || statusNormalizado === 'capacitado'
+      || statusNormalizado === 'concluido'
+      || statusNormalizado === 'concluida'
+      || statusNormalizado === 'egresso'
+    ) {
+      return 'pill-neutro';
     }
 
     return 'pill-neutro';
@@ -98,6 +140,28 @@
 
     if (campoTurma && idTurma) {
       campoTurma.value = idTurma;
+    }
+  }
+
+  function preencherOpcoesTurma() {
+    const campoTurma = document.querySelector('[name="id_turma"]');
+    const idTurmaSelecionada = getIdTurmaInicial();
+
+    if (!campoTurma) {
+      return;
+    }
+
+    campoTurma.innerHTML = '<option value="">Todas</option>';
+
+    state.turmas.forEach((turma) => {
+      const option = document.createElement('option');
+      option.value = String(turma.id_turma);
+      option.textContent = turma.nome_turma || `Turma ${turma.id_turma}`;
+      campoTurma.appendChild(option);
+    });
+
+    if (idTurmaSelecionada) {
+      campoTurma.value = idTurmaSelecionada;
     }
   }
 
@@ -287,6 +351,16 @@
     }
   }
 
+  async function carregarTurmas() {
+    try {
+      const resposta = await window.CoordenadoraAPI.listarTurmas({ limit: 100 });
+      state.turmas = Array.isArray(resposta?.data) ? resposta.data : [];
+      preencherOpcoesTurma();
+    } catch (error) {
+      console.error('[Alunos Coordenadora] turmas', error);
+    }
+  }
+
   function configurarEventos() {
     const busca = document.querySelector('.busca-input');
     const filtroStatus = document.querySelector('.filtro-select');
@@ -325,7 +399,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     setBreadcrumb();
-    preencherTurmaInicial();
+    carregarTurmas();
     configurarEventos();
     carregarAlunos();
   });

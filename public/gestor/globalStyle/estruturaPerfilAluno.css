@@ -142,6 +142,67 @@
 .btn-anotacao:hover { background-color: var(--cinza-borda); }
 
 
+/* ===== Frequencia ===== */
+.frequencia-resumo {
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-md);
+  padding: var(--espaco-5);
+  background-color: var(--branco);
+  color: var(--texto-secundario);
+}
+
+.frequencia-resumo--painel {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-4);
+}
+
+.frequencia-percentual {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-bold);
+  color: var(--branco);
+  background-color: var(--erro);
+  flex-shrink: 0;
+}
+
+.frequencia-percentual--vazio {
+  background-color: var(--cinza-borda);
+}
+
+.frequencia-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+}
+
+.frequencia-detalhes strong {
+  color: var(--texto-principal);
+  font-size: var(--texto-lg);
+}
+
+.frequencia-detalhes span {
+  color: var(--texto-secundario);
+  font-size: var(--texto-base);
+}
+
+.frequencia-resumo--alta .frequencia-percentual {
+  background-color: var(--sucesso);
+}
+
+.frequencia-resumo--media .frequencia-percentual {
+  background-color: var(--alerta);
+}
+
+.frequencia-resumo--baixa .frequencia-percentual {
+  background-color: var(--erro);
+}
+
+
 /* ===== Jornada acadêmica (trilha de módulos) ===== */
 .trilha { list-style: none; display: flex; flex-direction: column; gap: var(--espaco-4); }
 .trilha-item { display: flex; gap: var(--espaco-4); align-items: stretch; }
@@ -196,3 +257,127 @@
 .emp-box--amarelo .lucide { color: var(--alerta); }
 .emp-box--rosa    { background-color: var(--erro-fundo); border-color: var(--erro); }
 .emp-box--rosa    .lucide { color: var(--erro); }
+
+
+/* ===== Modal de anotacao ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--espaco-4);
+  z-index: 1000;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  width: min(100%, 680px);
+  background-color: var(--branco);
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-lg);
+  padding: var(--espaco-6);
+}
+
+.modal-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-5);
+}
+
+.modal-titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  font-size: var(--texto-xl);
+  font-weight: var(--peso-bold);
+  color: var(--texto-principal);
+}
+
+.modal-fechar {
+  border: 0;
+  background: transparent;
+  color: var(--texto-secundario);
+  cursor: pointer;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-4);
+}
+
+.form-campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.form-label {
+  font-size: var(--texto-xs);
+  color: var(--texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.form-campo input,
+.form-campo textarea {
+  width: 100%;
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-4);
+  font-family: var(--fonte);
+  font-size: var(--texto-base);
+  color: var(--texto-principal);
+  background-color: var(--branco);
+}
+
+.form-campo textarea {
+  min-height: 128px;
+  resize: vertical;
+}
+
+.modal-feedback {
+  min-height: 20px;
+  font-size: var(--texto-sm);
+  color: var(--texto-secundario);
+}
+
+.modal-feedback--erro {
+  color: var(--erro);
+}
+
+.modal-feedback--sucesso {
+  color: var(--sucesso);
+}
+
+.modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--espaco-3);
+}
+
+.btn-modal {
+  border: 0;
+  border-radius: var(--raio-sm);
+  padding: var(--espaco-3) var(--espaco-5);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-semibold);
+  cursor: pointer;
+}
+
+.btn-modal--ghost {
+  background-color: var(--cinza-fundo);
+  color: var(--texto-secundario);
+}
+
+.btn-modal--primario {
+  background-color: var(--cor-secundaria);
+  color: var(--branco);
+}
