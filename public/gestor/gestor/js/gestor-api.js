@@ -139,6 +139,10 @@
       return get(`/gestor/${rm}/alunos/${ra}`);
     },
 
+    buscarFrequenciaAluno(ra) {
+      return get(`/gestao/alunos/${ra}/frequencia/aulas`);
+    },
+
     listarTurmas() {
       return get('/gestao/turmas', { page: 1, limit: 100 });
     },
