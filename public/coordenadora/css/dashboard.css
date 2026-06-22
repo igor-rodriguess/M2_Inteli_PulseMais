@@ -23,6 +23,16 @@
 }
 
 
+/* Card clicavel (KPI que e link, ex.: Risco de Evasao): feedback de hover */
+a.card {
+  transition: box-shadow var(--transicao), transform var(--transicao);
+}
+a.card:hover {
+  box-shadow: var(--sombra-md);
+  transform: translateY(-2px);
+}
+
+
 /* Borda colorida por tipo de KPI */
 .card--info     { border-color: var(--cor-secundaria); }
 .card--sucesso  { border-color: var(--sucesso); }
