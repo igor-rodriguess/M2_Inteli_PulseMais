@@ -1,8 +1,8 @@
-import pool from '../../config/databaseTeste';
+import pool from '../../database/connection';
 import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../../database/models/gestor.model';
 import { GestorRepository } from '../../repositories/gestor.repository';
 
-jest.mock('../../config/databaseTeste', () => ({
+jest.mock('../../database/connection', () => ({
   __esModule: true,
   default: {
     query: jest.fn(),

@@ -1,9 +1,9 @@
 import request from 'supertest';
-import pool from '../../config/databaseTeste';
+import pool from '../../database/connection';
 import app from '../../app';
 import { Psicologo } from '../../database/models/psicologo.model';
 
-jest.mock('../../config/databaseTeste', () => ({
+jest.mock('../../database/connection', () => ({
   __esModule: true,
   default: {
     query: jest.fn(),

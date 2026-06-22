@@ -1,4 +1,4 @@
-import pool from '../config/databaseTeste';
+import pool from '../database/connection';
 import { EmpregoAtivo, HistoricoEmprego, NovoEmprego } from '../database/models/emprego.model';
 
 type EmpregoParaEncerramento = {

@@ -1,4 +1,4 @@
-import pool from '../config/databaseTeste';
+import pool from '../database/connection';
 
 class JornadaRepository {
   async findAluno(ra: number) {

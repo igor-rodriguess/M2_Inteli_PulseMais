@@ -1,4 +1,4 @@
-import pool from '../config/databaseTeste';
+import pool from '../database/connection';
 import { Aluno } from '../database/models/aluno.model';
 
 export class AlunoRepository {
