@@ -1,5 +1,6 @@
 (function (window, document) {
   const DEFAULT_RM_COORDENADORA = '1001';
+  let coordenadoraLogada = null;
 
   function getParams() {
     return new URLSearchParams(window.location.search);
@@ -37,6 +38,21 @@
     return data.toLocaleDateString('pt-BR', {
       timeZone: 'UTC',
     });
+  }
+
+  function getAutorRelatorio(relatorio) {
+    if (relatorio.id_psicologo) {
+      return 'Psicóloga';
+    }
+
+    const nome = String(coordenadoraLogada?.nome || '').trim();
+    const cargo = String(coordenadoraLogada?.cargo || 'Coordenadora').trim();
+
+    if (!nome) {
+      return cargo;
+    }
+
+    return `${nome} - ${cargo}`;
   }
 
   function atualizarContagem(total) {
@@ -102,6 +118,10 @@
     const conteudo = document.createElement('div');
     conteudo.className = 'relatorio-conteudo';
 
+    const autor = document.createElement('p');
+    autor.className = 'relatorio-resumo';
+    autor.textContent = getAutorRelatorio(relatorio);
+
     const resumo = document.createElement('p');
     resumo.className = 'relatorio-resumo';
     resumo.textContent = relatorio.info_simplificada || 'Relatório sem resumo disponível.';
@@ -114,6 +134,7 @@
     meta.className = 'relatorio-meta';
     meta.textContent = `Data: ${formatarData(relatorio.data)}`;
 
+    conteudo.appendChild(autor);
     conteudo.appendChild(resumo);
     conteudo.appendChild(observacoes);
     conteudo.appendChild(meta);
@@ -161,6 +182,7 @@
     lista.appendChild(criarEstado('Carregando relatórios...', 'carregando'));
 
     try {
+      coordenadoraLogada = await window.CoordenadoraAPI.buscarCoordenadora(rm);
       const relatorios = await window.CoordenadoraAPI.listarRelatorios(rm, ra);
       renderizarRelatorios(relatorios);
     } catch (error) {

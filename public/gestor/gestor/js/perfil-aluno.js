@@ -126,7 +126,7 @@
     item.innerHTML = `
       <span class="anotacao-bolinha"></span>
       <div class="relatorio-conteudo">
-        <p class="relatorio-resumo">${autorFormatado} - Gestor</p>
+        <p class="relatorio-autor">${autorFormatado} - Gestor</p>
         <p class="relatorio-resumo">${partes.resumo}</p>
         ${partes.detalhes ? `<p class="relatorio-observacoes">${partes.detalhes}</p>` : ''}
         <span class="relatorio-meta">Data: ${formatarData(anotacao.data)}</span>

@@ -129,6 +129,43 @@
   min-height: 64px;
 }
 .anotacao-bolinha { width: 8px; height: 8px; border-radius: 50%; background-color: var(--alerta); flex-shrink: 0; margin-top: 5px; }
+
+.relatorio-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.relatorio-autor {
+  margin: 0;
+  font-size: var(--texto-base);
+  font-weight: var(--peso-medio);
+  color: var(--texto-principal);
+  line-height: 1.35;
+}
+
+.relatorio-resumo {
+  margin: 0;
+  font-size: var(--texto-base);
+  font-weight: var(--peso-medio);
+  color: var(--texto-principal);
+  line-height: 1.35;
+}
+
+.relatorio-observacoes {
+  margin: 0;
+  font-size: var(--texto-base);
+  font-weight: var(--peso-regular);
+  color: var(--texto-secundario);
+  line-height: 1.45;
+}
+
+.relatorio-meta {
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  color: var(--texto-secundario);
+  text-transform: uppercase;
+}
 .btn-anotacao {
   width: 100%;
   background-color: var(--cinza-fundo);
