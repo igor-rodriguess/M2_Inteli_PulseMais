@@ -379,17 +379,15 @@ export class GestorController {
       }
 
       const body = req.body ?? {};
-      const ra = Number(body.ra);
       const nome = typeof body.nome === 'string' ? body.nome.trim() : '';
       const cpf = typeof body.cpf === 'string' ? body.cpf.replace(/\D/g, '') : '';
       const email = typeof body.email_primario === 'string' ? body.email_primario.trim() : '';
 
-      if (!Number.isInteger(ra) || ra <= 0 || !nome || !cpf || !email) {
-        return res.status(400).json({ error: 'Campos obrigatorios ausentes: ra, nome, cpf, email_primario.' });
+      if (!nome || !cpf || !email) {
+        return res.status(400).json({ error: 'Campos obrigatorios ausentes: nome, cpf, email_primario.' });
       }
 
       const dados = {
-        ra,
         nome,
         cpf,
         email_primario: email,

@@ -13,7 +13,6 @@
       <h2 class="painel-titulo"><i data-lucide="user-plus"></i> Dados do aluno</h2>
       <div class="form-grade form-grade--3">
         <label class="campo-form campo-form--largo"><span>Nome completo*</span><input name="nome" required></label>
-        <label class="campo-form"><span>RA*</span><input name="ra" inputmode="numeric" required></label>
         <label class="campo-form"><span>CPF*</span><input name="cpf" placeholder="000.000.000-00" required><small class="campo-erro"></small></label>
         <label class="campo-form"><span>Data de nascimento*</span><input type="date" name="nascimento" required></label>
         <label class="campo-form"><span>E-mail principal*</span><input type="email" name="email" placeholder="aluno@email.com" required><small class="campo-erro"></small></label>
@@ -59,7 +58,6 @@ lucide.createIcons();
 
     if (!ok) return;
 
-    const ra = Number(formAluno.elements['ra'].value.trim());
     const nome = String(formAluno.elements['nome'].value || '').trim();
     const cpf = String(formAluno.elements['cpf'].value || '').replace(/\D/g, '');
     const email_primario = String(formAluno.elements['email'].value || '').trim();
@@ -70,7 +68,6 @@ lucide.createIcons();
     const data_ingresso = new Date().toISOString().slice(0, 10);
 
     const payload = {
-      ra,
       nome,
       cpf,
       email_primario,

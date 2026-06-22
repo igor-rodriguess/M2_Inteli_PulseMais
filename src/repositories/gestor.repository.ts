@@ -364,7 +364,6 @@ export class GestorRepository {
   }
 
   async cadastrarAluno(dados: {
-    ra: number;
     nome: string;
     cpf: string;
     email_primario: string;
@@ -376,8 +375,8 @@ export class GestorRepository {
   }): Promise<number> {
     // Verifica conflitos por RA, CPF ou e-mail
     const conflito = await pool.query(
-      `SELECT ra, cpf, email_primario FROM aluno WHERE ra = $1 OR cpf = $2 OR email_primario = $3`,
-      [dados.ra, dados.cpf, dados.email_primario],
+      `SELECT cpf, email_primario FROM aluno WHERE cpf = $1 OR email_primario = $2`,
+      [dados.cpf, dados.email_primario],
     );
 
     if (conflito.rows.length > 0) {
@@ -388,7 +387,6 @@ export class GestorRepository {
 
     const result = await pool.query(
       `INSERT INTO aluno (
-        ra,
         nome,
         cpf,
         email_primario,
@@ -398,9 +396,8 @@ export class GestorRepository {
         data_ingresso,
         categoria,
         status
-      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING ra`,
+      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING ra`,
       [
-        dados.ra,
         dados.nome,
         dados.cpf,
         dados.email_primario,
@@ -413,7 +410,7 @@ export class GestorRepository {
       ],
     );
 
-    return result.rows?.[0]?.ra ?? dados.ra;
+    return result.rows[0].ra;
   }
 
   private extrairRegistrosCsv(arquivo: ArquivoImportacaoCsv): Array<RegistroHistoricoCsv | null> {
