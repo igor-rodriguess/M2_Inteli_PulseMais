@@ -75,11 +75,17 @@
         </label>
         <label class="filtro-campo">
           <span>Empregabilidade</span>
-          <input type="text" name="empregabilidade" placeholder="Cargo ou area">
+          <select name="empregabilidade">
+            <option value="">Todas</option>
+            <option value="empregado">Empregado</option>
+            <option value="desempregado">Desempregado</option>
+          </select>
         </label>
         <label class="filtro-campo">
           <span>Turma</span>
-          <input type="number" name="id_turma" min="1" placeholder="ID da turma">
+          <select name="id_turma">
+            <option value="">Todas</option>
+          </select>
         </label>
         <label class="filtro-campo">
           <span>Eventos min.</span>

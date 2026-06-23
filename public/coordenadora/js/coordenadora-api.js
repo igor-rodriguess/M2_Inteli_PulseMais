@@ -177,6 +177,14 @@
       return get(`/coordenadora/${rm}/alunos/${ra}/relatorios`);
     },
 
+    listarAnotacoesAluno(ra) {
+      return get(`/alunos/${ra}/anotacoes`);
+    },
+
+    criarAnotacaoAluno(ra, dados) {
+      return post(`/alunos/${ra}/anotacoes`, dados);
+    },
+
     buscarFrequenciaAluno(ra) {
       return get(`/gestao/alunos/${ra}/frequencia/aulas`);
     },
@@ -227,4 +235,34 @@
   };
 
   window.CoordenadoraAPI = CoordenadoraAPI;
+
+  async function preencherCoordenadoraLogada() {
+    const nomeEl = document.querySelector('.sidebar-user-nome');
+    const cargoEl = document.querySelector('.sidebar-user-cargo');
+    const rm = window.localStorage.getItem('rmCoordenadora') || window.PULSE_COORDENADORA_RM || '1001';
+
+    if (!nomeEl && !cargoEl) {
+      return;
+    }
+
+    try {
+      const coordenadora = await CoordenadoraAPI.buscarCoordenadora(rm);
+      const nomeCompleto = String(coordenadora?.nome || 'Coordenadora').trim();
+      const cargo = String(coordenadora?.cargo || 'Coordenadora').trim();
+
+      if (nomeEl) {
+        nomeEl.textContent = `Olá, ${nomeCompleto}`;
+      }
+
+      if (cargoEl) {
+        cargoEl.textContent = cargo;
+      }
+    } catch (error) {
+      console.warn('[Coordenadora] Nao foi possivel carregar a coordenadora logada.', error);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    preencherCoordenadoraLogada();
+  });
 })(window);

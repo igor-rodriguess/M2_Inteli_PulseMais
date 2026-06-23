@@ -11,6 +11,13 @@ import jornadaRoutes from './routes/jornadaRoutes';
 import frequenciaRoutes from './routes/frequenciaRoutes';
 import dashboardRoutes from './routes/dashboard.routes';
 import anotacaoRoutes from './routes/anotacao.routes';
+import authRoutes from './auth/auth.routes';
+import {
+    autorizarRota,
+    exigirAutenticacao,
+    identificarSessao,
+    protegerPaginaHtml,
+} from './auth/auth.middleware';
 
 interface ErroBanco {
     message?: string;
@@ -53,10 +60,31 @@ app.use(cors({
     },
 }));
 app.use(express.json({ limit: '5mb' }));
-app.use(express.static('public'));
-app.get('/', (_req: Request, res: Response) => {
-    res.redirect('/coordenadora/login.html');
+app.use(identificarSessao);
+app.use('/auth', authRoutes);
+app.use('/assets', express.static('assets'));
+app.get('/login.html', (_req: Request, res: Response) => {
+    res.sendFile('index.html', { root: 'public/login' });
 });
+app.get('/login-standby.html', (_req: Request, res: Response) => {
+    res.redirect('/login/standby.html');
+});
+app.get('/', (_req: Request, res: Response) => {
+    res.redirect('/login.html');
+});
+app.use(protegerPaginaHtml);
+app.use(express.static('public'));
+
+app.get('/health', (_req: Request, res: Response) => {
+    res.status(200).json({
+        status: 'ok',
+        message: 'Servidor Pulse Mais rodando',
+        timestamp: new Date()
+    });
+});
+
+app.use(exigirAutenticacao);
+app.use(autorizarRota);
 
 app.use('/', alunoRoutes);
 app.use('/', turmasRoutes);
@@ -68,14 +96,6 @@ app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
 app.use('/', dashboardRoutes); // GET /dashboard - RF010
 app.use('/', anotacaoRoutes);
 app.use('/gestao', empregoRoutes);
-
-app.get('/health', (_req: Request, res: Response) => {
-    res.status(200).json({
-        status: 'ok',
-        message: 'Servidor Pulse Mais rodando',
-        timestamp: new Date()
-    });
-});
 
 app.get('/health/db', async (req: Request, res: Response) => {
     if (!bancoConfigurado()) {

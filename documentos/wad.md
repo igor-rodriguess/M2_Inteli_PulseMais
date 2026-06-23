@@ -355,10 +355,10 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 | ID    | Descrição | Prioridade | Status |
 |-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------------|
-| RF001 | O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | Alto | Planejado |
-| RF002 | O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | Alto | Planejado |
-| RF003 | O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos | Alto | Planejado |
-| RF004 | O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos | Alto | Planejado |
+| RF001 | O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | Alto | Implementado |
+| RF002 | O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | Alto | Implementado |
+| RF003 | O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos | Alto | Implementado |
+| RF004 | O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos | Alto | Implementado |
 | RF005 | O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil | Alto | Planejado |
 | RF006 | O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e professores a cada turma e definindo o período de início e encerramento | Alto | Planejado |
 | RF007 | O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade registrada pela equipe | Alto | Planejado |
@@ -379,7 +379,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
-| RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada (Gestor, coordenador, psicólogo e aluno), e não por escolha de cargo | RF001, RF002, RF003 |
+| RN001 | O sistema identifica o usuário e suas permissões pelas credenciais validadas e pela sessão assinada no back-end. O perfil selecionado na interface não concede permissão sem uma credencial correspondente válida. | RF001, RF002, RF003, RF004 |
 | RN002 | Gestores podem visualizar apenas o indicador geral de estabilidade emocional do aluno (ex.: estável / atenção / crítico), sem acesso ao conteúdo das observações clínicas registradas pelo psicólogo | RF014 |
 | RN003 | Caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação e exibir uma mensagem de "Acesso Negado". | RF001, RF002, RF003 |
 | RN004 | O gestor tem a permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | RF002 |
@@ -403,7 +403,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RN022 | Somente integrantes autorizados da equipe podem consultar, criar, alterar ou excluir anotações. | RF018 |
 | RN023 | Somente alertas ativos podem ser resolvidos. Ao resolver um alerta, o sistema deve alterar seu status e registrar a data de resolução. | RF019 |
 
-> **Pendências de implementação:** os endpoints de anotações e resolução de alertas já estão implementados e testados, porém ainda precisam aplicar autorização por perfil para atender integralmente à RN022. O endpoint de resolução também deve bloquear alertas já resolvidos para atender integralmente à RN023.
+> **Pendência de implementação:** autenticação e autorização por perfil já são aplicadas de forma centralizada. O endpoint de resolução ainda deve bloquear alertas já resolvidos para atender integralmente à RN023.
 
 ### 3.1.3. Requisitos Não Funcionais — baseados em ISO/IEC 25010 e FURPS+ (sprints 1 a 5)
 
@@ -425,7 +425,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 |---|---|---|---|
 | RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH |
 | RF002, RF003 | RN001, RN003, RN004 | `/gestao/alunos` e `/gestao/alunos/:id` | GET, POST, PATCH |
-| RF004 | RN001, RN003 | `/auth/login`, `/auth/logout` e `/auth/me` | POST, GET |
+| RF001–RF004 | RN001, RN003 | `/auth/login`, `/auth/logout` e `/auth/me` | POST, GET |
 | RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT |
 | RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST |
 | RF007 | — | `/aluno/:ra/jornada` e `/aluno/:ra/certificados` | GET |
@@ -4560,15 +4560,15 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 
 ### 3.8.1. Autenticação
 
-*Descreva o fluxo de autenticação implementado: persistência de senha com hash bcrypt/argon2 (parâmetros de custo explícitos e justificados), validação de credenciais e criação de sessão. Senhas em texto plano no banco não são aceitas.*
+O login é centralizado em `POST /auth/login` e recebe perfil, e-mail ou chave primária (RA/RM) e senha. As quatro tabelas de persona possuem a coluna `senha_hash`, preenchida pela migração `002_autenticacao.sql`. O hash é gerado com bcrypt pelo `pgcrypto`, usando custo 12; nenhuma senha é persistida ou devolvida em texto plano. Após validar simultaneamente identificador, senha e perfil, o back-end cria a sessão e retorna apenas os dados mínimos do usuário e a tela permitida.
 
 ### 3.8.2. Controle de sessão
 
-*Descreva o controle de sessão baseado em `session id` persistido em tabela própria, com expiração. Se optar por JWT, justifique a escolha explicando os trade-offs (stateless, não revogável, payload exposto).*
+A sessão utiliza um token assinado por HMAC-SHA-256, armazenado em cookie `HttpOnly`, `SameSite=Strict` e `Secure` em produção, com validade de oito horas. A abordagem stateless evita uma consulta de sessão a cada requisição, mas a revogação individual antes da expiração não é imediata; por isso o prazo é limitado e o logout remove o cookie. O payload assinado contém apenas id, nome, e-mail, perfil e expiração, sem senha ou hash. O segredo de assinatura é fornecido por `AUTH_SECRET` e é obrigatório em produção.
 
 ### 3.8.3. Autorização
 
-*Descreva as regras de autorização por rota e por operação, baseadas no perfil do usuário autenticado. A verificação deve ocorrer no backend — o frontend nunca é fonte de verdade para autorização.*
+O middleware do back-end valida a sessão antes das rotas funcionais e aplica autorização por perfil. Alunos só podem consultar ou alterar o RA presente na própria sessão; coordenadoras, gestores e psicólogas acessam apenas os módulos permitidos, e rotas com RM próprio exigem correspondência com a sessão. Tentativas sem sessão retornam 401 e tentativas de acessar outro usuário ou perfil retornam 403. Identificadores enviados por URL, `localStorage` ou cabeçalhos do front-end não são considerados fonte de autorização.
 
 ### 3.8.4. Estratégias de Resiliência
 
@@ -4578,6 +4578,7 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Evidência |
 |---|---|---|---|---|---|---|---|---|
+| Todos os perfis | RF001–RF004 | RN001, RN003 | `POST`, `GET` | `/auth/login`, `/auth/me`, `/auth/logout` | Login | US01–US04 | CT-AUTH01–CT-AUTH05 | Credencial válida cria sessão; senha inválida retorna 401; ausência de sessão retorna 401; acesso a outro usuário/perfil retorna 403 |
 | Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/alunos/:ra` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno; 404 para RA inexistente |
 | Aluno | RF005 | RN010, RN011 | `PATCH` | `/alunos/:ra` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Retornar turmas, aulas, eventos e status de empregabilidade do aluno |
@@ -4921,7 +4922,9 @@ Por fim, a documentação será atualizada com registros da aplicação em funci
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
-*Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas.*
+A versão final substitui o acesso demonstrativo por autenticação real para aluno, coordenadora, gestor e psicóloga. A entrada comum ocorre em `/login.html`, com validação de e-mail ou RA/RM e senha no banco. A sessão assinada é mantida em cookie protegido, e um middleware central impede tanto o acesso sem autenticação quanto a consulta de dados de outro usuário ou de módulos incompatíveis com o perfil. As senhas iniciais foram migradas para hashes bcrypt e os identificadores fixos deixaram de definir autorização no front-end.
+
+O principal refinamento em relação à Sprint 4 foi transferir a confiança do navegador para o back-end: a seleção de perfil e os valores de `localStorage` servem apenas à navegação, enquanto a identidade efetiva vem da sessão validada. Como evolução futura, recomenda-se implementar troca obrigatória da senha inicial e revogação centralizada de sessões antes do prazo de expiração.
 
 # <a name="c5"></a>5. Testes
 
@@ -5123,6 +5126,18 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 | Falha de validação (campo ausente ou formato inválido) | 400 ou 422 |
 | Regra de negócio violada (conflito ou restrição) | 409 ou equivalente |
 | Recurso não encontrado | 404 |
+
+---
+
+#### RF001–RF004 — Autenticação e autorização
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-AUTH01 | `/auth/login` | POST | E-mail ou RA/RM e senha válidos criam sessão para o perfil correto | 200 | RF001–RF004, RN001 |
+| CT-AUTH02 | `/auth/login` | POST | Senha inválida não cria sessão | 401 | RF001–RF004, RN001 |
+| CT-AUTH03 | `/auth/me` | GET | Cookie assinado retorna somente o usuário autenticado | 200 | RF001–RF004, RN001 |
+| CT-AUTH04 | `/alunos/:ra` | GET | Requisição sem sessão é bloqueada | 401 | RF001, RN003 |
+| CT-AUTH05 | `/alunos/:ra` | GET | Aluno autenticado tenta consultar RA diferente do próprio | 403 | RF001, RN003 |
 
 ---
 
