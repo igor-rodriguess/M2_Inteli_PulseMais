@@ -1,5 +1,5 @@
 (function (window, document) {
-  const DEFAULT_RM_COORDENADORA = '1001';
+  const DEFAULT_RM_COORDENADORA = "1001";
 
   function getParams() {
     return new URLSearchParams(window.location.search);
@@ -7,16 +7,17 @@
 
   function getRmCoordenadora() {
     const params = getParams();
-    const rmSalvo = params.get('rm')
-      || window.localStorage.getItem('rmCoordenadora')
-      || window.PULSE_COORDENADORA_RM
-      || DEFAULT_RM_COORDENADORA;
+    const rmSalvo =
+      params.get("rm") ||
+      window.localStorage.getItem("rmCoordenadora") ||
+      window.PULSE_COORDENADORA_RM ||
+      DEFAULT_RM_COORDENADORA;
 
-    return String(rmSalvo) === '1011' ? DEFAULT_RM_COORDENADORA : rmSalvo;
+    return String(rmSalvo) === "1011" ? DEFAULT_RM_COORDENADORA : rmSalvo;
   }
 
   function getRaAluno() {
-    return getParams().get('ra') || window.localStorage.getItem('alunoSelecionadoRa');
+    return getParams().get("ra") || window.localStorage.getItem("alunoSelecionadoRa");
   }
 
   function getDataHoje() {
@@ -25,7 +26,7 @@
 
   function formatarData(valor) {
     if (!valor) {
-      return 'Data não informada';
+      return "Data não informada";
     }
 
     const data = new Date(valor);
@@ -34,20 +35,20 @@
       return String(valor);
     }
 
-    return data.toLocaleDateString('pt-BR', {
-      timeZone: 'UTC',
+    return data.toLocaleDateString("pt-BR", {
+      timeZone: "UTC",
     });
   }
 
   function atualizarContagem(total) {
-    const contagem = document.getElementById('relatorios-contagem');
+    const contagem = document.getElementById("relatorios-contagem");
 
     if (!contagem) {
       return;
     }
 
     if (total === 1) {
-      contagem.textContent = '1 registro';
+      contagem.textContent = "1 registro";
       return;
     }
 
@@ -55,7 +56,7 @@
   }
 
   function setTextoContagem(texto) {
-    const contagem = document.getElementById('relatorios-contagem');
+    const contagem = document.getElementById("relatorios-contagem");
 
     if (contagem) {
       contagem.textContent = texto;
@@ -63,29 +64,29 @@
   }
 
   function criarEstado(mensagem, tipo, acao) {
-    const estado = document.createElement('div');
-    estado.className = `anotacao anotacao-estado${tipo ? ` anotacao-estado--${tipo}` : ''}`;
+    const estado = document.createElement("div");
+    estado.className = `anotacao anotacao-estado${tipo ? ` anotacao-estado--${tipo}` : ""}`;
 
-    const bolinha = document.createElement('span');
-    bolinha.className = 'anotacao-bolinha';
+    const bolinha = document.createElement("span");
+    bolinha.className = "anotacao-bolinha";
 
-    if (tipo === 'carregando') {
-      bolinha.classList.add('anotacao-spinner');
-      bolinha.setAttribute('aria-hidden', 'true');
+    if (tipo === "carregando") {
+      bolinha.classList.add("anotacao-spinner");
+      bolinha.setAttribute("aria-hidden", "true");
     }
 
-    const texto = document.createElement('span');
+    const texto = document.createElement("span");
     texto.textContent = mensagem;
 
     estado.appendChild(bolinha);
     estado.appendChild(texto);
 
     if (acao) {
-      const botao = document.createElement('button');
-      botao.type = 'button';
-      botao.className = 'btn-anotacao-estado';
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "btn-anotacao-estado";
       botao.textContent = acao.rotulo;
-      botao.addEventListener('click', acao.onClick);
+      botao.addEventListener("click", acao.onClick);
       estado.appendChild(botao);
     }
 
@@ -93,25 +94,25 @@
   }
 
   function criarRelatorio(relatorio) {
-    const item = document.createElement('article');
-    item.className = 'anotacao relatorio-item';
+    const item = document.createElement("article");
+    item.className = "anotacao relatorio-item";
 
-    const bolinha = document.createElement('span');
-    bolinha.className = 'anotacao-bolinha';
+    const bolinha = document.createElement("span");
+    bolinha.className = "anotacao-bolinha";
 
-    const conteudo = document.createElement('div');
-    conteudo.className = 'relatorio-conteudo';
+    const conteudo = document.createElement("div");
+    conteudo.className = "relatorio-conteudo";
 
-    const resumo = document.createElement('p');
-    resumo.className = 'relatorio-resumo';
-    resumo.textContent = relatorio.info_simplificada || 'Relatório sem resumo disponível.';
+    const resumo = document.createElement("p");
+    resumo.className = "relatorio-resumo";
+    resumo.textContent = relatorio.info_simplificada || "Relatório sem resumo disponível.";
 
-    const observacoes = document.createElement('p');
-    observacoes.className = 'relatorio-observacoes';
-    observacoes.textContent = relatorio.observacoes || 'Sem observações completas registradas.';
+    const observacoes = document.createElement("p");
+    observacoes.className = "relatorio-observacoes";
+    observacoes.textContent = relatorio.observacoes || "Sem observações completas registradas.";
 
-    const meta = document.createElement('span');
-    meta.className = 'relatorio-meta';
+    const meta = document.createElement("span");
+    meta.className = "relatorio-meta";
     meta.textContent = `Data: ${formatarData(relatorio.data)}`;
 
     conteudo.appendChild(resumo);
@@ -124,12 +125,12 @@
   }
 
   function renderizarRelatorios(relatorios) {
-    const lista = document.getElementById('relatorios-lista');
-    lista.innerHTML = '';
+    const lista = document.getElementById("relatorios-lista");
+    lista.innerHTML = "";
 
     if (!relatorios.length) {
       atualizarContagem(0);
-      lista.appendChild(criarEstado('Nenhum relatório encontrado para este aluno.'));
+      lista.appendChild(criarEstado("Nenhum relatório encontrado para este aluno."));
       return;
     }
 
@@ -141,7 +142,7 @@
   }
 
   async function carregarRelatorios() {
-    const lista = document.getElementById('relatorios-lista');
+    const lista = document.getElementById("relatorios-lista");
     const rm = getRmCoordenadora();
     const ra = getRaAluno();
 
@@ -151,14 +152,14 @@
 
     if (!ra) {
       atualizarContagem(0);
-      lista.innerHTML = '';
-      lista.appendChild(criarEstado('Selecione um aluno para visualizar os relatórios.', 'erro'));
+      lista.innerHTML = "";
+      lista.appendChild(criarEstado("Selecione um aluno para visualizar os relatórios.", "erro"));
       return;
     }
 
-    setTextoContagem('Carregando');
-    lista.innerHTML = '';
-    lista.appendChild(criarEstado('Carregando relatórios...', 'carregando'));
+    setTextoContagem("Carregando");
+    lista.innerHTML = "";
+    lista.appendChild(criarEstado("Carregando relatórios...", "carregando"));
 
     try {
       const relatorios = await window.CoordenadoraAPI.listarRelatorios(rm, ra);
@@ -169,27 +170,29 @@
         return;
       }
 
-      console.error('[Relatorios Coordenadora]', error);
+      console.error("[Relatorios Coordenadora]", error);
       atualizarContagem(0);
-      lista.innerHTML = '';
-      lista.appendChild(criarEstado('Não foi possível carregar os relatórios.', 'erro', {
-        rotulo: 'Tentar novamente',
-        onClick: carregarRelatorios,
-      }));
+      lista.innerHTML = "";
+      lista.appendChild(
+        criarEstado("Não foi possível carregar os relatórios.", "erro", {
+          rotulo: "Tentar novamente",
+          onClick: carregarRelatorios,
+        }),
+      );
     }
   }
 
   function setFeedbackAnotacao(mensagem, tipo) {
-    const feedback = document.getElementById('modal-anotacao-feedback');
+    const feedback = document.getElementById("modal-anotacao-feedback");
 
     if (!feedback) return;
 
-    feedback.textContent = mensagem || '';
-    feedback.className = `modal-feedback${tipo ? ` modal-feedback--${tipo}` : ''}`;
+    feedback.textContent = mensagem || "";
+    feedback.className = `modal-feedback${tipo ? ` modal-feedback--${tipo}` : ""}`;
   }
 
   function setAnotacaoCarregando(carregando) {
-    const form = document.getElementById('form-anotacao');
+    const form = document.getElementById("form-anotacao");
     const botaoSalvar = form?.querySelector('[type="submit"]');
 
     if (!form) return;
@@ -199,30 +202,30 @@
     });
 
     if (botaoSalvar) {
-      botaoSalvar.textContent = carregando ? 'Salvando...' : 'Salvar';
+      botaoSalvar.textContent = carregando ? "Salvando..." : "Salvar";
     }
   }
 
   function abrirModalAnotacao() {
-    const modal = document.getElementById('modal-anotacao');
-    const form = document.getElementById('form-anotacao');
+    const modal = document.getElementById("modal-anotacao");
+    const form = document.getElementById("form-anotacao");
     const ra = getRaAluno();
 
     if (!modal || !form) return;
 
     if (!ra) {
-      setFeedbackAnotacao('Selecione um aluno para registrar uma anotacao.', 'erro');
+      setFeedbackAnotacao("Selecione um aluno para registrar uma anotacao.", "erro");
       return;
     }
 
     form.reset();
     form.data.value = getDataHoje();
-    setFeedbackAnotacao('');
+    setFeedbackAnotacao("");
     modal.hidden = false;
   }
 
   function fecharModalAnotacao() {
-    const modal = document.getElementById('modal-anotacao');
+    const modal = document.getElementById("modal-anotacao");
 
     if (modal) {
       modal.hidden = true;
@@ -240,17 +243,17 @@
     const data = form.data.value;
 
     if (!ra) {
-      setFeedbackAnotacao('Aluno nao informado para registrar anotacao.', 'erro');
+      setFeedbackAnotacao("Aluno nao informado para registrar anotacao.", "erro");
       return;
     }
 
     if (!infoSimplificada || !data) {
-      setFeedbackAnotacao('Preencha o resumo e a data da anotacao.', 'erro');
+      setFeedbackAnotacao("Preencha o resumo e a data da anotacao.", "erro");
       return;
     }
 
     setAnotacaoCarregando(true);
-    setFeedbackAnotacao('Salvando anotacao...', 'carregando');
+    setFeedbackAnotacao("Salvando anotacao...", "carregando");
 
     try {
       await window.CoordenadoraAPI.registrarObservacao(rm, ra, {
@@ -260,36 +263,36 @@
       });
 
       await carregarRelatorios();
-      setFeedbackAnotacao('Anotacao registrada com sucesso.', 'sucesso');
+      setFeedbackAnotacao("Anotacao registrada com sucesso.", "sucesso");
       fecharModalAnotacao();
     } catch (error) {
-      console.error('[Nova Anotacao Coordenadora]', error);
-      setFeedbackAnotacao(error.message || 'Nao foi possivel salvar a anotacao.', 'erro');
+      console.error("[Nova Anotacao Coordenadora]", error);
+      setFeedbackAnotacao(error.message || "Nao foi possivel salvar a anotacao.", "erro");
     } finally {
       setAnotacaoCarregando(false);
     }
   }
 
   function configurarModalAnotacao() {
-    const btnAbrir = document.getElementById('btn-nova-anotacao');
-    const btnFechar = document.getElementById('modal-anotacao-fechar');
-    const btnCancelar = document.getElementById('modal-anotacao-cancelar');
-    const modal = document.getElementById('modal-anotacao');
-    const form = document.getElementById('form-anotacao');
+    const btnAbrir = document.getElementById("btn-nova-anotacao");
+    const btnFechar = document.getElementById("modal-anotacao-fechar");
+    const btnCancelar = document.getElementById("modal-anotacao-cancelar");
+    const modal = document.getElementById("modal-anotacao");
+    const form = document.getElementById("form-anotacao");
 
-    btnAbrir?.addEventListener('click', abrirModalAnotacao);
-    btnFechar?.addEventListener('click', fecharModalAnotacao);
-    btnCancelar?.addEventListener('click', fecharModalAnotacao);
-    form?.addEventListener('submit', registrarAnotacao);
+    btnAbrir?.addEventListener("click", abrirModalAnotacao);
+    btnFechar?.addEventListener("click", fecharModalAnotacao);
+    btnCancelar?.addEventListener("click", fecharModalAnotacao);
+    form?.addEventListener("submit", registrarAnotacao);
 
-    modal?.addEventListener('click', (event) => {
+    modal?.addEventListener("click", (event) => {
       if (event.target === modal) {
         fecharModalAnotacao();
       }
     });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && modal && !modal.hidden) {
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal && !modal.hidden) {
         fecharModalAnotacao();
       }
     });
@@ -299,7 +302,7 @@
     carregar: carregarRelatorios,
   };
 
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener("DOMContentLoaded", () => {
     configurarModalAnotacao();
     carregarRelatorios();
   });
