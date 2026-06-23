@@ -990,7 +990,7 @@ A iconografia do projeto desempenha um papel essencial na construção da identi
 
 <div align="center">
   <sub>Figura 48 — Iconografia da plataforma</sub><br>
-  <img src="../assets/iconografiaAtualizada.pdf" alt="Iconografia da plataforma" width="1100"><br>
+  <img src="../assets/iconografia.png" alt="Iconografia da plataforma" width="1100"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
