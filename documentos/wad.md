@@ -42,7 +42,7 @@ No Brasil, o acesso desigual à educação de qualidade representa um desafio es
   
  Apesar do impacto social gerado, a organização enfrenta desafios críticos na gestão de seus dados internos. As informações dos alunos encontram-se fragmentadas em múltiplas planilhas, organizadas por projeto e ano, sem integração entre si. Essa estrutura dificulta o acesso rápido às informações, aumenta a dependência do conhecimento individual dos colaboradores e compromete a análise histórica de indicadores de impacto, reduzindo a capacidade da instituição de tomar decisões estratégicas baseadas em dados confiáveis.
   
- Para solucionar esse problema, a equipe Nexus propõe o desenvolvimento de uma aplicação web que funcione como uma Single Source of Truth (SSOT) da instituição. A plataforma centralizará os dados de alunos e ex-alunos em um único ambiente, permitindo que docentes e gestores acompanhem a trajetória de cada estudante, desde o ingresso até sua inserção no mercado de trabalho.
+ Para solucionar esse problema, o grupo Nexus propõe o projeto 'Nexus', uma aplicação web que funcione como uma Single Source of Truth (SSOT) da instituição. A plataforma centralizará os dados de alunos e ex-alunos em um único ambiente, permitindo que docentes e gestores acompanhem a trajetória de cada estudante, desde o ingresso até sua inserção no mercado de trabalho.
 
 Além de otimizar a busca e consulta de informações, a solução também permitirá identificar precocemente riscos de evasão, gerar indicadores consolidados de impacto social e apoiar a elaboração de relatórios mais precisos para parceiros e potenciais doadores. Dessa forma, a plataforma visa contribuir para a eficiência operacional, a sustentabilidade da ONG e a ampliação do impacto social promovido pela Pulse Mais.
 
@@ -1969,6 +1969,8 @@ Authorization: Bearer <token>
     }
 
 }; 
+
+```
 
 `404 Not Found`
 ```json
@@ -5467,6 +5469,60 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 ### 5.2.1. Relatório de testes de guerrilha
 
 *Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização).*
+
+#### 5.2.1.2. Erros críticos por perfil e visão de transformação para a Sprint 5
+
+A análise abaixo considera os registros da planilha de teste de casos críticos de erros/hesitações persistentes, e também os problemas observados manualmente durante o desenvolvimento e a validação integrada do sistema. A combinação dessas duas fontes foi necessária porque alguns erros não apareceram em todas as sessões da planilha, mas foram recorrentes durante a integração entre front-end, back-end e banco de dados.
+
+**Aluno.** No perfil de aluno, os erros mais relevantes aparecem em três fluxos. O primeiro é o aviso de baixa frequência: em dois dos quatro testes registrados, a tarefa de verificar o banner de alerta foi concluída apenas parcialmente, porque no endpoint que usavamos o aluno não tinha frequência baixa, mas se tivesse não apareceria. Esse problema é crítico para que o aluno consiga visualizar uma possível perda de módulo. O segundo ponto é o fluxo de jornada, em que houve dificuldade de retorno por ausência de seta e um caso em que o participante operou corretamente, mas o sistema não respondeu como esperado. O terceiro ponto envolve comunicados: houve dúvida sobre o caminho correto na planilha e, nos eventos manuais, foi identificado que o comunicado do aluno não estava clicável e que imagens de comunicados não apareciam. 
+
+**Visão para a Sprint 5:** a transformação esperada é converter o portal do aluno em uma área de autoconsulta confiável, com alertas de frequência funcionais, comunicados acessíveis e navegação reversível em todas as telas.
+
+---
+
+**Coordenadora.** No perfil da coordenadora, o erro mais crítico é a integração de comunicados. A planilha registra falhas como erro ao publicar evento, erro ao cadastrar comunicado, erro de banco de dados e problema de integração do sistema. Além disso, os eventos manuais reforçam que o comunicado da coordenadora não funciona e que a imagem do comunicado não aparece. Esse problema tem alta prioridade porque comunicados são um canal de integração entre equipe e alunos ativos. Também apareceram falhas ou dificuldades em registro de frequência e validação de data futura, incluindo menções a "id da aula", dificuldade para localizar o local de registro e caso em que a regra de bloqueio "não funcionou". Outro ponto recorrente é a confusão nos filtros e a inconsistência de dados, especialmente gênero e critérios de filtragem. 
+
+**Visão para a Sprint 5:** a coordenadora precisa receber uma experiência de gestão transacional: tudo que for criado, publicado, filtrado ou registrado deve retornar confirmação clara, validar regras de negócio e persistir corretamente no banco. Os filtros precisam ser ajustados para verdadeiramente se tornarem funcionais. A criação de informação em comunicados tem que ser possível sem erros.
+
+---
+
+**Gestor.** No perfil de gestor, os erros se concentram em filtros, dashboard, alertas e anotações. A planilha registra filtros e refresh sem funcionamento, dificuldade para encontrar alertas de evasão por aluno inativo e falhas nas combinações de filtro por gênero e empregabilidade. As tarefas de alertas de evasão foram concluídas parcialmente em todos os testes preenchidos, o que torna esse fluxo crítico. Os eventos manuais complementam a gravidade: botão de alerta para o gestor não funciona, não existe indicação para que o gestor clique no card para acessar os alunos com risco de evasão e os indicadores não filtram por tempo. Também foram registrados problemas nas anotações do gestor, incluindo impossibilidade de adicionar e falha de funcionamento. 
+
+**Visão para a Sprint 5** transformar o dashboard do gestor em uma camada executiva confiável com indicadores que devem vir da mesma fonte de dados, obedecer aos filtros de período e permitir investigação rápida de frequência, evasão, empregabilidade e histórico permitido por perfil. Consertar a área de anotações para que ele também consiga adicionar informações para aquele determinado aluno.
+
+---
+
+**Psicóloga.** No perfil de psicóloga, a planilha mostra menos falhas funcionais do que nos demais perfis, mas indica dificuldade para encontrar a lista de alunos com status "atenção" em um dos testes. O fluxo de registro de observação foi concluído, porém os eventos manuais indicam um problema importante de rastreabilidade: a anotação precisa apresentar quem fez o registro. Como prontuários e observações psicológicas envolvem dados sensíveis, a prioridade não está apenas em "funcionar", mas em garantir autoria, imutabilidade, controle de acesso e clareza de status. 
+
+**Visão para a Sprint 5:** a transformação esperada é consolidar o prontuário como um registro auditável onde cada anotação deve exibir autor, data, perfil responsável e conteúdo permitido apenas ao público autorizado.
+
+---
+
+#### 5.2.1.3. Classificação dos problemas identificados
+
+Classificando os problemas identificados nos testes utilizando uma escala de prioridade de 0 a 4, considerando seu impacto, gravidade e urgência de correção.
+
+| Perfil | Erro crítico consolidado | Impacto | Prioridade Sprint 5 |
+| --- | --- | --- | --- |
+| Coordenadora | Criação/publicação de comunicados inconsistente | Coordenadora não consegue acionar alunos ativos | 4 |
+| Gestor | Filtros, refresh e indicadores inconsistentes | Decisão gerencial baseada em dado incompleto | 4 |
+| Gestor | Alertas de evasão parcialmente funcionais | Risco de evasão pode não ser tratado a tempo | 4 |
+| Psicóloga | Autoria das anotações não exibida | Prontuário perde rastreabilidade e auditabilidade | 4 |
+| Aluno | Aviso de baixa frequência falha ou aparece parcialmente | Aluno perde visibilidade sobre risco de frequência | 3 |
+| Aluno | Comunicados com problemas de clique e imagem | Comunicação institucional não chega de forma confiável ao aluno | 3 |
+| Coordenadora | Registro de frequência e validações incompletas | Frequência pode ser registrada com erro ou sem bloqueio de regra | 3 |
+| Coordenadora | Filtros e dados importados inconsistentes | Segmentação de alunos perde confiabilidade | 3 |
+| Gestor | Anotações e frequência indisponíveis ou sem funcionamento | Gestor perde visão operacional do acompanhamento | 3 |
+| Aluno | Navegação de jornada/programas pouco clara | Acesso ao histórico formativo fica confuso | 2 |
+| Psicóloga | Lista/status de alunos pouco encontrável | Psicóloga demora para localizar alunos em atenção | 2 |
+
+**Conclusão dos testes:**
+
+Os testes indicam que a Sprint 5 deve priorizar a estabilização operacional em quatro frentes: confiabilidade dos fluxos críticos, consistência dos dados, rastreabilidade das ações e validação por perfil. Comunicados, alertas, frequência e anotações devem funcionar de ponta a ponta, com persistência correta e feedback visual. Dashboards e importações devem aplicar filtros e validações consistentes, enquanto as anotações devem exibir autoria, perfil, data e horário, respeitando as permissões e a separação entre registros clínicos e operacionais.
+
+Os principais critérios de aceite são: publicação e visualização de comunicados com imagem; exibição de alertas de baixa frequência; filtros e indicadores gerenciais funcionais; consulta de frequência e tratamento de alertas de evasão; anotações com autoria visível; bloqueio de frequência em data futura; e rejeição ou sinalização de dados inválidos. 
+
+Assim, a Sprint 5 passa de uma etapa de acabamento para uma entrega operacional confiável.
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 

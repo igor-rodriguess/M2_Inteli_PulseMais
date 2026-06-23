@@ -78,6 +78,16 @@
     return texto.charAt(0).toUpperCase() + texto.slice(1);
   }
 
+  function obterCategoriaExibicao(aluno) {
+    const categoria = String(aluno?.categoria || '').trim();
+
+    if (categoria) {
+      return categoria;
+    }
+
+    return formatarStatus(aluno?.status);
+  }
+
   function getClasseStatus(status) {
     const statusNormalizado = normalizarTexto(status);
 
@@ -234,7 +244,7 @@
 
     const status = document.createElement('span');
     status.className = `pill ${getClasseStatus(aluno.status)}`;
-    status.textContent = formatarStatus(aluno.status);
+    status.textContent = obterCategoriaExibicao(aluno);
 
     card.appendChild(avatar);
     card.appendChild(titulo);
@@ -395,6 +405,54 @@
         carregarAlunos();
       });
     }
+
+    const botaoDropdown = document.getElementById('btn-adicionar-alunos');
+    const menuDropdown = document.getElementById('menu-adicionar-alunos');
+    const btnImportarCsv = document.getElementById('btn-importar-csv');
+    const inputCsv = document.getElementById('input-csv-alunos');
+    const dropdownContainer = document.getElementById('btn-dropdown-alunos');
+
+    if (botaoDropdown && menuDropdown) {
+      botaoDropdown.addEventListener('click', () => {
+        const aberto = menuDropdown.hasAttribute('hidden');
+        menuDropdown.toggleAttribute('hidden', !aberto);
+      });
+    }
+
+    if (btnImportarCsv && inputCsv) {
+      btnImportarCsv.addEventListener('click', () => inputCsv.click());
+      inputCsv.addEventListener('change', function () {
+        const arquivo = this.files[0];
+        if (!arquivo) {
+          return;
+        }
+
+        const leitor = new FileReader();
+        leitor.onload = (evento) => {
+          const conteudo = evento.target.result;
+          sessionStorage.setItem('csvDados', conteudo);
+          sessionStorage.setItem('csvNome', arquivo.name);
+          window.location.href = 'importacao-csv.html';
+        };
+        leitor.onerror = () => {
+          alert('Erro ao ler o arquivo. Tente novamente.');
+        };
+        leitor.readAsText(arquivo);
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      if (!dropdownContainer || !menuDropdown || !botaoDropdown) {
+        return;
+      }
+
+      const alvo = event.target;
+      if (dropdownContainer.contains(alvo)) {
+        return;
+      }
+
+      menuDropdown.setAttribute('hidden', '');
+    });
   }
 
   document.addEventListener('DOMContentLoaded', () => {
