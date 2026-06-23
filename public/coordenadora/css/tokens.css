@@ -1,47 +1,44 @@
 /* Variáveis globais: cores, tipografia, espaçamento, raios e sombras */
 :root {
-
   /* Cores */
-  --cor-primaria:        #003870;
-  --cor-primaria-escura: #0C253D;
+  --cor-primaria: #003870;
+  --cor-primaria-escura: #0c253d;
 
-  --cor-secundaria:       #5696D6;
-  --cor-secundaria-clara: #99CCFF;
+  --cor-secundaria: #5696d6;
+  --cor-secundaria-clara: #99ccff;
 
-  --branco:       #FFFFFF;
-  --cinza-fundo:  #F5F7FA;
-  --cinza-borda:  #DADCE4;
+  --branco: #ffffff;
+  --cinza-fundo: #f5f7fa;
+  --cinza-borda: #dadce4;
 
   /* Feedback */
-  --sucesso:        #22C55E;
-  --sucesso-fundo:  #DCFCE7;
-  --alerta:         #F4B400;
-  --alerta-fundo:   #FEF3C7;
+  --sucesso: #22c55e;
+  --sucesso-fundo: #dcfce7;
+  --alerta: #f4b400;
+  --alerta-fundo: #fef3c7;
 
-  --erro:           #EF4444;
-  --erro-fundo:     #FEE2E2;
+  --erro: #ef4444;
+  --erro-fundo: #fee2e2;
 
-
-  --texto-principal:  #0C253D;
-  --texto-secundario: #5A6B7B;
-  --texto-sobre-azul: #FFFFFF;
+  --texto-principal: #0c253d;
+  --texto-secundario: #5a6b7b;
+  --texto-sobre-azul: #ffffff;
 
   /* Tipografia */
-  --fonte: 'Poppins', system-ui, -apple-system, sans-serif;
+  --fonte: "Poppins", system-ui, -apple-system, sans-serif;
 
-
-  --peso-regular:  400;
-  --peso-medio:    500;
+  --peso-regular: 400;
+  --peso-medio: 500;
   --peso-semibold: 600;
-  --peso-bold:     700;
+  --peso-bold: 700;
 
-  --texto-2xs:  0.5rem;
-  --texto-xs:   0.6875rem;
-  --texto-sm:   0.8125rem;
+  --texto-2xs: 0.5rem;
+  --texto-xs: 0.6875rem;
+  --texto-sm: 0.8125rem;
   --texto-base: 0.875rem;
-  --texto-lg:   1rem;
-  --texto-xl:   1.25rem;
-  --texto-2xl:  1.5rem;
+  --texto-lg: 1rem;
+  --texto-xl: 1.25rem;
+  --texto-2xl: 1.5rem;
 
   --altura-linha: 1.5;
 
@@ -55,18 +52,18 @@
   --espaco-7: 2.5rem;
 
   /* Raios e sombras */
-  --raio-sm:   6px;
-  --raio-md:   10px;
-  --raio-lg:   12px;
+  --raio-sm: 6px;
+  --raio-md: 10px;
+  --raio-lg: 12px;
   --raio-full: 999px;
 
   --sombra-sm: 0 1px 2px rgba(12, 37, 61, 0.06);
   --sombra-md: 0 4px 12px rgba(12, 37, 61, 0.08);
-  --sombra-lg: 0 8px 24px rgba(12, 37, 61, 0.10);
+  --sombra-lg: 0 8px 24px rgba(12, 37, 61, 0.1);
 
   /* Layout */
   --largura-menu: 240px;
-  --altura-topo:  64px;
+  --altura-topo: 64px;
 
   --transicao: 160ms ease;
 }
