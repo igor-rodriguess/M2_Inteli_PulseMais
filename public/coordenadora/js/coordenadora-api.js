@@ -71,6 +71,30 @@
     return data;
   }
 
+  async function postForm(endpoint, formData, headers) {
+    const response = await fetch(buildUrl(endpoint), {
+      method: 'POST',
+      body: formData,
+      headers: {
+        Accept: JSON_CONTENT_TYPE,
+        ...(headers || {}),
+      },
+    });
+    const data = await parseResponse(response);
+
+    if (!response.ok) {
+      const message = data && typeof data === 'object' && data.error
+        ? data.error
+        : 'Erro ao realizar requisicao.';
+      const error = new Error(message);
+      error.status = response.status;
+      error.data = data;
+      throw error;
+    }
+
+    return data;
+  }
+
   function get(endpoint, query) {
     return request(endpoint, {
       method: 'GET',
@@ -193,6 +217,12 @@
 
     excluirComunicado(rm, idComunicado) {
       return del(`/coordenadora/${rm}/eventos/${idComunicado}`);
+    },
+
+    importarHistoricoCsv(arquivo) {
+      const formData = new FormData();
+      formData.append('file', arquivo);
+      return postForm('/gestor/importacao', formData, { 'x-perfil': 'coordenadora' });
     },
   };
 

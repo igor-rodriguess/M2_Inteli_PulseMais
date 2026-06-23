@@ -17,12 +17,14 @@
       align-items: center;
       white-space: nowrap;
     }
+
     .aviso-e-acoes .aviso {
       flex: 10;
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
+
     .aviso-e-acoes .acoes-form {
       flex: 2;
       flex-shrink: 0;
@@ -62,10 +64,9 @@
       </section>
       <div class="aviso-e-acoes">
         <div class="aviso"><i data-lucide="triangle-alert"></i><span>Nenhum dado será salvo até você confirmar explicitamente a importação.</span></div>
-          <button class="btn-fluxo btn-fluxo--primario" id="confirmar-importacao"><i data-lucide="database"></i>Confirmar 0 registros</button>
+        <button class="btn-fluxo btn-fluxo--primario" id="confirmar-importacao"><i data-lucide="database"></i>Confirmar 0 registros</button>
       </div>
       <section class="painel">
-
         <div style="overflow-x:auto">
           <table class="tabela-operacional" id="tabela-importacao">
             <thead>
@@ -74,7 +75,7 @@
                 <th>Nome</th>
                 <th>RA</th>
                 <th>E-mail</th>
-                <th>Turma</th>
+                <th>Telefone</th>
                 <th>Validação</th>
               </tr>
             </thead>
@@ -86,8 +87,9 @@
   </div>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/fluxos.js"></script>
+  <script src="js/coordenadora-api.js"></script>
   <script src="js/importacao-csv.js"></script>
-  <script>lucide.createIcons(); document.getElementById('confirmar-importacao')?.addEventListener('click', async () => { const ok = await PulseModal.confirm({ titulo: 'Confirmar importação?', texto: 'Os dados serão persistidos. Conflitos e linhas inválidas serão ignorados.', confirmar: 'Importar registros' }); if (ok) location.href = 'dashboard.html'; });</script>
+  <script>lucide.createIcons();</script>
 </body>
 
 </html>

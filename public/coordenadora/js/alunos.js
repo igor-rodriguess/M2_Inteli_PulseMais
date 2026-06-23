@@ -53,6 +53,16 @@
     return texto.charAt(0).toUpperCase() + texto.slice(1);
   }
 
+  function obterCategoriaExibicao(aluno) {
+    const categoria = String(aluno?.categoria || '').trim();
+
+    if (categoria) {
+      return categoria;
+    }
+
+    return formatarStatus(aluno?.status);
+  }
+
   function getClasseStatus(status) {
     const statusNormalizado = normalizarTexto(status);
 
@@ -170,7 +180,7 @@
 
     const status = document.createElement('span');
     status.className = `pill ${getClasseStatus(aluno.status)}`;
-    status.textContent = formatarStatus(aluno.status);
+    status.textContent = obterCategoriaExibicao(aluno);
 
     card.appendChild(avatar);
     card.appendChild(titulo);
