@@ -1669,7 +1669,7 @@ Essa consulta SQL é utilizada para excluir os registros de notificações do si
 | 8 | DELETE com condição IN + AND |
 | --- | --- |
 | **Expressão SQL** | DELETE FROM Alerta WHERE tipo IN (‘informativo’, ‘lembrete’) AND status = ‘resolvido’|
-| **Proposições lógicas** | $A$: O tipo do alerta é informativo ou lembrete (`tipo IN ('informativo', 'lembrete')`) <br> $B$: O status do alerta é resolvido (`status = 'resolvido'`) |
+| **Proposições lógicas** | $A$: O tipo do alerta é informativo ou lembrete <br> $B$: O status do alerta é resolvido |
 | **Expressão lógica proposicional** | $A \land B$ |
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
