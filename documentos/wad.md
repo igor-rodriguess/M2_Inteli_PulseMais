@@ -4919,11 +4919,7 @@ Por fim, a documentação será atualizada com registros da aplicação em funci
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
-### 4.3.1. Limpeza e padronizacao do codigo
-
-Na etapa final de refatoracao, a aplicacao passou por uma revisao de manutencao para reduzir codigo morto, remover estruturas obsoletas e padronizar pontos de integracao. Foram removidos arquivos sem referencia na aplicacao, o submodulo Git criado indevidamente, rotas com caracteres especiais e a duplicidade dos modulos de conexao com o banco de dados. A conexao passou a ser centralizada em `src/database/connection.ts`, e as chamadas da coordenadora foram padronizadas para rotas sem acento, como `/coordenadora/:rm/alunos/:ra/observacoes` e `/coordenadora/:rm/alunos/:ra/relatorios`.
-
-A revisao tambem atualizou as referencias de frontend, documentacao e testes automatizados afetados pelas mudancas. Para validar que a limpeza nao introduziu regressao, foram executados `npm run build` e `npm test`, com 36 suites e 330 testes aprovados.
+*Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas.*
 
 # <a name="c5"></a>5. Testes
 
