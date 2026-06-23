@@ -2176,7 +2176,7 @@ Authorization: Bearer <token>
 ```
  
 ---
-### `POST /coordenadora/:rm/alunos/:ra/observações`
+### `POST /coordenadora/:rm/alunos/:ra/observacoes`
  
 **Descrição:** Registra uma observação qualitativa sobre um aluno.
  
@@ -4518,7 +4518,7 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 | RF003 | `/coordenadora/:rm` | GET | Retorna dados da coordenadora |
 | RF003 | `/coordenadora/:rm/alunos/:ra/frequencias` | POST | Registra frequência do aluno |
 | RF003 | `/coordenadora/:rm/alunos/:ra/frequencias/:id_aula` | PATCH | Corrige frequência do aluno |
-| RF003 | `/coordenadora/:rm/alunos/:ra/observações` | POST | Registra observação |
+| RF003 | `/coordenadora/:rm/alunos/:ra/observacoes` | POST | Registra observação |
 | RF003 | `/coordenadora/:rm/eventos` | POST | Registra um novo evento |
 | RF004 | `/psicologa/:rm` | GET | Retorna dados da psicóloga |
 | RF004 | `/psicologa/:rm/alunos` | GET | Lista alunos da psicóloga |
@@ -5155,8 +5155,8 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 | CT-C01-422 | `/coordenadora/:rm/alunos/:ra/frequencias` | POST | Data futura informada | 422 | RN006 |
 | CT-C01-400 | `/coordenadora/:rm/alunos/:ra/frequencias` | POST | Campo `id_aula` ausente | 400 | RF008 |
 | CT-C01-409 | `/coordenadora/:rm/alunos/:ra/frequencias` | POST | Frequência já registrada para esse par aluno/aula | 409 | RF008 |
-| CT-C02-OK | `/coordenadora/:rm/alunos/:ra/observações` | POST | Observação registrada com sucesso | 201 | RF003 |
-| CT-C02-400 | `/coordenadora/:rm/alunos/:ra/observações` | POST | Campo `info_simplificada` ausente | 400 | RF003 |
+| CT-C02-OK | `/coordenadora/:rm/alunos/:ra/observacoes` | POST | Observação registrada com sucesso | 201 | RF003 |
+| CT-C02-400 | `/coordenadora/:rm/alunos/:ra/observacoes` | POST | Campo `info_simplificada` ausente | 400 | RF003 |
 
 ---
 

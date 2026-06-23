@@ -167,7 +167,7 @@
 
     registrarObservacao(rm, ra, dados) {
       return post(
-        `/coordenadora/${rm}/alunos/${ra}/observa%C3%A7%C3%B5es`,
+        `/coordenadora/${rm}/alunos/${ra}/observacoes`,
         dados,
       );
     },
