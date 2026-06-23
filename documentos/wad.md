@@ -4571,16 +4571,16 @@ O middleware do back-end valida a sessão antes das rotas funcionais e aplica au
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
+
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Status | Evidência |
 |---|---|---|---|---|---|---|---|---|---|
-| Todos os perfis | RF001–RF004 | RN001, RN003 | `POST`, `GET` | `/auth/login`, `/auth/me`, `/auth/logout` | Login | US01–US04 | CT-AUTH01–CT-AUTH05 | Implementado | Credencial válida cria sessão; senha inválida retorna 401; ausência de sessão retorna 401; acesso a outro usuário/perfil retorna 403 |
 | Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno/:ra` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Implementado | CT-A01 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Aluno | RF005 | RN010, RN011 | `PATCH` | `/aluno/:ra` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Implementado | CT-A02 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Implementado | CT-A03 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/certificados` | Portal do Aluno — Jornada | US03 | CT-A04 | Implementado | CT-A04 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Aluno | RF011, RF012 | RN012, RN016 | `GET` | `/aluno/:ra/alertas` | Portal do Aluno — Alertas | US11 | CT-A05 | Implementado | CT-A05 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Gestor, Coordenador | RF002, RF003 | RN001, RN004 | `GET` | `/gestor/:rm/alunos` e `/coordenadora/:rm/alunos` | Lista de Alunos | US01, US02, US06 | CT-G01 | Implementado | CT-G01 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
-| Gestor, Coordenador | RF002, RF003 | RN001 | `POST` | `/gestao/alunos` (cadastro de aluno) | Lista de Alunos — Cadastro | US02 | CT-G02 (planejado) | **Pendente (Sprint 5)** | Endpoint ainda não implementado — sem evidência |
+| Gestor, Coordenador | RF002, RF003 | RN001 | `POST` | `/gestao/alunos` (cadastro de aluno) | Lista de Alunos — Cadastro | US02 | CT-G02 | Implementado | CT-G02 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
 | Gestor, Coordenador | RF002, RF003 | RN004 | `GET` | `/gestor/:rm/alunos/:ra` | Perfil do Aluno (Gestão) | US02 | CT-G03 | Implementado | CT-G03 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Coordenador | RF006 | RN001 | `GET` | `/gestao/turmas` | Gestão de Turmas | US01 | CT-G04 | Implementado | CT-G04 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Coordenador | RF006 | RN001 | `POST` | `/gestao/turmas` | Gestão de Turmas — Nova Turma | US01 | CT-G05 | Implementado | CT-G05 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
@@ -4603,11 +4603,13 @@ O middleware do back-end valida a sessão antes das rotas funcionais e aplica au
 | Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Implementado | CT-G20 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Implementado | CT-G21 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Implementado | CT-G22 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
-| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Implementado (autorização por perfil pendente — Sprint 5) | CT-G23 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
-| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Implementado (autorização por perfil pendente — Sprint 5) | CT-G24 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
-| Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Implementado (autorização por perfil pendente — Sprint 5) | CT-G25 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
-| Gestor, Coordenador | RF018 | RN022 | `DELETE` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G26 | Implementado (autorização por perfil pendente — Sprint 5) | CT-G26 aprovado (Jest, Seção 5.1); remoção conferida no banco (Seção 4.2) |
-| Gestor, Coordenador | RF011, RF019 | RN023 | `PATCH` | `/gestao/alertas/:id/resolver` | Alertas de Evasão | US09 | CT-G27 | Implementado (bloqueio de alerta já resolvido pendente — Sprint 5) | CT-G27 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
+| Aluno, Gestor | RF004 | RN001, RN003 | `POST` | `/auth/login` e `/auth/logout` | Tela de Login | US01–US11 | CT-AU01 | Implementado | CT-AU01 aprovado (Jest, Seção 5.1); sessão validada no Postman (Fig. 94) |
+| Aluno, Gestor | RF004 | RN001, RN003, RN005 | `GET` | `/auth/me` | Tela de Login | US01–US11 | CT-AU02 | Implementado | CT-AU02 aprovado (Jest, Seção 5.1); perfil retornado conforme sessão (Fig. 94) |
+| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Implementado | CT-G23 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Implementado | CT-G24 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Implementado | CT-G25 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
+| Gestor, Coordenador | RF018 | RN022 | `DELETE` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G26 | Implementado | CT-G26 aprovado (Jest, Seção 5.1); remoção conferida no banco (Seção 4.2) |
+| Gestor, Coordenador | RF011, RF019 | RN023 | `PATCH` | `/gestao/alertas/:id/resolver` | Alertas de Evasão | US09 | CT-G27 | Implementado | CT-G27 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2.) |
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
