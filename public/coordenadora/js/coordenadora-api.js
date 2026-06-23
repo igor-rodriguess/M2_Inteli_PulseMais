@@ -1,21 +1,21 @@
 (function (window) {
-  const DEFAULT_API_BASE_URL = '';
-  const JSON_CONTENT_TYPE = 'application/json';
+  const DEFAULT_API_BASE_URL = "";
+  const JSON_CONTENT_TYPE = "application/json";
 
   const config = {
     baseUrl: window.PULSE_API_BASE_URL || DEFAULT_API_BASE_URL,
   };
 
   function setBaseUrl(baseUrl) {
-    config.baseUrl = String(baseUrl || '').replace(/\/$/, '');
+    config.baseUrl = String(baseUrl || "").replace(/\/$/, "");
   }
 
   function buildUrl(endpoint, query) {
-    const path = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+    const path = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
     const params = new URLSearchParams();
 
     Object.entries(query || {}).forEach(([key, value]) => {
-      if (value === undefined || value === null || value === '') {
+      if (value === undefined || value === null || value === "") {
         return;
       }
 
@@ -23,7 +23,7 @@
     });
 
     const queryString = params.toString();
-    return `${config.baseUrl}${path}${queryString ? `?${queryString}` : ''}`;
+    return `${config.baseUrl}${path}${queryString ? `?${queryString}` : ""}`;
   }
 
   async function parseResponse(response) {
@@ -31,7 +31,7 @@
       return null;
     }
 
-    const contentType = response.headers.get('content-type') || '';
+    const contentType = response.headers.get("content-type") || "";
 
     if (contentType.includes(JSON_CONTENT_TYPE)) {
       return response.json();
@@ -51,7 +51,7 @@
     };
 
     if (body !== undefined) {
-      requestOptions.headers['Content-Type'] = JSON_CONTENT_TYPE;
+      requestOptions.headers["Content-Type"] = JSON_CONTENT_TYPE;
       requestOptions.body = JSON.stringify(body);
     }
 
@@ -59,9 +59,7 @@
     const data = await parseResponse(response);
 
     if (!response.ok) {
-      const message = data && typeof data === 'object' && data.error
-        ? data.error
-        : 'Erro ao realizar requisicao.';
+      const message = data && typeof data === "object" && data.error ? data.error : "Erro ao realizar requisicao.";
       const error = new Error(message);
       error.status = response.status;
       error.data = data;
@@ -73,7 +71,7 @@
 
   async function postForm(endpoint, formData, headers) {
     const response = await fetch(buildUrl(endpoint), {
-      method: 'POST',
+      method: "POST",
       body: formData,
       headers: {
         Accept: JSON_CONTENT_TYPE,
@@ -83,9 +81,7 @@
     const data = await parseResponse(response);
 
     if (!response.ok) {
-      const message = data && typeof data === 'object' && data.error
-        ? data.error
-        : 'Erro ao realizar requisicao.';
+      const message = data && typeof data === "object" && data.error ? data.error : "Erro ao realizar requisicao.";
       const error = new Error(message);
       error.status = response.status;
       error.data = data;
@@ -97,28 +93,28 @@
 
   function get(endpoint, query) {
     return request(endpoint, {
-      method: 'GET',
+      method: "GET",
       query,
     });
   }
 
   function post(endpoint, body) {
     return request(endpoint, {
-      method: 'POST',
+      method: "POST",
       body,
     });
   }
 
   function patch(endpoint, body) {
     return request(endpoint, {
-      method: 'PATCH',
+      method: "PATCH",
       body,
     });
   }
 
   function del(endpoint) {
     return request(endpoint, {
-      method: 'DELETE',
+      method: "DELETE",
     });
   }
 
@@ -138,15 +134,15 @@
     },
 
     listarTurmas(query) {
-      return get('/gestao/turmas', query);
+      return get("/gestao/turmas", query);
     },
 
     buscarDashboard(filtros) {
-      return get('/dashboard', filtros);
+      return get("/dashboard", filtros);
     },
 
     buscarFrequenciasDashboard(filtros) {
-      return get('/dashboard/frequencia', filtros);
+      return get("/dashboard/frequencia", filtros);
     },
 
     buscarAlunoPorRa(ra) {
@@ -190,10 +186,7 @@
     },
 
     registrarObservacao(rm, ra, dados) {
-      return post(
-        `/coordenadora/${rm}/alunos/${ra}/observa%C3%A7%C3%B5es`,
-        dados,
-      );
+      return post(`/coordenadora/${rm}/alunos/${ra}/observa%C3%A7%C3%B5es`, dados);
     },
 
     registrarFrequencia(rm, ra, dados) {
@@ -201,10 +194,7 @@
     },
 
     atualizarFrequencia(rm, ra, idAula, dados) {
-      return patch(
-        `/coordenadora/${rm}/alunos/${ra}/frequencias/${idAula}`,
-        dados,
-      );
+      return patch(`/coordenadora/${rm}/alunos/${ra}/frequencias/${idAula}`, dados);
     },
 
     listarComunicados(rm) {
@@ -221,8 +211,8 @@
 
     importarHistoricoCsv(arquivo) {
       const formData = new FormData();
-      formData.append('file', arquivo);
-      return postForm('/gestor/importacao', formData, { 'x-perfil': 'coordenadora' });
+      formData.append("file", arquivo);
+      return postForm("/gestor/importacao", formData, { "x-perfil": "coordenadora" });
     },
   };
 
