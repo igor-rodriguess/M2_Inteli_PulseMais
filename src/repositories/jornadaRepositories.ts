@@ -1,5 +1,11 @@
 import pool from '../config/databaseTeste';
 
+type ErroBanco = {
+  code?: string;
+  column?: string;
+  table?: string;
+};
+
 class JornadaRepository {
   async findAluno(ra: number) {
     const result = await pool.query('SELECT ra, nome FROM aluno WHERE ra = $1', [ra]);
@@ -93,26 +99,44 @@ class JornadaRepository {
       ? parseFloat(((presencas / total_aulas) * 100).toFixed(1))
       : 0;
 
-    const alertasRes = await pool.query(
-      `SELECT
-         id_alerta,
-         'frequencia' AS tipo,
-         CASE WHEN status = true THEN 'ativo' ELSE 'resolvido' END AS status,
-         COALESCE(motivo, 'Frequencia abaixo do limite exigido.') AS descricao,
-         data_inicio::text AS data_alerta
-       FROM alerta
-       WHERE id_aluno = $1
-         AND (
-           tipo = 1
-           OR LOWER(COALESCE(motivo, '')) LIKE '%frequ%'
-         )
-       ORDER BY data_inicio DESC, id_alerta DESC`,
-      [ra]
-    );
+    let alertas: Array<Record<string, unknown>> = [];
+
+    try {
+      const alertasRes = await pool.query(
+        `SELECT
+           id_alerta,
+           'frequencia' AS tipo,
+           CASE
+             WHEN LOWER(COALESCE(status::text, '')) IN ('true', 'ativo')
+               THEN 'ativo'
+             ELSE 'resolvido'
+           END AS status,
+           COALESCE(motivo, 'Frequencia abaixo do limite exigido.') AS descricao,
+           data_inicio::text AS data_alerta
+         FROM alerta
+         WHERE id_aluno = $1
+           AND (
+             tipo = 1
+             OR LOWER(COALESCE(motivo, '')) LIKE '%frequ%'
+           )
+         ORDER BY data_inicio DESC, id_alerta DESC`,
+        [ra]
+      );
+
+      alertas = alertasRes.rows;
+    } catch (error: unknown) {
+      const erro = error as ErroBanco;
+
+      // Mantem o portal do aluno funcional quando o schema de alertas ainda nao
+      // estiver sincronizado no banco em uso.
+      if (!['42P01', '42703', '42883'].includes(erro.code ?? '')) {
+        throw error;
+      }
+    }
 
     return {
       frequencia_percentual: frequenciaPercentual,
-      alertas: alertasRes.rows,
+      alertas,
     };
   }
 }

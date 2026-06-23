@@ -9,14 +9,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
-
 </head>
 <body>
   <main class="app-shell" id="portalApp">
-
-    <!-- ── SIDEBAR ── -->
     <aside class="sidebar" aria-label="Menu lateral do portal do aluno">
-
       <div class="brand" aria-label="Pulse Mais" style="display:flex;justify-content:center;">
         <img src="../coordenadora/img/logo-pulse.svg" alt="Pulse Mais">
       </div>
@@ -47,10 +43,7 @@
       </nav>
     </aside>
 
-    <!-- ── CONTENT AREA ── -->
     <section class="content-area">
-
-      <!-- SCREEN: DADOS -->
       <section class="screen active" id="screen-dados" aria-labelledby="dadosTitle">
         <header class="perfil-cabecalho">
           <div class="perfil-cabecalho-info">
@@ -109,7 +102,6 @@
         </section>
       </section>
 
-      <!-- SCREEN: EDITAR -->
       <section class="screen" id="screen-editar" aria-labelledby="editarTitle">
         <header class="perfil-cabecalho">
           <div class="perfil-cabecalho-info">
@@ -161,7 +153,6 @@
         </section>
       </section>
 
-      <!-- SCREEN: JORNADA -->
       <section class="screen" id="screen-jornada" aria-labelledby="jornadaTitle">
         <header class="page-header with-ra">
           <div>
@@ -182,6 +173,23 @@
             <option value="andamento">Em andamento</option>
             <option value="breve">Em breve</option>
           </select>
+        </section>
+
+        <section
+          class="aviso-frequencia"
+          id="attendanceWarning"
+          hidden
+          aria-live="polite"
+          aria-label="Aviso de frequência"
+        >
+          <div class="aviso-frequencia__icone" aria-hidden="true">
+            <i data-lucide="triangle-alert"></i>
+          </div>
+          <div class="aviso-frequencia__conteudo">
+            <p class="aviso-frequencia__titulo">Atenção com sua frequência</p>
+            <p class="aviso-frequencia__mensagem" id="attendanceWarningMessage"></p>
+            <p class="aviso-frequencia__meta" id="attendanceWarningMeta"></p>
+          </div>
         </section>
 
         <ul class="trilha" aria-label="Linha do tempo da jornada">
@@ -235,7 +243,6 @@
         </ul>
       </section>
 
-      <!-- SCREEN: COMUNICADOS -->
       <section class="screen" id="screen-comunicados" aria-labelledby="comunicadosTitle">
         <header class="page-header with-ra">
           <div>
@@ -264,11 +271,9 @@
           <i data-lucide="hourglass"></i>
         </p>
       </section>
-
     </section>
   </main>
 
-  <!-- Lucide Icons via CDN (mesmo que o restante do projeto) -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="script/aluno-script.js"></script>
   <script>

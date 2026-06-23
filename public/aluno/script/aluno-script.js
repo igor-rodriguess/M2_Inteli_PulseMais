@@ -20,6 +20,12 @@ const prototypeStudent = {
 let alunoAtual = null;
 let comunicadosAtuais = [];
 
+function normalizarNumero(valor) {
+  const numero = Number(valor);
+
+  return Number.isFinite(numero) ? numero : null;
+}
+
 function byId(id) {
   return document.getElementById(id);
 }
@@ -67,6 +73,39 @@ function setAllText(selector, value) {
   document.querySelectorAll(selector).forEach((element) => {
     element.textContent = value || '';
   });
+}
+
+function renderAttendanceWarning(alerta) {
+  const container = byId('attendanceWarning');
+  const mensagem = byId('attendanceWarningMessage');
+  const meta = byId('attendanceWarningMeta');
+
+  if (!container || !mensagem || !meta) return;
+
+  if (!alerta?.exibir_banner) {
+    container.hidden = true;
+    mensagem.textContent = '';
+    meta.textContent = '';
+    return;
+  }
+
+  const frequencia = normalizarNumero(alerta.frequencia_percentual);
+  const limite = normalizarNumero(alerta.limite_frequencia_percentual);
+  const partesMeta = [];
+
+  if (frequencia !== null) {
+    partesMeta.push(`Frequência atual: ${frequencia.toLocaleString('pt-BR')}%`);
+  }
+
+  if (limite !== null) {
+    partesMeta.push(`Limite mínimo: ${limite.toLocaleString('pt-BR')}%`);
+  }
+
+  mensagem.textContent = alerta.mensagem || 'Sua frequência exige atenção da equipe pedagógica.';
+  meta.textContent = partesMeta.join(' • ');
+  container.hidden = false;
+
+  window.lucide?.createIcons();
 }
 
 function renderStudent(student = prototypeStudent) {
@@ -207,11 +246,24 @@ async function carregarJornada() {
   const ra = getRaAluno();
 
   try {
-    const response = await fetch(`/aluno/${encodeURIComponent(ra)}/jornada`);
-    if (!response.ok) throw new Error('Jornada indisponivel');
-    renderJornada(await response.json());
+    const jornadaResponse = await fetch(`/aluno/${encodeURIComponent(ra)}/jornada`);
+
+    if (!jornadaResponse.ok) throw new Error('Jornada indisponivel');
+
+    renderJornada(await jornadaResponse.json());
   } catch (error) {
     console.error('[Aluno] carregar jornada', error);
+  }
+
+  try {
+    const response = await fetch(`/aluno/${encodeURIComponent(ra)}/alertas`);
+
+    if (!response.ok) throw new Error('Alertas indisponiveis');
+
+    renderAttendanceWarning(await response.json());
+  } catch (error) {
+    console.error('[Aluno] carregar alertas de frequencia', error);
+    renderAttendanceWarning(null);
   }
 }
 

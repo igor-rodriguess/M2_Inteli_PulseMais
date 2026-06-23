@@ -533,3 +533,64 @@ button { cursor: pointer; background: none; border: none; }
   .event-grid { grid-template-columns: 1fr; gap: var(--espaco-4); }
   .soon-message { margin-top: var(--espaco-6); }
 }
+
+.aviso-frequencia {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaco-4);
+  background: linear-gradient(135deg, #fff7db 0%, #fff2b9 100%);
+  border: 1px solid #f0c64f;
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-sm);
+  padding: var(--espaco-5);
+  margin-bottom: var(--espaco-6);
+}
+
+.aviso-frequencia[hidden] {
+  display: none;
+}
+
+.aviso-frequencia__icone {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(244, 180, 0, 0.16);
+  color: #9a6a00;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.aviso-frequencia__icone .lucide {
+  width: 22px;
+  height: 22px;
+}
+
+.aviso-frequencia__conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+
+.aviso-frequencia__titulo {
+  font-size: var(--texto-base);
+  font-weight: var(--peso-bold);
+  color: #7a5400;
+}
+
+.aviso-frequencia__mensagem,
+.aviso-frequencia__meta {
+  font-size: var(--texto-sm);
+  color: #6c5a2d;
+  line-height: 1.5;
+}
+
+.aviso-frequencia__meta {
+  font-weight: var(--peso-medio);
+}
+
+@media (max-width: 720px) {
+  .aviso-frequencia {
+    padding: var(--espaco-4);
+  }
+}
