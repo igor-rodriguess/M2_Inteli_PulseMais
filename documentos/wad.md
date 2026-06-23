@@ -422,28 +422,30 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-| RF | RN associadas | Endpoint | Método |
-|---|---|---|---|
-| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH |
-| RF002, RF003 | RN001, RN003, RN004 | `/gestao/alunos` e `/gestao/alunos/:id` | GET, POST, PATCH |
-| RF001–RF004 | RN001, RN003 | `/auth/login`, `/auth/logout` e `/auth/me` | POST, GET |
-| RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT |
-| RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST |
-| RF007 | — | `/aluno/:ra/jornada` e `/aluno/:ra/certificados` | GET |
-| RF008 | RN006, RN012, RN013 | `/gestao/alunos/:ra/frequencia/aulas` | GET, POST |
-| RF008 | RN006 | `/gestao/alunos/:ra/frequencia/eventos` | POST |
-| RF008 | RN012 | `/gestao/turmas/:id/frequencia` | GET |
-| RF009 | RN007, RN008, RN009, RN017, RN019 | `/gestao/alunos/:ra/emprego` e `/gestao/alunos/:ra/emprego/:id_emprego` | GET, POST, PATCH |
-| RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET |
-| RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET |
-| RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET |
-| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologo/alunos/:id/prontuario` | GET, POST |
-| RF015 | — | `/gestao/alunos?filtros` | GET |
-| RF016 | RN003 | `/gestao/comunicados` | POST |
-| RF017 | RN003 | `/gestao/importacao` | POST |
-| RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST |
-| RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE |
-| RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH |
+| RF | RN associadas | Endpoint | Método | Status |
+|---|---|---|---|---|
+| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH | Implementado |
+| RF002, RF003 | RN001, RN004 | `/gestor/:rm/alunos`, `/gestor/:rm/alunos/:ra`, `/coordenadora/:rm/alunos` | GET | Implementado |
+| RF002, RF003 | RN001, RN003 | `/gestao/alunos` (cadastro de aluno) | POST | Implementado |
+| RF004 | RN001, RN003, RN005 | `/psicologa/:rm`, `/psicologa/:rm/alunos`, `/psicologa/:rm/alunos/:ra/relatorios`, `/psicologa/:rm/alunos/:ra/relatorios/:id_relatorio` | GET, POST, PATCH | Implementado |
+| RF004 | RN001, RN003 | `/auth/login`, `/auth/logout`, `/auth/me` (camada de autenticação por sessão) | POST, GET | Implementado |
+| RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT | Implementado |
+| RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST | Implementado |
+| RF007 | — | `/aluno/:ra/jornada` e `/aluno/:ra/certificados` | GET | Implementado |
+| RF008 | RN006, RN012, RN013 | `/gestao/alunos/:ra/frequencia/aulas` | GET, POST | Implementado |
+| RF008 | RN006 | `/gestao/alunos/:ra/frequencia/eventos` | POST | Implementado |
+| RF008 | RN012 | `/gestao/turmas/:id/frequencia` | GET | Implementado |
+| RF009 | RN007, RN008, RN009, RN017, RN019 | `/gestao/alunos/:ra/emprego` e `/gestao/alunos/:ra/emprego/:id_emprego` | GET, POST, PATCH | Implementado |
+| RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET | Implementado |
+| RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET | Implementado |
+| RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET | Implementado |
+| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologa/:rm/alunos/:ra/relatorios` | GET, POST | Implementado |
+| RF015 | — | `/gestao/alunos?filtros` | GET | Implementado |
+| RF016 | RN003 | `/gestao/comunicados` | POST | Implementado |
+| RF017 | RN003 | `/gestao/importacao` | POST | Implementado |
+| RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST | Implementado |
+| RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE | Implementado |
+| RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH | Implementado |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
