@@ -5,13 +5,17 @@
   // Expor um getter para permitir que outros scripts (ex: exportação) obtenham os alertas atuais
   window.CoordenadoraExport = window.CoordenadoraExport || {};
   window.CoordenadoraExport.obterAlertas = () => alertasAtuais.slice();
-  window.CoordenadoraExport.obterDashboard = () => (ultimoDashboard ? JSON.parse(JSON.stringify(ultimoDashboard)) : null);
+  window.CoordenadoraExport.obterDashboard = () =>
+    ultimoDashboard ? JSON.parse(JSON.stringify(ultimoDashboard)) : null;
   window.CoordenadoraExport.obterGrafico = () => {
     if (!graficoJornada || !graficoJornada.data) return null;
     try {
       return {
         labels: Array.isArray(graficoJornada.data.labels) ? graficoJornada.data.labels.slice() : [],
-        datasets: (graficoJornada.data.datasets || []).map(ds => ({ label: ds.label, data: Array.isArray(ds.data) ? ds.data.slice() : [] })),
+        datasets: (graficoJornada.data.datasets || []).map((ds) => ({
+          label: ds.label,
+          data: Array.isArray(ds.data) ? ds.data.slice() : [],
+        })),
       };
     } catch (e) {
       return null;
@@ -19,17 +23,15 @@
   };
 
   function getSelectTurma() {
-    return document.getElementById('dashboard-filtro-turma')
-      || document.querySelectorAll('.filtro-select')[0];
+    return document.getElementById("dashboard-filtro-turma") || document.querySelectorAll(".filtro-select")[0];
   }
 
   function getSelectPeriodo() {
-    return document.getElementById('dashboard-filtro-periodo')
-      || document.querySelectorAll('.filtro-select')[1];
+    return document.getElementById("dashboard-filtro-periodo") || document.querySelectorAll(".filtro-select")[1];
   }
 
   function formatarPercentual(valor) {
-    return `${Number(valor || 0).toLocaleString('pt-BR')}%`;
+    return `${Number(valor || 0).toLocaleString("pt-BR")}%`;
   }
 
   function getMesesPeriodo() {
@@ -58,12 +60,12 @@
 
   function getLabelsPeriodo() {
     const meses = getMesesPeriodo();
-    const formatoMes = new Intl.DateTimeFormat('pt-BR', { month: 'short' });
+    const formatoMes = new Intl.DateTimeFormat("pt-BR", { month: "short" });
     const data = new Date();
 
     return Array.from({ length: meses }, (_, indice) => {
       const mes = new Date(data.getFullYear(), data.getMonth() - (meses - 1 - indice), 1);
-      const label = formatoMes.format(mes).replace('.', '');
+      const label = formatoMes.format(mes).replace(".", "");
 
       return label.charAt(0).toUpperCase() + label.slice(1);
     });
@@ -89,12 +91,12 @@
   }
 
   function setCard(indice, valor, subtexto) {
-    const card = document.querySelectorAll('.cards-indicadores .card')[indice];
+    const card = document.querySelectorAll(".cards-indicadores .card")[indice];
 
     if (!card) return;
 
-    const valorEl = card.querySelector('.card-valor');
-    const subtextoEl = card.querySelector('.card-subtexto');
+    const valorEl = card.querySelector(".card-valor");
+    const subtextoEl = card.querySelector(".card-subtexto");
 
     if (valorEl) valorEl.textContent = valor;
     if (subtextoEl) subtextoEl.textContent = subtexto;
@@ -104,36 +106,32 @@
     const indicadores = dashboard.indicadores_gerais || {};
     const empregabilidade = dashboard.empregabilidade || {};
     const frequencias = dashboard.frequencia_por_turma || [];
-    const totalRisco = frequencias.reduce(
-      (total, turma) => total + Number(turma.alunos_em_risco || 0),
-      0,
-    );
+    const totalRisco = frequencias.reduce((total, turma) => total + Number(turma.alunos_em_risco || 0), 0);
     const mediaFrequencia = frequencias.length
-      ? frequencias.reduce(
-        (total, turma) => total + Number(turma.media_presenca_percentual || 0),
-        0,
-      ) / frequencias.length
+      ? frequencias.reduce((total, turma) => total + Number(turma.media_presenca_percentual || 0), 0) /
+        frequencias.length
       : 0;
 
-    setCard(0, String(indicadores.total_alunos_ativos || 0), 'alunos matriculados');
-    setCard(1, formatarPercentual(empregabilidade.taxa_retencao_6_meses || 0), 'retenção em 6 meses');
-    setCard(2, formatarPercentual(mediaFrequencia.toFixed(1)), 'presença média');
-    setCard(3, String(totalRisco), 'alunos em atenção');
+    setCard(0, String(indicadores.total_alunos_ativos || 0), "alunos matriculados");
+    setCard(1, formatarPercentual(empregabilidade.taxa_retencao_6_meses || 0), "retenção em 6 meses");
+    setCard(2, formatarPercentual(mediaFrequencia.toFixed(1)), "presença média");
+    setCard(3, String(totalRisco), "alunos em atenção");
   }
 
   function atualizarGrafico(dashboard) {
-    const canvas = document.getElementById('grafico-jornada');
-    const subtitulo = document.querySelector('.grafico-subtitulo');
+    const canvas = document.getElementById("grafico-jornada");
+    const subtitulo = document.querySelector(".grafico-subtitulo");
 
     if (!canvas || !window.Chart) return;
 
     const labels = getLabelsPeriodo();
     const concluintes = Number(dashboard.concluintes_no_periodo?.total_concluintes || 0);
     const empregados = Number(dashboard.empregabilidade?.total_empregados_ativos || 0);
-    const gerarSerie = (total) => labels.map((_, indice) => {
-      const progresso = (indice + 1) / labels.length;
-      return Math.round(total * Math.pow(progresso, 1.08));
-    });
+    const gerarSerie = (total) =>
+      labels.map((_, indice) => {
+        const progresso = (indice + 1) / labels.length;
+        return Math.round(total * Math.pow(progresso, 1.08));
+      });
 
     if (subtitulo) {
       subtitulo.textContent = `Formados x empregados nos últimos ${getMesesPeriodo()} meses`;
@@ -144,15 +142,15 @@
     }
 
     graficoJornada = new window.Chart(canvas, {
-      type: 'line',
+      type: "line",
       data: {
         labels,
         datasets: [
           {
             data: gerarSerie(concluintes),
-            label: 'Formados',
-            borderColor: '#003870',
-            backgroundColor: 'rgba(0, 56, 112, 0.08)',
+            label: "Formados",
+            borderColor: "#003870",
+            backgroundColor: "rgba(0, 56, 112, 0.08)",
             tension: 0.3,
             fill: true,
             pointRadius: 3,
@@ -160,9 +158,9 @@
           },
           {
             data: gerarSerie(empregados),
-            label: 'Empregados',
-            borderColor: '#5696D6',
-            backgroundColor: 'rgba(86, 150, 214, 0.08)',
+            label: "Empregados",
+            borderColor: "#5696D6",
+            backgroundColor: "rgba(86, 150, 214, 0.08)",
             tension: 0.3,
             fill: true,
             pointRadius: 3,
@@ -186,25 +184,25 @@
   }
 
   function getClasseRisco(percentual) {
-    if (percentual < 70) return 'pill-erro';
-    return 'pill-alerta';
+    if (percentual < 70) return "pill-erro";
+    return "pill-alerta";
   }
 
   function getTextoRisco(percentual) {
-    if (percentual < 70) return 'Alto';
-    return 'Médio';
+    if (percentual < 70) return "Alto";
+    return "Médio";
   }
 
   function renderizarAlertas(alunos) {
-    const corpoTabela = document.getElementById('lista-alertas');
-    const contagem = document.querySelector('.alertas-contagem');
+    const corpoTabela = document.getElementById("lista-alertas");
+    const contagem = document.querySelector(".alertas-contagem");
 
     if (!corpoTabela) return;
 
     // Manter a mesma referência do array para que getters externos acompanhem a mudança
     alertasAtuais.length = 0;
     if (Array.isArray(alunos) && alunos.length) alertasAtuais.push(...alunos);
-    corpoTabela.innerHTML = '';
+    corpoTabela.innerHTML = "";
 
     if (contagem) {
       contagem.textContent = `${alertasAtuais.length} alunos`;
@@ -217,15 +215,15 @@
 
     alertasAtuais.forEach((aluno) => {
       const percentual = Number(aluno.percentual_presenca || 0);
-      const linha = document.createElement('tr');
+      const linha = document.createElement("tr");
 
-      linha.dataset.nome = aluno.nome || '';
+      linha.dataset.nome = aluno.nome || "";
       linha.innerHTML = [
-        `<td>${aluno.nome || 'Aluno sem nome'}</td>`,
-        `<td>${aluno.nome_turma || '-'}</td>`,
+        `<td>${aluno.nome || "Aluno sem nome"}</td>`,
+        `<td>${aluno.nome_turma || "-"}</td>`,
         `<td>${formatarPercentual(percentual)}</td>`,
         `<td><span class="pill ${getClasseRisco(percentual)}">${getTextoRisco(percentual)}</span></td>`,
-      ].join('');
+      ].join("");
       corpoTabela.appendChild(linha);
     });
 
@@ -235,18 +233,18 @@
   }
 
   function aplicarBuscaAlertas() {
-    const termo = String(document.querySelector('.busca-input')?.value || '')
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
+    const termo = String(document.querySelector(".busca-input")?.value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .trim();
 
-    document.querySelectorAll('#lista-alertas tr').forEach((linha) => {
+    document.querySelectorAll("#lista-alertas tr").forEach((linha) => {
       if (!linha.dataset.nome) return;
 
       const nome = linha.dataset.nome
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase();
 
       linha.hidden = Boolean(termo) && !nome.includes(termo);
@@ -263,7 +261,7 @@
 
     selectTurma.innerHTML = '<option value="">Todas as turmas</option>';
     turmas.forEach((turma) => {
-      const option = document.createElement('option');
+      const option = document.createElement("option");
 
       option.value = turma.id_turma;
       option.textContent = turma.nome_turma || `Turma ${turma.id_turma}`;
@@ -287,18 +285,18 @@
       ultimoDashboard = dashboard || null;
       renderizarAlertas(frequencias.alunos || []);
     } catch (error) {
-      console.error('[Dashboard Coordenadora]', error);
+      console.error("[Dashboard Coordenadora]", error);
       renderizarAlertas([]);
     }
   }
 
   function configurarEventos() {
-    getSelectTurma()?.addEventListener('change', carregarDashboard);
-    getSelectPeriodo()?.addEventListener('change', carregarDashboard);
-    document.querySelector('.busca-input')?.addEventListener('input', aplicarBuscaAlertas);
+    getSelectTurma()?.addEventListener("change", carregarDashboard);
+    getSelectPeriodo()?.addEventListener("change", carregarDashboard);
+    document.querySelector(".busca-input")?.addEventListener("input", aplicarBuscaAlertas);
   }
 
-  document.addEventListener('DOMContentLoaded', async () => {
+  document.addEventListener("DOMContentLoaded", async () => {
     window.lucide?.createIcons();
     await carregarTurmasFiltro();
     configurarEventos();
