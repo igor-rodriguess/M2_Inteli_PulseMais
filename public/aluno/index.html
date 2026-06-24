@@ -306,6 +306,22 @@
     </section>
   </main>
 
+  <div class="modal-comunicado" id="noticeModal" hidden>
+    <div class="modal-comunicado-backdrop" data-modal-close="true"></div>
+    <section class="modal-comunicado-card" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle">
+      <button class="modal-comunicado-fechar" id="noticeModalClose" type="button" aria-label="Fechar comunicado">
+        <i data-lucide="x"></i>
+      </button>
+      <p class="modal-comunicado-tipo" id="noticeModalType">Comunicado</p>
+      <h2 class="modal-comunicado-titulo" id="noticeModalTitle">Titulo do comunicado</h2>
+      <div class="modal-comunicado-meta">
+        <span id="noticeModalDate">Data</span>
+        <span id="noticeModalLocation">Pulse Mais</span>
+      </div>
+      <p class="modal-comunicado-texto" id="noticeModalDescription"></p>
+    </section>
+  </div>
+
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="script/aluno-script.js"></script>
   <script>
