@@ -407,8 +407,47 @@ async function lidarComMudancaDeFoto(event) {
   }
 }
 
+async function realizarLogout() {
+  const botao = byId('logoutButton');
+  const estavaDesabilitado = botao?.disabled;
+
+  if (botao) {
+    botao.disabled = true;
+  }
+
+  try {
+    const response = await fetch('/auth/logout', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+      },
+    });
+
+    if (!response.ok && response.status !== 204) {
+      throw new Error('Nao foi possivel encerrar a sessao.');
+    }
+
+    localStorage.removeItem('alunoRa');
+    localStorage.removeItem('raAluno');
+    localStorage.removeItem('perfilAcesso');
+    sessionStorage.removeItem('alunoRa');
+    sessionStorage.removeItem('raAluno');
+    sessionStorage.removeItem('perfilAcesso');
+
+    window.location.href = '/login.html';
+  } catch (error) {
+    console.error('[Aluno] logout', error);
+    window.alert(error.message || 'Nao foi possivel encerrar a sessao.');
+  } finally {
+    if (botao) {
+      botao.disabled = Boolean(estavaDesabilitado);
+    }
+  }
+}
+
 function configurarEventos() {
   document.querySelectorAll('.nav-item').forEach(button => {
+    if (button.id === 'logoutButton') return;
     button.addEventListener('click', () => selectScreen(button.dataset.screen));
   });
 
@@ -418,6 +457,7 @@ function configurarEventos() {
   byId('changePhotoButton')?.addEventListener('click', abrirSeletorFoto);
   byId('changePhotoButtonEdit')?.addEventListener('click', abrirSeletorFoto);
   byId('profilePhotoInput')?.addEventListener('change', lidarComMudancaDeFoto);
+  byId('logoutButton')?.addEventListener('click', realizarLogout);
 
   byId('searchNotice')?.addEventListener('input', event => {
     const query = event.target.value.trim().toLowerCase();
