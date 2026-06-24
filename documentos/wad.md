@@ -5468,7 +5468,14 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 
 ### 5.2.1. Relatório de testes de guerrilha
 
-*Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização).*
+Os testes de usabilidade constituem uma metodologia de pesquisa em UX Design que, por meio de abordagens qualitativas e quantitativas, avalia as interações e os comportamentos do usuário ao executar tarefas em uma plataforma digital. Segundo Jakob Nielsen (2000), testes com cinco usuários são suficientes para revelar a grande maioria dos problemas críticos de uma interface. O objetivo central é identificar obstáculos de navegação e design, descobrir oportunidades de melhoria e aprofundar o entendimento sobre o comportamento real dos usuários diante do sistema.
+
+Os testes foram realizados presencialmente com estudantes do Instituto de Tecnologia e Liderança (Inteli) em 16 de junho de 2026, durante sessão conduzida pela equipe Nexus. Para garantir representatividade dos diferentes perfis da plataforma, cada participante recebeu previamente uma persona detalhada, assumindo o papel de um dos quatro tipos de usuário: Aluno, Coordenadora, Gestor ou Psicóloga. Os resultados foram coletados por meio de fichas de observação estruturadas, com três categorias de resposta: S (Sucesso), quando o participante concluiu a tarefa sem erros ou hesitações significativas; P (Parcial), quando concluiu com dificuldade ou resultado incompleto; e N (Não concluiu), quando houve bloqueio total.
+
+Vale destacar uma limitação metodológica importante: o público testado possui letramento digital significativamente superior ao do usuário real da Pulse Mais, o que tende a elevar as taxas de sucesso observadas em relação ao que seria obtido com coordenadoras, gestores e psicólogas em contexto real. A atribuição de personas mitiga, mas não elimina esse viés. Os resultados devem ser lidos como indicadores de problemas de base, não como validação definitiva da experiência do usuário final. Recomenda-se uma sessão complementar com usuários reais da instituição. Ao longo do relatório, bugs de implementação (o sistema não executa o comportamento esperado) são tratados separadamente de problemas de usabilidade (o sistema funciona, mas o usuário opera com dificuldade), pois cada categoria exige respostas diferentes da equipe.
+
+### 5.2.1.1.
+
 
 #### 5.2.1.2. Erros críticos por perfil e visão de transformação para a Sprint 5
 
