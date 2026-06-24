@@ -5474,6 +5474,8 @@ Os testes foram realizados presencialmente com estudantes do Instituto de Tecnol
 
 Vale destacar uma limitação metodológica importante: o público testado possui letramento digital significativamente superior ao do usuário real da Pulse Mais, o que tende a elevar as taxas de sucesso observadas em relação ao que seria obtido com coordenadoras, gestores e psicólogas em contexto real. A atribuição de personas mitiga, mas não elimina esse viés. Os resultados devem ser lidos como indicadores de problemas de base, não como validação definitiva da experiência do usuário final. Recomenda-se uma sessão complementar com usuários reais da instituição. Ao longo do relatório, bugs de implementação (o sistema não executa o comportamento esperado) são tratados separadamente de problemas de usabilidade (o sistema funciona, mas o usuário opera com dificuldade), pois cada categoria exige respostas diferentes da equipe.
 
+[Link para planilha de testes](https://docs.google.com/spreadsheets/d/1v6aWnZqxZut8KyRans9SNplxmpdJwFF_H4VnfYzjsG8/edit?usp=sharing)
+
 #### 5.2.1.1. Relatório de testes por perfil
 
 ##### Perfil Aluno
