@@ -139,6 +139,14 @@
       return get(`/gestor/${rm}/alunos/${ra}`);
     },
 
+    listarAnotacoesAluno(ra) {
+      return get(`/alunos/${ra}/anotacoes`);
+    },
+
+    criarAnotacaoAluno(ra, dados) {
+      return post(`/alunos/${ra}/anotacoes`, dados);
+    },
+
     buscarFrequenciaAluno(ra) {
       return get(`/gestao/alunos/${ra}/frequencia/aulas`);
     },

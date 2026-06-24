@@ -321,6 +321,92 @@ button { cursor: pointer; background: none; border: none; }
   min-width: 160px;
 }
 
+.alerta-frequencia {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--espaco-4);
+  align-items: center;
+  background: linear-gradient(135deg, #fff5f2 0%, #fffaf6 100%);
+  border: 1px solid #f2c4b7;
+  border-left: 6px solid #d96c4f;
+  border-radius: var(--raio-lg);
+  box-shadow: var(--sombra-sm);
+  padding: var(--espaco-5);
+  margin-bottom: var(--espaco-5);
+}
+
+.alerta-frequencia[hidden] {
+  display: none;
+}
+
+.alerta-frequencia-icone {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: rgba(217, 108, 79, 0.14);
+  color: #b44b30;
+}
+
+.alerta-frequencia-icone .lucide {
+  width: 24px;
+  height: 24px;
+}
+
+.alerta-frequencia-conteudo {
+  min-width: 0;
+}
+
+.alerta-frequencia-eyebrow {
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a44931;
+  margin-bottom: var(--espaco-1);
+}
+
+.alerta-frequencia-titulo {
+  font-size: var(--texto-lg);
+  line-height: 1.3;
+  color: var(--texto-principal);
+  margin-bottom: var(--espaco-1);
+}
+
+.alerta-frequencia-texto {
+  font-size: var(--texto-sm);
+  color: var(--texto-secundario);
+  line-height: 1.5;
+}
+
+.alerta-frequencia-metricas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(100px, 1fr));
+  gap: var(--espaco-3);
+}
+
+.alerta-frequencia-metricas div {
+  background-color: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(217, 108, 79, 0.18);
+  border-radius: var(--raio-md);
+  padding: var(--espaco-3) var(--espaco-4);
+}
+
+.alerta-frequencia-metricas dt {
+  font-size: var(--texto-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--texto-secundario);
+  margin-bottom: 2px;
+}
+
+.alerta-frequencia-metricas dd {
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-bold);
+  color: #a44931;
+}
+
 /* ===== Trilha da Jornada (mesmo estilo da Jornada Acadêmica da coordenadora) ===== */
 .trilha { display: flex; flex-direction: column; gap: var(--espaco-5); }
 .trilha-item { display: flex; gap: var(--espaco-4); align-items: stretch; }
@@ -526,6 +612,15 @@ button { cursor: pointer; background: none; border: none; }
 
   .trilha-item { gap: var(--espaco-3); }
   .trilha-modulo { padding: var(--espaco-4); }
+
+  .alerta-frequencia {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .alerta-frequencia-metricas {
+    width: 100%;
+  }
 
   .filtros { flex-direction: column; align-items: stretch; }
   .filtros .filtro-select { width: 100%; }

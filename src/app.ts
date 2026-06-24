@@ -1,4 +1,4 @@
-import express, { Request, Response } from 'express';
+import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import alunoRoutes from './routes/aluno.routes';
 import psicologoRoutes from './routes/psicologo.routes';
@@ -11,6 +11,13 @@ import jornadaRoutes from './routes/jornadaRoutes';
 import frequenciaRoutes from './routes/frequenciaRoutes';
 import dashboardRoutes from './routes/dashboard.routes';
 import anotacaoRoutes from './routes/anotacao.routes';
+import authRoutes from './auth/auth.routes';
+import {
+    autorizarRota,
+    exigirAutenticacao,
+    identificarSessao,
+    protegerPaginaHtml,
+} from './auth/auth.middleware';
 
 interface ErroBanco {
     message?: string;
@@ -18,6 +25,7 @@ interface ErroBanco {
     table?: string;
     column?: string;
     detail?: string;
+    status?: number;
 }
 
 const app = express();
@@ -53,21 +61,20 @@ app.use(cors({
     },
 }));
 app.use(express.json({ limit: '5mb' }));
-app.use(express.static('public'));
-app.get('/', (_req: Request, res: Response) => {
-    res.redirect('/coordenadora/login.html');
+app.use(identificarSessao);
+app.use('/auth', authRoutes);
+app.use('/assets', express.static('assets'));
+app.get('/login.html', (_req: Request, res: Response) => {
+    res.sendFile('index.html', { root: 'public/login' });
 });
-
-app.use('/', alunoRoutes);
-app.use('/', turmasRoutes);
-app.use('/', jornadaRoutes);
-app.use('/', frequenciaRoutes);
-app.use('/', psicologoRoutes);
-app.use('/', coordenadoraRoutes);
-app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
-app.use('/', dashboardRoutes); // GET /dashboard - RF010
-app.use('/', anotacaoRoutes);
-app.use('/gestao', empregoRoutes);
+app.get('/login-standby.html', (_req: Request, res: Response) => {
+    res.redirect('/login/standby.html');
+});
+app.get('/', (_req: Request, res: Response) => {
+    res.redirect('/login.html');
+});
+app.use(protegerPaginaHtml);
+app.use(express.static('public'));
 
 app.get('/health', (_req: Request, res: Response) => {
     res.status(200).json({
@@ -144,6 +151,57 @@ app.get('/health/db', async (req: Request, res: Response) => {
             },
         });
     }
+});
+
+app.use(exigirAutenticacao);
+app.use(autorizarRota);
+
+app.use('/', alunoRoutes);
+app.use('/', turmasRoutes);
+app.use('/', jornadaRoutes);
+app.use('/', frequenciaRoutes);
+app.use('/', psicologoRoutes);
+app.use('/', coordenadoraRoutes);
+app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
+app.use('/', dashboardRoutes); // GET /dashboard - RF010
+app.use('/', anotacaoRoutes);
+app.use('/gestao', empregoRoutes);
+
+app.use((error: ErroBanco, req: Request, res: Response, _next: NextFunction) => {
+    const status = Number.isInteger(error.status) ? Number(error.status) : 500;
+    const aceitaJson =
+        req.path.startsWith('/auth') ||
+        req.path.startsWith('/health') ||
+        req.accepts(['json', 'html']) === 'json';
+
+    if (status >= 500) {
+        console.error('[ERRO]', req.method, req.path, {
+            message: error.message,
+            code: error.code,
+            table: error.table,
+            column: error.column,
+            detail: error.detail,
+        });
+    }
+
+    if (aceitaJson) {
+        res.status(status).json({
+            error: status >= 500 ? 'Erro interno do servidor.' : error.message ?? 'Erro na requisicao.',
+            debug:
+                process.env.NODE_ENV !== 'production'
+                    ? {
+                          message: error.message,
+                          code: error.code,
+                          table: error.table,
+                          column: error.column,
+                          detail: error.detail,
+                      }
+                    : undefined,
+        });
+        return;
+    }
+
+    res.status(status).send(status >= 500 ? 'Erro interno do servidor.' : error.message ?? 'Erro na requisicao.');
 });
 
 if (require.main === module) {

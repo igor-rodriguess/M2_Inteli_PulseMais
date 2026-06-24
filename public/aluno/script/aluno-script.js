@@ -20,17 +20,25 @@ const prototypeStudent = {
 let alunoAtual = null;
 let comunicadosAtuais = [];
 
+function formatarPercentual(valor) {
+  const numero = Number(valor);
+
+  if (!Number.isFinite(numero)) return '0%';
+
+  return `${numero.toLocaleString('pt-BR', {
+    minimumFractionDigits: Number.isInteger(numero) ? 0 : 1,
+    maximumFractionDigits: 1,
+  })}%`;
+}
+
 function byId(id) {
   return document.getElementById(id);
 }
 
 function getRaAluno() {
-  const params = new URLSearchParams(window.location.search);
-
-  return params.get('ra')
-    || localStorage.getItem('alunoRa')
+  return localStorage.getItem('alunoRa')
     || localStorage.getItem('raAluno')
-    || '101';
+    || '';
 }
 
 function formatarData(valor) {
@@ -96,7 +104,7 @@ function renderStudent(student = prototypeStudent) {
   setValue('editPhone', data.tel_primario);
   setValue('editPhone2', data.tel_secundario);
 
-  setAllText('.student-chip span', `Olá, ${String(data.nome || 'Aluno').split(' ')[0]}`);
+  setAllText('.student-chip span', `Olá, ${String(data.nome || 'Aluno').trim()}`);
   setAllText('.perfil-tags .perfil-tag:first-child', turma);
   setAllText('.perfil-tags .perfil-tag:nth-child(2)', ingresso ? `Ingresso: ${ingresso}` : '');
   setAllText('.perfil-status', data.status || '');
@@ -189,6 +197,28 @@ function renderJornada(jornada) {
   window.lucide?.createIcons();
 }
 
+function renderAlertaFrequencia(alerta) {
+  const banner = byId('alertaFrequencia');
+  const titulo = byId('alertaFrequenciaTitulo');
+  const mensagem = byId('alertaFrequenciaMensagem');
+  const percentual = byId('alertaFrequenciaPercentual');
+  const limite = byId('alertaFrequenciaLimite');
+
+  if (!banner || !titulo || !mensagem || !percentual || !limite) return;
+
+  if (!alerta?.exibir_banner) {
+    banner.hidden = true;
+    return;
+  }
+
+  titulo.textContent = 'Sua frequência está abaixo do limite definido pela instituição.';
+  mensagem.textContent = alerta.mensagem || 'Procure a equipe pedagógica para regularizar sua situação.';
+  percentual.textContent = formatarPercentual(alerta.frequencia_percentual);
+  limite.textContent = formatarPercentual(alerta.limite_frequencia_percentual);
+  banner.hidden = false;
+  window.lucide?.createIcons();
+}
+
 async function carregarAluno() {
   const ra = getRaAluno();
 
@@ -212,6 +242,19 @@ async function carregarJornada() {
     renderJornada(await response.json());
   } catch (error) {
     console.error('[Aluno] carregar jornada', error);
+  }
+}
+
+async function carregarAlertasFrequencia() {
+  const ra = getRaAluno();
+
+  try {
+    const response = await fetch(`/aluno/${encodeURIComponent(ra)}/alertas`);
+    if (!response.ok) throw new Error('Alertas indisponiveis');
+    renderAlertaFrequencia(await response.json());
+  } catch (error) {
+    console.error('[Aluno] carregar alertas de frequencia', error);
+    renderAlertaFrequencia(null);
   }
 }
 
@@ -292,6 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
   configurarEventos();
   carregarAluno();
   carregarJornada();
+  carregarAlertasFrequencia();
   carregarComunicados();
   window.lucide?.createIcons();
 });

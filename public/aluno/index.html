@@ -9,14 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
-
 </head>
 <body>
   <main class="app-shell" id="portalApp">
-
-    <!-- ── SIDEBAR ── -->
+    <!-- SIDEBAR -->
     <aside class="sidebar" aria-label="Menu lateral do portal do aluno">
-
       <div class="brand" aria-label="Pulse Mais" style="display:flex;justify-content:center;">
         <img src="../coordenadora/img/logo-pulse.svg" alt="Pulse Mais">
       </div>
@@ -47,9 +44,8 @@
       </nav>
     </aside>
 
-    <!-- ── CONTENT AREA ── -->
+    <!-- CONTENT AREA -->
     <section class="content-area">
-
       <!-- SCREEN: DADOS -->
       <section class="screen active" id="screen-dados" aria-labelledby="dadosTitle">
         <header class="perfil-cabecalho">
@@ -171,6 +167,29 @@
           <span class="ra-top">RA: 2024001</span>
         </header>
 
+        <section class="alerta-frequencia" id="alertaFrequencia" aria-live="polite" hidden>
+          <div class="alerta-frequencia-icone" aria-hidden="true">
+            <i data-lucide="triangle-alert"></i>
+          </div>
+          <div class="alerta-frequencia-conteudo">
+            <p class="alerta-frequencia-eyebrow">Aviso de frequência</p>
+            <h2 class="alerta-frequencia-titulo" id="alertaFrequenciaTitulo">
+              Sua frequência está abaixo do limite definido pela instituição.
+            </h2>
+            <p class="alerta-frequencia-texto" id="alertaFrequenciaMensagem"></p>
+          </div>
+          <dl class="alerta-frequencia-metricas">
+            <div>
+              <dt>Frequência atual</dt>
+              <dd id="alertaFrequenciaPercentual">0%</dd>
+            </div>
+            <div>
+              <dt>Limite mínimo</dt>
+              <dd id="alertaFrequenciaLimite">0%</dd>
+            </div>
+          </dl>
+        </section>
+
         <section class="filtros">
           <div class="busca">
             <i data-lucide="search"></i>
@@ -264,11 +283,9 @@
           <i data-lucide="hourglass"></i>
         </p>
       </section>
-
     </section>
   </main>
 
-  <!-- Lucide Icons via CDN (mesmo que o restante do projeto) -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="script/aluno-script.js"></script>
   <script>
@@ -278,7 +295,7 @@
       lucide.createIcons();
     });
 
-    // Patch: re-cria ícones sempre que renderNotices for chamado
+    // Patch: recria ícones sempre que renderNotices for chamado
     const noticeCards = document.getElementById('noticeCards');
     if (noticeCards) {
       const observer = new MutationObserver(() => lucide.createIcons());

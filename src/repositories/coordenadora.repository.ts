@@ -36,6 +36,7 @@ export class CoordenadoraRepository {
         aluno.ra,
         aluno.nome,
         aluno.status,
+        aluno.categoria,
         aluno.nivel_formacao,
         aluno.id_turma,
         COALESCE(BOOL_OR(frequenta.frequencia), false) AS frequencia
@@ -50,6 +51,7 @@ export class CoordenadoraRepository {
         aluno.ra,
         aluno.nome,
         aluno.status,
+        aluno.categoria,
         aluno.nivel_formacao,
         aluno.id_turma
        ORDER BY aluno.ra`,
@@ -175,6 +177,7 @@ export class CoordenadoraRepository {
         aluno.ra,
         aluno.nome,
         aluno.status,
+        aluno.categoria,
         aluno.nivel_formacao,
         aluno.id_turma,
         COALESCE(BOOL_OR(frequenta.frequencia), false) AS frequencia
@@ -185,6 +188,7 @@ export class CoordenadoraRepository {
         aluno.ra,
         aluno.nome,
         aluno.status,
+        aluno.categoria,
         aluno.nivel_formacao,
         aluno.id_turma
        ORDER BY aluno.ra`,

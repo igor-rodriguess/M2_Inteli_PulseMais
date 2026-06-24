@@ -1,6 +1,7 @@
 (function (window, document) {
   const state = {
     alunos: [],
+    turmas: [],
     termoBusca: '',
   };
 
@@ -66,6 +67,28 @@
     const idTurma = getIdTurmaInicial();
 
     if (campoTurma && idTurma) {
+      campoTurma.value = idTurma;
+    }
+  }
+
+  function preencherOpcoesTurma() {
+    const campoTurma = document.querySelector('[name="id_turma"]');
+    const idTurma = getIdTurmaInicial();
+
+    if (!campoTurma) {
+      return;
+    }
+
+    campoTurma.innerHTML = '<option value="">Todas</option>';
+
+    state.turmas.forEach((turma) => {
+      const option = document.createElement('option');
+      option.value = String(turma.id_turma);
+      option.textContent = turma.nome_turma || `Turma ${turma.id_turma}`;
+      campoTurma.appendChild(option);
+    });
+
+    if (idTurma) {
       campoTurma.value = idTurma;
     }
   }
@@ -218,6 +241,16 @@
     }
   }
 
+  async function carregarTurmas() {
+    try {
+      const resposta = await window.GestorAPI.listarTurmas();
+      state.turmas = Array.isArray(resposta?.data) ? resposta.data : [];
+      preencherOpcoesTurma();
+    } catch (error) {
+      console.error('[Alunos Gestor] turmas', error);
+    }
+  }
+
   function configurarEventos() {
     const busca = document.querySelector('.busca-input');
     const filtroStatus = document.querySelector('[data-filtro="status"]');
@@ -258,7 +291,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     setBreadcrumb();
-    preencherTurmaInicial();
+    carregarTurmas();
     aplicarBuscaInicial();
     configurarEventos();
     carregarAlunos();

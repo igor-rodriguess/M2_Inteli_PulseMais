@@ -1,6 +1,22 @@
 (function (window, document) {
   let graficoJornada = null;
   let alertasAtuais = [];
+  let ultimoDashboard = null;
+  // Expor um getter para permitir que outros scripts (ex: exportação) obtenham os alertas atuais
+  window.CoordenadoraExport = window.CoordenadoraExport || {};
+  window.CoordenadoraExport.obterAlertas = () => alertasAtuais.slice();
+  window.CoordenadoraExport.obterDashboard = () => (ultimoDashboard ? JSON.parse(JSON.stringify(ultimoDashboard)) : null);
+  window.CoordenadoraExport.obterGrafico = () => {
+    if (!graficoJornada || !graficoJornada.data) return null;
+    try {
+      return {
+        labels: Array.isArray(graficoJornada.data.labels) ? graficoJornada.data.labels.slice() : [],
+        datasets: (graficoJornada.data.datasets || []).map(ds => ({ label: ds.label, data: Array.isArray(ds.data) ? ds.data.slice() : [] })),
+      };
+    } catch (e) {
+      return null;
+    }
+  };
 
   function getSelectTurma() {
     return document.getElementById('dashboard-filtro-turma')
@@ -185,7 +201,9 @@
 
     if (!corpoTabela) return;
 
-    alertasAtuais = alunos || [];
+    // Manter a mesma referência do array para que getters externos acompanhem a mudança
+    alertasAtuais.length = 0;
+    if (Array.isArray(alunos) && alunos.length) alertasAtuais.push(...alunos);
     corpoTabela.innerHTML = '';
 
     if (contagem) {
@@ -212,6 +230,8 @@
     });
 
     aplicarBuscaAlertas();
+    // Atualizar getter público
+    window.CoordenadoraExport.obterAlertas = () => alertasAtuais.slice();
   }
 
   function aplicarBuscaAlertas() {
@@ -263,6 +283,8 @@
 
       atualizarCards(dashboard);
       atualizarGrafico(dashboard);
+      // armazenar snapshot do dashboard para exportação
+      ultimoDashboard = dashboard || null;
       renderizarAlertas(frequencias.alunos || []);
     } catch (error) {
       console.error('[Dashboard Coordenadora]', error);
