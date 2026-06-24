@@ -5474,7 +5474,65 @@ Os testes foram realizados presencialmente com estudantes do Instituto de Tecnol
 
 Vale destacar uma limitação metodológica importante: o público testado possui letramento digital significativamente superior ao do usuário real da Pulse Mais, o que tende a elevar as taxas de sucesso observadas em relação ao que seria obtido com coordenadoras, gestores e psicólogas em contexto real. A atribuição de personas mitiga, mas não elimina esse viés. Os resultados devem ser lidos como indicadores de problemas de base, não como validação definitiva da experiência do usuário final. Recomenda-se uma sessão complementar com usuários reais da instituição. Ao longo do relatório, bugs de implementação (o sistema não executa o comportamento esperado) são tratados separadamente de problemas de usabilidade (o sistema funciona, mas o usuário opera com dificuldade), pois cada categoria exige respostas diferentes da equipe.
 
-### 5.2.1.1.
+### 5.2.1.1.  Relatório de Testes por Perfil
+
+## Perfil Aluno
+
+As tarefas do perfil Aluno foram aplicadas a 4 participantes (Felipe, Nicolas, Bruno e Julia) e abrangeram as principais funcionalidades do Portal do Aluno.
+
+Na Tarefa 1, todos os 4 participantes localizaram o e-mail secundário após o login sem nenhuma hesitação. Fluxo aprovado.
+
+Na Tarefa 2, três participantes atualizaram o telefone primário sem dificuldade. Bruno demorou para encontrar o botão de edição, mas concluiu a tarefa. O ícone de lápis tem baixa visibilidade na tela de perfil. Proposta de melhoria: substituir o ícone por um botão textual como "Editar dados".
+
+Na Tarefa 3, Felipe concluiu, mas não conseguiu voltar à tela anterior por falta de botão de retorno. Nicolas obteve resultado Parcial porque o sistema não carregou os dados do programa corretamente, o que é um bug de implementação. Bruno e Julia não tiveram problemas. Proposta de melhoria: adicionar botão de retorno ou breadcrumb na seção de Jornada e corrigir o carregamento dos dados do programa, incluindo tratamento de estado vazio visível ao usuário.
+
+Na Tarefa 4, Felipe ficou em dúvida sobre onde estava antes de encontrar a seção de Comunicados. Os demais concluíram sem dificuldades. Proposta de melhoria: destacar o acesso à seção de Comunicados com badge de novos itens ou posição de maior destaque no menu.
+
+Na Tarefa 5, apenas Felipe conseguiu visualizar o banner de alerta de frequência corretamente. Nicolas, Bruno e Julia obtiveram resultado Parcial porque o banner não estava sendo exibido de forma consistente para todos os usuários. Trata-se de um bug na lógica de exibição do componente, referente a RF012/RN012. Proposta de melhoria: corrigir a lógica condicional no front-end e validar a regra no back-end, com teste automatizado cobrindo o caso de frequência abaixo de 95%.
+
+## Perfil Coordenadora
+
+As tarefas foram aplicadas a 3 participantes (Eduardo Melquiades, Dominique e Vitor) e cobriram funcionalidades de gestão operacional. Este perfil concentrou os resultados mais críticos da sessão, com duas tarefas de borda com 0% de sucesso e duas tarefas de fluxo principal abaixo de 40%.
+
+Na Tarefa 1, todos os 3 participantes acessaram o dashboard de risco de evasão e consultaram os dados sem hesitações. Fluxo aprovado.
+
+Na Tarefa 2, Dominique teve dificuldade para localizar a seção de registro de frequência na interface. Eduardo e Vitor concluíram sem erros. Proposta de melhoria: adicionar atalho ao registro de frequência no dashboard da coordenadora ou tornar o item de menu mais descritivo.
+
+Na Tarefa 3, nenhum participante completou o registro em data futura e o sistema não bloqueou a operação como deveria. A regra RN006 não está implementada no back-end. Proposta de melhoria: implementar a validação de RN006 e exibir mensagem de erro clara quando a data informada for futura.
+
+Na Tarefa 4, Eduardo e Dominique não localizaram a seção de registro de emprego no perfil do aluno. Apenas Vitor concluiu sem problemas, resultando em taxa de sucesso de 33%. Proposta de melhoria: agrupar as funcionalidades de registro (emprego, frequência, observações) em uma seção dedicada dentro do perfil do aluno, com destaque visual claro.
+
+Na Tarefa 5, nenhum participante conseguiu cadastrar um segundo vínculo empregatício com emprego ativo existente para verificar o bloqueio esperado. As regras RN007 e RN008 não estão implementadas. Proposta de melhoria: implementar o bloqueio no back-end e exibir mensagem orientando o usuário a encerrar o vínculo anterior antes de cadastrar um novo.
+
+Na Tarefa 6, Eduardo e Dominique encontraram erro ao tentar publicar o comunicado, que não estava sendo salvo. Vitor teve problema de integração, mas concluiu com sucesso. Há um bug de persistência no banco de dados, e o feedback de confirmação da ação foi apontado como insuficiente. Proposta de melhoria: corrigir o erro de persistência e implementar mensagem de confirmação após o salvamento, com tratamento de erro visível caso a operação falhe.
+
+Na Tarefa 7, Dominique não concluiu a tarefa e um participante relatou que os filtros estavam confusos, com inconsistência nos dados de gênero cadastrados. Eduardo e Vitor concluíram sem problemas. Proposta de melhoria: revisar os rótulos dos filtros para maior clareza e corrigir os dados de gênero inconsistentes no banco.
+
+## Perfil Gestor
+
+As tarefas foram aplicadas a 4 participantes (Felipe, Nicolas, Bruno e Julia) e focaram em funcionalidades analíticas e de acompanhamento estratégico. Os fluxos principais tiveram bom desempenho, mas alertas e filtros apresentaram problemas relevantes.
+
+Na Tarefa 1, todos os 4 participantes localizaram o indicador de empregabilidade com sucesso. Felipe observou que os filtros do dashboard não estavam funcionando e que o refresh não atualizava o estado da página. Proposta de melhoria: corrigir os filtros do dashboard e garantir atualização reativa sem necessidade de recarregar a página.
+
+Na Tarefa 2, todos os 4 participantes acessaram o perfil completo de um aluno da Turma 1 sem dificuldades. Felipe notou que o histórico e as anotações não estavam acessíveis a partir dessa tela. Proposta de melhoria: avaliar a inclusão de acesso rápido ao histórico dentro do perfil, respeitando as restrições de permissão (RN002/RN003).
+
+Na Tarefa 3, Felipe e Bruno confirmaram que o sistema exibiu corretamente a restrição de acesso às anotações clínicas. Nicolas acessou o indicador de estabilidade emocional, mas não conseguiu confirmar de forma conclusiva se o bloqueio ao conteúdo das anotações estava funcionando. Proposta de melhoria: tornar a mensagem de acesso restrito mais explícita para o perfil Gestor, eliminando qualquer ambiguidade sobre o que está ou não disponível naquele contexto.
+
+Na Tarefa 4, todos os 4 participantes obtiveram resultado Parcial, com taxa de sucesso pleno de 0%. Felipe não encontrou os alertas porque o aluno estava com status inativo e o filtro não incluía esse caso. Nicolas e Bruno tiveram dificuldade em localizar os alertas na interface. Julia demorou para entender onde estariam. Proposta de melhoria: destacar os alertas de evasão diretamente no dashboard do gestor e corrigir o filtro para incluir alunos independentemente do status.
+
+Na Tarefa 5, Felipe não conseguiu completar a tarefa. Nicolas e Julia concluíram com dificuldade. Apenas Bruno concluiu com sucesso. A combinação simultânea de múltiplos filtros não estava clara na interface. Proposta de melhoria: adicionar chips removíveis para filtros ativos e tornar a aplicação de múltiplos critérios mais intuitiva.
+
+## Perfil Psicóloga
+
+As tarefas foram aplicadas a 2 participantes (Lucas Delmirio e Felipe Strada) e focaram no fluxo de prontuário e nas regras de restrição de acesso. Por se tratar de uma amostra pequena, os resultados devem ser complementados com reteste.
+
+Na Tarefa 1, Lucas localizou o aluno com status "atenção" em cerca de 1 minuto sem dificuldades. Felipe Strada teve dificuldade para encontrar a lista de alunos dentro do painel da psicóloga. Proposta de melhoria: adicionar atalho direto à lista de alunos na tela inicial da psicóloga.
+
+Na Tarefa 2, ambos os participantes registraram uma nova observação no prontuário sem problemas. Fluxo aprovado.
+
+Na Tarefa 3, Felipe Strada confirmou que o sistema bloqueou corretamente a tentativa de editar e excluir uma observação existente, validando o comportamento de imutabilidade do prontuário (RN014/015). Lucas não realizou a tarefa de forma conclusiva. Proposta de melhoria: validar com ao menos um participante adicional em reteste e garantir que a mensagem de bloqueio seja clara e orientadora.
+
+Na Tarefa 4, nenhum participante executou o cenário de permissão que testaria o bloqueio de acesso do Gestor ao conteúdo do prontuário (RN003/RN005). Esta é uma pendência crítica: a regra é central para a conformidade com a LGPD e com a política de sigilo clínico da plataforma. É obrigatório agendar reteste dedicado para validar esse comportamento antes da entrega final.
 
 
 #### 5.2.1.2. Erros críticos por perfil e visão de transformação para a Sprint 5
