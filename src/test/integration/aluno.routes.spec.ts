@@ -70,7 +70,7 @@ describe('AlunoRoutes', () => {
     const response = await request(app).get('/alunos/abc');
 
     expect(response.status).toBe(400);
-    expect(response.body).toEqual({ error: 'RA invalido.' });
+    expect(response.body).toEqual({ success: false, error: 'RA inválido.' });
     expect(queryMock).not.toHaveBeenCalled();
   });
 
@@ -129,7 +129,7 @@ describe('AlunoRoutes', () => {
       .send({});
 
     expect(response.status).toBe(400);
-    expect(response.body).toEqual({ error: 'Informe ao menos um campo para atualizar.' });
+    expect(response.body).toEqual({ success: false, error: 'O corpo da requisição não pode estar vazio.' });
     expect(queryMock).not.toHaveBeenCalled();
   });
 });

@@ -12,6 +12,7 @@ import frequenciaRoutes from './routes/frequenciaRoutes';
 import dashboardRoutes from './routes/dashboard.routes';
 import anotacaoRoutes from './routes/anotacao.routes';
 import authRoutes from './auth/auth.routes';
+import { rotaNaoEncontrada, tratadorGlobalDeErros } from './middlewares/errorHandler';
 import {
     autorizarRota,
     exigirAutenticacao,
@@ -25,7 +26,6 @@ interface ErroBanco {
     table?: string;
     column?: string;
     detail?: string;
-    status?: number;
 }
 
 const app = express();
@@ -78,21 +78,25 @@ app.use(express.static('public'));
 
 app.get('/health', (_req: Request, res: Response) => {
     res.status(200).json({
-        status: 'ok',
-        message: 'Servidor Pulse Mais rodando',
-        timestamp: new Date()
+        success: true,
+        data: {
+            status: 'ok',
+            message: 'Servidor Pulse Mais rodando',
+            timestamp: new Date(),
+        },
     });
 });
 
-app.get('/health/db', async (req: Request, res: Response) => {
+app.get('/health/db', async (_req: Request, res: Response, next: NextFunction) => {
     if (!bancoConfigurado()) {
         res.status(503).json({
-            status: 'error',
+            success: false,
             error: 'Banco de dados nao configurado.',
-            debug: {
-                message:
-                    'Crie um arquivo .env com DATABASE_URL ou substitua SUA_SENHA_DO_SUPABASE pela senha real do banco.',
-            },
+            ...(process.env.NODE_ENV !== 'production' && {
+                debug: {
+                    message: 'Crie um arquivo .env com DATABASE_URL ou substitua SUA_SENHA_DO_SUPABASE pela senha real do banco.',
+                },
+            }),
         });
         return;
     }
@@ -123,33 +127,24 @@ app.get('/health/db', async (req: Request, res: Response) => {
         );
 
         res.status(200).json({
-            status: 'ok',
-            conexao: conexao.rows[0],
-            verificacoes: {
-                tabelaAlunoExiste: colunas.rows.some(coluna => coluna.table_name === 'aluno'),
-                tabelaEmpregabilidadeExiste: colunas.rows.some(
-                    coluna => coluna.table_name === 'empregabilidade',
-                ),
-                empregabilidadeTemDataEncerramento: temDataEncerramento,
-                alunoStatusTipo: colunaStatus?.data_type ?? null,
-                aluno101Existe: aluno.rows.length > 0,
+            success: true,
+            data: {
+                status: 'ok',
+                conexao: conexao.rows[0],
+                verificacoes: {
+                    tabelaAlunoExiste: colunas.rows.some(coluna => coluna.table_name === 'aluno'),
+                    tabelaEmpregabilidadeExiste: colunas.rows.some(
+                        coluna => coluna.table_name === 'empregabilidade',
+                    ),
+                    empregabilidadeTemDataEncerramento: temDataEncerramento,
+                    alunoStatusTipo: colunaStatus?.data_type ?? null,
+                    aluno101Existe: aluno.rows.length > 0,
+                },
+                aluno101: aluno.rows[0] ?? null,
             },
-            aluno101: aluno.rows[0] ?? null,
         });
     } catch (error: unknown) {
-        const erro = error as ErroBanco;
-
-        res.status(503).json({
-            status: 'error',
-            error: 'Banco de dados indisponivel ou schema invalido.',
-            debug: {
-                message: erro.message,
-                code: erro.code,
-                table: erro.table,
-                column: erro.column,
-                detail: erro.detail,
-            },
-        });
+        next(error);
     }
 });
 
@@ -162,47 +157,13 @@ app.use('/', jornadaRoutes);
 app.use('/', frequenciaRoutes);
 app.use('/', psicologoRoutes);
 app.use('/', coordenadoraRoutes);
-app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
-app.use('/', dashboardRoutes); // GET /dashboard - RF010
+app.use('/', gestorRoutes);
+app.use('/', dashboardRoutes);
 app.use('/', anotacaoRoutes);
 app.use('/gestao', empregoRoutes);
 
-app.use((error: ErroBanco, req: Request, res: Response, _next: NextFunction) => {
-    const status = Number.isInteger(error.status) ? Number(error.status) : 500;
-    const aceitaJson =
-        req.path.startsWith('/auth') ||
-        req.path.startsWith('/health') ||
-        req.accepts(['json', 'html']) === 'json';
-
-    if (status >= 500) {
-        console.error('[ERRO]', req.method, req.path, {
-            message: error.message,
-            code: error.code,
-            table: error.table,
-            column: error.column,
-            detail: error.detail,
-        });
-    }
-
-    if (aceitaJson) {
-        res.status(status).json({
-            error: status >= 500 ? 'Erro interno do servidor.' : error.message ?? 'Erro na requisicao.',
-            debug:
-                process.env.NODE_ENV !== 'production'
-                    ? {
-                          message: error.message,
-                          code: error.code,
-                          table: error.table,
-                          column: error.column,
-                          detail: error.detail,
-                      }
-                    : undefined,
-        });
-        return;
-    }
-
-    res.status(status).send(status >= 500 ? 'Erro interno do servidor.' : error.message ?? 'Erro na requisicao.');
-});
+app.use(rotaNaoEncontrada);
+app.use(tratadorGlobalDeErros);
 
 if (require.main === module) {
     app.listen(porta, () => {
