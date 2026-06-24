@@ -23,6 +23,7 @@ const TAMANHO_MAXIMO_FOTO_BYTES = 2 * 1024 * 1024;
 
 let alunoAtual = null;
 let comunicadosAtuais = [];
+let ultimoElementoFocado = null;
 
 function formatarPercentual(valor) {
   const numero = Number(valor);
@@ -165,6 +166,33 @@ function selectScreen(screenName) {
   if (button) button.classList.add('active');
 }
 
+function abrirModalComunicado(notice) {
+  const modal = byId('noticeModal');
+  if (!modal || !notice) return;
+
+  ultimoElementoFocado = document.activeElement;
+  setText('noticeModalType', notice.tipo || 'Comunicado');
+  setText('noticeModalTitle', notice.tema || notice.titulo || 'Comunicado');
+  setText('noticeModalDate', formatarData(notice.data));
+  setText('noticeModalLocation', notice.sede || 'Pulse Mais');
+  setText('noticeModalDescription', notice.descricao || notice.conteudo || 'Sem detalhes adicionais para este comunicado.');
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  byId('noticeModalClose')?.focus();
+  window.lucide?.createIcons();
+}
+
+function fecharModalComunicado() {
+  const modal = byId('noticeModal');
+  if (!modal || modal.hidden) return;
+
+  modal.hidden = true;
+  document.body.style.overflow = '';
+  if (ultimoElementoFocado instanceof HTMLElement) {
+    ultimoElementoFocado.focus();
+  }
+}
+
 function renderNotices(items = comunicadosAtuais) {
   const container = byId('noticeCards');
 
@@ -175,8 +203,8 @@ function renderNotices(items = comunicadosAtuais) {
     return;
   }
 
-  container.innerHTML = items.map(notice => `
-    <article class="event-card">
+  container.innerHTML = items.map((notice, index) => `
+    <article class="event-card" data-notice-index="${index}" tabindex="0" role="button" aria-label="Abrir comunicado ${notice.tema || notice.titulo || 'Comunicado'}">
       <div class="event-image pulsar"><strong>${notice.tipo || 'Comunicado'}</strong><span>${formatarData(notice.data)}</span><small>${notice.sede || 'Pulse Mais'}</small></div>
       <div class="event-content">
         <span class="event-deadline">${formatarData(notice.data)}</span>
@@ -186,6 +214,21 @@ function renderNotices(items = comunicadosAtuais) {
       </div>
     </article>
   `).join('');
+
+  container.querySelectorAll('.event-card').forEach((card) => {
+    const abrir = () => {
+      const index = Number(card.getAttribute('data-notice-index'));
+      abrirModalComunicado(items[index]);
+    };
+
+    card.addEventListener('click', abrir);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        abrir();
+      }
+    });
+  });
 }
 
 function renderJornada(jornada) {
@@ -458,11 +501,23 @@ function configurarEventos() {
   byId('changePhotoButtonEdit')?.addEventListener('click', abrirSeletorFoto);
   byId('profilePhotoInput')?.addEventListener('change', lidarComMudancaDeFoto);
   byId('logoutButton')?.addEventListener('click', realizarLogout);
+  byId('noticeModalClose')?.addEventListener('click', fecharModalComunicado);
+  byId('noticeModal')?.addEventListener('click', (event) => {
+    if (event.target?.dataset?.modalClose === 'true') {
+      fecharModalComunicado();
+    }
+  });
 
   byId('searchNotice')?.addEventListener('input', event => {
     const query = event.target.value.trim().toLowerCase();
     const filtered = comunicadosAtuais.filter(notice => `${notice.tema || ''} ${notice.sede || ''} ${notice.descricao || ''}`.toLowerCase().includes(query));
     renderNotices(query ? filtered : comunicadosAtuais);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      fecharModalComunicado();
+    }
   });
 }
 
