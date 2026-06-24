@@ -19,13 +19,27 @@ export class AuthRepository {
     senha: string,
   ): Promise<UsuarioAutenticado | null> {
     const config = configuracaoPorPerfil[perfil];
+    const identificadorNormalizado = identificador.trim();
+    const identificadorNumerico = Number.parseInt(identificadorNormalizado, 10);
+    const buscaPorEmail = identificadorNormalizado.includes('@');
+    const buscaPorChave =
+      !buscaPorEmail &&
+      Number.isInteger(identificadorNumerico) &&
+      String(identificadorNumerico) === identificadorNormalizado;
+
+    const condicaoIdentificador = buscaPorEmail
+      ? `LOWER(${config.email}) = LOWER($1)`
+      : buscaPorChave
+        ? `${config.chave} = $1::int`
+        : `${config.chave}::TEXT = $1`;
+
     const resultado = await pool.query(
       `SELECT ${config.chave} AS id, nome, ${config.email} AS email
        FROM ${config.tabela}
-       WHERE (LOWER(${config.email}) = LOWER($1) OR ${config.chave}::TEXT = $1)
+       WHERE ${condicaoIdentificador}
          AND senha_hash = crypt($2, senha_hash)
        LIMIT 1`,
-      [identificador.trim(), senha],
+      [identificadorNormalizado, senha],
     );
 
     if (!resultado.rows[0]) return null;
