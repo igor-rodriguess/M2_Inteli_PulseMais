@@ -1,4 +1,4 @@
-import express, { Request, Response } from 'express';
+import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import alunoRoutes from './routes/aluno.routes';
 import psicologoRoutes from './routes/psicologo.routes';
@@ -25,6 +25,7 @@ interface ErroBanco {
     table?: string;
     column?: string;
     detail?: string;
+    status?: number;
 }
 
 const app = express();
@@ -82,20 +83,6 @@ app.get('/health', (_req: Request, res: Response) => {
         timestamp: new Date()
     });
 });
-
-app.use(exigirAutenticacao);
-app.use(autorizarRota);
-
-app.use('/', alunoRoutes);
-app.use('/', turmasRoutes);
-app.use('/', jornadaRoutes);
-app.use('/', frequenciaRoutes);
-app.use('/', psicologoRoutes);
-app.use('/', coordenadoraRoutes);
-app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
-app.use('/', dashboardRoutes); // GET /dashboard - RF010
-app.use('/', anotacaoRoutes);
-app.use('/gestao', empregoRoutes);
 
 app.get('/health/db', async (req: Request, res: Response) => {
     if (!bancoConfigurado()) {
@@ -164,6 +151,57 @@ app.get('/health/db', async (req: Request, res: Response) => {
             },
         });
     }
+});
+
+app.use(exigirAutenticacao);
+app.use(autorizarRota);
+
+app.use('/', alunoRoutes);
+app.use('/', turmasRoutes);
+app.use('/', jornadaRoutes);
+app.use('/', frequenciaRoutes);
+app.use('/', psicologoRoutes);
+app.use('/', coordenadoraRoutes);
+app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
+app.use('/', dashboardRoutes); // GET /dashboard - RF010
+app.use('/', anotacaoRoutes);
+app.use('/gestao', empregoRoutes);
+
+app.use((error: ErroBanco, req: Request, res: Response, _next: NextFunction) => {
+    const status = Number.isInteger(error.status) ? Number(error.status) : 500;
+    const aceitaJson =
+        req.path.startsWith('/auth') ||
+        req.path.startsWith('/health') ||
+        req.accepts(['json', 'html']) === 'json';
+
+    if (status >= 500) {
+        console.error('[ERRO]', req.method, req.path, {
+            message: error.message,
+            code: error.code,
+            table: error.table,
+            column: error.column,
+            detail: error.detail,
+        });
+    }
+
+    if (aceitaJson) {
+        res.status(status).json({
+            error: status >= 500 ? 'Erro interno do servidor.' : error.message ?? 'Erro na requisicao.',
+            debug:
+                process.env.NODE_ENV !== 'production'
+                    ? {
+                          message: error.message,
+                          code: error.code,
+                          table: error.table,
+                          column: error.column,
+                          detail: error.detail,
+                      }
+                    : undefined,
+        });
+        return;
+    }
+
+    res.status(status).send(status >= 500 ? 'Erro interno do servidor.' : error.message ?? 'Erro na requisicao.');
 });
 
 if (require.main === module) {
