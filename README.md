@@ -75,7 +75,7 @@ A Nexus foi desenvolvida com uma stack web simples, organizada e adequada para u
 
 ## 📝 Link de demonstração
 
-_Coloque aqui o link para o vídeo de demonstração do projeto_
+- <a href="https://youtu.be/IOfpBjen8a4">Vídeo de demonstração da plataforma </a>
 
 ## 📁 Estrutura de pastas
 
