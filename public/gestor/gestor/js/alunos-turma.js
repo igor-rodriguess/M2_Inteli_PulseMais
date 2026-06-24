@@ -5,6 +5,31 @@
     termoBusca: '',
   };
 
+  // Espelha a semantica de status do portal do coordenador (filtro server-side):
+  // "Ativos" = ativo/true; "Inativos" = inativo/false. Outros status (formado,
+  // Estavel, etc.) nao entram em nenhum dos dois. Usar o statusAtivo compartilhado
+  // (que so exclui "inativo") fazia o filtro "Ativos" manter quase todos os alunos.
+  const STATUS_ATIVO = ['ativo', 'ativa', 'true', 't', '1'];
+  const STATUS_INATIVO = ['inativo', 'inativa', 'false', 'f', '0'];
+
+  function casaFiltroStatus(status, filtroStatus) {
+    if (!filtroStatus) {
+      return true;
+    }
+
+    const statusNormalizado = window.GestorApp.normalizarTexto(status);
+
+    if (filtroStatus === 'ativo') {
+      return STATUS_ATIVO.includes(statusNormalizado);
+    }
+
+    if (filtroStatus === 'inativo') {
+      return STATUS_INATIVO.includes(statusNormalizado);
+    }
+
+    return true;
+  }
+
   function getIdTurmaInicial() {
     const params = window.GestorApp.getParams();
     const idTurma = params.get('id_turma');
@@ -128,10 +153,7 @@
       const casaBusca = !termo
         || window.GestorApp.normalizarTexto(aluno.nome).includes(termo)
         || window.GestorApp.normalizarTexto(aluno.ra).includes(termo);
-      const ativo = window.GestorApp.statusAtivo(aluno.status);
-      const casaStatus = !filtroStatus
-        || (filtroStatus === 'ativo' && ativo)
-        || (filtroStatus === 'inativo' && !ativo);
+      const casaStatus = casaFiltroStatus(aluno.status, filtroStatus);
 
       return casaBusca && casaStatus;
     });

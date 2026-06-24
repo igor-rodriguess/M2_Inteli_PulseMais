@@ -299,17 +299,28 @@ export class CoordenadoraRepository {
     rm: number,
     dados: RegistrarEvento,
   ): Promise<void> {
+    // A tabela comunicado mantem as colunas legadas data/tipo como NOT NULL
+    // alem das colunas data_acontecer/categoria alinhadas ao diagrama. Preenche
+    // ambas ($3 = data, $4 = categoria/tipo) para nao violar o NOT NULL legado.
+    //
+    // O conteudo enviado pelo front e HTML (pode conter imagens em base64) e
+    // estoura a coluna descricao (VARCHAR 150). Guarda o HTML completo em
+    // conteudo (TEXT) e um preview de texto puro (<= 150) em descricao.
     await pool.query(
       `INSERT INTO comunicado (
       tema,
       sede,
+      data,
+      tipo,
       data_acontecer,
       categoria,
       descricao,
+      conteudo,
       enviado_por,
       data_envio
     )
-    SELECT $1, $2, $3, $4, $5, $6, NOW()
+    SELECT $1, $2, $3, $4, $3, $4,
+      LEFT(regexp_replace($5, '<[^>]+>', '', 'g'), 150), $5, $6, NOW()
     WHERE EXISTS (
       SELECT 1
       FROM coordenador
@@ -332,16 +343,16 @@ export class CoordenadoraRepository {
         id_comunicado,
         tema,
         sede,
-        data_acontecer AS data,
-        categoria AS tipo,
-        descricao
+        COALESCE(data_acontecer, data) AS data,
+        COALESCE(categoria, tipo) AS tipo,
+        COALESCE(NULLIF(conteudo, ''), descricao) AS descricao
        FROM comunicado
        WHERE EXISTS (
         SELECT 1
         FROM coordenador
         WHERE coordenador.rm = $1
        )
-       ORDER BY data_acontecer DESC, id_comunicado DESC`,
+       ORDER BY COALESCE(data_acontecer, data) DESC, id_comunicado DESC`,
       [rm],
     );
 
