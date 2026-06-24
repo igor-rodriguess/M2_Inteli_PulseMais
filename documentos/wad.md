@@ -5474,9 +5474,9 @@ Os testes foram realizados presencialmente com estudantes do Instituto de Tecnol
 
 Vale destacar uma limitação metodológica importante: o público testado possui letramento digital significativamente superior ao do usuário real da Pulse Mais, o que tende a elevar as taxas de sucesso observadas em relação ao que seria obtido com coordenadoras, gestores e psicólogas em contexto real. A atribuição de personas mitiga, mas não elimina esse viés. Os resultados devem ser lidos como indicadores de problemas de base, não como validação definitiva da experiência do usuário final. Recomenda-se uma sessão complementar com usuários reais da instituição. Ao longo do relatório, bugs de implementação (o sistema não executa o comportamento esperado) são tratados separadamente de problemas de usabilidade (o sistema funciona, mas o usuário opera com dificuldade), pois cada categoria exige respostas diferentes da equipe.
 
-### 5.2.1.1.  Relatório de Testes por Perfil
+#### 5.2.1.1. Relatório de testes por perfil
 
-## Perfil Aluno
+##### Perfil Aluno
 
 As tarefas do perfil Aluno foram aplicadas a 4 participantes (Felipe, Nicolas, Bruno e Julia) e abrangeram as principais funcionalidades do Portal do Aluno.
 
@@ -5490,7 +5490,7 @@ Na Tarefa 4, Felipe ficou em dúvida sobre onde estava antes de encontrar a seç
 
 Na Tarefa 5, apenas Felipe conseguiu visualizar o banner de alerta de frequência corretamente. Nicolas, Bruno e Julia obtiveram resultado Parcial porque o banner não estava sendo exibido de forma consistente para todos os usuários. Trata-se de um bug na lógica de exibição do componente, referente a RF012/RN012. Proposta de melhoria: corrigir a lógica condicional no front-end e validar a regra no back-end, com teste automatizado cobrindo o caso de frequência abaixo de 95%.
 
-## Perfil Coordenadora
+##### Perfil Coordenadora
 
 As tarefas foram aplicadas a 3 participantes (Eduardo Melquiades, Dominique e Vitor) e cobriram funcionalidades de gestão operacional. Este perfil concentrou os resultados mais críticos da sessão, com duas tarefas de borda com 0% de sucesso e duas tarefas de fluxo principal abaixo de 40%.
 
@@ -5508,7 +5508,7 @@ Na Tarefa 6, Eduardo e Dominique encontraram erro ao tentar publicar o comunicad
 
 Na Tarefa 7, Dominique não concluiu a tarefa e um participante relatou que os filtros estavam confusos, com inconsistência nos dados de gênero cadastrados. Eduardo e Vitor concluíram sem problemas. Proposta de melhoria: revisar os rótulos dos filtros para maior clareza e corrigir os dados de gênero inconsistentes no banco.
 
-## Perfil Gestor
+##### Perfil Gestor
 
 As tarefas foram aplicadas a 4 participantes (Felipe, Nicolas, Bruno e Julia) e focaram em funcionalidades analíticas e de acompanhamento estratégico. Os fluxos principais tiveram bom desempenho, mas alertas e filtros apresentaram problemas relevantes.
 
@@ -5522,7 +5522,7 @@ Na Tarefa 4, todos os 4 participantes obtiveram resultado Parcial, com taxa de s
 
 Na Tarefa 5, Felipe não conseguiu completar a tarefa. Nicolas e Julia concluíram com dificuldade. Apenas Bruno concluiu com sucesso. A combinação simultânea de múltiplos filtros não estava clara na interface. Proposta de melhoria: adicionar chips removíveis para filtros ativos e tornar a aplicação de múltiplos critérios mais intuitiva.
 
-## Perfil Psicóloga
+##### Perfil Psicóloga
 
 As tarefas foram aplicadas a 2 participantes (Lucas Delmirio e Felipe Strada) e focaram no fluxo de prontuário e nas regras de restrição de acesso. Por se tratar de uma amostra pequena, os resultados devem ser complementados com reteste.
 
@@ -5539,7 +5539,7 @@ Na Tarefa 4, nenhum participante executou o cenário de permissão que testaria 
 
 A análise abaixo considera os registros da planilha de teste de casos críticos de erros/hesitações persistentes, e também os problemas observados manualmente durante o desenvolvimento e a validação integrada do sistema. A combinação dessas duas fontes foi necessária porque alguns erros não apareceram em todas as sessões da planilha, mas foram recorrentes durante a integração entre front-end, back-end e banco de dados.
 
-**Aluno.** No perfil de aluno, os erros mais relevantes aparecem em três fluxos. O primeiro é o aviso de baixa frequência: em dois dos quatro testes registrados, a tarefa de verificar o banner de alerta foi concluída apenas parcialmente, porque no endpoint que usavamos o aluno não tinha frequência baixa, mas se tivesse não apareceria. Esse problema é crítico para que o aluno consiga visualizar uma possível perda de módulo. O segundo ponto é o fluxo de jornada, em que houve dificuldade de retorno por ausência de seta e um caso em que o participante operou corretamente, mas o sistema não respondeu como esperado. O terceiro ponto envolve comunicados: houve dúvida sobre o caminho correto na planilha e, nos eventos manuais, foi identificado que o comunicado do aluno não estava clicável e que imagens de comunicados não apareciam. 
+**Aluno.** No perfil de aluno, os erros mais relevantes aparecem em três fluxos. O primeiro é o aviso de baixa frequência: em dois dos quatro testes registrados, a tarefa de verificar o banner de alerta foi concluída apenas parcialmente, porque o endpoint utilizado não retornava um aluno com frequência baixa. Ainda assim, a validação manual indicou que o alerta não seria exibido corretamente nesse cenário. Esse problema é crítico para que o aluno consiga visualizar uma possível perda de módulo. O segundo ponto é o fluxo de jornada, em que houve dificuldade de retorno por ausência de seta e um caso em que o participante operou corretamente, mas o sistema não respondeu como esperado. O terceiro ponto envolve comunicados: houve dúvida sobre o caminho correto na planilha e, nos eventos manuais, foi identificado que o comunicado do aluno não estava clicável e que imagens de comunicados não apareciam.
 
 **Visão para a Sprint 5:** a transformação esperada é converter o portal do aluno em uma área de autoconsulta confiável, com alertas de frequência funcionais, comunicados acessíveis e navegação reversível em todas as telas.
 
@@ -5547,13 +5547,13 @@ A análise abaixo considera os registros da planilha de teste de casos críticos
 
 **Coordenadora.** No perfil da coordenadora, o erro mais crítico é a integração de comunicados. A planilha registra falhas como erro ao publicar evento, erro ao cadastrar comunicado, erro de banco de dados e problema de integração do sistema. Além disso, os eventos manuais reforçam que o comunicado da coordenadora não funciona e que a imagem do comunicado não aparece. Esse problema tem alta prioridade porque comunicados são um canal de integração entre equipe e alunos ativos. Também apareceram falhas ou dificuldades em registro de frequência e validação de data futura, incluindo menções a "id da aula", dificuldade para localizar o local de registro e caso em que a regra de bloqueio "não funcionou". Outro ponto recorrente é a confusão nos filtros e a inconsistência de dados, especialmente gênero e critérios de filtragem. 
 
-**Visão para a Sprint 5:** a coordenadora precisa receber uma experiência de gestão transacional: tudo que for criado, publicado, filtrado ou registrado deve retornar confirmação clara, validar regras de negócio e persistir corretamente no banco. Os filtros precisam ser ajustados para verdadeiramente se tornarem funcionais. A criação de informação em comunicados tem que ser possível sem erros.
+**Visão para a Sprint 5:** a coordenadora precisa receber uma experiência de gestão transacional: tudo que for criado, publicado, filtrado ou registrado deve retornar confirmação clara, validar regras de negócio e persistir corretamente no banco. Os filtros precisam ser ajustados para se tornarem verdadeiramente funcionais. A criação de comunicados deve ocorrer sem erros.
 
 ---
 
 **Gestor.** No perfil de gestor, os erros se concentram em filtros, dashboard, alertas e anotações. A planilha registra filtros e refresh sem funcionamento, dificuldade para encontrar alertas de evasão por aluno inativo e falhas nas combinações de filtro por gênero e empregabilidade. As tarefas de alertas de evasão foram concluídas parcialmente em todos os testes preenchidos, o que torna esse fluxo crítico. Os eventos manuais complementam a gravidade: botão de alerta para o gestor não funciona, não existe indicação para que o gestor clique no card para acessar os alunos com risco de evasão e os indicadores não filtram por tempo. Também foram registrados problemas nas anotações do gestor, incluindo impossibilidade de adicionar e falha de funcionamento. 
 
-**Visão para a Sprint 5** transformar o dashboard do gestor em uma camada executiva confiável com indicadores que devem vir da mesma fonte de dados, obedecer aos filtros de período e permitir investigação rápida de frequência, evasão, empregabilidade e histórico permitido por perfil. Consertar a área de anotações para que ele também consiga adicionar informações para aquele determinado aluno.
+**Visão para a Sprint 5:** transformar o dashboard do gestor em uma camada executiva confiável, com indicadores que venham da mesma fonte de dados, obedeçam aos filtros de período e permitam investigação rápida de frequência, evasão, empregabilidade e histórico permitido por perfil. Também é necessário corrigir a área de anotações para que o gestor consiga adicionar informações ao perfil do aluno.
 
 ---
 
@@ -5565,7 +5565,7 @@ A análise abaixo considera os registros da planilha de teste de casos críticos
 
 #### 5.2.1.3. Classificação dos problemas identificados
 
-Classificando os problemas identificados nos testes utilizando uma escala de prioridade de 0 a 4, considerando seu impacto, gravidade e urgência de correção.
+Os problemas identificados nos testes foram classificados em uma escala de prioridade de 0 a 4, considerando impacto, gravidade e urgência de correção.
 
 | Perfil | Erro crítico consolidado | Impacto | Prioridade Sprint 5 |
 | --- | --- | --- | --- |
