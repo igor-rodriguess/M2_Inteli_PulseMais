@@ -407,16 +407,17 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.1.3. Requisitos Não Funcionais — baseados em ISO/IEC 25010 e FURPS+ (sprints 1 a 5)
 
+
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
 |--------------------------|-----------|--------------------|---------------|
-| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C os elementos e o fundo tem que seguir esse padrão para maior legibilidade           |
-| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Implementação de conformidade ISO/IEC 25010 para qualidade de dados.         |
-| DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Otimização de imagens (WebP), minificação de JS/CSS e uso de CDN.           |
-| SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First Design e Breakpoints do Bootstrap/Material UI.          |
-| SEG — Segurança          | 	Proteção contra vulnerabilidades       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
-| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
-| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost).           |
-| ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile utilizando o framework Scrum.           |
+| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C, com paleta e tipografia aplicadas às telas reais em HTML/CSS de todos os perfis (diretório `public/`), evidenciadas nas Figuras 81–93 (Seção 4.2).           |
+| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Transações sobre o PostgreSQL via pool de conexões (`src/database/connection.ts`), validadas pela suíte Jest com 36 suítes/330 testes (Seção 5.1) cobrindo retornos 200/201/400/404/409/422/500.         |
+| DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Minificação de JS/CSS e arquivos estáticos servidos pelo Express (diretório `public`), com tempos dentro do alvo na validação manual (Postman, Figura 94).           |
+| SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First com breakpoints definidos no CSS (diretório `public/`), garantindo responsividade nos perfis aluno, coordenadora, gestor e psicóloga (Figuras 81–93).          |
+| SEG — Segurança          | 	Proteção contra vulnerabilidades       | Proteção contra Top 10 vulnerabilidades.               | Camada de autenticação por sessão (`/auth/*`) e middleware de autorização por perfil, com isolamento do `RelatorioRepository` (Seção 3.2.3.1) para dados de saúde mental e teste de acesso negado 403 (CT-S12, Seção 5.1), seguindo o guia OWASP Top 10.           |
+| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  Pool de conexões PostgreSQL (`src/database/connection.ts`) reaproveitando conexões sob concorrência, conforme base prevista pela norma ISO/IEC 29119.           |
+| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost), com componentes (cards, menu lateral, tabelas, formulários, modais) padronizados e reaplicados em todas as telas e serviços JS centralizados (`coordenadora-api.js`, `gestor-api.js`, `psicologaService.js`, `aluno-script.js`), conforme Seção 4.2.           |
+| ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile com Scrum, entregas incrementais versionadas no Git e documentação técnica (RTM e Matriz RF→RN→Endpoint) mantida atualizada conforme o código (Seções 3.1.4 e 3.9).           |
 
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
