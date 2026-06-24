@@ -71,6 +71,30 @@
     return data;
   }
 
+  async function postForm(endpoint, formData, headers) {
+    const response = await fetch(buildUrl(endpoint), {
+      method: 'POST',
+      body: formData,
+      headers: {
+        Accept: JSON_CONTENT_TYPE,
+        ...(headers || {}),
+      },
+    });
+    const data = await parseResponse(response);
+
+    if (!response.ok) {
+      const message = data && typeof data === 'object' && data.error
+        ? data.error
+        : 'Erro ao realizar requisicao.';
+      const error = new Error(message);
+      error.status = response.status;
+      error.data = data;
+      throw error;
+    }
+
+    return data;
+  }
+
   function get(endpoint, query) {
     return request(endpoint, {
       method: 'GET',
@@ -153,6 +177,14 @@
       return get(`/coordenadora/${rm}/alunos/${ra}/relatorios`);
     },
 
+    listarAnotacoesAluno(ra) {
+      return get(`/alunos/${ra}/anotacoes`);
+    },
+
+    criarAnotacaoAluno(ra, dados) {
+      return post(`/alunos/${ra}/anotacoes`, dados);
+    },
+
     buscarFrequenciaAluno(ra) {
       return get(`/gestao/alunos/${ra}/frequencia/aulas`);
     },
@@ -194,7 +226,43 @@
     excluirComunicado(rm, idComunicado) {
       return del(`/coordenadora/${rm}/eventos/${idComunicado}`);
     },
+
+    importarHistoricoCsv(arquivo) {
+      const formData = new FormData();
+      formData.append('file', arquivo);
+      return postForm('/gestor/importacao', formData, { 'x-perfil': 'coordenadora' });
+    },
   };
 
   window.CoordenadoraAPI = CoordenadoraAPI;
+
+  async function preencherCoordenadoraLogada() {
+    const nomeEl = document.querySelector('.sidebar-user-nome');
+    const cargoEl = document.querySelector('.sidebar-user-cargo');
+    const rm = window.localStorage.getItem('rmCoordenadora') || window.PULSE_COORDENADORA_RM || '1001';
+
+    if (!nomeEl && !cargoEl) {
+      return;
+    }
+
+    try {
+      const coordenadora = await CoordenadoraAPI.buscarCoordenadora(rm);
+      const nomeCompleto = String(coordenadora?.nome || 'Coordenadora').trim();
+      const cargo = String(coordenadora?.cargo || 'Coordenadora').trim();
+
+      if (nomeEl) {
+        nomeEl.textContent = `Olá, ${nomeCompleto}`;
+      }
+
+      if (cargoEl) {
+        cargoEl.textContent = cargo;
+      }
+    } catch (error) {
+      console.warn('[Coordenadora] Nao foi possivel carregar a coordenadora logada.', error);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    preencherCoordenadoraLogada();
+  });
 })(window);

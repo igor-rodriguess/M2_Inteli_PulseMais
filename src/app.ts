@@ -1,17 +1,24 @@
-import express, { Request, Response } from 'express';
+import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
-import alunoRoutes from './src/routes/aluno.routes';
-import psicologoRoutes from './src/routes/psicologo.routes';
-import empregoRoutes from './src/routes/emprego.routes';
-import pool from './src/config/databaseTeste';
-import coordenadoraRoutes from './src/routes/coordenadora.routes';
-import gestorRoutes from './src/routes/gestor.routes';
-import turmasRoutes from './src/routes/turmasRoutes';
-import jornadaRoutes from './src/routes/jornadaRoutes';
-import frequenciaRoutes from './src/routes/frequenciaRoutes';
-import dashboardRoutes from './src/routes/dashboard.routes';
-import anotacaoRoutes from './src/routes/anotacao.routes';
-import { tratadorGlobalDeErros, rotaNaoEncontrada } from './src/middlewares/errorHandler';
+import alunoRoutes from './routes/aluno.routes';
+import psicologoRoutes from './routes/psicologo.routes';
+import empregoRoutes from './routes/emprego.routes';
+import pool from './config/databaseTeste';
+import coordenadoraRoutes from './routes/coordenadora.routes';
+import gestorRoutes from './routes/gestor.routes';
+import turmasRoutes from './routes/turmasRoutes';
+import jornadaRoutes from './routes/jornadaRoutes';
+import frequenciaRoutes from './routes/frequenciaRoutes';
+import dashboardRoutes from './routes/dashboard.routes';
+import anotacaoRoutes from './routes/anotacao.routes';
+import authRoutes from './auth/auth.routes';
+import { rotaNaoEncontrada, tratadorGlobalDeErros } from './middlewares/errorHandler';
+import {
+    autorizarRota,
+    exigirAutenticacao,
+    identificarSessao,
+    protegerPaginaHtml,
+} from './auth/auth.middleware';
 
 interface ErroBanco {
     message?: string;
@@ -54,22 +61,20 @@ app.use(cors({
     },
 }));
 app.use(express.json({ limit: '5mb' }));
-app.use(express.static('public'));
-app.get('/', (_req: Request, res: Response) => {
-    res.redirect('/coordenadora/login.html');
+app.use(identificarSessao);
+app.use('/auth', authRoutes);
+app.use('/assets', express.static('assets'));
+app.get('/login.html', (_req: Request, res: Response) => {
+    res.sendFile('index.html', { root: 'public/login' });
 });
-
-// ── Rotas da aplicação ────────────────────────────────────────────────────────
-app.use('/', alunoRoutes);
-app.use('/', turmasRoutes);
-app.use('/', jornadaRoutes);
-app.use('/', frequenciaRoutes);
-app.use('/', psicologoRoutes);
-app.use('/', coordenadoraRoutes);
-app.use('/', gestorRoutes);       // GET /gestor/:rm - RF002
-app.use('/', dashboardRoutes);    // GET /dashboard - RF010
-app.use('/', anotacaoRoutes);
-app.use('/gestao', empregoRoutes);
+app.get('/login-standby.html', (_req: Request, res: Response) => {
+    res.redirect('/login/standby.html');
+});
+app.get('/', (_req: Request, res: Response) => {
+    res.redirect('/login.html');
+});
+app.use(protegerPaginaHtml);
+app.use(express.static('public'));
 
 app.get('/health', (_req: Request, res: Response) => {
     res.status(200).json({
@@ -82,12 +87,12 @@ app.get('/health', (_req: Request, res: Response) => {
     });
 });
 
-app.get('/health/db', async (_req: Request, res: Response, next) => {
+app.get('/health/db', async (_req: Request, res: Response, next: NextFunction) => {
     if (!bancoConfigurado()) {
         res.status(503).json({
             success: false,
             error: 'Banco de dados nao configurado.',
-            ...( process.env.NODE_ENV !== 'production' && {
+            ...(process.env.NODE_ENV !== 'production' && {
                 debug: {
                     message: 'Crie um arquivo .env com DATABASE_URL ou substitua SUA_SENHA_DO_SUPABASE pela senha real do banco.',
                 },
@@ -120,7 +125,7 @@ app.get('/health/db', async (_req: Request, res: Response, next) => {
         const colunaStatus = colunas.rows.find(
             coluna => coluna.table_name === 'aluno' && coluna.column_name === 'status',
         );
- 
+
         res.status(200).json({
             success: true,
             data: {
@@ -139,11 +144,23 @@ app.get('/health/db', async (_req: Request, res: Response, next) => {
             },
         });
     } catch (error: unknown) {
-        const erro = error as ErroBanco;
-        // Passa para o tratador global — ele cuida do formato e log
-        next(erro);
+        next(error);
     }
 });
+
+app.use(exigirAutenticacao);
+app.use(autorizarRota);
+
+app.use('/', alunoRoutes);
+app.use('/', turmasRoutes);
+app.use('/', jornadaRoutes);
+app.use('/', frequenciaRoutes);
+app.use('/', psicologoRoutes);
+app.use('/', coordenadoraRoutes);
+app.use('/', gestorRoutes);
+app.use('/', dashboardRoutes);
+app.use('/', anotacaoRoutes);
+app.use('/gestao', empregoRoutes);
 
 app.use(rotaNaoEncontrada);
 app.use(tratadorGlobalDeErros);

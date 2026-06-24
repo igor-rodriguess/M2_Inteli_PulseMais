@@ -71,7 +71,18 @@
           <option value="ativo">Ativos</option>
           <option value="inativo">Inativos</option>
         </select>
-        <a href="cadastro-aluno.html" class="btn-fluxo btn-fluxo--primario"><i data-lucide="user-plus"></i> Novo aluno</a>
+        <div class="btn-dropdown" id="btn-dropdown-alunos">
+          <button type="button" class="btn-fluxo btn-fluxo--primario" id="btn-adicionar-alunos">
+            <i data-lucide="user-plus"></i>
+            Adicionar alunos
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="btn-dropdown-menu" id="menu-adicionar-alunos" hidden>
+            <a href="cadastro-aluno.html" class="btn-dropdown-item">Novo aluno</a>
+            <button type="button" class="btn-dropdown-item" id="btn-importar-csv">Importar CSV</button>
+          </div>
+        </div>
+        <input type="file" id="input-csv-alunos" accept=".csv" hidden>
       </div>
 
       <form class="filtros-avancados" id="filtros-alunos">
@@ -88,12 +99,14 @@
           <select name="empregabilidade">
             <option value="">Todas</option>
             <option value="empregado">Empregado</option>
-            <option value="desempregado">Sem emprego ativo</option>
+            <option value="desempregado">Desempregado</option>
           </select>
         </label>
         <label class="filtro-campo">
           <span>Turma</span>
-          <input type="number" name="id_turma" min="1" placeholder="ID da turma">
+          <select name="id_turma">
+            <option value="">Todas</option>
+          </select>
         </label>
         <label class="filtro-campo">
           <span>Localizacao</span>
@@ -114,7 +127,7 @@
             <option value="feminino">Feminino</option>
             <option value="masculino">Masculino</option>
             <option value="outro">Outro</option>
-            <option value="prefiro nao informar">Prefiro nao informar</option>
+            <option value="prefiro nao informar">Prefiro não informar</option>
           </select>
         </label>
         <div class="filtros-acoes">

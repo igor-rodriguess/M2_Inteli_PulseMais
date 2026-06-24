@@ -68,6 +68,46 @@
   min-width: 160px;
 }
 
+.btn-dropdown {
+  position: relative;
+}
+
+.btn-dropdown-menu {
+  position: absolute;
+  top: calc(100% + var(--espaco-2));
+  right: 0;
+  z-index: 10;
+  min-width: 220px;
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  box-shadow: var(--sombra-md);
+  padding: var(--espaco-2) 0;
+}
+
+.btn-dropdown-menu[hidden] {
+  display: none;
+}
+
+.btn-dropdown-item {
+  display: flex;
+  align-items: center;
+  width: 90%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: var(--espaco-3) var(--espaco-4);
+  color: var(--texto-principal);
+  font-size: var(--texto-sm);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-dropdown-item:hover,
+.btn-dropdown-item:focus {
+  background-color: var(--cinza-fundo);
+}
+
 .filtros-avancados {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));

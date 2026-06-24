@@ -106,7 +106,7 @@
 .aviso {
   display: flex;
   align-items: flex-start;
-  gap: var(--espaco-3);
+  gap: var(--espaco-2);
   padding: var(--espaco-4);
   border-radius: var(--raio-md);
   border: 1px solid var(--alerta);

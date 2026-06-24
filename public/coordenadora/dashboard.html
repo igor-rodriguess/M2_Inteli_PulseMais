@@ -67,9 +67,6 @@
   <header class="pagina-cabecalho">
   <h1>Dashboard de Impacto</h1>
   <div class="acoes-csv">
-    <button class="btn btn-secundario" id="btn-importar">
-      <i data-lucide="upload"></i> Importar tabela CSV
-    </button>
     <button class="btn btn-primario" id="btn-exportar">
       <i data-lucide="download"></i> Exportar tabela CSV
     </button>
@@ -250,26 +247,77 @@
 <script>
   // ===== Importar / exportar CSV =====
 
-  // DADOS DE EXEMPLO — TODO (back-end): trocar pelos dados reais da API
-  const dadosExemplo = [
-    { nome: 'Ana Souza',  turma: '2024A', status: 'Ativo' },
-    { nome: 'Bruno Lima', turma: '2024B', status: 'Ativo' },
-    { nome: 'Carla Dias', turma: '2023A', status: 'Inativo' }
-  ];
-
-  // Exportar: gera o CSV e baixa direto no front
+  // Exportar: gera o CSV a partir dos dados reais atualmente exibidos no dashboard
   document.getElementById('btn-exportar').addEventListener('click', function () {
-    const cabecalho = 'Nome,Turma,Status';
-    const linhas = dadosExemplo.map(a => `${a.nome},${a.turma},${a.status}`);
-    const csv = [cabecalho, ...linhas].join('\n');
+    try {
+      // Coletar cards
+      const cards = Array.from(document.querySelectorAll('.cards-indicadores .card')).map((card) => ({
+        rotulo: card.querySelector('.card-rotulo')?.textContent?.trim() || '',
+        valor: card.querySelector('.card-valor')?.textContent?.trim() || '',
+        subtexto: card.querySelector('.card-subtexto')?.textContent?.trim() || '',
+      }));
 
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'alunos.csv';
-    link.click();
-    URL.revokeObjectURL(url);
+      // Coletar dados do gráfico
+      const grafico = window.CoordenadoraExport && typeof window.CoordenadoraExport.obterGrafico === 'function'
+        ? window.CoordenadoraExport.obterGrafico()
+        : null;
+
+      // Coletar alertas
+      const obterAlertas = window.CoordenadoraExport && typeof window.CoordenadoraExport.obterAlertas === 'function'
+        ? window.CoordenadoraExport.obterAlertas
+        : null;
+      const fonte = obterAlertas ? obterAlertas() : (window.coordenadoraAlertas || []);
+      const alertas = Array.isArray(fonte) ? fonte : [];
+
+      const linhas = [];
+
+      // Seção: Cards
+      linhas.push('Cards');
+      linhas.push('Rótulo,Valor,Subtexto');
+      cards.forEach(c => linhas.push([c.rotulo.replace(/,/g, ' '), c.valor.replace(/,/g, ' '), c.subtexto.replace(/,/g, ' ')].join(',')));
+      linhas.push('');
+
+      // Seção: Evolução da Jornada (gráfico)
+      if (grafico && Array.isArray(grafico.labels) && Array.isArray(grafico.datasets)) {
+        const ds0 = grafico.datasets[0] || { label: 'Série 1', data: [] };
+        const ds1 = grafico.datasets[1] || { label: 'Série 2', data: [] };
+        linhas.push(`Jornada: ${ds0.label} x ${ds1.label}`);
+        linhas.push(['Mês', ds0.label || 'Série 1', ds1.label || 'Série 2'].join(','));
+        for (let i = 0; i < grafico.labels.length; i++) {
+          const mes = (grafico.labels[i] || '').toString().replace(/,/g, ' ');
+          const v0 = ds0.data[i] !== undefined ? ds0.data[i] : '';
+          const v1 = ds1.data[i] !== undefined ? ds1.data[i] : '';
+          linhas.push([mes, v0, v1].join(','));
+        }
+        linhas.push('');
+      }
+
+      // Seção: Alertas
+      linhas.push('Alertas');
+      linhas.push('Aluno,Turma,Frequência,Risco');
+      alertas.forEach((a) => {
+        const nome = (a.nome || '').toString().replace(/,/g, ' ');
+        const turma = (a.nome_turma || a.turma || '').toString().replace(/,/g, ' ');
+        const percentual = Number(a.percentual_presenca || a.percentual || 0);
+        const frequencia = `${percentual}%`;
+        const risco = percentual < 70 ? 'Alto' : 'Médio';
+        linhas.push([nome, turma, frequencia, risco].join(','));
+      });
+
+      const csv = linhas.join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      link.download = `alunos-export-${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Erro ao exportar CSV', err);
+      alert('Erro ao gerar o arquivo CSV. Tente novamente.');
+    }
   });
 
   // Importar: por enquanto só abre o seletor de arquivo
