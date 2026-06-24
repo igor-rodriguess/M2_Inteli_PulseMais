@@ -1,4 +1,4 @@
-import express, { Request, Response } from 'express';
+import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import alunoRoutes from './routes/aluno.routes';
 import psicologoRoutes from './routes/psicologo.routes';
@@ -11,6 +11,14 @@ import jornadaRoutes from './routes/jornadaRoutes';
 import frequenciaRoutes from './routes/frequenciaRoutes';
 import dashboardRoutes from './routes/dashboard.routes';
 import anotacaoRoutes from './routes/anotacao.routes';
+import authRoutes from './auth/auth.routes';
+import { rotaNaoEncontrada, tratadorGlobalDeErros } from './middlewares/errorHandler';
+import {
+    autorizarRota,
+    exigirAutenticacao,
+    identificarSessao,
+    protegerPaginaHtml,
+} from './auth/auth.middleware';
 
 interface ErroBanco {
     message?: string;
@@ -53,39 +61,42 @@ app.use(cors({
     },
 }));
 app.use(express.json({ limit: '5mb' }));
-app.use(express.static('public'));
-app.get('/', (_req: Request, res: Response) => {
-    res.redirect('/coordenadora/login.html');
+app.use(identificarSessao);
+app.use('/auth', authRoutes);
+app.use('/assets', express.static('assets'));
+app.get('/login.html', (_req: Request, res: Response) => {
+    res.sendFile('index.html', { root: 'public/login' });
 });
-
-app.use('/', alunoRoutes);
-app.use('/', turmasRoutes);
-app.use('/', jornadaRoutes);
-app.use('/', frequenciaRoutes);
-app.use('/', psicologoRoutes);
-app.use('/', coordenadoraRoutes);
-app.use('/', gestorRoutes); // GET /gestor/:rm - RF002
-app.use('/', dashboardRoutes); // GET /dashboard - RF010
-app.use('/', anotacaoRoutes);
-app.use('/gestao', empregoRoutes);
+app.get('/login-standby.html', (_req: Request, res: Response) => {
+    res.redirect('/login/standby.html');
+});
+app.get('/', (_req: Request, res: Response) => {
+    res.redirect('/login.html');
+});
+app.use(protegerPaginaHtml);
+app.use(express.static('public'));
 
 app.get('/health', (_req: Request, res: Response) => {
     res.status(200).json({
-        status: 'ok',
-        message: 'Servidor Pulse Mais rodando',
-        timestamp: new Date()
+        success: true,
+        data: {
+            status: 'ok',
+            message: 'Servidor Pulse Mais rodando',
+            timestamp: new Date(),
+        },
     });
 });
 
-app.get('/health/db', async (req: Request, res: Response) => {
+app.get('/health/db', async (_req: Request, res: Response, next: NextFunction) => {
     if (!bancoConfigurado()) {
         res.status(503).json({
-            status: 'error',
+            success: false,
             error: 'Banco de dados nao configurado.',
-            debug: {
-                message:
-                    'Crie um arquivo .env com DATABASE_URL ou substitua SUA_SENHA_DO_SUPABASE pela senha real do banco.',
-            },
+            ...(process.env.NODE_ENV !== 'production' && {
+                debug: {
+                    message: 'Crie um arquivo .env com DATABASE_URL ou substitua SUA_SENHA_DO_SUPABASE pela senha real do banco.',
+                },
+            }),
         });
         return;
     }
@@ -116,35 +127,43 @@ app.get('/health/db', async (req: Request, res: Response) => {
         );
 
         res.status(200).json({
-            status: 'ok',
-            conexao: conexao.rows[0],
-            verificacoes: {
-                tabelaAlunoExiste: colunas.rows.some(coluna => coluna.table_name === 'aluno'),
-                tabelaEmpregabilidadeExiste: colunas.rows.some(
-                    coluna => coluna.table_name === 'empregabilidade',
-                ),
-                empregabilidadeTemDataEncerramento: temDataEncerramento,
-                alunoStatusTipo: colunaStatus?.data_type ?? null,
-                aluno101Existe: aluno.rows.length > 0,
+            success: true,
+            data: {
+                status: 'ok',
+                conexao: conexao.rows[0],
+                verificacoes: {
+                    tabelaAlunoExiste: colunas.rows.some(coluna => coluna.table_name === 'aluno'),
+                    tabelaEmpregabilidadeExiste: colunas.rows.some(
+                        coluna => coluna.table_name === 'empregabilidade',
+                    ),
+                    empregabilidadeTemDataEncerramento: temDataEncerramento,
+                    alunoStatusTipo: colunaStatus?.data_type ?? null,
+                    aluno101Existe: aluno.rows.length > 0,
+                },
+                aluno101: aluno.rows[0] ?? null,
             },
-            aluno101: aluno.rows[0] ?? null,
         });
     } catch (error: unknown) {
-        const erro = error as ErroBanco;
-
-        res.status(503).json({
-            status: 'error',
-            error: 'Banco de dados indisponivel ou schema invalido.',
-            debug: {
-                message: erro.message,
-                code: erro.code,
-                table: erro.table,
-                column: erro.column,
-                detail: erro.detail,
-            },
-        });
+        next(error);
     }
 });
+
+app.use(exigirAutenticacao);
+app.use(autorizarRota);
+
+app.use('/', alunoRoutes);
+app.use('/', turmasRoutes);
+app.use('/', jornadaRoutes);
+app.use('/', frequenciaRoutes);
+app.use('/', psicologoRoutes);
+app.use('/', coordenadoraRoutes);
+app.use('/', gestorRoutes);
+app.use('/', dashboardRoutes);
+app.use('/', anotacaoRoutes);
+app.use('/gestao', empregoRoutes);
+
+app.use(rotaNaoEncontrada);
+app.use(tratadorGlobalDeErros);
 
 if (require.main === module) {
     app.listen(porta, () => {

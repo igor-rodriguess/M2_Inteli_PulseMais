@@ -4,7 +4,7 @@ import { AlunoService } from '../../services/aluno.service';
 
 describe('AlunoController', () => {
   const makeService = () =>
-     ({ buscarPorRA: jest.fn(), atualizar: jest.fn() } as unknown as jest.Mocked<AlunoService>);
+    ({ buscarPorRA: jest.fn(), atualizar: jest.fn() } as unknown as jest.Mocked<AlunoService>);
 
   const makeRes = () => {
     const res = {} as Response;
@@ -83,12 +83,9 @@ describe('AlunoController', () => {
     expect(res.json).toHaveBeenCalledWith({ error: 'RA invalido.' });
   });
 
-
-  // ───── PATCH /alunos/:ra ─────
-
   it('deve retornar 200 ao atualizar dados do aluno', async () => {
     const service = makeService();
-    (service as any).atualizar = jest.fn().mockResolvedValueOnce(undefined);
+    service.atualizar.mockResolvedValueOnce(undefined);
 
     const controller = new AlunoController(service);
     const req = { params: { ra: '1' }, body: { email_primario: 'novo@email.com' } } as unknown as Request;
@@ -100,9 +97,9 @@ describe('AlunoController', () => {
     expect(res.json).toHaveBeenCalledWith({ message: 'Dados atualizados com sucesso.' });
   });
 
-  it('deve retornar 404 quando aluno não for encontrado no atualizar', async () => {
+  it('deve retornar 404 quando aluno nao for encontrado no atualizar', async () => {
     const service = makeService();
-    (service as any).atualizar = jest.fn().mockRejectedValueOnce(new Error('Aluno não encontrado.'));
+    service.atualizar.mockRejectedValueOnce(new Error('Aluno nao encontrado.'));
 
     const controller = new AlunoController(service);
     const req = { params: { ra: '99' }, body: { email_primario: 'novo@email.com' } } as unknown as Request;
@@ -111,12 +108,12 @@ describe('AlunoController', () => {
     await controller.atualizar(req, res);
 
     expect(res.status).toHaveBeenCalledWith(404);
-    expect(res.json).toHaveBeenCalledWith({ error: 'Aluno não encontrado.' });
+    expect(res.json).toHaveBeenCalledWith({ error: 'Aluno nao encontrado.' });
   });
 
   it('deve retornar 500 quando ocorrer erro inesperado no atualizar', async () => {
     const service = makeService();
-    (service as any).atualizar = jest.fn().mockRejectedValueOnce(new Error('Erro no banco'));
+    service.atualizar.mockRejectedValueOnce(new Error('Erro no banco'));
 
     const controller = new AlunoController(service);
     const req = { params: { ra: '1' }, body: { email_primario: 'novo@email.com' } } as unknown as Request;
@@ -168,5 +165,19 @@ describe('AlunoController', () => {
       error: 'Campos invalidos para atualizacao.',
       campos: ['cpf', 'campo_inexistente'],
     });
+  });
+
+  it('deve retornar 400 quando a foto tiver formato invalido', async () => {
+    const service = makeService();
+    service.atualizar.mockRejectedValueOnce(new Error('Formato de foto invalido. Envie PNG, JPG ou WEBP.'));
+
+    const controller = new AlunoController(service);
+    const req = { params: { ra: '1' }, body: { foto: 'data:text/plain;base64,Zm9v' } } as unknown as Request;
+    const res = makeRes();
+
+    await controller.atualizar(req, res);
+
+    expect(res.status).toHaveBeenCalledWith(400);
+    expect(res.json).toHaveBeenCalledWith({ error: 'Formato de foto invalido. Envie PNG, JPG ou WEBP.' });
   });
 });

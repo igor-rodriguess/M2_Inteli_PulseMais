@@ -78,10 +78,7 @@
   <script>
     lucide.createIcons();
 
-    const RM_PADRAO_PSICOLOGA = 3001;
-    const paramsPagina = new URLSearchParams(window.location.search);
-    const rmSalvoPsicologa = paramsPagina.get('rm') || sessionStorage.getItem('psicologaRm') || localStorage.getItem('psicologaRm');
-    const rmPsicologa = rmSalvoPsicologa && rmSalvoPsicologa !== '1' ? rmSalvoPsicologa : RM_PADRAO_PSICOLOGA;
+    const rmPsicologa = sessionStorage.getItem('psicologaRm') || localStorage.getItem('psicologaRm') || '';
     const listaAtendimentos = document.getElementById('lista-atendimentos');
     const subtituloAtendimentos = document.getElementById('atend-subtitulo');
     const statusAtendimentos = document.getElementById('atend-status');

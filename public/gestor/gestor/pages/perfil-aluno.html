@@ -111,13 +111,10 @@
           <section class="perfil-card">
             <div class="perfil-card-topo">
               <h2 class="perfil-card-titulo"><i data-lucide="clipboard-plus"></i> Anota&ccedil;&otilde;es da Equipe</h2>
-              <span class="perfil-card-contagem">2 registros</span>
+              <span class="perfil-card-contagem" id="anotacoes-contagem">Carregando</span>
             </div>
-            <div class="anotacoes">
-              <div class="anotacao"><span class="anotacao-bolinha"></span> Gabriela Ferreira - Psic&oacute;loga</div>
-              <div class="anotacao"><span class="anotacao-bolinha"></span> Rafael Santana - Mentor</div>
-            </div>
-            <button class="btn-anotacao">+ Adicionar nova anota&ccedil;&atilde;o</button>
+            <div class="anotacoes" id="anotacoes-lista" aria-live="polite"></div>
+            <button class="btn-anotacao" id="btn-nova-anotacao" type="button">+ Adicionar nova anota&ccedil;&atilde;o</button>
           </section>
 
         </div>
@@ -139,6 +136,16 @@
             <a href="#" class="trilha-link">Ver hist&oacute;rico completo &rsaquo;</a>
           </section>
 
+          <!-- Frequencia (somente leitura) -->
+          <section class="perfil-card">
+            <div class="perfil-card-topo">
+              <h2 class="perfil-card-titulo"><i data-lucide="calendar-check" style="color: var(--cor-secundaria)"></i> Frequ&ecirc;ncia</h2>
+            </div>
+            <div class="frequencia-resumo" id="frequencia-resumo" aria-live="polite">
+              Carregando frequ&ecirc;ncia...
+            </div>
+          </section>
+
           <!-- Empregabilidade & Ensino Superior -->
           <section class="perfil-card">
             <div class="perfil-card-topo">
@@ -156,6 +163,36 @@
 
       </div>
     </main>
+  </div>
+
+  <div class="modal-overlay" id="modal-anotacao" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-anotacao-titulo">
+      <div class="modal-topo">
+        <h2 class="modal-titulo" id="modal-anotacao-titulo"><i data-lucide="clipboard-plus"></i> Nova anota&ccedil;&atilde;o</h2>
+        <button class="modal-fechar" id="modal-anotacao-fechar" aria-label="Fechar"><i data-lucide="x"></i></button>
+      </div>
+
+      <form class="modal-form" id="form-anotacao">
+        <label class="form-campo">
+          <span class="form-label">Resumo da observa&ccedil;&atilde;o</span>
+          <input type="text" name="info_simplificada" maxlength="255" required>
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Observa&ccedil;&otilde;es completas</span>
+          <textarea name="observacoes" rows="4" placeholder="Detalhes internos da equipe"></textarea>
+        </label>
+        <label class="form-campo">
+          <span class="form-label">Data</span>
+          <input type="date" name="data" required>
+        </label>
+        <p class="modal-feedback" id="modal-anotacao-feedback" aria-live="polite"></p>
+
+        <div class="modal-acoes">
+          <button type="button" class="btn-modal btn-modal--ghost" id="modal-anotacao-cancelar">Cancelar</button>
+          <button type="submit" class="btn-modal btn-modal--primario">Salvar</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="https://unpkg.com/lucide@latest"></script>

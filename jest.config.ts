@@ -7,6 +7,7 @@ const config: Config = {
   testMatch: ['**/*.spec.ts', '**/*.test.ts'],
   moduleFileExtensions: ['ts', 'js', 'json'],
   testTimeout: 15000,
+  setupFiles: ['<rootDir>/src/test/setup.ts'],
   collectCoverageFrom: ['src/**/*.ts', '!src/**/*.d.ts'],
   coveragePathIgnorePatterns: ['/node_modules/'],
 };
