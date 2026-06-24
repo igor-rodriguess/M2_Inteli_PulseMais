@@ -81,6 +81,8 @@ typings/
 # Nuxt.js build / generate output
 .nuxt
 dist
+public/aluno/uploads/*
+!public/aluno/uploads/.gitkeep
 
 # Gatsby files
 .cache/

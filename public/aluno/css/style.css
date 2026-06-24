@@ -79,6 +79,22 @@ button { cursor: pointer; background: none; border: none; }
   place-items: center;
   color: var(--branco);
 }
+.avatar-foto {
+  position: relative;
+  overflow: hidden;
+}
+.avatar-imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.avatar-foto.tem-foto .avatar-imagem {
+  display: block;
+}
+.avatar-foto.tem-foto .avatar-icone {
+  display: none;
+}
 .avatar-sidebar {
   width: 36px;
   height: 36px;
@@ -161,6 +177,22 @@ button { cursor: pointer; background: none; border: none; }
   box-shadow: var(--sombra-sm);
 }
 .perfil-cabecalho-info { display: flex; align-items: center; gap: var(--espaco-5); }
+.perfil-identidade {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-2);
+}
+.perfil-nome-linha {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-2);
+  flex-wrap: wrap;
+}
+.perfil-foto-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 .perfil-avatar {
   width: 56px;
   height: 56px;
@@ -240,6 +272,28 @@ button { cursor: pointer; background: none; border: none; }
 }
 .perfil-acao:hover { color: var(--cor-primaria); }
 .perfil-acao .lucide { width: 18px; height: 18px; }
+.perfil-acao--foto-inline {
+  color: var(--branco);
+  background: transparent;
+  border: none;
+  width: 30px;
+  height: 30px;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  position: relative;
+  top: -5px;
+}
+.perfil-acao--foto-inline:hover { color: var(--cor-secundaria-clara); background: transparent; }
+.perfil-acao--foto-inline .lucide { width: 22px; height: 22px; }
+.perfil-foto-ajuda,
+.perfil-foto-feedback {
+  font-size: var(--texto-xs);
+  color: rgba(255, 255, 255, 0.86);
+}
+.perfil-foto-feedback:empty {
+  display: none;
+}
 
 /* Campo: rótulo + valor numa caixinha cinza */
 .campos { display: flex; flex-direction: column; gap: var(--espaco-3); }
@@ -604,6 +658,7 @@ button { cursor: pointer; background: none; border: none; }
   .page-header h1 { font-size: var(--texto-xl); }
 
   .perfil-cabecalho { flex-direction: column; align-items: flex-start; gap: var(--espaco-4); padding: var(--espaco-5); }
+  .perfil-identidade { width: 100%; }
   .perfil-cabecalho-status { width: 100%; flex-direction: row; align-items: center; }
 
   .perfil-card { padding: var(--espaco-4); margin-top: var(--espaco-4); }
