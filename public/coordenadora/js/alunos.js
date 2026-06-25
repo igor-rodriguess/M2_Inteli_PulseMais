@@ -88,6 +88,42 @@
     return formatarStatus(aluno?.status);
   }
 
+  function getClasseCategoriaJovem(aluno) {
+    const categoriaNormalizada = normalizarTexto(obterCategoriaExibicao(aluno));
+
+    if (categoriaNormalizada === 'conectado' || categoriaNormalizada === 'jovens conectados' || categoriaNormalizada === 'aprendiz') {
+      return 'pill-jovem-conectado';
+    }
+
+    if (categoriaNormalizada === 'capacitado' || categoriaNormalizada === 'jovens capacitados') {
+      return 'pill-jovem-capacitado';
+    }
+
+    if (categoriaNormalizada === 'transformado' || categoriaNormalizada === 'jovens transformados' || categoriaNormalizada === 'empregado') {
+      return 'pill-jovem-transformado';
+    }
+
+    return getClasseStatus(aluno?.status);
+  }
+
+  function formatarCategoriaCard(aluno) {
+    const categoriaNormalizada = normalizarTexto(obterCategoriaExibicao(aluno));
+
+    if (categoriaNormalizada === 'conectado' || categoriaNormalizada === 'jovens conectados' || categoriaNormalizada === 'aprendiz') {
+      return 'JOVENS CONECTADOS';
+    }
+
+    if (categoriaNormalizada === 'capacitado' || categoriaNormalizada === 'jovens capacitados') {
+      return 'JOVENS CAPACITADOS';
+    }
+
+    if (categoriaNormalizada === 'transformado' || categoriaNormalizada === 'jovens transformados' || categoriaNormalizada === 'empregado') {
+      return 'JOVENS TRANSFORMADOS';
+    }
+
+    return obterCategoriaExibicao(aluno).toUpperCase();
+  }
+
   function getClasseStatus(status) {
     const statusNormalizado = normalizarTexto(status);
 
@@ -243,8 +279,8 @@
     matricula.textContent = `RA: ${ra}`;
 
     const status = document.createElement('span');
-    status.className = `pill ${getClasseStatus(aluno.status)}`;
-    status.textContent = obterCategoriaExibicao(aluno);
+    status.className = `pill ${getClasseCategoriaJovem(aluno)}`;
+    status.textContent = formatarCategoriaCard(aluno);
 
     card.appendChild(avatar);
     card.appendChild(titulo);
