@@ -34,7 +34,7 @@
 <br>
 
 
-# <a name="c1"></a>1. Introdução (sprints 1 a 5)
+# <a name="c1"></a>1. Introdução
 
 No Brasil, o acesso desigual à educação de qualidade representa um desafio estrutural, especialmente nas áreas tecnológicas, que exigem infraestrutura, equipamentos e materiais frequentemente inacessíveis para jovens de baixa renda. Esse cenário limita oportunidades de ascensão social, amplia a exclusão digital e reduz as possibilidades de inserção qualificada no mercado de trabalho. Nesse contexto, foi fundada a Pulse Mais, organização sem fins lucrativos que capacita jovens em tecnologia por meio de aulas, materiais didáticos e bolsas de estudo, promovendo inclusão social e formação profissional.
 
@@ -46,11 +46,11 @@ Além de otimizar a busca e consulta de informações, a solução também permi
 
 # <a name="c2"></a>
 
-## 2. Visão Geral da Aplicação Web (sprint 1)
+## 2. Visão Geral da Aplicação Web
 
-## 2.1. Escopo do Projeto (sprints 1 e 4)
+## 2.1. Escopo do Projeto
 
-### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
+### 2.1.1. Modelo de 5 Forças de Porter 
 
 As Cinco Forças de Porter são utilizadas para analisar a competitividade de um mercado através de cinco dimensões estratégicas (PORTER, 1980). Nesta seção, essa metodologia foi aplicada para compreender o contexto da Pulse Mais e alinhar o desenvolvimento da solução ao seu ambiente competitivo.
 
@@ -79,8 +79,7 @@ A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia
 
 A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuitas em tecnologia: o IBM SkillsBuild oferece mais de 1.000 cursos (IBM, 2025) e o Google firmou parceria com o CIEE para capacitar jovens de baixa renda (CIEE, 2026). No entanto, nenhuma dessas plataformas oferece apoio psicológico, mentoria e planejamento de carreira, limitando sua capacidade de substituir completamente a Pulse Mais.
 
-### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
-
+### 2.1.2. Análise SWOT da Instituição Parceira
 <div align="center">
   <sub>Figura 2 — Análise SWOT da Pulse Mais</sub><br>
   <img src="../assets/AnaliseSwot.png" width="600" alt="Análise SWOT da Pulse Mais"><br>
@@ -90,7 +89,7 @@ A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuit
 Entre as ONGs que formam jovens de baixa renda em tecnologia, a Pulse Mais entrega uma jornada completa, com metodologia própria, mentoria de executivos, apoio psicológico e doação de equipamentos, enquanto a maior parte dos concorrentes aposta em cursos curtos e isolados. O resultado aparece na empregabilidade: 75 dos 180 jovens já formados foram contratados, num mercado de tecnologia ainda carente de profissionais qualificados. O ponto fraco, no entanto, é interno. A gestão roda em planilhas soltas, o que dificulta comprovar impacto para financiadores exigentes e fragiliza a ONG diante das formações gratuitas oferecidas em larga escala pelas big techs. É esse gargalo que a plataforma web deste projeto ataca: ao centralizar a jornada do aluno e gerar métricas de impacto, transforma a Fraqueza dos dados fragmentados em Força de governança e converte a Ameaça da exigência por mensuração em Oportunidade de captação junto a financiadores e à agenda ESG.
 
 
-### 2.1.3. Solução (sprints 1 a 5)
+### 2.1.3. Solução 
 
 **1 - Problema a ser resolvido:**
 
@@ -115,7 +114,7 @@ Com o desenvolvimento dessa solução, a equipe pretende facilitar a análise de
 
 O sucesso será medido pela entrega de uma plataforma centralizada que execute todas as funcionalidades do MVP sem erros ou perda de informações. Os critérios incluem: migração de 100% dos dados críticos do Planilhão sem perda de integridade; redução de pelo menos 45% no tempo gasto pela equipe para geração do relatório mensal de impacto; e zero registros duplicados ou inconsistentes após a consolidação das planilhas no banco de dados. A avaliação ocorrerá ao longo do desenvolvimento, por meio de testes e feedbacks com os pontos focais da Pulse Mais a cada sprint.
 
-### 2.1.4. Value Proposition Canvas (sprint 1):
+### 2.1.4. Value Proposition Canvas:
 
 <div align="center">
   <sub>Figura 3 — Canvas de Proposta de Valor da Pulse Mais</sub><br>
@@ -154,7 +153,7 @@ c) Criadores de Ganho
 Com o histórico completo acessível em poucos cliques, o atendimento aos jovens se torna mais próximo e personalizado. Os dashboards facilitam a apresentação de resultados a financiadores e parceiros, fortalecendo a captação de recursos. Filtros de busca permitem identificar rapidamente ex-alunos com potencial para se tornarem mentores ou indicações para vagas, operacionalizando tecnicamente a cultura de give back que sustenta o modelo Pulse Mais e transformando o ex-aluno em multiplicador da rede. Já o Portal do Aluno mantém o vínculo do jovem com a plataforma após a formação e devolve a ele visibilidade sobre a própria jornada, atuando como mitigação direta ao risco de baixa adesão mapeado na matriz de riscos, ao converter o usuário final em participante ativo do sistema.
 
 
-### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
+### 2.1.5. Matriz de Riscos do Projeto
 
 A Matriz de Riscos é uma ferramenta visual utilizada para priorizar os riscos de um projeto com base em duas dimensões: probabilidade, que mede a chance de um risco ocorrer, e impacto, que representa suas consequências caso se concretize (PROJECT MANAGEMENT INSTITUTE, 2017). A combinação dessas dimensões gera uma classificação geral — alta, média ou baixa — representada por cores, facilitando o foco da equipe nos riscos mais críticos e orientando a construção de planos de ação preventivos. No contexto deste projeto, a matriz foi aplicada para avaliar os riscos do desenvolvimento da plataforma da Pulse Mais, considerando desafios técnicos, pedagógicos e de alinhamento com o parceiro.
 
@@ -212,7 +211,7 @@ Trata-se de uma oportunidade de natureza relacional. Sua probabilidade de ocorr�
 
 Trata-se de uma oportunidade de natureza acadêmica. Sua probabilidade de ocorrência foi estimada em 90%, pois o projeto envolve desafios reais de arquitetura de banco de dados, design de interface e integração entre front-end e back-end em um contexto de produto com usuários reais. O impacto foi classificado como moderado porque, caso essa oportunidade se concretize, os desenvolvedores(nosso grupo) sairão do projeto com experiência prática muito mais sólida do que em projetos puramente hipotéticos, o que impacta diretamente na empregabilidade e maturidade profissional. A combinação desses fatores resulta em uma classificação geral alta. Como plano de ação, a equipe deve registrar aprendizados ao final de cada sprint, documentar decisões técnicas com suas justificativas e encarar cada obstáculo do projeto como parte intencional da formação.
 
-## 2.2. Personas (sprint 1)
+## 2.2. Personas
 Durante essa seção, nossa equipe utilizou o conceito de proto-personas para identificar os perfis de usuários que a plataforma irá atender. Proto-personas são representações hipotéticas construídas com base no conhecimento prévio da equipe e nos dados disponíveis sobre o contexto do projeto, sem necessariamente passar por pesquisas formais com usuários reais (GOTHELF; SEIDEN, 2013). O objetivo desse mapeamento foi identificar os principais perfis, analisando suas dores, necessidades e metas, de forma a criar proximidade com os usuários, direcionar cada funcionalidade a ser desenvolvida e mapear a ideia central do projeto.
 
 ### 2.2.1 Persona - Coordenadora
@@ -251,7 +250,7 @@ Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-## 2.3. User Stories (sprints 1 a 5)
+## 2.3. User Stories
 
 Identificação | US01
 --- | ---
@@ -344,13 +343,13 @@ User Story | "Eu, como aluno ativo na plataforma, quero visualizar um banner de 
 Critério de aceite 1 | CR1: Dado que o aluno acessa seu portal, quando sua frequência estiver abaixo de 95%, então o sistema exibe um banner de alerta visível no topo da página informando a situação.
 Critério de aceite 2 | CR2: Dado que o aluno acessa seu portal, quando sua frequência estiver dentro do limite exigido, então o banner de alerta não é exibido.
 Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de forma isolada utilizando dados mockados de frequência, sem depender da implementação completa do registro de presença.</li><li>N: A posição do banner na tela, o texto exibido e o limiar exato de frequência que dispara o alerta são negociáveis com o parceiro sem alterar a essência da história.</li><li>V: Entrega valor direto ao aluno ao torná-lo consciente da sua situação de frequência, permitindo que ele aja preventivamente antes de atingir o critério de evasão.</li><li>E: A complexidade é baixa, envolvendo apenas a lógica de exibição condicional do banner com base no percentual de frequência já registrado no sistema.</li><li>S: Focada exclusivamente na exibição do alerta de frequência no portal do aluno. Não inclui ações pós-alerta, notificações para o gestor nem histórico de alertas visualizados.</li><li>T: Pode ser testada verificando se o banner aparece corretamente quando a frequência está abaixo de 95% e se não é exibido quando a frequência está dentro do limite exigido.</li></ul>
-# <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
+# <a name="c3"></a>3. Projeto da Aplicação Web 
 
-## 3.1. Requisitos do Sistema (sprints 1 a 5)
+## 3.1. Requisitos do Sistema 
 
 *Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais qualidades. Atualize a cada sprint conforme os requisitos evoluem.*
 
-### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
+### 3.1.1. Requisitos Funcionais 
 
 
 | ID    | Descrição | Prioridade | Status |
@@ -375,7 +374,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF018 | O sistema deve permitir que integrantes autorizados da equipe visualizem, registrem, atualizem e removam anotações qualitativas associadas a um aluno, mantendo a identificação do autor e a data do registro | Média | Parcialmente implementado |
 | RF019 | O sistema deve permitir que gestores e coordenadores marquem alertas de evasão como resolvidos, registrando a data da resolução | Média | Parcialmente implementado |
 
-### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
+### 3.1.2. Regras de Negócio
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
@@ -405,7 +404,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 > **Pendência de implementação:** autenticação e autorização por perfil já são aplicadas de forma centralizada. O endpoint de resolução ainda deve bloquear alertas já resolvidos para atender integralmente à RN023.
 
-### 3.1.3. Requisitos Não Funcionais — baseados em ISO/IEC 25010 e FURPS+ (sprints 1 a 5)
+### 3.1.3. Requisitos Não Funcionais — baseados em ISO/IEC 25010 e FURPS+ 
 
 
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
@@ -420,7 +419,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile com Scrum, entregas incrementais versionadas no Git e documentação técnica (RTM e Matriz RF→RN→Endpoint) mantida atualizada conforme o código (Seções 3.1.4 e 3.9).           |
 
 
-### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
+### 3.1.4. Matriz RF → RN → Endpoint
 
 | RF | RN associadas | Endpoint | Método | Status |
 |---|---|---|---|---|
@@ -447,9 +446,9 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE | Implementado |
 | RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH | Implementado |
 
-## 3.2. Arquitetura (sprints 1 a 5)
+## 3.2. Arquitetura
 
-### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
+### 3.2.1. Diagrama de Arquitetura 
 
 A arquitetura da plataforma Pulse Mais foi desenvolvida seguindo o padrão de Arquitetura em Camadas (Layered Architecture), com separação entre as camadas de View, Controller e Model. Essa estrutura foi adotada para promover maior organização do sistema, facilitar sua manutenção e permitir a evolução da aplicação de forma escalável. A divisão em camadas garante que cada componente possua responsabilidades bem definidas, reduzindo o acoplamento entre os módulos e tornando o desenvolvimento mais estruturado.
 
@@ -473,7 +472,7 @@ A camada Model concentra os componentes responsáveis pela representação e man
 O banco de dados PostgreSQL atua como repositório central das informações da plataforma, armazenando dados acadêmicos, administrativos e de acompanhamento dos usuários. Dessa forma, o sistema estabelece uma única fonte confiável de dados (Single Source of Truth, SSOT), garantindo consistência e integridade das informações utilizadas pelos diferentes módulos da aplicação.
 
 
-### 3.2.2. Diagrama de Casos de Uso (sprint 1)
+### 3.2.2. Diagrama de Casos de Uso
 
 <div align="center">
   <sub>Figura 11 — Diagrama de Caso de Uso</sub><br>
@@ -482,7 +481,7 @@ O banco de dados PostgreSQL atua como repositório central das informações da 
 </div>
 
 
-### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
+### 3.2.3. Diagrama de Classes do Domínio 
 
 A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa o diagrama de classe do domínio, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
 
@@ -555,7 +554,7 @@ Vale ressaltar que ainda não foi implementado a funcionalidade dos relatórios,
 
 Apresenta o perfil do gestor e é o diagrama mais abrangente. O GestorService depende do GestorRepository, que expõe findAllAlunos() e findAlunoByRa() retornando objetos do tipo AlunoGestor. Essa classe de dados é a mais completa do sistema: além dos campos de identidade, inclui frequência, empregabilidade, empresa, cargo e faixa salarial — tudo que o gestor precisa para analisar o impacto da instituição. Os relacionamentos pertence a e gerenciado por entre AlunoGestor, Turma e Gestor são explicitados na camada Model.
 
-### 3.2.4. Diagrama de Sequência UML (sprint 3)
+### 3.2.4. Diagrama de Sequência UML 
 
 A arquitetura do sistema foi modelada utilizando diagramas de sequência para detalhar a interação entre os componentes e as responsabilidades de cada ator.
 
@@ -595,15 +594,15 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
+### 3.2.5. Diagrama de Atividades ou Estados
 
 *Ao menos um fluxo relevante em UML ou BPMN. Use a notação da ferramenta escolhida de forma consistente (sem misturar convenções).*
 
-### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
+### 3.2.6. Diagrama de Implantação 
 
 *Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP.*
 
-### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
+### 3.2.7. Padrões de Projeto Aplicados 
 
 A arquitetura da plataforma foi organizada em camadas, seguindo a separação entre rotas, controllers, services, repositories e banco de dados. Este projeto prevê módulos com regras distintas para aluno, coordenador, gestor e psicólogo, a adoção dos padrões abaixo tem como objetivo evitar que regras de negócio, consultas SQL, validação de entrada e respostas HTTP fiquem concentradas nos mesmos arquivos.
 
@@ -631,7 +630,7 @@ A arquitetura da plataforma foi organizada em camadas, seguindo a separação en
 
 Portanto, os padrões escolhidos não foram adotados apenas por formalidade. Eles respondem a necessidades concretas do projeto: centralizar dados antes dispersos em planilhas, proteger informações sensíveis, consolidar indicadores confiáveis, permitir regras de alerta ajustáveis e manter a API organizada para que novos endpoints sejam implementados sem comprometer módulos já existentes.
 
-## 3.3. Wireframes (sprint 2)
+## 3.3. Wireframes
 Nessa seção, desenvolvemos os wireframes de baixa fidelidade e wireflows da nossa aplicação web. Wireframes são representações visuais simplificadas de uma interface, que, no desenvolvimento do nosso projeto, foram utilizados para mapear e planejar o layout e a organização dos elementos presentes na nossa plataforma web ainda na fase inicial de desenvolvimento (AELA, 2022). Já os wireflows são diagramas que representam o fluxo de navegação entre as telas, mostrando por onde o usuário passa ao realizar determinadas ações, como cadastro, login, acesso a informações e submissão de dados.
 
 As imagens a seguir representam os wireframes e wireflows desenvolvidos no nosso projeto, exibindo as estruturas básicas e as funcionalidades previstas na aplicação. Assim, é possível mapear todas as interações, fluxos, funcionalidades e as informações relevantes de cada seção, validando‑as junto aos parceiros de desenvolvimento antes da implementação em produção.
@@ -886,7 +885,7 @@ Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e statu
 
 Na tela de comunicados, o gestor visualiza o histórico de publicações anteriores em cards com imagem, título e botão de acesso, podendo localizá-las pelo campo de busca e filtro no topo. Na seção inferior, é possível redigir e publicar um novo comunicado diretamente pelo campo de texto, finalizando com o botão "Postar". Dessa forma, toda a comunicação com os alunos fica centralizada e registrada na plataforma.
 
-## 3.4. Guia de estilos (sprint 3)
+## 3.4. Guia de estilos 
 
 Nesta seção, desenvolvemos o guia de estilos, documento com regras do que pode e não pode ser feito pela marca (CANVA, 2024), reunindo as informações visuais que orientam o desenvolvimento e a manutenção da interface da aplicação, abrangendo os principais elementos que compõem sua identidade visual: paleta de cores, tipografia, iconografia e imagens.
 
@@ -999,7 +998,7 @@ A iconografia do projeto desempenha um papel essencial na construção da identi
 
 Os elementos visuais foram selecionados com base em critérios de simplicidade, clareza e coerência com as funcionalidades do sistema, representando áreas como perfil, dashboard, notificações, calendário, documentos e mensagens. Além disso, todos os ícones foram aplicados de forma uniforme em estilo, tamanho e cores, garantindo harmonia visual e uma experiência consistente em todas as telas da plataforma.
 
-## 3.5 Protótipo de alta fidelidade (sprint 3)
+## 3.5 Protótipo de alta fidelidade 
 
 O protótipo de alta fidelidade para plataforma Pulse Mais foi desenvolvido utilizando a ferramenta Figma com o objetivo de representar visualmente a versão final do sistema de forma mais próxima da aplicação real. Durante o processo de prototipação, foram definidos elementos como identidade visual, tipografia, componentes interativos, organização das informações e fluxos de navegação, priorizando usabilidade, acessibilidade e experiência do usuário. As telas desenvolvidas contemplam os diferentes perfis da plataforma, permitindo uma navegação intuitiva e organizada, além de possibilitar a validação das funcionalidades antes da etapa de desenvolvimento. A seguir, são apresentadas algumas imagens demonstrativas do protótipo de alta fidelidade elaborado pela equipe, bem como o link público para acesso ao protótipo completo no Figma: https://www.figma.com/design/b8tL1GIVmP91w0cSl2tS6I/wireframes?node-id=0-1&m=dev&t=dlMHlEUuagufVuaA-1 .
 
@@ -1241,7 +1240,7 @@ A Tela Jornada (Mobile) apresenta ao aluno sua trajetória dentro da Pulse Mais 
 A Tela Comunicados (Mobile) centraliza os avisos, eventos e oportunidades compartilhados pela equipe da Pulse Mais, permitindo que os alunos acompanhem as informações institucionais diretamente pelo celular. Os comunicados são exibidos em formato de cards contendo categoria, título, descrição resumida e acesso aos detalhes completos, além de contar com um campo de busca para facilitar a localização de conteúdos específicos. O layout foi desenvolvido para garantir boa legibilidade em telas menores e proporcionar uma navegação simples e eficiente. Esta tela está diretamente relacionada à US08.
 
 
-## 3.6. Modelagem do banco de dados (sprints 2 e 4)
+## 3.6. Modelagem do banco de dados 
 Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados.
 A partir do escopo da PulseMais, dos requisitos funcionais e das User Stories, foram identificadas 11 entidades principais e seus respectivos atributos, além dos relacionamentos entre elas. Nesse contexto, a cardinalidade foi definida para indicar quantas ocorrências de uma entidade podem se relacionar com outra, como em relações do tipo um-para-um (1:1), um-para-muitos (1:N) ou muitos-para-muitos (N:M).
 Ainda no DER, também foram definidas as chaves primárias (PK), responsáveis por identificar unicamente cada registro, e as chaves estrangeiras (FK), responsáveis por estabelecer a ligação entre as entidades e estruturar seus relacionamentos. Posteriormente, no modelo físico, essas definições foram implementadas juntamente com os tipos de dados e as restrições de cada atributo, como VARCHAR, NOT NULL e outras constraints, garantindo a integridade referencial, a consistência dos dados e a aderência às regras de negócio do sistema.
@@ -1318,7 +1317,7 @@ A tabela a seguir descreve cada relação em linguagem acessível, indicando qua
   </tbody>
 </table>
 
-### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
+### 3.6.1. Modelo Entidade-Relacionamento (ER) 
 
 Nessa seção desenvolvemos o Modelo ER Conceitual, responsável por representar de forma abstrata a estrutura do banco de dados e as regras de negócio do sistema (DEVMEDIA, [s. d.]).
 
@@ -1331,7 +1330,7 @@ Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dado
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
+### 3.6.2. Diagrama Entidade-Relacionamento (DER) 
 
 Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o modelo conceitual e o físico, onde a estrutura dos dados é organizada de forma técnica e próxima da implementação. Ele detalha atributos, chaves primárias (PK), chaves estrangeiras (FK), cardinalidades e já considera princípios de normalização mas sem depender de um SGBD específico.
 
@@ -1343,7 +1342,7 @@ Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o mod
 
 No diagrama desenvolvido, o modelo gira em torno da entidade Aluno, que se relaciona com as demais entidades do sistema. Um aluno pertence a uma Turma (gerenciada por um Coordenador), frequenta Aulas (agrupadas nas turmas via contem) e pode participar de Eventos. Seu progresso acadêmico é registrado em um Relatório, acompanhado por um Psicólogo, e sua inserção no mercado é rastreada em Empregabilidade. Alertas podem ser gerados para o aluno e são visíveis ao Gestor. Por fim, ao concluir o percurso, o aluno recebe um Certificado.
 
-### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
+### 3.6.3. Modelo Relacional e Modelo Físico 
 
 Nessa seção desenvolvemos o Modelo Relacional e o Modelo Físico que representam as etapas finais do processo de modelagem do banco de dados. Ambos os modelos consolidam as decisões conceituais e lógicas estabelecidas no Modelo ER Conceitual (seção 3.6.1) e no Diagrama Entidade-Relacionamento (seção 3.6.2), traduzindo-as em uma estrutura concreta, executável e reproduzível. A implementação foi realizada integralmente em PostgreSQL, por meio de um arquivo de migração DDL que define todas as tabelas, restrições e índices do sistema.
 
@@ -1585,7 +1584,7 @@ CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
 ```
 
 
-### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
+### 3.6.4. Consultas SQL e lógica proposicional 
 ## Introdução
 
 As consultas SQL são comandos usados para se comunicar com um banco de dados, permitindo buscar, atualizar ou remover informações armazenadas em tabelas. Toda vez que você faz login em um sistema, pesquisa um produto ou consulta um extrato, há consultas sendo executadas nos bastidores para encontrar exatamente o que você precisa.
@@ -1676,7 +1675,7 @@ Essa consulta SQL é utilizada para excluir os registros de notificações do si
 | **Expressão lógica proposicional** | $A \land B$ |
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-## 3.7 WebAPI e endpoints (sprints 3 e 4)
+## 3.7 WebAPI e endpoints 
 
 Nesta seção, apresentamos a documentação da Web API e dos endpoints que serão implementados no backend do sistema. O objetivo desta documentação é estabelecer um contrato claro entre o frontend e o backend, definindo as rotas, os dados esperados e as respostas de cada operação, servindo como guia tanto para o desenvolvimento quanto para futuras manutenções do sistema.
 
@@ -4551,7 +4550,7 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 | RF018 | `/anotacoes/:id` | DELETE | Remove anotação qualitativa |
 | RF019 | `/gestao/alertas/:id/resolver` | PATCH | Marca alerta de evasão como resolvido |
 
-## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
+## 3.8. Autenticação, Autorização e Resiliência
 
 ### 3.8.1. Autenticação
 
@@ -4569,7 +4568,7 @@ O middleware do back-end valida a sessão antes das rotas funcionais e aplica au
 
 *Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.).*
 
-## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
+## 3.9. Matriz de Rastreabilidade (RTM) 
 
 
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Status | Evidência |
@@ -4613,7 +4612,7 @@ O middleware do back-end valida a sessão antes das rotas funcionais e aplica au
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
-## 4.1. Primeira versão da aplicação web (sprint 3)
+## 4.1. Primeira versão da aplicação web 
 
 A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-end da aplicação. O time configurou o servidor em Node.js com TypeScript, modelou o banco PostgreSQL conforme a seção 3.6 e implementou 9 dos 10 requisitos funcionais previstos à época da sprint 3 (posteriormente refinados e expandidos para os 19 RFs da seção 3.1.1). A arquitetura segue o padrão MVC em camadas (routes → controller → service → repository → model), usa Jest para os testes automatizados e Git para versionamento.
 
@@ -4734,7 +4733,7 @@ Outra dificuldade, também resolvida durante a sprint, foi um bug no schema da t
 A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard de Indicadores), com as agregações previstas na seção 3.1.4; iniciar a integração com o front-end, aplicando o Guia de Estilos da seção 3.4 e o Protótipo de Alta Fidelidade da seção 3.5; consolidar os testes de integração automatizados, conforme a seção 5.1; atualizar a documentação técnica (RTM, Matriz RF→RN→Endpoint e diagramas de sequência) para refletir o código que de fato foi implementado; e preparar a infraestrutura para a camada de autenticação prevista na sprint 5.
 
 
-## 4.2. Segunda versão da aplicação web (sprint 4)
+## 4.2. Segunda versão da aplicação web 
 
 A sprint 4 consolidou a passagem da segunda versão para uma aplicação web navegável e integrada. Na sprint 3, o projeto já possuía a base em Node.js, TypeScript, PostgreSQL e a maior parte dos endpoints transacionais. Dessa forma, o foco foi concluir o dashboard que havia ficado pendente, conectar telas reais aos endpoints, ampliar os fluxos por perfil de usuário e validar o comportamento da API por testes manuais e automatizados.
 
@@ -4909,7 +4908,7 @@ A integração entre o back-end e o front-end também apresentou desafios import
 
 Por fim, a resolução de conflitos de merge exigiu atenção especial da equipe. Como vários integrantes atuaram simultaneamente em arquivos de HTML, CSS, JavaScript e documentação, ocorreram conflitos entre diferentes versões dos mesmos componentes e páginas. A solução desses conflitos demandou análise manual das alterações, comparação entre implementações e validação conjunta das correções, assegurando tanto a integridade funcional quanto a consistência visual da aplicação antes da integração final ao repositório.
 
-### (d) Próximos passos (sprint 5)
+### (d) Próximos passos
 
 Na Sprint 5, os próximos passos consistem em concluir a implementação da autenticação e do controle de sessão, garantindo a validação segura de credenciais, além de aplicar mecanismos de autorização por perfil nas rotas sensíveis. Também será realizada a revisão dos fluxos que manipulam dados restritos, com foco em prontuários, anotações e alertas.
 
@@ -4919,7 +4918,7 @@ Entre as funcionalidades previstas, destacam-se a implementação da tela de cad
 
 Por fim, a documentação será atualizada com registros da aplicação em funcionamento, evidenciando os principais fluxos do sistema, incluindo dashboard, portal do aluno, gestão de turmas e alunos, comunicados, importação de dados, prontuário psicológico e execução da suíte de testes.
 
-## 4.3. Versão final da aplicação web (sprint 5)
+## 4.3. Versão final da aplicação web
 
 A versão final substitui o acesso demonstrativo por autenticação real para aluno, coordenadora, gestor e psicóloga. A entrada comum ocorre em `/login.html`, com validação de e-mail ou RA/RM e senha no banco. A sessão assinada é mantida em cookie protegido, e um middleware central impede tanto o acesso sem autenticação quanto a consulta de dados de outro usuário ou de módulos incompatíveis com o perfil. As senhas iniciais foram migradas para hashes bcrypt e os identificadores fixos deixaram de definir autorização no front-end.
 
@@ -4927,7 +4926,7 @@ O principal refinamento em relação à Sprint 4 foi transferir a confiança do 
 
 # <a name="c5"></a>5. Testes
 
-## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
+## 5.1. Relatório de testes de integração de endpoints automatizados
 
 ### 5.1.1. Estratégia de Testes
 
@@ -5463,7 +5462,7 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 | RF018 | CT-G26-OK, CT-G26-404 | — | `DELETE /anotacoes/:id` | Integration/E2E |
 | RF019 | CT-G27-OK, CT-G27-400, CT-G27-404 | RN023 | `PATCH /gestao/alertas/:id/resolver` | Integration/E2E |
 
-## 5.2. Testes de usabilidade (sprint 5)
+## 5.2. Testes de usabilidade 
 
 ### 5.2.1. Relatório de testes de guerrilha
 
@@ -5673,7 +5672,7 @@ Como prioridade imediata, destacam-se os itens de severidade 4 e 3, que envolvem
 
 
 
-# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
+# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing 
 
 ## 6.1 Resumo Executivo
 
@@ -5828,7 +5827,7 @@ A estrutura de custos da Nexus é orientada à manutenção da qualidade, confia
 
 # <a name="c7"></a>
 
-## 7. Conclusões e trabalhos futuros (sprint 5)
+## 7. Conclusões e trabalhos futuros 
 
 Ao longo das cinco sprints, a solução da aplicação web desenvolvida avançou de forma consistente em relação aos objetivos que foram planejados e descritos na seção 2, ao substituir o cenário de múltiplas planilhas dispersas por uma plataforma centralizada integrada a um banco de dados relacional, capaz de registrar e consultar informações de dados pessoais dos alunos, jornada, frequência, empregabilidade, entrega de atividades e atendimentos psicológicos dos jovens atendidos pela Pulse Mais. Essa centralização permite que gestores, coordenação e psicólogos acessem, em poucos cliques, o histórico completo de cada aluno e indicadores consolidados, tornando possível mapear alunos em risco de evasão, formados, capacitados e empregados, reduzindo retrabalho, aumentando a transparência e apoiando a tomada de decisão baseada em dados para comunicação com financiadores e parceiros, consolidando tudo em uma única plataforma institucional da Pulse Mais.
 
@@ -5841,7 +5840,7 @@ Por outro lado, os testes realizados ao longo do desenvolvimento — documentado
 Além dessas melhorias identificadas durante o desenvolvimento, vislumbram-se outras oportunidades de evolução para ciclos futuros do projeto. Uma delas é o desenvolvimento de modelos preditivos para analisar dados históricos de frequência, engajamento e empregabilidade, permitindo sinalizar possíveis gaps e perfis de risco com antecedência e apoiando de forma mais sofisticada as decisões estratégicas da Pulse Mais. Outra é a ampliação do escopo de personas contempladas, incorporando explicitamente a persona "Mentor", já presente na lógica de give back da Pulse Mais, com um módulo dedicado para cadastro, agendamento e registro de sessões de mentoria, bem como pareamento entre mentores e alunos a partir de filtros da base de dados. Também se sugerem futuras implementações como relatórios exportáveis para apresentações a financiadores, métricas adicionais de impacto como retenção em emprego e ingresso em ensino superior, envio de notificações por e-mail diretamente da plataforma, integração e agendamento de eventos pelo Google Calendar e, em etapas posteriores, outros canais, além de evoluções de performance e escalabilidade da aplicação, de forma que a solução possa se consolidar, no longo prazo, como espinha dorsal da operação de dados da Pulse Mais.
 
 
-# <a name="c8"></a>8. Referências (sprints 1 a 5)
+# <a name="c8"></a>8. Referências
 
 AELA. Wireframe: o que é, para que serve e como criar. Aela, 2022. Disponível em: <https://aelaschool.com/designvisual/wireframe-o-que-e-para-que-serve/>. Acesso em: 24 jun. 2026.
 
