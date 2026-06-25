@@ -3,7 +3,7 @@ import cors from 'cors';
 import alunoRoutes from './routes/aluno.routes';
 import psicologoRoutes from './routes/psicologo.routes';
 import empregoRoutes from './routes/emprego.routes';
-import pool from './config/databaseTeste';
+import pool from './database/connection';
 import coordenadoraRoutes from './routes/coordenadora.routes';
 import gestorRoutes from './routes/gestor.routes';
 import turmasRoutes from './routes/turmasRoutes';

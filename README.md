@@ -297,10 +297,10 @@ Por padrão, a aplicação ficará disponível em:
 http://localhost:3000
 ```
 
-Ao acessar a rota principal, o servidor redireciona para a tela de login da coordenadora:
+Ao acessar a rota principal, o servidor redireciona para a tela de login:
 
 ```text
-http://localhost:3000/coordenadora/login.html
+http://localhost:3000/login.html
 ```
 
 Também é possível verificar se a API está rodando pela rota:

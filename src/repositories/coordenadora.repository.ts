@@ -1,4 +1,4 @@
-import pool from '../config/databaseTeste';
+import pool from '../database/connection';
 import { AlunoCoordenadora, AtualizarFrequencia, ComunicadoCoordenadora, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, Relatorio } from '../database/models/coordenadora.model';
 
 interface FiltrosAlunoCoordenadora {

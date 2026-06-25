@@ -1,8 +1,8 @@
-import pool from '../../config/databaseTeste';
+import pool from '../../database/connection';
 import { Aluno } from '../../database/models/aluno.model';
 import { AlunoRepository } from '../../repositories/aluno.repository';
 
-jest.mock('../../config/databaseTeste', () => ({
+jest.mock('../../database/connection', () => ({
   __esModule: true,
   default: {
     query: jest.fn(),

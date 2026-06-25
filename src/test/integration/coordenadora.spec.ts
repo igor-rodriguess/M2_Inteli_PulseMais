@@ -1,9 +1,9 @@
 import request from 'supertest';
-import pool from '../../config/databaseTeste';
+import pool from '../../database/connection';
 import app from '../../app';
 import { AlunoCoordenadora, Coordenadora, Relatorio } from '../../database/models/coordenadora.model';
 
-jest.mock('../../config/databaseTeste', () => ({
+jest.mock('../../database/connection', () => ({
   __esModule: true,
   default: {
     query: jest.fn(),
@@ -308,7 +308,7 @@ describe('CoordenadoraRoutes', () => {
     expect(response.status).toBe(500);
     expect(response.body).toEqual({ error: 'Erro interno ao registrar frequência.' });
   });
-  it('POST /coordenadora/:rm/alunos/:ra/observações deve registrar observacao com sucesso', async () => {
+  it('POST /coordenadora/:rm/alunos/:ra/observacoes deve registrar observacao com sucesso', async () => {
     const body = {
       info_simplificada: 'Aluno demonstrou evolução significativa.',
       observacoes: 'Participou ativamente das atividades em grupo.',
@@ -317,7 +317,7 @@ describe('CoordenadoraRoutes', () => {
     queryMock.mockResolvedValueOnce({ rowCount: 1 });
 
     const response = await request(app)
-      .post('/coordenadora/1011/alunos/1/observações')
+      .post('/coordenadora/1011/alunos/1/observacoes')
       .send(body);
 
     expect(response.status).toBe(201);
@@ -334,9 +334,9 @@ describe('CoordenadoraRoutes', () => {
     );
   });
 
-  it('POST /coordenadora/:rm/alunos/:ra/observações deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
+  it('POST /coordenadora/:rm/alunos/:ra/observacoes deve retornar 400 quando campos obrigatorios estiverem ausentes', async () => {
     const response = await request(app)
-      .post('/coordenadora/1011/alunos/1/observações')
+      .post('/coordenadora/1011/alunos/1/observacoes')
       .send({
         observacoes: 'Participou ativamente das atividades em grupo.',
         data: '2026-05-25',
@@ -347,7 +347,7 @@ describe('CoordenadoraRoutes', () => {
     expect(queryMock).not.toHaveBeenCalled();
   });
 
-  it('POST /coordenadora/:rm/alunos/:ra/observações deve retornar 500 quando ocorrer erro inesperado', async () => {
+  it('POST /coordenadora/:rm/alunos/:ra/observacoes deve retornar 500 quando ocorrer erro inesperado', async () => {
     const body = {
       info_simplificada: 'Aluno demonstrou evolução significativa.',
       observacoes: 'Participou ativamente das atividades em grupo.',
@@ -356,7 +356,7 @@ describe('CoordenadoraRoutes', () => {
     queryMock.mockRejectedValueOnce(new Error('Erro no banco'));
 
     const response = await request(app)
-      .post('/coordenadora/1011/alunos/1/observações')
+      .post('/coordenadora/1011/alunos/1/observacoes')
       .send(body);
 
     expect(response.status).toBe(500);

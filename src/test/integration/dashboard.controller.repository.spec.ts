@@ -1,10 +1,10 @@
 import { Request, Response } from 'express';
-import pool from '../../config/databaseTeste';
+import pool from '../../database/connection';
 import { DashboardController } from '../../controllers/dashboard.controller';
 import { DashboardRepository } from '../../repositories/dashboard.repository';
 import { DashboardService } from '../../services/dashboard.service';
 
-jest.mock('../../config/databaseTeste', () => ({
+jest.mock('../../database/connection', () => ({
   __esModule: true,
   default: {
     query: jest.fn(),
