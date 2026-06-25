@@ -77,11 +77,8 @@ router.post('/coordenadora/:rm/alunos/:ra/frequencias', (req, res, next) => {
   controller.registrarFrequencia(req, res).catch(next);
 });
 
-router.post([
-  '/coordenadora/:rm/alunos/:ra/observa%C3%A7%C3%B5es',
-  '/coordenadora/:rm/alunos/:ra/observações',
-], (req, res, next) => {
-  console.log('[ROUTE] POST /coordenadora/:rm/alunos/:ra/observações - Requisicao recebida', {
+router.post('/coordenadora/:rm/alunos/:ra/observacoes', (req, res, next) => {
+  console.log('[ROUTE] POST /coordenadora/:rm/alunos/:ra/observacoes - Requisicao recebida', {
     rm: req.params.rm,
     ra: req.params.ra,
     body: req.body,
@@ -97,14 +94,6 @@ router.patch('/coordenadora/:rm/alunos/:ra/frequencias/:id_aula', (req, res, nex
     body: req.body,
   });
   controller.atualizarFrequencia(req, res).catch(next);
-});
-
-router.get('/coordenadora/:rm/alunos/:ra/relatórios', (req, res, next) => {
-  console.log('[ROUTE] GET /coordenadora/:rm/alunos/:ra/relatorios - Requisicao recebida', {
-    rm: req.params.rm,
-    ra: req.params.ra,
-  });
-  controller.listarRelatorios(req, res).catch(next); 
 });
 
 router.get('/coordenadora/:rm/alunos/:ra/relatorios', (req, res, next) => {

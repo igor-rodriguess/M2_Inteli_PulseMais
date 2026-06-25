@@ -6,12 +6,10 @@
   box-sizing: border-box;
 }
 
-
 * {
   margin: 0;
   padding: 0;
 }
-
 
 img,
 picture,
@@ -19,7 +17,6 @@ svg {
   display: block;
   max-width: 100%;
 }
-
 
 input,
 button,
@@ -45,7 +42,6 @@ ol {
   list-style: none;
 }
 
-
 body {
   font-family: var(--fonte);
   font-size: var(--texto-base);
@@ -56,17 +52,24 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-weight: var(--peso-semibold);
   line-height: 1.25;
   color: var(--texto-principal);
 }
 
-h1 { font-size: var(--texto-2xl); }
-h2 { font-size: var(--texto-xl); }
-h3 { font-size: var(--texto-lg); }
-
+h1 {
+  font-size: var(--texto-2xl);
+}
+h2 {
+  font-size: var(--texto-xl);
+}
+h3 {
+  font-size: var(--texto-lg);
+}
 
 a {
   color: var(--cor-secundaria);
@@ -76,12 +79,10 @@ a:hover {
   color: var(--cor-primaria);
 }
 
-
 :focus-visible {
   outline: 2px solid var(--cor-secundaria);
   outline-offset: 2px;
 }
-
 
 /* Foco dos campos: borda azul + anel suave, sem o outline padrão */
 input:focus,
@@ -91,7 +92,6 @@ textarea:focus {
   border-color: var(--cor-secundaria);
   box-shadow: 0 0 0 3px rgba(86, 150, 214, 0.18);
 }
-
 
 /* A busca já mostra o foco no contêiner (:focus-within), então o input interno não leva o anel */
 .busca-input:focus {

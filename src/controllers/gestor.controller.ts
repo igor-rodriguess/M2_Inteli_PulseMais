@@ -363,4 +363,52 @@ export class GestorController {
       });
     }
   }
+
+  async cadastrarAluno(req: Request, res: Response): Promise<Response> {
+    try {
+      const perfil = String(req.get('x-perfil') ?? '').toLowerCase();
+      const perfisPermitidos = ['gestor', 'coordenador', 'coordenadora'];
+
+      if (!perfisPermitidos.includes(perfil)) {
+        return res.status(403).json({ error: 'Perfil sem permissao para cadastrar alunos.' });
+      }
+
+      const rm = Number(req.params.rm);
+      if (!Number.isInteger(rm) || rm <= 0) {
+        return res.status(400).json({ error: 'RM invalido.' });
+      }
+
+      const body = req.body ?? {};
+      const nome = typeof body.nome === 'string' ? body.nome.trim() : '';
+      const cpf = typeof body.cpf === 'string' ? body.cpf.replace(/\D/g, '') : '';
+      const email = typeof body.email_primario === 'string' ? body.email_primario.trim() : '';
+
+      if (!nome || !cpf || !email) {
+        return res.status(400).json({ error: 'Campos obrigatorios ausentes: nome, cpf, email_primario.' });
+      }
+
+      const dados = {
+        nome,
+        cpf,
+        email_primario: email,
+        tel_primario: typeof body.tel_primario === 'string' ? body.tel_primario : undefined,
+        genero: typeof body.genero === 'string' ? body.genero : undefined,
+        data_nasc: typeof body.data_nasc === 'string' ? body.data_nasc : undefined,
+        data_ingresso: typeof body.data_ingresso === 'string' ? body.data_ingresso : undefined,
+        categoria: typeof body.categoria === 'string' ? body.categoria : undefined,
+      };
+
+      const raCriado = await this.gestorService.cadastrarAluno(dados as any);
+
+      return res.status(201).json({ message: 'Aluno cadastrado com sucesso.', ra: raCriado });
+    } catch (error) {
+      const err = error as any;
+
+      if (err && err.statusCode === 409) {
+        return res.status(409).json({ error: err.message || 'Conflito ao cadastrar aluno.' });
+      }
+
+      return res.status(500).json({ error: 'Erro interno ao cadastrar aluno.' });
+    }
+  }
 };

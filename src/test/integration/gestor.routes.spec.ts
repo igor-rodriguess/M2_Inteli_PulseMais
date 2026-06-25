@@ -1,9 +1,9 @@
 import request from 'supertest';
-import pool from '../../config/databaseTeste';
+import pool from '../../database/connection';
 import { AlunoDetalhadoGestor, AlunoGestor } from '../../database/models/gestor.model';
 import app from '../../app';
 
-jest.mock('../../config/databaseTeste', () => ({
+jest.mock('../../database/connection', () => ({
   __esModule: true,
   default: {
     query: jest.fn(),
@@ -434,7 +434,6 @@ describe('GestorRoutes', () => {
       expect(queryMock).toHaveBeenCalledWith(
         expect.stringContaining('INSERT INTO aluno'),
         expect.arrayContaining([
-          102,
           'Ana Lima',
           '98765432100',
           'ana.lima@gmail.com',
@@ -486,6 +485,47 @@ describe('GestorRoutes', () => {
         error: 'Estrutura do CSV nao corresponde ao modelo esperado.',
       });
       expect(queryMock).not.toHaveBeenCalled();
+    });
+
+    it('POST /gestor/importacao deve preencher dados faltantes com placeholders e gerar RA automatico', async () => {
+      queryMock
+        .mockResolvedValueOnce({ rows: [] })
+        .mockResolvedValueOnce({ rowCount: 1 });
+
+      const response = await anexarCsv(
+        'gestor',
+        [
+          cabecalhoCsv,
+          ',Aluno Sem Dados,,,,Masculino,2001-02-02,2024-02-01,Aluno,true',
+        ].join('\n'),
+      );
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual({
+        importados: 1,
+        conflitos: [],
+        ignorados: 0,
+      });
+      expect(queryMock).toHaveBeenNthCalledWith(
+        1,
+        expect.stringContaining('FROM aluno'),
+        [null, '##1', 'naocoletado1'],
+      );
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringContaining('INSERT INTO aluno'),
+        [
+          'Aluno Sem Dados',
+          '##1',
+          'naocoletado1',
+          '##',
+          'Masculino',
+          '2001-02-02',
+          '2024-02-01',
+          'Aluno',
+          true,
+        ],
+      );
     });
 
     it('POST /gestor/importacao deve retornar 500 quando ocorrer erro inesperado', async () => {

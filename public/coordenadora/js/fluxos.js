@@ -1,6 +1,6 @@
 (function () {
-  const modal = document.createElement('div');
-  modal.className = 'modal-fluxo';
+  const modal = document.createElement("div");
+  modal.className = "modal-fluxo";
   modal.hidden = true;
   modal.innerHTML = `
     <div class="modal-fluxo__caixa" role="dialog" aria-modal="true" aria-labelledby="modal-fluxo-titulo">
@@ -19,12 +19,12 @@
   }
 
   window.PulseModal = {
-    confirm({ titulo = 'Confirmar ação', texto = 'Deseja continuar?', confirmar = 'Confirmar', perigo = false } = {}) {
-      modal.querySelector('.modal-fluxo__titulo').textContent = titulo;
-      modal.querySelector('.modal-fluxo__texto').textContent = texto;
-      const botaoConfirmar = modal.querySelector('[data-modal-confirmar]');
+    confirm({ titulo = "Confirmar ação", texto = "Deseja continuar?", confirmar = "Confirmar", perigo = false } = {}) {
+      modal.querySelector(".modal-fluxo__titulo").textContent = titulo;
+      modal.querySelector(".modal-fluxo__texto").textContent = texto;
+      const botaoConfirmar = modal.querySelector("[data-modal-confirmar]");
       botaoConfirmar.textContent = confirmar;
-      botaoConfirmar.className = 'btn-fluxo ' + (perigo ? 'btn-fluxo--perigo' : 'btn-fluxo--primario');
+      botaoConfirmar.className = "btn-fluxo " + (perigo ? "btn-fluxo--perigo" : "btn-fluxo--primario");
       modal.hidden = false;
       renderIcons();
 
@@ -32,22 +32,22 @@
         const concluir = (resultado) => {
           modal.hidden = true;
           botaoConfirmar.onclick = null;
-          modal.querySelector('[data-modal-cancelar]').onclick = null;
+          modal.querySelector("[data-modal-cancelar]").onclick = null;
           resolve(resultado);
         };
         botaoConfirmar.onclick = () => concluir(true);
-        modal.querySelector('[data-modal-cancelar]').onclick = () => concluir(false);
+        modal.querySelector("[data-modal-cancelar]").onclick = () => concluir(false);
       });
-    }
+    },
   };
 
-  document.querySelectorAll('[data-abas]').forEach((container) => {
-    container.addEventListener('click', (event) => {
-      const aba = event.target.closest('[data-aba]');
+  document.querySelectorAll("[data-abas]").forEach((container) => {
+    container.addEventListener("click", (event) => {
+      const aba = event.target.closest("[data-aba]");
       if (!aba) return;
       const alvo = aba.dataset.aba;
-      container.querySelectorAll('[data-aba]').forEach((item) => item.classList.toggle('ativa', item === aba));
-      document.querySelectorAll('[data-aba-painel]').forEach((painel) => {
+      container.querySelectorAll("[data-aba]").forEach((item) => item.classList.toggle("ativa", item === aba));
+      document.querySelectorAll("[data-aba-painel]").forEach((painel) => {
         painel.hidden = painel.dataset.abaPainel !== alvo;
       });
     });

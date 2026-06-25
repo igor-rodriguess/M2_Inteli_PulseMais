@@ -44,4 +44,18 @@ export class GestorService {
   async importarHistoricoCsv(arquivo: ArquivoImportacaoCsv): Promise<ResultadoImportacaoCsv> {
     return this.gestorRepository.importarHistoricoCsv(arquivo);
   }
+
+  async cadastrarAluno(dados: {
+    ra: number;
+    nome: string;
+    cpf: string;
+    email_primario: string;
+    tel_primario?: string;
+    genero?: string;
+    data_nasc?: string;
+    data_ingresso?: string;
+    categoria?: string;
+  }): Promise<number> {
+    return this.gestorRepository.cadastrarAluno(dados);
+  }
 }; 

@@ -6,7 +6,6 @@
   background-color: var(--cinza-fundo);
 }
 
-
 /* ===== Barra lateral ===== */
 .sidebar {
   width: var(--largura-menu);
@@ -29,7 +28,6 @@
   align-self: center;
 }
 
-
 /* ===== Navegação ===== */
 .nav {
   display: flex;
@@ -45,7 +43,9 @@
   border-radius: var(--raio-sm);
   color: var(--branco);
   font-weight: var(--peso-medio);
-  transition: background-color var(--transicao), color var(--transicao);
+  transition:
+    background-color var(--transicao),
+    color var(--transicao);
 }
 
 .nav-link:hover {
@@ -58,7 +58,6 @@
   color: var(--branco);
 }
 
-
 /* Ícones Lucide: o traço segue o color do pai (currentColor) */
 .lucide {
   width: 20px;
@@ -67,16 +66,14 @@
   flex-shrink: 0;
 }
 
-
 .conteudo {
   flex: 1;
   width: 100%;
-  max-width: 1280px;   /* não esticar demais em telas largas */
+  max-width: 1280px; /* não esticar demais em telas largas */
   margin: 0 auto;
   padding: var(--espaco-6);
   background-color: var(--cinza-fundo);
 }
-
 
 /* ===== Card do usuário (rodapé da barra) ===== */
 .sidebar-user {
@@ -97,7 +94,10 @@
   display: grid;
   place-items: center;
 }
-.sidebar-user-avatar .lucide { width: 22px; height: 22px; }
+.sidebar-user-avatar .lucide {
+  width: 22px;
+  height: 22px;
+}
 
 .sidebar-user-info {
   display: flex;

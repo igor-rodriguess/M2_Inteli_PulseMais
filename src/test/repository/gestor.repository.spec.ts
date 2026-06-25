@@ -1,8 +1,8 @@
-import pool from '../../config/databaseTeste';
+import pool from '../../database/connection';
 import { AlunoDetalhadoGestor, AlunoGestor, Gestor } from '../../database/models/gestor.model';
 import { GestorRepository } from '../../repositories/gestor.repository';
 
-jest.mock('../../config/databaseTeste', () => ({
+jest.mock('../../database/connection', () => ({
   __esModule: true,
   default: {
     query: jest.fn(),
@@ -313,7 +313,6 @@ describe('GestorRepository', () => {
         3,
         expect.stringContaining('INSERT INTO aluno'),
         expect.arrayContaining([
-          102,
           'Ana Lima',
           '98765432100',
           'ana.lima@gmail.com',
@@ -354,6 +353,122 @@ describe('GestorRepository', () => {
         importados: 1,
         conflitos: [],
         ignorados: 1,
+      });
+    });
+
+    it('deve preencher campos obrigatorios faltantes com marcadores e deixar o RA automatico', async () => {
+      const arquivoComCamposFaltantes = {
+        ...arquivoCsv,
+        buffer: Buffer.from([
+          cabecalhoCsv,
+          ',Aluno Sem Dados,,, ,Masculino,2001-02-02,2024-02-01,Aluno,true',
+        ].join('\n')),
+      };
+      queryMock
+        .mockResolvedValueOnce({ rows: [] })
+        .mockResolvedValueOnce({ rowCount: 1 });
+      const repository = new GestorRepository();
+
+      const resultado = await (repository as any).importarHistoricoCsv(arquivoComCamposFaltantes);
+
+      expect(queryMock).toHaveBeenNthCalledWith(
+        1,
+        expect.stringContaining('FROM aluno'),
+        [null, '##1', 'naocoletado1'],
+      );
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringContaining('INSERT INTO aluno'),
+        [
+          'Aluno Sem Dados',
+          '##1',
+          'naocoletado1',
+          '##',
+          'Masculino',
+          '2001-02-02',
+          '2024-02-01',
+          'Aluno',
+          true,
+        ],
+      );
+      expect(resultado).toEqual({
+        importados: 1,
+        conflitos: [],
+        ignorados: 0,
+      });
+    });
+
+    it('deve converter datas nao coletadas para um valor padrao valido no banco', async () => {
+      const arquivoSemDatas = {
+        ...arquivoCsv,
+        buffer: Buffer.from([
+          cabecalhoCsv,
+          ',Aluno Sem Datas,#1,naocoletado1,#,NÃ£o coletado,NÃ£o coletado,,NÃ£o coletado,',
+        ].join('\n')),
+      };
+      queryMock
+        .mockResolvedValueOnce({ rows: [] })
+        .mockResolvedValueOnce({ rowCount: 1 });
+      const repository = new GestorRepository();
+
+      const resultado = await (repository as any).importarHistoricoCsv(arquivoSemDatas);
+
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringContaining('INSERT INTO aluno'),
+        [
+          'Aluno Sem Datas',
+          '#1',
+          'naocoletado1',
+          '#',
+          'NÃ£o coletado',
+          '1900-01-01',
+          '1900-01-01',
+          'NÃ£o coletado',
+          false,
+        ],
+      );
+      expect(resultado).toEqual({
+        importados: 1,
+        conflitos: [],
+        ignorados: 0,
+      });
+    });
+
+    it('deve converter datas em formato invalido para um valor padrao valido no banco', async () => {
+      const arquivoComDatasInvalidas = {
+        ...arquivoCsv,
+        buffer: Buffer.from([
+          cabecalhoCsv,
+          ',Aluno Datas Invalidas,#2,naocoletado2,#,Masculino,09/2024,#REF!,Aluno,',
+        ].join('\n')),
+      };
+      queryMock
+        .mockResolvedValueOnce({ rows: [] })
+        .mockResolvedValueOnce({ rowCount: 1 });
+      const repository = new GestorRepository();
+
+      const resultado = await (repository as any).importarHistoricoCsv(arquivoComDatasInvalidas);
+
+      expect(queryMock).toHaveBeenNthCalledWith(
+        2,
+        expect.stringContaining('INSERT INTO aluno'),
+        [
+          'Aluno Datas Invalidas',
+          '#2',
+          'naocoletado2',
+          '#',
+          'Masculino',
+          '1900-01-01',
+          '1900-01-01',
+          'Aluno',
+          false,
+        ],
+      );
+      expect(resultado).toEqual({
+        importados: 1,
+        conflitos: [],
+        ignorados: 0,
       });
     });
 
