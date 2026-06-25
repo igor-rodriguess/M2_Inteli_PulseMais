@@ -5,11 +5,18 @@
 
 # WAD - Web Application Document - Módulo 2 - Inteli
 
-**_Os trechos em itálico servem apenas como guia para o preenchimento da seção. Por esse motivo, não devem fazer parte da documentação final_**
 
-## Nome do Grupo
+## Grupo NEXUS
 
-#### Nomes dos integrantes do grupo
+#### Nomes dos integrantes do grupo:
+- Ana Camily
+- Enzo Campoi
+- Igor Rodrigues
+- Lucas Silva
+- Melissa D'Angelo
+- Miguel Rodrigues
+- Raphaela Luvizotto
+- Samuel Chen
 
 
 
