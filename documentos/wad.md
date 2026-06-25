@@ -5,9 +5,17 @@
 
 # WAD - Web Application Document - Módulo 2 - Inteli
 
-## Nome do Grupo
+## Grupo NEXUS
 
-#### Nomes dos integrantes do grupo
+#### Nomes dos integrantes do grupo:
+- Ana Camily
+- Enzo Campoi
+- Igor Rodrigues
+- Lucas Silva
+- Melissa D'Angelo
+- Miguel Rodrigues
+- Raphaela Luvizotto
+- Samuel Chen
 
 
 
