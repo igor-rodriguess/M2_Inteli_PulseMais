@@ -23,7 +23,68 @@ const TAMANHO_MAXIMO_FOTO_BYTES = 2 * 1024 * 1024;
 
 let alunoAtual = null;
 let comunicadosAtuais = [];
+let jornadaAtual = [];
 let ultimoElementoFocado = null;
+
+function normalizarTexto(valor) {
+  return String(valor || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function obterMes(valor) {
+  if (!valor) return '';
+
+  const data = new Date(valor);
+
+  if (Number.isNaN(data.getTime())) {
+    return normalizarTexto(String(valor).split(/[\/\-\s]+/)[1] || '');
+  }
+
+  return normalizarTexto(
+    data.toLocaleString('pt-BR', {
+      month: 'long',
+      timeZone: 'UTC',
+    })
+  );
+}
+
+function montarItensJornada(jornada) {
+  const aulas = Array.isArray(jornada?.aulas) ? jornada.aulas : [];
+  const eventos = Array.isArray(jornada?.eventos) ? jornada.eventos : [];
+  const certificados = Array.isArray(jornada?.certificados) ? jornada.certificados : [];
+
+  return [
+    ...aulas.map((aula) => ({
+      titulo: aula.tema,
+      data: aula.data,
+      status: aula.frequencia ? 'Concluido' : 'Em andamento',
+      classe: aula.frequencia ? 'concluido' : 'andamento',
+      descricao: aula.frequencia ? 'Presenca registrada no backend.' : 'Aula registrada sem presenca.',
+      categoria: 'aula',
+    })),
+    ...eventos.map((evento) => ({
+      titulo: evento.tema,
+      data: evento.data,
+      status: evento.frequencia ? 'Concluido' : 'Em andamento',
+      classe: evento.frequencia ? 'concluido' : 'andamento',
+      descricao: evento.categoria
+        ? `Participacao registrada em evento da categoria ${evento.categoria}.`
+        : 'Participacao registrada na jornada do aluno.',
+      categoria: 'evento',
+    })),
+    ...certificados.map((certificado) => ({
+      titulo: certificado.nome,
+      data: certificado.data,
+      status: 'Concluido',
+      classe: 'concluido',
+      descricao: 'Certificado disponivel na jornada do aluno.',
+      categoria: 'certificado',
+    })),
+  ].sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
+}
 
 function formatarPercentual(valor) {
   const numero = Number(valor);
@@ -231,36 +292,17 @@ function renderNotices(items = comunicadosAtuais) {
   });
 }
 
-function renderJornada(jornada) {
+function renderJornada(items = jornadaAtual) {
   const trilha = document.querySelector('.trilha');
 
   if (!trilha) return;
 
-  const aulas = Array.isArray(jornada?.aulas) ? jornada.aulas : [];
-  const certificados = Array.isArray(jornada?.certificados) ? jornada.certificados : [];
-  const itens = [
-    ...aulas.map((aula) => ({
-      titulo: aula.tema,
-      data: aula.data,
-      status: aula.frequencia ? 'Concluido' : 'Em andamento',
-      classe: aula.frequencia ? 'concluido' : 'andamento',
-      descricao: aula.frequencia ? 'Presenca registrada no backend.' : 'Aula registrada sem presenca.',
-    })),
-    ...certificados.map((certificado) => ({
-      titulo: certificado.nome,
-      data: certificado.data,
-      status: 'Concluido',
-      classe: 'concluido',
-      descricao: 'Certificado disponivel na jornada do aluno.',
-    })),
-  ].sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
-
-  if (!itens.length) {
+  if (!items.length) {
     trilha.innerHTML = '<li class="trilha-item"><div class="trilha-modulo"><h3 class="trilha-titulo">Nenhum registro de jornada encontrado.</h3></div></li>';
     return;
   }
 
-  trilha.innerHTML = itens.map((item) => `
+  trilha.innerHTML = items.map((item) => `
     <li class="trilha-item trilha-item--${item.classe}">
       <span class="trilha-rail"><span class="trilha-check"><i data-lucide="check"></i></span></span>
       <div class="trilha-modulo">
@@ -275,6 +317,41 @@ function renderJornada(jornada) {
   `).join('');
 
   window.lucide?.createIcons();
+}
+
+function aplicarFiltrosJornada() {
+  const query = normalizarTexto(byId('searchJornada')?.value);
+  const status = byId('statusJornada')?.value || '';
+  const itensFiltrados = jornadaAtual.filter((item) => {
+    const textoBusca = normalizarTexto([item.titulo, item.descricao, item.categoria].join(' '));
+    const passaBusca = !query || textoBusca.includes(query);
+    const passaStatus = !status || item.classe === status;
+
+    return passaBusca && passaStatus;
+  });
+
+  renderJornada(itensFiltrados);
+}
+
+function aplicarFiltrosComunicados() {
+  const query = normalizarTexto(byId('searchNotice')?.value);
+  const mesSelecionado = byId('monthNotice')?.value || '';
+  const itensFiltrados = comunicadosAtuais.filter((notice) => {
+    const textoBusca = normalizarTexto([
+      notice.tema,
+      notice.titulo,
+      notice.sede,
+      notice.descricao,
+      notice.conteudo,
+      notice.tipo,
+    ].join(' '));
+    const passaBusca = !query || textoBusca.includes(query);
+    const passaMes = !mesSelecionado || obterMes(notice.data) === mesSelecionado;
+
+    return passaBusca && passaMes;
+  });
+
+  renderNotices(itensFiltrados);
 }
 
 function renderAlertaFrequencia(alerta) {
@@ -319,9 +396,12 @@ async function carregarJornada() {
   try {
     const response = await fetch(`/aluno/${encodeURIComponent(ra)}/jornada`);
     if (!response.ok) throw new Error('Jornada indisponivel');
-    renderJornada(await response.json());
+    jornadaAtual = montarItensJornada(await response.json());
+    aplicarFiltrosJornada();
   } catch (error) {
     console.error('[Aluno] carregar jornada', error);
+    jornadaAtual = [];
+    renderJornada([]);
   }
 }
 
@@ -343,7 +423,7 @@ async function carregarComunicados() {
     const response = await fetch('/coordenadora/1001/eventos');
     if (!response.ok) throw new Error('Comunicados indisponiveis');
     comunicadosAtuais = await response.json();
-    renderNotices(comunicadosAtuais);
+    aplicarFiltrosComunicados();
   } catch (error) {
     console.error('[Aluno] carregar comunicados', error);
     comunicadosAtuais = [];
@@ -508,11 +588,10 @@ function configurarEventos() {
     }
   });
 
-  byId('searchNotice')?.addEventListener('input', event => {
-    const query = event.target.value.trim().toLowerCase();
-    const filtered = comunicadosAtuais.filter(notice => `${notice.tema || ''} ${notice.sede || ''} ${notice.descricao || ''}`.toLowerCase().includes(query));
-    renderNotices(query ? filtered : comunicadosAtuais);
-  });
+  byId('searchJornada')?.addEventListener('input', aplicarFiltrosJornada);
+  byId('statusJornada')?.addEventListener('change', aplicarFiltrosJornada);
+  byId('searchNotice')?.addEventListener('input', aplicarFiltrosComunicados);
+  byId('monthNotice')?.addEventListener('change', aplicarFiltrosComunicados);
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
