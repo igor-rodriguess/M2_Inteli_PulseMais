@@ -538,7 +538,7 @@ button { cursor: pointer; background: none; border: none; }
 .trilha-item--breve     .pill-status { background-color: var(--alerta-fundo); color: var(--alerta); }
 
 /* ===== Comunicados: cards de evento ===== */
-.event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--espaco-6); }
+.event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--espaco-6); }
 .event-card {
   background: var(--branco);
   border: 1px solid var(--cinza-borda);
@@ -556,27 +556,47 @@ button { cursor: pointer; background: none; border: none; }
   outline-offset: 3px;
 }
 .event-image {
-  height: 201px;
+  min-height: 188px;
   background: var(--cinza-fundo);
   border-bottom: 1px solid var(--cinza-borda);
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-3);
   text-align: center;
-  padding: var(--espaco-6);
+  padding: var(--espaco-5);
   color: var(--cor-primaria);
   position: relative;
   overflow: hidden;
 }
 .event-image.softtek strong { font-size: var(--texto-2xl); color: var(--cor-primaria); }
 .event-image.softtek span { color: var(--alerta); font-weight: var(--peso-bold); }
-.event-image.pulsar strong { font-size: 58px; letter-spacing: 1px; }
-.event-image.pulsar small { font-size: var(--texto-sm); color: var(--cor-primaria); font-weight: var(--peso-bold); }
+.event-image.pulsar strong {
+  max-width: 100%;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: var(--peso-bold);
+  overflow-wrap: anywhere;
+}
+.event-image.pulsar span {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.3;
+}
+.event-image.pulsar small {
+  max-width: 100%;
+  font-size: var(--texto-base);
+  color: var(--cor-primaria);
+  font-weight: var(--peso-bold);
+  overflow-wrap: anywhere;
+}
 .event-image.linkedin { grid-template-columns: 36% 1fr; gap: var(--espaco-4); align-items: stretch; padding: 0; text-align: left; }
 .event-image.linkedin .photo-block { background: linear-gradient(135deg, var(--cor-primaria-escura), var(--cor-secundaria-clara) 50%, var(--cor-secundaria)); }
 .event-image.linkedin div:last-child { padding: var(--espaco-5) var(--espaco-4); }
 .event-image.linkedin strong { font-size: var(--texto-lg); display: block; }
 .event-image.linkedin small { color: var(--cor-secundaria); font-weight: var(--peso-semibold); }
-.event-content { padding: var(--espaco-4); display: flex; flex-direction: column; flex: 1; }
+.event-content { padding: var(--espaco-5); display: flex; flex-direction: column; flex: 1; gap: var(--espaco-3); }
 /* Selo "Inscrições até [data]" — verde dos tokens */
 .event-deadline {
   display: inline-flex;
@@ -588,11 +608,21 @@ button { cursor: pointer; background: none; border: none; }
   color: var(--branco);
   font-size: var(--texto-xs);
   font-weight: var(--peso-semibold);
-  margin-bottom: var(--espaco-4);
+  margin-bottom: 0;
 }
-.event-card h3 { margin-bottom: var(--espaco-1); font-size: var(--texto-lg); font-weight: var(--peso-semibold); }
-.event-promoter { margin-bottom: var(--espaco-5); color: var(--texto-secundario); font-size: var(--texto-sm); }
-.event-description { color: var(--texto-secundario); font-size: var(--texto-sm); line-height: 1.45; }
+.event-card h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: var(--peso-semibold);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.event-promoter { color: var(--texto-secundario); font-size: var(--texto-sm); }
+.event-description {
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
 
 /* Ações: "Ler mais" (secundário/contorno) + "Inscrever-se" (primário/preenchido) — padrão .btn-fluxo */
 .event-actions { margin-top: auto; padding-top: var(--espaco-5); display: flex; justify-content: flex-end; gap: var(--espaco-3); }
@@ -796,6 +826,14 @@ button { cursor: pointer; background: none; border: none; }
   .filtros .filtro-select { width: 100%; }
 
   .event-grid { grid-template-columns: 1fr; gap: var(--espaco-4); }
+  .event-image {
+    min-height: 164px;
+    padding: var(--espaco-4);
+  }
+  .event-content {
+    padding: var(--espaco-4);
+    gap: var(--espaco-2);
+  }
   .soon-message { margin-top: var(--espaco-6); }
   .modal-comunicado-card { padding: var(--espaco-6) var(--espaco-5); }
   .modal-comunicado-titulo { max-width: 100%; }
