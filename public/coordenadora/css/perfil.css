@@ -66,6 +66,12 @@
   color: var(--branco);
   margin-bottom: var(--espaco-2);
 }
+.perfil-tags-bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espaco-2);
+}
 .perfil-tags {
   display: flex;
   gap: var(--espaco-2);

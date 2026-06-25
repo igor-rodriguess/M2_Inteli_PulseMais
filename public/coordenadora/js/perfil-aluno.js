@@ -82,6 +82,7 @@
     setTexto("perfil-ra", "RA: --");
     setTexto("perfil-turma-tag", "Turma");
     setTexto("perfil-ingresso-tag", "Ingresso");
+    setTexto("perfil-categoria-texto", "Tipo de jovem");
   }
 
   function setEstadoErro(mensagem) {
@@ -90,12 +91,17 @@
     setTexto("perfil-ra", "RA: --");
     setTexto("perfil-turma-tag", "Nao carregado");
     setTexto("perfil-ingresso-tag", "Nao carregado");
+    setTexto("perfil-categoria-texto", "Nao carregado");
   }
 
   function preencherAluno(aluno) {
     alunoAtual = aluno;
     const turma = aluno.id_turma ? `Turma ${aluno.id_turma}` : TEXTO_VAZIO;
     const ingresso = aluno.data_ingresso ? `Ingresso: ${formatarAno(aluno.data_ingresso)}` : "Ingresso nao informado";
+    const categoriaBruta = String(aluno.categoria || "").trim();
+    const categoriaExibicao = categoriaJovemValida(categoriaBruta)
+      ? categoriaBruta
+      : obterCategoriaFallback(aluno);
 
     document.title = `${aluno.nome || "Aluno"} - Coordenadora | Pulse Mais`;
 
@@ -104,6 +110,7 @@
     setTexto("perfil-status-texto", normalizarStatus(aluno.status));
     setTexto("perfil-turma-tag", turma);
     setTexto("perfil-ingresso-tag", ingresso);
+    setTexto("perfil-categoria-texto", categoriaExibicao);
 
     setTexto("contato-email-primario", aluno.email_primario);
     setTexto("contato-email-secundario", aluno.email_secundario);
@@ -115,11 +122,6 @@
     setTexto("dp-formacao", aluno.nivel_formacao);
     setTexto("dp-renda", aluno.renda_familiar);
     setTexto("dp-endereco", aluno.endereco);
-    const categoriaBruta = String(aluno.categoria || "").trim();
-    const categoriaExibicao = categoriaJovemValida(categoriaBruta)
-      ? categoriaBruta
-      : obterCategoriaFallback(aluno);
-
     setTexto("jornada-tipo-jovem", categoriaExibicao);
 
     const selectTipoJovem = document.getElementById("jornada-tipo-jovem-select");
