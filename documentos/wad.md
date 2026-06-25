@@ -5452,7 +5452,7 @@ Os endpoints acima possuem testes unitários nas camadas Controller, Service e R
 O comando `npm run test` executa todas as suítes Jest configuradas em `jest.config.ts`. Na execução atual, todas as 36 suítes passaram, totalizando 330 testes aprovados:
 
 <div align="center">
-  <sub>Figura 95 — Print do terminal de npm run test</sub><br>
+  <sub>Figura 97 — Print do terminal de npm run test</sub><br>
   <img src="../assets/printTest.png" width="80%" alt="Print do output de npm run test"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -5464,27 +5464,27 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
 Foram executados 316 testes automatizados utilizando Jest e Supertest, abrangendo testes unitários, de integração e end-to-end. Todos os testes foram aprovados com sucesso (36 suítes de teste aprovadas), demonstrando a estabilidade das funcionalidades implementadas. Os percentuais de cobertura devem ser atualizados sempre que o comando `npm test -- --coverage` for executado novamente.
 
 <div align="center">
-  <sub>Figura 96 — Print do terminal de npm test -- --coverage</sub><br>
+  <sub>Figura 98 — Print do terminal de npm test -- --coverage</sub><br>
   <img src="../assets/printCoverage1.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
-  <sub>Figura 97 — Continuação de print do terminal de npm test -- --coverage</sub><br>
+  <sub>Figura 99 — Continuação de print do terminal de npm test -- --coverage</sub><br>
   <img src="../assets/printCoverage2.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-As Figuras 96 e 97 apresentam o output do terminal, listando todos os módulos do projeto (config, controllers, database, middlewares, repositories, routes e services) com seus respectivos percentuais de cobertura de statements, branches, funções e linhas, além das linhas não cobertas. Módulos como database e middlewares apresentam 0% de cobertura por não serem diretamente testáveis via testes automatizados da aplicação, enquanto módulos como routes (91,23% de statements) e services (79,72% de statements e 80,18% de linhas) demonstram boa cobertura geral.
+As Figuras 98 e 99 apresentam o output do terminal, listando todos os módulos do projeto (config, controllers, database, middlewares, repositories, routes e services) com seus respectivos percentuais de cobertura de statements, branches, funções e linhas, além das linhas não cobertas. Módulos como database e middlewares apresentam 0% de cobertura por não serem diretamente testáveis via testes automatizados da aplicação, enquanto módulos como routes (91,23% de statements) e services (79,72% de statements e 80,18% de linhas) demonstram boa cobertura geral.
 
 
 <div align="center">
-  <sub>Figura 98 — Imagem do HTML de npx jest --coverage</sub><br>
+  <sub>Figura 100 — Imagem do HTML de npx jest --coverage</sub><br>
   <img src="../assets/printHtmlCoverage.png" width="80%" alt="Imagem do HTML de npx jest --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-A Figura 98 exibe o relatório HTML gerado em `coverage/lcov-report/index.html`, com foco no diretório controllers, onde é possível visualizar graficamente o nível de cobertura por arquivo — arquivos com alta cobertura aparecem em verde (ex: `aluno.controller.ts` com 100% e `psicologo.controller.ts` com 85,39% de statements), enquanto arquivos com cobertura crítica são destacados em vermelho (ex: `frequenciaController.ts` com 3,57% e `turmasController.ts` com 2,43% de statements).
+A Figura 100 exibe o relatório HTML gerado em `coverage/lcov-report/index.html`, com foco no diretório controllers, onde é possível visualizar graficamente o nível de cobertura por arquivo — arquivos com alta cobertura aparecem em verde (ex: `aluno.controller.ts` com 100% e `psicologo.controller.ts` com 85,39% de statements), enquanto arquivos com cobertura crítica são destacados em vermelho (ex: `frequenciaController.ts` com 3,57% e `turmasController.ts` com 2,43% de statements).
 
 #### Mapeamento CT → RN → RF (resumido)
 
@@ -5705,7 +5705,7 @@ A pontuação individual de cada participante e a média geral estão na tabela 
 | **Média geral** | **88,4** | **A+** |
 
 <div align="center">
-  <sub>Figura 99 — Pontuação SUS por participante</sub><br>
+  <sub>Figura 101 — Pontuação SUS por participante</sub><br>
   <img src="../assets/sus_resultados.png" width="100%" alt="Gráfico de barras com a pontuação SUS de cada participante, a média obtida e a média de referência"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -5859,7 +5859,7 @@ Para fora, a plataforma abastece a comunicação institucional: os números do d
 O Business Model Canvas, proposto por Osterwalder e Pigneur (2011), é uma ferramenta estratégica utilizada para representar a lógica de criação, entrega e captura de valor de um negócio por meio de nove blocos fundamentais. Neste projeto, o Canvas foi elaborado para representar o funcionamento da plataforma Nexus, desenvolvida para apoiar a gestão da jornada dos jovens atendidos pela Pulse Mais. A análise ajudou a entender como a Nexus gera valor, de que recursos depende e quais atividades a sustentam. O modelo foi construído tratando a plataforma como uma solução digital própria — voltada a centralizar dados, acompanhar a trajetória dos jovens atendidos pela organização e apoiar decisões com base em informação confiável e atualizada.
 
 <div align="center">
-  <sub>Figura 99 — Business Model Canvas</sub><br>
+  <sub>Figura 102 — Business Model Canvas</sub><br>
   <img src="../assets/BusinessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
