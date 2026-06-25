@@ -36,7 +36,7 @@ export class PsicologoService {
   async atualizarStatusAtendimento(
     rm: number,
     ra: number,
-    status: string,
+    status: boolean,
   ): Promise<AlunoAtendido | null> {
     return this.psicologoRepository.atualizarStatusAtendimento(rm, ra, status);
   }

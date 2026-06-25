@@ -1,13 +1,6 @@
 import { Request, Response } from 'express'
 import { PsicologoService } from '../services/psicologo.service'
 
-const STATUS_ATENDIMENTO: Record<string, string> = {
-    ativo: 'Ativo',
-    'em acompanhamento': 'Em acompanhamento',
-    'requer atencao': 'Requer atencao',
-    estavel: 'Estavel',
-}
-
 function bancoConfigurado(): boolean {
     if (process.env.NODE_ENV === 'test') {
         return true
@@ -39,7 +32,11 @@ function responderErroBanco(res: Response): Response | null {
     })
 }
 
-function normalizarStatus(status: unknown): string | null {
+function normalizarStatusBooleano(status: unknown): boolean | null {
+    if (typeof status === 'boolean') {
+        return status
+    }
+
     if (typeof status !== 'string') {
         return null
     }
@@ -50,7 +47,46 @@ function normalizarStatus(status: unknown): string | null {
         .toLowerCase()
         .trim()
 
-    return STATUS_ATENDIMENTO[chave] ?? null
+    if (['active', 'ativo', 'true', '1'].includes(chave)) {
+        return true
+    }
+
+    if (['inactive', 'inativo', 'false', '0'].includes(chave)) {
+        return false
+    }
+
+    return null
+}
+
+function obterTextoQuery(valor: unknown): string | undefined {
+    return typeof valor === 'string' && valor.trim() ? valor.trim() : undefined
+}
+
+function normalizarStatusAluno(status: unknown): 'ACTIVE' | 'INACTIVE' | 'ALL' | null {
+    if (status === undefined || status === null || status === '') {
+        return 'ALL'
+    }
+
+    if (typeof status !== 'string') {
+        return null
+    }
+
+    const statusNormalizado = status.trim().toUpperCase()
+
+    if (['ACTIVE', 'INACTIVE', 'ALL'].includes(statusNormalizado)) {
+        return statusNormalizado as 'ACTIVE' | 'INACTIVE' | 'ALL'
+    }
+
+    return null
+}
+
+function obterIdTurma(valor: unknown): number | undefined | null {
+    if (valor === undefined || valor === null || valor === '') {
+        return undefined
+    }
+
+    const idTurma = Number(valor)
+    return Number.isInteger(idTurma) && idTurma > 0 ? idTurma : null
 }
 
 export class PsicologoController {
@@ -84,16 +120,24 @@ export class PsicologoController {
                 return res.status(400).json({ error: 'RM invalido.' })
             }
 
+            const status = normalizarStatusAluno(req.query.status)
+            const idTurma = obterIdTurma(req.query.id_turma ?? req.query.turma)
+
+            if (!status) {
+                return res.status(400).json({ error: 'Status invalido. Use ACTIVE, INACTIVE ou ALL.' })
+            }
+
+            if (idTurma === null) {
+                return res.status(400).json({ error: 'id_turma invalido.' })
+            }
+
             const filtros = {
-                busca: typeof req.query.busca === 'string' ? req.query.busca : undefined,
-                status: typeof req.query.status === 'string' ? req.query.status : undefined,
+                busca: obterTextoQuery(req.query.busca ?? req.query.nome ?? req.query.name),
+                id_turma: idTurma,
+                status,
             }
 
             const alunos = await this.psicologoService.buscarAlunosPorRm(rm, filtros)
-
-            if (alunos.length === 0) {
-                return res.status(404).json({ error: 'Nenhum aluno encontrado.' })
-            }
 
             return res.status(200).json(alunos)
         }
@@ -204,14 +248,14 @@ export class PsicologoController {
         try {
             const rm = Number(req.params.rm)
             const ra = Number(req.params.ra)
-            const status = normalizarStatus(req.body?.status)
+            const status = normalizarStatusBooleano(req.body?.status)
 
             if (!Number.isInteger(rm) || rm <= 0 || !Number.isInteger(ra) || ra <= 0) {
                 return res.status(400).json({ error: 'Parametros invalidos.' })
             }
 
-            if (!status) {
-                return res.status(400).json({ error: 'Status invalido.' })
+            if (status === null) {
+                return res.status(400).json({ error: 'Status invalido. Use ACTIVE ou INACTIVE.' })
             }
 
             const aluno = await this.psicologoService.atualizarStatusAtendimento(rm, ra, status)

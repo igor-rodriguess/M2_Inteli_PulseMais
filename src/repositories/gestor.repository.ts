@@ -1,4 +1,5 @@
 import pool from '../database/connection';
+import { preencherCategoriaAluno } from '../utils/categoria-aluno';
 import {
   AlunoDestinatarioComunicado,
   AlunoConflitoImportacao,
@@ -77,7 +78,7 @@ export class GestorRepository {
       [rm],
     );
 
-    return result.rows;
+    return result.rows.map(preencherCategoriaAluno);
   }
 
   async buscarAlunoPorRa(rm: number, ra: number): Promise<AlunoDetalhadoGestor | null> {
@@ -122,7 +123,9 @@ export class GestorRepository {
       [rm, ra],
     );
 
-    return result.rows[0] ?? null;
+    const aluno = result.rows[0] ?? null;
+
+    return aluno ? preencherCategoriaAluno(aluno) : null;
   }
 
   async filtrarAlunos(rm: number, filtros: FiltrosAluno): Promise<AlunoGestor[]> {
@@ -139,12 +142,6 @@ export class GestorRepository {
     if (filtros.idade_max !== undefined) {
       condicoes.push(`DATE_PART('year', AGE(a.data_nasc)) <= $${indice}`);
       params.push(filtros.idade_max);
-      indice += 1;
-    }
-
-    if (filtros.empregabilidade !== undefined) {
-      condicoes.push(`e.cargo ILIKE $${indice}`);
-      params.push(`%${filtros.empregabilidade}%`);
       indice += 1;
     }
 
@@ -174,6 +171,18 @@ export class GestorRepository {
 
     const where = condicoes.join(' AND ');
 
+    // Filtro de empregabilidade é aplicado dentro do LATERAL para não converter
+    // o LEFT JOIN em INNER JOIN implícito (o que excluiria alunos sem emprego).
+    const lateralFiltroEmpregabilidade =
+      filtros.empregabilidade !== undefined
+        ? `AND emprego.cargo ILIKE $${indice}`
+        : '';
+
+    if (filtros.empregabilidade !== undefined) {
+      params.push(`%${filtros.empregabilidade}%`);
+      indice += 1;
+    }
+
     const result = await pool.query<AlunoGestor>(
       `SELECT
         a.ra,
@@ -201,15 +210,17 @@ export class GestorRepository {
         SELECT emprego.id_emprego, emprego.empresa, emprego.cargo, emprego.faixa_salarial
         FROM empregabilidade emprego
         WHERE emprego.id_aluno = a.ra
+          ${lateralFiltroEmpregabilidade}
         ORDER BY emprego.data_inicio DESC, emprego.id_emprego DESC
         LIMIT 1
       ) e ON true
       WHERE ${where}
+        ${filtros.empregabilidade !== undefined ? 'AND e.id_emprego IS NOT NULL' : ''}
       ORDER BY a.ra`,
       params,
     );
 
-    return result.rows;
+    return result.rows.map(preencherCategoriaAluno);
   }
 
   async listarComunicados(): Promise<ComunicadoHistorico[]> {

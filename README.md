@@ -7,7 +7,7 @@
 <hr>
 
 <p align="center">
-  <img src="documentos/assets/banner-nexus.svg" alt="Olá, sejam bem-vindos ao nosso projeto! Nosso grupo se chama NEXUS! Leia nosso WAD para entender mais sobre nossa proposta">
+  <img src="assets/banner-nexus.svg" alt="Olá, sejam bem-vindos ao nosso projeto! Nosso grupo se chama NEXUS! Leia nosso WAD para entender mais sobre nossa proposta">
 </p>
 
 <hr>
@@ -23,14 +23,14 @@
 <div align="center">
   <table style="border-collapse: collapse;">
     <tr>
-      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/ana-camily-figueiredo-1125a83b1/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Ana.jpeg" width="110" height="110" alt="Ana Camily - Foto" /><br><sub><b>Ana Figueiredo</b></sub></a></td>
-      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Enzo.jpeg" width="110" height="110" alt="Enzo Campoi - Foto" /><br><sub><b>Enzo Campoi</b></sub></a></td>
-      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/igor.jpeg" width="110" height="110" alt="Igor Rodrigues - Foto" /><br><sub><b>Igor Rodrigues</b></sub></a></td>
-      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/lucas-andrade-sva/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Lucas.jpeg" width="110" height="110" alt="Lucas Silva - Foto" /><br><sub><b>Lucas Andrade</b></sub></a></td>
-      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/melissa-leonel-dangelo/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Melissa.jpeg" width="110" height="110" alt="Melissa D'Angelo - Foto" /><br><sub><b>Melissa D'Angelo</b></sub></a></td>
-      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/miguel-rodrigues-1b72863b0/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Miguel.jpeg" width="110" height="110" alt="Miguel Rodrigues - Foto" /><br><sub><b>Miguel Rodrigues</b></sub></a></td>
-      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Rapha.jpeg" width="110" height="110" alt="Raphaela Luvizotto - Foto" /><br><sub><b>Raphaela Luvizotto</b></sub></a></td>
-      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/samuel-chen-7244893b6/"><img style="border-radius: 10%; object-fit: cover;" src="documentos/assets/fotos_Linkedin/padronizadas/Samuel.jpeg" width="110" height="110" alt="Samuel Chen - Foto" /><br><sub><b>Samuel Chen</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/ana-camily-figueiredo-1125a83b1/"><img style="border-radius: 10%; object-fit: cover;" src="assets/fotos_Linkedin/padronizadas/Ana.jpeg" width="110" height="110" alt="Ana Camily - Foto" /><br><sub><b>Ana Figueiredo</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/enzo-ferrer-campoi-a7a19a26a/"><img style="border-radius: 10%; object-fit: cover;" src="assets/fotos_Linkedin/padronizadas/Enzo.jpeg" width="110" height="110" alt="Enzo Campoi - Foto" /><br><sub><b>Enzo Campoi</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/igor-dasilva-rodrigues/"><img style="border-radius: 10%; object-fit: cover;" src="assets/fotos_Linkedin/padronizadas/igor.jpeg" width="110" height="110" alt="Igor Rodrigues - Foto" /><br><sub><b>Igor Rodrigues</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/lucas-andrade-sva/"><img style="border-radius: 10%; object-fit: cover;" src="assets/fotos_Linkedin/padronizadas/Lucas.jpeg" width="110" height="110" alt="Lucas Silva - Foto" /><br><sub><b>Lucas Andrade</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/melissa-leonel-dangelo/"><img style="border-radius: 10%; object-fit: cover;" src="assets/fotos_Linkedin/padronizadas/Melissa.jpeg" width="110" height="110" alt="Melissa D'Angelo - Foto" /><br><sub><b>Melissa D'Angelo</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/miguel-rodrigues-1b72863b0/"><img style="border-radius: 10%; object-fit: cover;" src="assets/fotos_Linkedin/padronizadas/Miguel.jpeg" width="110" height="110" alt="Miguel Rodrigues - Foto" /><br><sub><b>Miguel Rodrigues</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/raphaela-rodrigues-luvizotto/"><img style="border-radius: 10%; object-fit: cover;" src="assets/fotos_Linkedin/padronizadas/Rapha.jpeg" width="110" height="110" alt="Raphaela Luvizotto - Foto" /><br><sub><b>Raphaela Luvizotto</b></sub></a></td>
+      <td align="center" valign="bottom" width="125" style="border: 1px solid #DADCE4; padding: 10px;"><a href="https://www.linkedin.com/in/samuel-chen-7244893b6/"><img style="border-radius: 10%; object-fit: cover;" src="assets/fotos_Linkedin/padronizadas/Samuel.jpeg" width="110" height="110" alt="Samuel Chen - Foto" /><br><sub><b>Samuel Chen</b></sub></a></td>
     </tr>
   </table>
 </div>
@@ -89,12 +89,12 @@ g04/
 │   ├── outros/
 │   ├── rascunhos/
 │   └── wad.md
-├── public/
-│   ├── aluno/
-│   ├── coordenadora/
-│   ├── gestor/
-│   └── psicologa/
 ├── src/
+│   ├── view/
+│   │   ├── aluno/
+│   │   ├── coordenadora/
+│   │   ├── gestor/
+│   │   └── psicologa/
 │   ├── config/
 │   ├── controllers/
 │   ├── database/
@@ -103,14 +103,14 @@ g04/
 │   ├── routes/
 │   ├── services/
 │   ├── test/
-│   └── index.html
-├── app.ts
-├── server.ts
-├── jest.config.ts
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-├── .env.example
+│   ├── index.html
+│   ├── app.ts
+│   ├── server.ts
+│   ├── jest.config.ts
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.json
+│   └── .env.example
 ├── .gitattributes
 ├── .gitignore
 └── README.md
@@ -118,7 +118,7 @@ g04/
 
 Na raiz do projeto, a pasta `assets/` reúne imagens e recursos gerais utilizados no README. A pasta `documentos/` concentra a documentação do projeto, incluindo o `wad.md`, documentos complementares, rascunhos e recursos visuais como diagramas, wireframes e imagens de apoio.
 
-A pasta `public/` contém as interfaces da aplicação, separadas pelos perfis de uso: aluno, coordenadora, gestor e psicóloga. Já a pasta `src/` reúne o back-end da plataforma, organizado em rotas, controllers, services, repositories, middlewares, conexão com banco de dados, configurações e testes automatizados.
+A pasta `src/` reúne o back-end da plataforma, organizado em rotas, controllers, services, repositories, middlewares, conexão com banco de dados, configurações e testes automatizados. A pasta `view/`, dentro do `src/` contém as interfaces da aplicação, separadas pelos perfis de uso: aluno, coordenadora, gestor e psicóloga. 
 
 O arquivo `app.ts` configura a aplicação Express, registra middlewares, rotas e também inicializa o servidor quando executado diretamente pelos scripts do projeto. O `server.ts` funciona como um ponto de entrada alternativo para importar o app e subir o servidor. Os arquivos `package.json`, `package-lock.json`, `tsconfig.json` e `jest.config.ts` controlam dependências, scripts, TypeScript e testes. O `.env.example` apresenta as variáveis de ambiente esperadas. O `.gitignore` define quais arquivos e pastas não devem ser versionados, como `node_modules/`, `dist/`, arquivos `.env`, logs e relatórios de cobertura. Já o `.gitattributes` auxilia na normalização dos arquivos de texto dentro do Git.
 
@@ -215,7 +215,15 @@ Dentro do VS Code, abra o terminal integrado e confirme que ele está apontando 
 
 ### Passo 5 — Instalar as dependências
 
-Dentro da pasta do projeto, execute:
+O código da aplicação (incluindo o `package.json`) fica na pasta `src/`. Por isso, antes de instalar as dependências, entre nessa pasta:
+
+```sh
+cd src
+```
+
+Todos os comandos `npm` dos próximos passos (`npm install`, `npm run migrate`, `npm run dev`, `npm test` e `npm run build`) devem ser executados de dentro da pasta `src/`.
+
+Em seguida, instale as dependências:
 
 ```sh
 npm install
@@ -320,6 +328,25 @@ Para parar o servidor local, volte ao terminal onde o `npm run dev` está rodand
 ```text
 Ctrl + C
 ```
+
+### Acesso à plataforma (credenciais de teste)
+
+Com o servidor em execução e o banco populado com os dados de teste, acesse `http://localhost:3000/login.html`. Na tela de login:
+
+1. Selecione o **Perfil de acesso** desejado (Aluno, Coordenadora pedagógica, Gestor ou Psicóloga);
+2. No campo **"E-mail, RA ou RM"**, informe o **RA** (no caso do aluno) ou o **RM** (nos demais perfis);
+3. Informe a **senha** correspondente e clique em **Entrar**.
+
+A senha de cada usuário segue o padrão `Nexus@<número>`, em que `<número>` é o próprio RA/RM do usuário. As faixas de identificadores provisionados para cada perfil são:
+
+| Perfil | RA/RM (a partir de) | Padrão de senha | Exemplo de acesso |
+|---|---|---|---|
+| Aluno | 101 | `Nexus@<RA>` | RA `101` · senha `Nexus@101` |
+| Coordenadora | 1001 | `Nexus@<RM>` | RM `1001` · senha `Nexus@1001` |
+| Gestor | 2001 | `Nexus@<RM>` | RM `2001` · senha `Nexus@2001` |
+| Psicóloga | 3001 | `Nexus@<RM>` | RM `3001` · senha `Nexus@3001` |
+
+Os identificadores seguem em sequência a partir do valor inicial (por exemplo, alunos `101`, `102`, `103`…), e cada usuário tem como senha a palavra `Nexus@` seguida do seu próprio número. Também é possível entrar utilizando o e-mail cadastrado no lugar do RA/RM.
 
 ### Passo 9 — Rodar os testes
 

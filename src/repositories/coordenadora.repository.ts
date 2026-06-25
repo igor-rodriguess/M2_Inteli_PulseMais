@@ -1,5 +1,6 @@
 import pool from '../database/connection';
 import { AlunoCoordenadora, AtualizarFrequencia, ComunicadoCoordenadora, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, Relatorio } from '../database/models/coordenadora.model';
+import { preencherCategoriaAluno } from '../utils/categoria-aluno';
 
 interface FiltrosAlunoCoordenadora {
   status?: string;
@@ -58,7 +59,7 @@ export class CoordenadoraRepository {
       [rm],
     );
 
-    return result.rows;
+    return result.rows.map(preencherCategoriaAluno);
   }
 
   async listarAlunosComFiltros(
@@ -195,7 +196,7 @@ export class CoordenadoraRepository {
       params,
     );
 
-    return result.rows;
+    return result.rows.map(preencherCategoriaAluno);
   }
 
   private async listarColunasAluno(colunas: string[]): Promise<string[]> {
@@ -209,6 +210,56 @@ export class CoordenadoraRepository {
     );
 
     return result.rows.map(row => row.column_name);
+  }
+
+  async cadastrarAluno(dados: {
+    nome: string;
+    cpf: string;
+    email_primario: string;
+    tel_primario?: string;
+    genero?: string;
+    data_nasc?: string;
+    data_ingresso?: string;
+    categoria?: string;
+  }): Promise<number> {
+    // Verifica conflitos por CPF ou e-mail
+    const conflito = await pool.query(
+      `SELECT cpf, email_primario FROM aluno WHERE cpf = $1 OR email_primario = $2`,
+      [dados.cpf, dados.email_primario],
+    );
+
+    if (conflito.rows.length > 0) {
+      const err: any = new Error('CPF ou e-mail já cadastrado');
+      err.statusCode = 409;
+      throw err;
+    }
+
+    const result = await pool.query(
+      `INSERT INTO aluno (
+        nome,
+        cpf,
+        email_primario,
+        tel_primario,
+        genero,
+        data_nasc,
+        data_ingresso,
+        categoria,
+        status
+      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING ra`,
+      [
+        dados.nome,
+        dados.cpf,
+        dados.email_primario,
+        dados.tel_primario ?? null,
+        dados.genero ?? null,
+        dados.data_nasc ?? null,
+        dados.data_ingresso ?? null,
+        dados.categoria ?? null,
+        true,
+      ],
+    );
+
+    return result.rows[0].ra;
   }
 
   async filtrarAlunos(

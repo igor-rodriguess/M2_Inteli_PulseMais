@@ -78,12 +78,50 @@ describe('PsicologoRoutes', () => {
     expect(prontuario.text).toContain('lista-relatorios');
   });
 
+  it('deve permitir que psicologa autenticada liste turmas para preencher o filtro', async () => {
+    const token = criarToken({
+      id: psicologo.rm,
+      nome: psicologo.nome,
+      email: psicologo.email ?? '',
+      perfil: 'psicologa',
+    });
+    const cookie = `${nomeCookieSessao}=${token}`;
+    const turmas = [
+      {
+        id_turma: 1,
+        nome_turma: 'Turma 1 - 2026',
+        data_inicio: '2026-01-01',
+        data_fim: '2026-12-31',
+        capacidade: 30,
+        descricao: null,
+        status: 'ativa',
+        id_coordenador: 1011,
+        total_alunos: 12,
+      },
+    ];
+
+    queryMock
+      .mockResolvedValueOnce({ rows: turmas })
+      .mockResolvedValueOnce({ rows: [{ total: 1 }] });
+
+    const response = await request(app)
+      .get('/gestao/turmas')
+      .set('Cookie', cookie);
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toEqual(turmas);
+    expect(queryMock).toHaveBeenCalledWith(
+      expect.stringContaining('FROM turma t'),
+      [20, 0],
+    );
+  });
+
   it('deve validar fluxo integrado da psicologa de listagem a atualizacao de status', async () => {
     const alunos = [
       {
         ra: 1,
         nome: 'Ana Lima',
-        status: 'Em acompanhamento',
+        status: true,
         id_turma: 1,
       },
     ];
@@ -102,7 +140,7 @@ describe('PsicologoRoutes', () => {
     };
     const alunoAtualizado = {
       ...alunos[0],
-      status: 'Requer atencao',
+      status: false,
     };
 
     queryMock
@@ -114,7 +152,7 @@ describe('PsicologoRoutes', () => {
 
     const listagem = await request(app)
       .get('/psicologa/1/alunos')
-      .query({ busca: 'Ana', status: 'acompanhamento' });
+      .query({ busca: 'Ana', id_turma: 1, status: 'ACTIVE' });
 
     expect(listagem.status).toBe(200);
     expect(listagem.body).toEqual(alunos);
@@ -143,19 +181,19 @@ describe('PsicologoRoutes', () => {
 
     const status = await request(app)
       .patch('/psicologa/1/alunos/1/status')
-      .send({ status: 'requer atencao' });
+      .send({ status: 'INACTIVE' });
 
     expect(status.status).toBe(200);
     expect(status.body).toEqual(alunoAtualizado);
     expect(queryMock).toHaveBeenNthCalledWith(
       1,
-      expect.stringContaining('aluno.nome ILIKE $2'),
-      [1, '%Ana%', '%acompanhamento%'],
+      expect.stringContaining('aluno.nome ILIKE $1'),
+      ['%Ana%', 1],
     );
     expect(queryMock).toHaveBeenNthCalledWith(
       5,
       expect.stringContaining('UPDATE aluno'),
-      [1, 1, 'Requer atencao'],
+      [1, 'false'],
     );
   });
 

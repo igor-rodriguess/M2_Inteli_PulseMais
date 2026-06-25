@@ -29,6 +29,7 @@ describe('AlunoRoutes', () => {
     id_turma: 1,
     status: 'ativo',
     genero: 'masculino',
+    categoria: 'Capacitado',
     email_primario: 'carlos@email.com',
     tel_primario: '11999999999',
     cep: '00000000',
@@ -88,6 +89,23 @@ describe('AlunoRoutes', () => {
     expect(queryMock).toHaveBeenLastCalledWith(
       'UPDATE aluno SET email_primario = $1 WHERE ra = $2',
       ['novo@email.com', 1],
+    );
+  });
+
+  it('PATCH /alunos/:ra deve atualizar categoria do aluno', async () => {
+    queryMock
+      .mockResolvedValueOnce({ rows: [aluno] })
+      .mockResolvedValueOnce({ rowCount: 1 });
+
+    const response = await request(app)
+      .patch('/alunos/1')
+      .send({ categoria: 'Empregado' });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ message: 'Dados atualizados com sucesso.' });
+    expect(queryMock).toHaveBeenLastCalledWith(
+      'UPDATE aluno SET categoria = $1 WHERE ra = $2',
+      ['Empregado', 1],
     );
   });
 

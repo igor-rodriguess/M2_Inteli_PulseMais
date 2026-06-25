@@ -67,9 +67,12 @@ export const autorizarRota = (req: RequisicaoAutenticada, res: Response, next: N
   } else if (usuario.perfil === 'psicologa') {
     const rm = idDaRota(req.path, /^\/psicologa?\/(\d+)(?:\/|$)/);
     const rmQuery = req.path.startsWith('/psicologo/alunos/') ? Number(req.query.rm) : null;
-    permitido = req.path.startsWith('/psicolog')
+    const podeListarTurmas = req.method === 'GET' && req.path === '/gestao/turmas';
+    permitido = podeListarTurmas || (
+      req.path.startsWith('/psicolog')
       && (rm === null || rm === usuario.id)
-      && (rmQuery === null || rmQuery === usuario.id);
+      && (rmQuery === null || rmQuery === usuario.id)
+    );
   }
 
   if (!permitido) {
