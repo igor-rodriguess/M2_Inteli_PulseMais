@@ -33,12 +33,13 @@
           <i data-lucide="search"></i>
           <input type="text" id="busca-alunos" placeholder="Buscar alunos">
         </div>
+        <select class="psi-select psi-select--turma" id="filtro-turma">
+          <option value="">Todas as turmas</option>
+        </select>
         <select class="psi-select" id="filtro-status">
-          <option value="">Todos</option>
-          <option value="ativo">Ativos</option>
-          <option value="em acompanhamento">Em acompanhamento</option>
-          <option value="requer atencao">Requer atenção</option>
-          <option value="estavel">Estável</option>
+          <option value="ALL">Todos</option>
+          <option value="ACTIVE">Ativos</option>
+          <option value="INACTIVE">Inativos</option>
         </select>
       </div>
 
@@ -74,7 +75,9 @@
     <div class="atend-grade" id="lista-atendimentos"></div>
 
     <div class="atend-rodape">
-      <a href="#" class="atend-mais">Outros alunos &rsaquo;</a>
+      <button type="button" class="atend-paginacao-btn" id="pagina-anterior">Anterior</button>
+      <span class="atend-paginacao-info" id="pagina-info">Página 1 de 1</span>
+      <button type="button" class="atend-paginacao-btn" id="pagina-proxima">Outros alunos &rsaquo;</button>
     </div>
 
   </main>
@@ -106,16 +109,25 @@
     const listaAtendimentos = document.getElementById('lista-atendimentos');
     const subtituloAtendimentos = document.getElementById('atend-subtitulo');
     const statusAtendimentos = document.getElementById('atend-status');
+    const botaoPaginaAnterior = document.getElementById('pagina-anterior');
+    const botaoPaginaProxima = document.getElementById('pagina-proxima');
+    const paginaInfo = document.getElementById('pagina-info');
     const buscaAlunos = document.getElementById('busca-alunos');
+    const filtroTurma = document.getElementById('filtro-turma');
     const filtroStatus = document.getElementById('filtro-status');
     const statusPermitidos = [
-      { valor: 'Ativo', texto: 'Ativo' },
-      { valor: 'Em acompanhamento', texto: 'Em acompanhamento' },
-      { valor: 'Requer atencao', texto: 'Requer atenção' },
-      { valor: 'Estavel', texto: 'Estável' },
+      { valor: 'ACTIVE', texto: 'Ativo' },
+      { valor: 'INACTIVE', texto: 'Inativo' },
     ];
-    const controlesAtendimentos = [buscaAlunos, filtroStatus];
+    const filtrosAtendimentos = {
+      busca: '',
+      id_turma: '',
+      status: 'ALL',
+    };
+    const controlesAtendimentos = [buscaAlunos, filtroTurma, filtroStatus];
+    const tamanhoPaginaAlunos = 10;
     let alunosAtendidos = [];
+    let paginaAtualAlunos = 0;
     let timerBusca = null;
 
     function normalizarTexto(valor) {
@@ -127,17 +139,25 @@
     }
 
     function obterStatusVisual(status) {
+      if (status === true || normalizarTexto(status) === 'true' || normalizarTexto(status) === 'active') {
+        return { texto: 'Ativo', classe: 'status--sucesso' };
+      }
+
+      if (status === false || normalizarTexto(status) === 'false' || normalizarTexto(status) === 'inactive') {
+        return { texto: 'Inativo', classe: 'status--erro' };
+      }
+
       const statusNormalizado = normalizarTexto(status);
 
-      if (statusNormalizado.includes('atencao') || statusNormalizado.includes('risco')) {
-        return { texto: 'Requer Atenção', classe: 'status--alerta' };
-      }
+      return statusNormalizado === 'inactive' || statusNormalizado === 'inativo'
+        ? { texto: 'Inativo', classe: 'status--erro' }
+        : { texto: 'Ativo', classe: 'status--sucesso' };
+    }
 
-      if (statusNormalizado.includes('acompanhamento')) {
-        return { texto: 'Em Acompanhamento', classe: 'status--info' };
-      }
-
-      return { texto: status || 'Estável', classe: 'status--sucesso' };
+    function obterValorStatusAluno(status) {
+      return status === false || normalizarTexto(status) === 'false' || normalizarTexto(status) === 'inactive'
+        ? 'INACTIVE'
+        : 'ACTIVE';
     }
 
     function atualizarSubtitulo(quantidade) {
@@ -219,7 +239,7 @@
         const option = document.createElement('option');
         option.value = status.valor;
         option.textContent = status.texto;
-        option.selected = normalizarTexto(aluno.status) === normalizarTexto(status.valor);
+        option.selected = obterValorStatusAluno(aluno.status) === status.valor;
         seletorStatus.appendChild(option);
       });
 
@@ -254,22 +274,56 @@
 
     function renderizarAlunos(alunos) {
       listaAtendimentos.innerHTML = '';
+      const totalPaginas = Math.max(1, Math.ceil(alunos.length / tamanhoPaginaAlunos));
+      paginaAtualAlunos = Math.min(paginaAtualAlunos, totalPaginas - 1);
 
       if (alunos.length === 0) {
-        definirEstado('Nenhum atendimento encontrado para os filtros selecionados.', 'vazio');
+        definirEstado('Nenhum aluno encontrado com esses filtros.', 'vazio');
+        botaoPaginaAnterior.disabled = true;
+        botaoPaginaProxima.disabled = true;
+        paginaInfo.textContent = 'Página 0 de 0';
         return;
       }
 
       definirEstado('');
-      alunos.forEach((aluno) => listaAtendimentos.appendChild(criarCardAluno(aluno)));
+      const inicioPagina = paginaAtualAlunos * tamanhoPaginaAlunos;
+      const fimPagina = inicioPagina + tamanhoPaginaAlunos;
+      const alunosVisiveis = alunos.slice(inicioPagina, fimPagina);
+      alunosVisiveis.forEach((aluno) => listaAtendimentos.appendChild(criarCardAluno(aluno)));
+
+      botaoPaginaAnterior.disabled = paginaAtualAlunos === 0;
+      botaoPaginaProxima.disabled = paginaAtualAlunos >= totalPaginas - 1;
+      botaoPaginaProxima.textContent = fimPagina < alunos.length
+        ? `Outros alunos (${alunos.length - fimPagina}) ›`
+        : 'Outros alunos ›';
+      paginaInfo.textContent = `Página ${paginaAtualAlunos + 1} de ${totalPaginas}`;
       lucide.createIcons();
     }
 
     function obterFiltros() {
-      return {
-        busca: buscaAlunos.value.trim(),
-        status: filtroStatus.value,
-      };
+      return { ...filtrosAtendimentos };
+    }
+
+    function sincronizarFiltro(chave, valor) {
+      filtrosAtendimentos[chave] = valor;
+    }
+
+    async function carregarTurmas() {
+      try {
+        const turmas = await window.PsicologaService.listarTurmas();
+
+        filtroTurma.innerHTML = '<option value="">Todas as turmas</option>';
+        turmas.forEach((turma) => {
+          const option = document.createElement('option');
+          option.value = turma.id_turma;
+          option.textContent = turma.nome_turma || `Turma ${turma.id_turma}`;
+          filtroTurma.appendChild(option);
+        });
+
+        filtroTurma.value = filtrosAtendimentos.id_turma;
+      } catch {
+        filtroTurma.innerHTML = '<option value="">Todas as turmas</option>';
+      }
     }
 
     async function carregarAtendimentos(filtros = {}, opcoes = {}) {
@@ -277,10 +331,14 @@
         definirEstado('Carregando atendimentos...', 'info');
       }
       definirControlesCarregando(true);
+      botaoPaginaAnterior.disabled = true;
+      botaoPaginaProxima.disabled = true;
       renderizarSkeletonAtendimentos();
 
       try {
-        alunosAtendidos = await window.PsicologaService.listarAlunosAtendidos(rmPsicologa, filtros);
+        const resposta = await window.PsicologaService.listarAlunosAtendidos(rmPsicologa, filtros);
+        alunosAtendidos = Array.isArray(resposta) ? resposta : [];
+        paginaAtualAlunos = 0;
         atualizarSubtitulo(alunosAtendidos.length);
         renderizarAlunos(alunosAtendidos);
         if (opcoes.manterMensagem) {
@@ -288,18 +346,12 @@
         }
       } catch (erro) {
         alunosAtendidos = [];
+        paginaAtualAlunos = 0;
         atualizarSubtitulo(0);
         listaAtendimentos.innerHTML = '';
-
-        if ((erro.message || '').toLowerCase().includes('nenhum aluno')) {
-          definirEstado(
-            opcoes.manterMensagem
-              ? 'Status atualizado com sucesso. Nenhum atendimento encontrado para os filtros selecionados.'
-              : 'Nenhum atendimento encontrado para os filtros selecionados.',
-            opcoes.manterMensagem ? 'sucesso' : 'vazio',
-          );
-          return;
-        }
+        botaoPaginaAnterior.disabled = true;
+        botaoPaginaProxima.disabled = true;
+        paginaInfo.textContent = 'Página 0 de 0';
 
         definirEstado(erro.message || 'Não foi possível carregar os atendimentos.', 'erro', {
           texto: 'Tentar novamente',
@@ -314,11 +366,36 @@
       window.clearTimeout(timerBusca);
       timerBusca = window.setTimeout(() => {
         carregarAtendimentos(obterFiltros());
-      }, 300);
+      }, 500);
     }
 
-    buscaAlunos.addEventListener('input', aplicarFiltros);
-    filtroStatus.addEventListener('change', () => carregarAtendimentos(obterFiltros()));
+    buscaAlunos.addEventListener('input', (event) => {
+      sincronizarFiltro('busca', event.target.value.trim());
+      aplicarFiltros();
+    });
+
+    filtroTurma.addEventListener('change', (event) => {
+      sincronizarFiltro('id_turma', event.target.value);
+      carregarAtendimentos(obterFiltros());
+    });
+
+    filtroStatus.addEventListener('change', (event) => {
+      sincronizarFiltro('status', event.target.value || 'ACTIVE');
+      carregarAtendimentos(obterFiltros());
+    });
+
+    botaoPaginaAnterior.addEventListener('click', () => {
+      if (paginaAtualAlunos === 0) return;
+      paginaAtualAlunos -= 1;
+      renderizarAlunos(alunosAtendidos);
+    });
+
+    botaoPaginaProxima.addEventListener('click', () => {
+      const totalPaginas = Math.ceil(alunosAtendidos.length / tamanhoPaginaAlunos);
+      if (paginaAtualAlunos >= totalPaginas - 1) return;
+      paginaAtualAlunos += 1;
+      renderizarAlunos(alunosAtendidos);
+    });
     const modalSelecionarAluno = document.getElementById('modal-selecionar-aluno');
     const modalBuscaAluno = document.getElementById('modal-busca-aluno');
     const modalListaAlunos = document.getElementById('modal-lista-alunos');
@@ -381,6 +458,9 @@
     document.getElementById('fechar-modal-aluno').addEventListener('click', () => { modalSelecionarAluno.hidden = true; });
     modalSelecionarAluno.addEventListener('click', (e) => { if (e.target === modalSelecionarAluno) modalSelecionarAluno.hidden = true; });
     modalBuscaAluno.addEventListener('input', () => renderizarAlunosModal(modalBuscaAluno.value));
+    buscaAlunos.value = filtrosAtendimentos.busca;
+    filtroStatus.value = filtrosAtendimentos.status;
+    carregarTurmas();
     carregarAtendimentos(obterFiltros());
   </script>
 

@@ -107,13 +107,14 @@ describe('PsicologoController', () => {
 
         expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(1, {
             busca: undefined,
-            status: undefined,
+            id_turma: undefined,
+            status: 'ALL',
         });
         expect(res.status).toHaveBeenCalledWith(200);
         expect(res.json).toHaveBeenCalledWith(alunos);
     });
 
-    it('deve retornar 404 quando nenhum aluno for encontrado para a psicologa', async () => {
+    it('deve retornar 200 com lista vazia quando nenhum aluno for encontrado', async () => {
         const service = makeService();
         service.buscarAlunosPorRm.mockResolvedValueOnce([]);
 
@@ -124,10 +125,11 @@ describe('PsicologoController', () => {
 
         expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(99, {
             busca: undefined,
-            status: undefined,
+            id_turma: undefined,
+            status: 'ALL',
         });
-        expect(res.status).toHaveBeenCalledWith(404);
-        expect(res.json).toHaveBeenCalledWith({ error: 'Nenhum aluno encontrado.' });
+        expect(res.status).toHaveBeenCalledWith(200);
+        expect(res.json).toHaveBeenCalledWith([]);
     });
 
     it('deve retornar 500 quando ocorrer erro inesperado ao buscar alunos da psicologa', async () => {
@@ -141,7 +143,8 @@ describe('PsicologoController', () => {
 
         expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(1, {
             busca: undefined,
-            status: undefined,
+            id_turma: undefined,
+            status: 'ALL',
         });
         expect(res.status).toHaveBeenCalledWith(500);
         expect(res.json).toHaveBeenCalledWith({ error: 'Erro interno ao buscar alunos.' });
@@ -153,7 +156,7 @@ describe('PsicologoController', () => {
             {
                 ra: 2,
                 nome: 'Ana Lima',
-                status: 'Em acompanhamento',
+                status: true,
                 id_turma: 1,
             },
         ]);
@@ -162,13 +165,14 @@ describe('PsicologoController', () => {
         const res = makeRes();
 
         await controller.buscarAlunos(
-            makeReq({ rm: '1' }, {}, { busca: 'Ana', status: 'Em acompanhamento' }),
+            makeReq({ rm: '1' }, {}, { busca: 'Ana', id_turma: '2', status: 'INACTIVE' }),
             res,
         );
 
         expect(service.buscarAlunosPorRm).toHaveBeenCalledWith(1, {
             busca: 'Ana',
-            status: 'Em acompanhamento',
+            id_turma: 2,
+            status: 'INACTIVE',
         });
         expect(res.status).toHaveBeenCalledWith(200);
     });
@@ -379,7 +383,7 @@ describe('PsicologoController', () => {
         const aluno = {
             ra: 1,
             nome: 'Ana Lima',
-            status: 'Em acompanhamento',
+            status: false,
             id_turma: 1,
         };
         (service as any).atualizarStatusAtendimento.mockResolvedValueOnce(aluno);
@@ -388,11 +392,11 @@ describe('PsicologoController', () => {
         const res = makeRes();
 
         await controller.atualizarStatusAtendimento(
-            makeReq({ rm: '1', ra: '1' }, { status: 'em acompanhamento' }),
+            makeReq({ rm: '1', ra: '1' }, { status: 'INACTIVE' }),
             res,
         );
 
-        expect((service as any).atualizarStatusAtendimento).toHaveBeenCalledWith(1, 1, 'Em acompanhamento');
+        expect((service as any).atualizarStatusAtendimento).toHaveBeenCalledWith(1, 1, false);
         expect(res.status).toHaveBeenCalledWith(200);
         expect(res.json).toHaveBeenCalledWith(aluno);
     });
@@ -409,7 +413,7 @@ describe('PsicologoController', () => {
 
         expect((service as any).atualizarStatusAtendimento).not.toHaveBeenCalled();
         expect(res.status).toHaveBeenCalledWith(400);
-        expect(res.json).toHaveBeenCalledWith({ error: 'Status invalido.' });
+        expect(res.json).toHaveBeenCalledWith({ error: 'Status invalido. Use ACTIVE ou INACTIVE.' });
     });
 
     it('deve retornar 404 quando atendimento nao for encontrado para atualizar status', async () => {
@@ -420,11 +424,11 @@ describe('PsicologoController', () => {
         const res = makeRes();
 
         await controller.atualizarStatusAtendimento(
-            makeReq({ rm: '1', ra: '99' }, { status: 'Estavel' }),
+            makeReq({ rm: '1', ra: '99' }, { status: 'ACTIVE' }),
             res,
         );
 
-        expect((service as any).atualizarStatusAtendimento).toHaveBeenCalledWith(1, 99, 'Estavel');
+        expect((service as any).atualizarStatusAtendimento).toHaveBeenCalledWith(1, 99, true);
         expect(res.status).toHaveBeenCalledWith(404);
         expect(res.json).toHaveBeenCalledWith({ error: 'Atendimento nao encontrado para esta psicologa.' });
     });

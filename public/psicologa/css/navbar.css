@@ -81,6 +81,14 @@
   width: 280px;
 }
 
+.psi-busca--turma {
+  width: 120px;
+}
+
+.psi-select--turma {
+  max-width: 180px;
+}
+
 .psi-busca:focus-within { border-color: var(--cor-secundaria); }
 
 /* ícone fica à esquerda — mesmo padrão da coordenadora */
