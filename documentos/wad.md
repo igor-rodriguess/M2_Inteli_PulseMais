@@ -4920,9 +4920,80 @@ Por fim, a documentação será atualizada com registros da aplicação em funci
 
 ## 4.3. Versão final da aplicação web
 
-A versão final substitui o acesso demonstrativo por autenticação real para aluno, coordenadora, gestor e psicóloga. A entrada comum ocorre em `/login.html`, com validação de e-mail ou RA/RM e senha no banco. A sessão assinada é mantida em cookie protegido, e um middleware central impede tanto o acesso sem autenticação quanto a consulta de dados de outro usuário ou de módulos incompatíveis com o perfil. As senhas iniciais foram migradas para hashes bcrypt e os identificadores fixos deixaram de definir autorização no front-end.
+A sprint 5 concluiu a implementação da camada de autenticação e autorização, entregando a versão final funcional da plataforma. O foco principal foi substituir o acesso demonstrativo por sessões reais por perfil e centralizar o controle de acesso no back-end, conforme previsto na seção 3.8 do WAD.
 
-O principal refinamento em relação à Sprint 4 foi transferir a confiança do navegador para o back-end: a seleção de perfil e os valores de `localStorage` servem apenas à navegação, enquanto a identidade efetiva vem da sessão validada. Como evolução futura, recomenda-se implementar troca obrigatória da senha inicial e revogação centralizada de sessões antes do prazo de expiração.
+### (a) O que foi refinado/adicionado desde a Sprint 4
+
+**Autenticação e sessão**
+
+A entrada unificada ocorre em `/login.html` — a rota raiz (`/`) redireciona automaticamente para essa página. O back-end expõe três endpoints de autenticação: `POST /auth/login` valida as credenciais (e-mail ou RA/RM e senha) e emite o cookie de sessão; `GET /auth/me` retorna os dados do usuário autenticado a partir do cookie existente; `POST /auth/logout` apaga o cookie e encerra a sessão.
+
+<div align="center">
+  <sub>Figura 95 — Tela de Login com autenticação real implementada na Sprint 5</sub><br>
+  <img src="../assets/secao4_3/telaLogin.jpeg" width="85%" alt="Tela de Login com autenticação real"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+O cookie de sessão (nome `nexus_session`) é configurado com `httpOnly: true`, `sameSite: strict` e `secure` ativado em ambiente de produção, com validade de 8 horas. Seu conteúdo é um token HMAC‑SHA256 gerado no arquivo `token.ts`, que serializa os dados do usuário (id, nome, e‑mail e perfil) e os assina com a variável de ambiente `AUTH_SECRET`, definida no `.env.example`. Não há dependência de `express-session`: a criação e a validação do token são inteiramente realizadas pela aplicação.
+
+As senhas são armazenadas e verificadas com o algoritmo bcrypt (custo 12) por meio da extensão `pgcrypto` do PostgreSQL, com a expressão `crypt(senha, gen_salt('bf', 12))`. A geração do hash e a comparação ocorrem no banco de dados; nenhuma biblioteca bcrypt é utilizada na camada Node.js. A senha inicial de cada usuário é provisionada automaticamente por triggers de banco definidos na migration `003_provisionar_credenciais.sql`, seguindo o padrão `Nexus@<RA ou RM>`.
+
+**Controle de acesso — RN003 e RN005**
+
+Dois middlewares centrais, registrados globalmente em `app.ts` antes de todas as rotas de negócio, implementam as regras de controle de acesso. A RN003 determina que "caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação"; a RN005 restringe o acesso aos dados de saúde mental exclusivamente ao perfil psicóloga. Ambas são atendidas pelos seguintes middlewares:
+
+- `exigirAutenticacao` — retorna HTTP 401 para qualquer requisição sem cookie válido ou com token expirado.
+- `autorizarRota` — retorna HTTP 403 quando o perfil autenticado tenta acessar um recurso que não lhe pertence (ex.: aluno consultando o RA de outro aluno) ou um módulo incompatível com seu perfil (ex.: perfil `aluno` acessando rotas de `/gestor` ou `/psicologa`). O middleware também protege as páginas HTML de cada perfil: usuários sem sessão ativa são redirecionados para `/login.html`.
+
+<div align="center">
+  <sub>Figura 96 — Middlewares exigirAutenticacao e autorizarRota registrados globalmente em app.ts</sub><br>
+  <img src="../assets/secao4_3/authMiddleware.jpeg" width="85%" alt="Middlewares de autenticação e autorização em app.ts"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+As rotas `GET /health` e `GET /health/db` são registradas antes dos middlewares de autenticação e permanecem públicas, permitindo monitoramento externo sem credenciais.
+
+**Cadastro de aluno**
+
+O cadastro de novos alunos é realizado via `POST /gestor/:rm/alunos`. O endpoint valida os campos obrigatórios `nome`, `cpf` e `email_primario`, retornando HTTP 400 em caso de ausência. Registros com CPF ou e-mail já existentes no banco são rejeitados com HTTP 409. A senha inicial é gerada automaticamente pelo trigger do banco no momento da inserção.
+
+**Alertas e anotações**
+
+As rotas de anotações (`GET /alunos/:ra/anotacoes` e `POST /alunos/:ra/anotacoes`) passam pelos dois middlewares de controle de acesso, atendendo à RN003. A resolução de alertas ocorre via `PATCH /gestao/alertas/:id/resolver`; o endpoint retorna HTTP 404 caso o alerta não exista.
+
+**Infraestrutura**
+
+A conexão com o PostgreSQL utiliza `Pool` da biblioteca `pg` (arquivo `connection.ts`), com no máximo 10 conexões simultâneas, idle timeout de 30 segundos e connection timeout de 10 segundos. O SSL é controlado pela variável `DB_SSL` (presente no `.env.example`) e é ativado automaticamente em produção ou quando a connection string aponta para um host Supabase. As operações de escrita nas rotas de negócio utilizam `pool.query()` individuais sem transação explícita; transações com `BEGIN/COMMIT/ROLLBACK` são empregadas exclusivamente no script de migração de banco de dados (`migration.ts`).
+
+**Front-end e autorização**
+
+O `localStorage` armazena o identificador do usuário (RA ou RM) e o perfil (`perfilAcesso`) para orientar a navegação entre telas e a construção das URLs de API. Nenhum desses valores, porém, influencia a autorização das requisições ao servidor — essa decisão é tomada exclusivamente com base no cookie de sessão validado pelo back-end. A identidade efetiva do usuário vem sempre do token assinado; qualquer adulteração do `localStorage` não concede acesso adicional.
+
+**Testes automatizados**
+
+A camada de autenticação foi coberta por testes de integração com Jest e Supertest. Os cenários CT-AUTH01 a CT-AUTH05 validam: criação de sessão com credenciais válidas (200), rejeição com senha inválida (401), retorno correto de `/auth/me` a partir do cookie (200), bloqueio de requisição sem sessão (401) e bloqueio de acesso ao RA de outro aluno autenticado (403). Esses casos cobrem diretamente as regras RN001 e RN003.
+
+### (b) O que não foi concluído
+
+O endpoint `PATCH /gestao/alertas/:id/resolver` não bloqueia a operação quando o alerta já se encontra resolvido: o `UPDATE` é executado sem filtrar por `status`, o que faz com que uma segunda chamada ao mesmo alerta retorne HTTP 200 em vez de um erro semântico. O comportamento correto seria adicionar a cláusula `AND status = true` (ou `AND data_resolucao IS NULL`) na query do repositório, retornando HTTP 409 para o caso de conflito.
+
+Não foram implementados mecanismos de revogação centralizada de sessões antes do prazo de expiração de 8 horas. Uma vez emitido, o token não pode ser invalidado individualmente pelo servidor sem manutenção de uma lista de revogação (blocklist). Isso significa que, após um logout, o cookie removido no navegador não invalida o token caso ele seja reutilizado de outro contexto antes de expirar.
+
+Também não foi implementada a troca obrigatória da senha inicial no primeiro acesso, o que permite que usuários continuem utilizando o padrão `Nexus@<RA ou RM>` indefinidamente.
+
+### (c) Dificuldades técnicas enfrentadas
+
+**Gestão de sessão sem biblioteca de terceiros**
+
+A principal decisão técnica da sprint foi implementar o mecanismo de sessão sem dependência de `express-session` ou de uma biblioteca JWT convencional. O time optou por um token HMAC-SHA256 customizado no arquivo `token.ts`, o que exigiu atenção especial à validação criptográfica com `crypto.timingSafeEqual` — para evitar timing attacks na comparação de assinaturas — e ao controle de expiração via campo `exp` no payload. A abordagem aumentou o controle sobre o ciclo de vida do token, mas demandou testes adicionais para garantir que os casos de token inválido, expirado ou adulterado fossem tratados corretamente em todos os perfis.
+
+**Integração do middleware com rotas já existentes**
+
+Registrar os middlewares `exigirAutenticacao` e `autorizarRota` globalmente em `app.ts` exigiu reordenamento cuidadoso das rotas. Rotas que precisam permanecer públicas — como `GET /health`, `GET /health/db`, `/login.html` e os assets estáticos de login — precisaram ser declaradas antes da aplicação dos middlewares, caso contrário retornariam 401 para usuários não autenticados tentando acessar a própria tela de login.
+
+**Compatibilidade do autorizarRota com múltiplos padrões de URL**
+
+O middleware `autorizarRota` precisou tratar diferentes prefixos de rota para um mesmo perfil (ex.: `/alunos/:ra` e `/aluno/:ra` para aluno; `/psicologa/:rm` e `/psicologo/alunos/` para psicóloga), o que gerou casos de borda durante os testes de integração: alguns endpoints retornavam 403 indevidamente por diferença de prefixo entre a rota registrada e o padrão esperado pelo middleware, demandando ajustes nos regexes internos do `autorizarRota`.
 
 # <a name="c5"></a>5. Testes
 
