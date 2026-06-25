@@ -597,11 +597,11 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
-*Ao menos um fluxo relevante em UML ou BPMN. Use a notação da ferramenta escolhida de forma consistente (sem misturar convenções).*
+Não se aplica.
 
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
-*Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP.*
+Não se aplica.
 
 ### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
 
