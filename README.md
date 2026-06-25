@@ -215,7 +215,15 @@ Dentro do VS Code, abra o terminal integrado e confirme que ele está apontando 
 
 ### Passo 5 — Instalar as dependências
 
-Dentro da pasta do projeto, execute:
+O código da aplicação (incluindo o `package.json`) fica na pasta `src/`. Por isso, antes de instalar as dependências, entre nessa pasta:
+
+```sh
+cd src
+```
+
+Todos os comandos `npm` dos próximos passos (`npm install`, `npm run migrate`, `npm run dev`, `npm test` e `npm run build`) devem ser executados de dentro da pasta `src/`.
+
+Em seguida, instale as dependências:
 
 ```sh
 npm install
@@ -320,6 +328,25 @@ Para parar o servidor local, volte ao terminal onde o `npm run dev` está rodand
 ```text
 Ctrl + C
 ```
+
+### Acesso à plataforma (credenciais de teste)
+
+Com o servidor em execução e o banco populado com os dados de teste, acesse `http://localhost:3000/login.html`. Na tela de login:
+
+1. Selecione o **Perfil de acesso** desejado (Aluno, Coordenadora pedagógica, Gestor ou Psicóloga);
+2. No campo **"E-mail, RA ou RM"**, informe o **RA** (no caso do aluno) ou o **RM** (nos demais perfis);
+3. Informe a **senha** correspondente e clique em **Entrar**.
+
+A senha de cada usuário segue o padrão `Nexus@<número>`, em que `<número>` é o próprio RA/RM do usuário. As faixas de identificadores provisionados para cada perfil são:
+
+| Perfil | RA/RM (a partir de) | Padrão de senha | Exemplo de acesso |
+|---|---|---|---|
+| Aluno | 101 | `Nexus@<RA>` | RA `101` · senha `Nexus@101` |
+| Coordenadora | 1001 | `Nexus@<RM>` | RM `1001` · senha `Nexus@1001` |
+| Gestor | 2001 | `Nexus@<RM>` | RM `2001` · senha `Nexus@2001` |
+| Psicóloga | 3001 | `Nexus@<RM>` | RM `3001` · senha `Nexus@3001` |
+
+Os identificadores seguem em sequência a partir do valor inicial (por exemplo, alunos `101`, `102`, `103`…), e cada usuário tem como senha a palavra `Nexus@` seguida do seu próprio número. Também é possível entrar utilizando o e-mail cadastrado no lugar do RA/RM.
 
 ### Passo 9 — Rodar os testes
 
