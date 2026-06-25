@@ -15,6 +15,7 @@ export class AlunoRepository {
         genero,
         data_ingresso,
         nivel_formacao,
+        categoria,
         email_primario,
         email_secundario,
         tel_primario,

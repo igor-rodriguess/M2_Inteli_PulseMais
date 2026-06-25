@@ -87,6 +87,22 @@
     setTexto("dp-formacao", aluno.nivel_formacao);
     setTexto("dp-renda", aluno.renda_familiar);
     setTexto("dp-endereco", aluno.endereco);
+    setTexto("jornada-tipo-jovem", aluno.categoria);
+
+    const selectTipoJovem = document.getElementById("jornada-tipo-jovem-select");
+    if (selectTipoJovem) {
+      const categoriaAtual = String(aluno.categoria || "").trim();
+      const existeOpcao = Array.from(selectTipoJovem.options).some((option) => option.value === categoriaAtual);
+
+      if (categoriaAtual && !existeOpcao) {
+        const option = document.createElement("option");
+        option.value = categoriaAtual;
+        option.textContent = categoriaAtual;
+        selectTipoJovem.appendChild(option);
+      }
+
+      selectTipoJovem.value = categoriaAtual;
+    }
 
     window.localStorage.setItem("alunoSelecionadoRa", String(aluno.ra));
   }

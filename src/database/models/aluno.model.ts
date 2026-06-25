@@ -9,6 +9,7 @@ export interface Aluno {
   genero: string;
   data_ingresso?: string;
   nivel_formacao?: string;
+  categoria?: string | null;
   email_primario: string;
   email_secundario?: string;
   tel_primario: string;

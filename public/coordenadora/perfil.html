@@ -120,11 +120,28 @@
               <h2 class="perfil-card-titulo"><i data-lucide="file-text" style="color: var(--sucesso)"></i> Jornada Acadêmica</h2>
               <a href="#" class="perfil-acao" id="btn-editar-jornada"><i data-lucide="square-pen"></i> Editar</a>
             </div>
+            <div class="campos">
+              <div class="campo"><span class="campo-label">Tipo de jovem</span><span class="campo-valor" id="jornada-tipo-jovem">Carregando</span></div>
+              <div class="campo" id="jornada-tipo-jovem-edicao" hidden>
+                <span class="campo-label">Alterar tipo de jovem</span>
+                <div class="form-linha">
+                  <select id="jornada-tipo-jovem-select">
+                    <option value="">Selecione</option>
+                    <option value="Aprendiz">Conectado</option>
+                    <option value="Capacitado">Capacitado</option>
+                    <option value="Empregado">Transformado</option>
+                  </select>
+                  <button type="button" class="perfil-acao perfil-acao-botao" id="btn-salvar-tipo-jovem">
+                    <i data-lucide="save"></i> Salvar
+                  </button>
+                </div>
+                <p class="modal-feedback" id="jornada-tipo-jovem-feedback" aria-live="polite"></p>
+              </div>
+            </div>
             <ul class="trilha" id="trilha-jornada">
               <li class="trilha-item trilha-item--pendente"><span class="trilha-rail"><span class="trilha-check"><i data-lucide="info"></i></span></span><div class="trilha-modulo"><div class="trilha-modulo-info"><span class="trilha-modulo-nome">Carregando jornada acadêmica...</span><span class="trilha-modulo-detalhe"></span></div><span class="pill-status pill-status--pendente">Carregando</span></div></li>
             </ul>
             <button type="button" class="trilha-adicionar" id="btn-add-modulo"><i data-lucide="plus"></i> Adicionar módulo</button>
-            <a href="#" class="trilha-link">Ver histórico completo ›</a>
           </section>
 
           <section class="perfil-card">
@@ -319,7 +336,6 @@
     </div>
   </div>
 
-
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/coordenadora-api.js"></script>
   <script src="js/perfil-aluno.js"></script>
@@ -468,6 +484,10 @@
     const btnEditarJornada = document.getElementById('btn-editar-jornada');
     const trilha           = document.getElementById('trilha-jornada');
     const btnAddModulo      = document.getElementById('btn-add-modulo');
+    const selectTipoJovem   = document.getElementById('jornada-tipo-jovem-select');
+    const btnSalvarTipoJovem = document.getElementById('btn-salvar-tipo-jovem');
+    const feedbackTipoJovem = document.getElementById('jornada-tipo-jovem-feedback');
+    const blocoEdicaoTipoJovem = document.getElementById('jornada-tipo-jovem-edicao');
 
     // Cria um <li> de módulo com a mesma estrutura dos já existentes
     function criarModulo(nome) {
@@ -483,15 +503,79 @@
       return li;
     }
 
-    // Alterna entrar/sair do modo de edição
+    // Alterna entrar/sair do modo de ediÃ§Ã£o
     btnEditarJornada.addEventListener('click', (e) => {
       e.preventDefault();
       const editando = trilha.classList.toggle('editando');
+      if (blocoEdicaoTipoJovem) {
+        blocoEdicaoTipoJovem.hidden = !editando;
+      }
+      if (!editando) {
+        const categoriaAtual = document.getElementById('jornada-tipo-jovem')?.textContent?.trim() || '';
+        if (selectTipoJovem) {
+          selectTipoJovem.value = categoriaAtual;
+        }
+        setFeedbackTipoJovem('', '');
+      }
       btnEditarJornada.innerHTML = editando
         ? '<i data-lucide="check"></i> Concluir'
         : '<i data-lucide="square-pen"></i> Editar';
       lucide.createIcons();
-      // TODO (back-end): ao Concluir, enviar a lista de módulos atualizada para a API
+      // TODO (back-end): ao Concluir, enviar a lista de mÃ³dulos atualizada para a API
+    });
+
+    function setFeedbackTipoJovem(mensagem, tipo) {
+      if (!feedbackTipoJovem) return;
+
+      feedbackTipoJovem.textContent = mensagem || '';
+      feedbackTipoJovem.className = `modal-feedback${tipo ? ` modal-feedback--${tipo}` : ''}`;
+    }
+
+    function setTipoJovemCarregando(carregando) {
+      if (selectTipoJovem) selectTipoJovem.disabled = carregando;
+      if (btnSalvarTipoJovem) {
+        btnSalvarTipoJovem.disabled = carregando;
+        btnSalvarTipoJovem.innerHTML = carregando
+          ? 'Salvando...'
+          : '<i data-lucide="save"></i> Salvar';
+        lucide.createIcons();
+      }
+    }
+
+    btnSalvarTipoJovem.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const aluno = window.PerfilAluno?.getAlunoAtual?.();
+      const raEdicao = aluno?.ra || window.PerfilAluno?.getRaAtual?.();
+
+      const categoria = selectTipoJovem?.value?.trim() || '';
+
+      if (!raEdicao) {
+        setFeedbackTipoJovem('Aluno nao carregado para edicao.', 'erro');
+        return;
+      }
+
+      if (!categoria) {
+        setFeedbackTipoJovem('Selecione um tipo de jovem.', 'erro');
+        return;
+      }
+
+      setTipoJovemCarregando(true);
+      setFeedbackTipoJovem('Salvando alteracao...', 'carregando');
+
+      window.CoordenadoraAPI.atualizarAluno(raEdicao, {
+        categoria,
+      })
+        .then(() => window.PerfilAluno.carregar())
+        .then(() => {
+          setFeedbackTipoJovem('Tipo de jovem atualizado com sucesso.', 'sucesso');
+        })
+        .catch((error) => {
+          console.error('[Editar Jornada Coordenadora]', error);
+          setFeedbackTipoJovem(error.message || 'Nao foi possivel salvar o tipo de jovem.', 'erro');
+        })
+        .finally(() => {
+          setTipoJovemCarregando(false);
+        });
     });
 
     btnAddModulo.addEventListener('click', () => {
