@@ -9,7 +9,7 @@ const FORMATOS_FOTO_PERMITIDOS = new Map([
   ['image/webp', 'webp'],
 ]);
 const TAMANHO_MAXIMO_FOTO_BYTES = 2 * 1024 * 1024;
-const DIRETORIO_UPLOAD_FOTOS = path.resolve(process.cwd(), 'public', 'aluno', 'uploads');
+const DIRETORIO_UPLOAD_FOTOS = path.resolve(process.cwd(), 'view', 'aluno', 'uploads');
 
 function extrairPartesDaDataUrl(valor: string): { mimeType: string; base64: string } | null {
   const match = /^data:([^;]+);base64,(.+)$/s.exec(valor);

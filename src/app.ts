@@ -1,5 +1,6 @@
 import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
+import path from 'path';
 import alunoRoutes from './routes/aluno.routes';
 import psicologoRoutes from './routes/psicologo.routes';
 import empregoRoutes from './routes/emprego.routes';
@@ -30,6 +31,8 @@ interface ErroBanco {
 
 const app = express();
 const porta = Number(process.env.PORT || process.env.SERVER_PORT) || 3000;
+const diretorioView = path.resolve(process.cwd(), 'view');
+const diretorioAssets = path.resolve(process.cwd(), '..', 'assets');
 
 const valorConfigBancoValido = (valor?: string): boolean =>
     Boolean(valor && !valor.includes('SUA_SENHA_DO_SUPABASE'));
@@ -63,9 +66,9 @@ app.use(cors({
 app.use(express.json({ limit: '5mb' }));
 app.use(identificarSessao);
 app.use('/auth', authRoutes);
-app.use('/assets', express.static('assets'));
+app.use('/assets', express.static(diretorioAssets));
 app.get('/login.html', (_req: Request, res: Response) => {
-    res.sendFile('index.html', { root: 'public/login' });
+    res.sendFile('index.html', { root: path.join(diretorioView, 'login') });
 });
 app.get('/login-standby.html', (_req: Request, res: Response) => {
     res.redirect('/login/standby.html');
@@ -74,7 +77,7 @@ app.get('/', (_req: Request, res: Response) => {
     res.redirect('/login.html');
 });
 app.use(protegerPaginaHtml);
-app.use(express.static('public'));
+app.use(express.static(diretorioView));
 
 app.get('/health', (_req: Request, res: Response) => {
     res.status(200).json({
