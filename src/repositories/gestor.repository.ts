@@ -1,4 +1,5 @@
 import pool from '../database/connection';
+import { preencherCategoriaAluno } from '../utils/categoria-aluno';
 import {
   AlunoDestinatarioComunicado,
   AlunoConflitoImportacao,
@@ -77,7 +78,7 @@ export class GestorRepository {
       [rm],
     );
 
-    return result.rows;
+    return result.rows.map(preencherCategoriaAluno);
   }
 
   async buscarAlunoPorRa(rm: number, ra: number): Promise<AlunoDetalhadoGestor | null> {
@@ -122,7 +123,9 @@ export class GestorRepository {
       [rm, ra],
     );
 
-    return result.rows[0] ?? null;
+    const aluno = result.rows[0] ?? null;
+
+    return aluno ? preencherCategoriaAluno(aluno) : null;
   }
 
   async filtrarAlunos(rm: number, filtros: FiltrosAluno): Promise<AlunoGestor[]> {
@@ -217,7 +220,7 @@ export class GestorRepository {
       params,
     );
 
-    return result.rows;
+    return result.rows.map(preencherCategoriaAluno);
   }
 
   async listarComunicados(): Promise<ComunicadoHistorico[]> {

@@ -6,8 +6,12 @@ class TurmasController {
     try {
       const page = parseInt(req.query.page as string) || 1;
       const limit = parseInt(req.query.limit as string) || 20;
-      const { data, total } = await TurmasService.listar(page, limit);
-      res.status(200).json({ data, pagination: { page, limit, total } });
+      const { data, total, totalAlunosGeral } = await TurmasService.listar(page, limit);
+      res.status(200).json({
+        data,
+        pagination: { page, limit, total },
+        summary: { total_alunos_geral: totalAlunosGeral },
+      });
     } catch {
       res.status(500).json({ error: 'Erro interno ao buscar turmas.' });
     }

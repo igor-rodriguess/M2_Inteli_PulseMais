@@ -21,7 +21,13 @@ class TurmasRepository {
     );
 
     const countResult = await pool.query('SELECT COUNT(*)::int AS total FROM turma');
-    return { data: dataResult.rows, total: countResult.rows[0].total };
+    const totalAlunosGeralResult = await pool.query('SELECT COUNT(*)::int AS total FROM aluno');
+
+    return {
+      data: dataResult.rows,
+      total: countResult.rows[0].total,
+      totalAlunosGeral: totalAlunosGeralResult.rows[0].total,
+    };
   }
 
   async findById(id: number) {

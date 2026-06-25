@@ -7,6 +7,7 @@ const camposAtualizaveis = new Set([
   'id_turma',
   'status',
   'genero',
+  'categoria',
   'email_primario',
   'email_secundario',
   'tel_primario',

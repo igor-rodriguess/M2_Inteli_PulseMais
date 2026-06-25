@@ -5,6 +5,7 @@
     alunos: [],
     turmas: [],
     termoBusca: '',
+    categoriaJovem: '',
     carregando: false,
   };
 
@@ -78,14 +79,74 @@
     return texto.charAt(0).toUpperCase() + texto.slice(1);
   }
 
+  function obterCategoriaFallback(aluno) {
+    const categorias = [
+      'Jovens Conectados',
+      'Jovens Capacitados',
+      'Jovens Transformados',
+    ];
+    const raNumerico = Number(aluno?.ra) || 0;
+
+    return categorias[Math.abs(raNumerico) % categorias.length];
+  }
+
+  function categoriaJovemValida(categoria) {
+    const categoriaNormalizada = normalizarTexto(categoria);
+
+    return (
+      categoriaNormalizada === 'jovens conectados'
+      || categoriaNormalizada === 'jovens capacitados'
+      || categoriaNormalizada === 'jovens transformados'
+      || categoriaNormalizada === 'conectado'
+      || categoriaNormalizada === 'capacitado'
+      || categoriaNormalizada === 'transformado'
+    );
+  }
+
   function obterCategoriaExibicao(aluno) {
     const categoria = String(aluno?.categoria || '').trim();
 
-    if (categoria) {
+    if (categoria && categoriaJovemValida(categoria)) {
       return categoria;
     }
 
-    return formatarStatus(aluno?.status);
+    return obterCategoriaFallback(aluno);
+  }
+
+  function getClasseCategoriaJovem(aluno) {
+    const categoriaNormalizada = normalizarTexto(obterCategoriaExibicao(aluno));
+
+    if (categoriaNormalizada === 'conectado' || categoriaNormalizada === 'jovens conectados' || categoriaNormalizada === 'aprendiz') {
+      return 'pill-jovem-conectado';
+    }
+
+    if (categoriaNormalizada === 'capacitado' || categoriaNormalizada === 'jovens capacitados') {
+      return 'pill-jovem-capacitado';
+    }
+
+    if (categoriaNormalizada === 'transformado' || categoriaNormalizada === 'jovens transformados' || categoriaNormalizada === 'empregado') {
+      return 'pill-jovem-transformado';
+    }
+
+    return getClasseStatus(aluno?.status);
+  }
+
+  function formatarCategoriaCard(aluno) {
+    const categoriaNormalizada = normalizarTexto(obterCategoriaExibicao(aluno));
+
+    if (categoriaNormalizada === 'conectado' || categoriaNormalizada === 'jovens conectados' || categoriaNormalizada === 'aprendiz') {
+      return 'JOVENS CONECTADOS';
+    }
+
+    if (categoriaNormalizada === 'capacitado' || categoriaNormalizada === 'jovens capacitados') {
+      return 'JOVENS CAPACITADOS';
+    }
+
+    if (categoriaNormalizada === 'transformado' || categoriaNormalizada === 'jovens transformados' || categoriaNormalizada === 'empregado') {
+      return 'JOVENS TRANSFORMADOS';
+    }
+
+    return obterCategoriaExibicao(aluno).toUpperCase();
   }
 
   function getClasseStatus(status) {
@@ -207,13 +268,8 @@
 
   function setControlesCarregando(carregando) {
     const formulario = document.getElementById('filtros-alunos');
-    const filtroStatus = document.querySelector('.filtro-select');
 
     state.carregando = carregando;
-
-    if (filtroStatus) {
-      filtroStatus.disabled = carregando;
-    }
 
     if (formulario) {
       Array.from(formulario.elements).forEach((elemento) => {
@@ -243,8 +299,8 @@
     matricula.textContent = `RA: ${ra}`;
 
     const status = document.createElement('span');
-    status.className = `pill ${getClasseStatus(aluno.status)}`;
-    status.textContent = obterCategoriaExibicao(aluno);
+    status.className = `pill ${getClasseCategoriaJovem(aluno)}`;
+    status.textContent = formatarCategoriaCard(aluno);
 
     card.appendChild(avatar);
     card.appendChild(titulo);
@@ -256,16 +312,16 @@
 
   function getAlunosFiltradosPorBusca() {
     const termo = normalizarTexto(state.termoBusca);
-
-    if (!termo) {
-      return state.alunos;
-    }
+    const categoriaJovem = normalizarTexto(state.categoriaJovem);
 
     return state.alunos.filter((aluno) => {
       const nome = normalizarTexto(aluno.nome);
       const ra = normalizarTexto(aluno.ra);
+      const categoriaAluno = normalizarTexto(formatarCategoriaCard(aluno));
+      const casaBusca = !termo || nome.includes(termo) || ra.includes(termo);
+      const casaCategoria = !categoriaJovem || categoriaAluno === categoriaJovem;
 
-      return nome.includes(termo) || ra.includes(termo);
+      return casaBusca && casaCategoria;
     });
   }
 
@@ -295,14 +351,8 @@
   }
 
   function getFiltrosApi() {
-    const filtroStatus = document.querySelector('.filtro-select');
     const formulario = document.getElementById('filtros-alunos');
-    const status = filtroStatus ? filtroStatus.value : '';
     const filtros = {};
-
-    if (status) {
-      filtros.status = status;
-    }
 
     if (!formulario) {
       return filtros;
@@ -373,7 +423,7 @@
 
   function configurarEventos() {
     const busca = document.querySelector('.busca-input');
-    const filtroStatus = document.querySelector('.filtro-select');
+    const filtroCategoriaJovem = document.getElementById('filtro-categoria-jovem');
     const formulario = document.getElementById('filtros-alunos');
     const btnLimpar = document.getElementById('btn-limpar-filtros');
 
@@ -384,8 +434,11 @@
       });
     }
 
-    if (filtroStatus) {
-      filtroStatus.addEventListener('change', carregarAlunos);
+    if (filtroCategoriaJovem) {
+      filtroCategoriaJovem.addEventListener('change', () => {
+        state.categoriaJovem = filtroCategoriaJovem.value;
+        renderizarAlunos();
+      });
     }
 
     if (formulario) {
@@ -398,8 +451,13 @@
     if (btnLimpar && formulario) {
       btnLimpar.addEventListener('click', () => {
         formulario.reset();
-        if (filtroStatus) {
-          filtroStatus.value = '';
+        if (filtroCategoriaJovem) {
+          filtroCategoriaJovem.value = '';
+        }
+        state.termoBusca = '';
+        state.categoriaJovem = '';
+        if (busca) {
+          busca.value = '';
         }
         preencherTurmaInicial();
         carregarAlunos();

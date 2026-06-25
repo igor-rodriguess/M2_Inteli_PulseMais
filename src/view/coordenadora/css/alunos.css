@@ -269,6 +269,18 @@
   background-color: var(--cinza-fundo);
   color: var(--texto-secundario);
 }
+.pill-jovem-conectado {
+  background-color: rgba(86, 150, 214, 0.16);
+  color: var(--cor-secundaria);
+}
+.pill-jovem-capacitado {
+  background-color: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+.pill-jovem-transformado {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
 
 .alunos-estado {
   align-items: center;
