@@ -17,7 +17,17 @@ interface ErroCsv extends Error {
   statusCode?: number;
 }
 
+interface ErroBanco extends Error {
+  code?: string;
+}
+
 export class GestorRepository {
+  private static readonly EMAIL_NAO_COLETADO_PREFIXO = 'naocoletado';
+  private static readonly CPF_NAO_COLETADO_PREFIXO = '##';
+  private static readonly TELEFONE_NAO_COLETADO = '##';
+  private static readonly DATA_NAO_COLETADA = '1900-01-01';
+  private static readonly TEXTO_NAO_COLETADO = 'Não coletado';
+
   async buscarPorRm(rm: number): Promise<Gestor | null> {
     const result = await pool.query<Gestor>(
       'SELECT rm, nome, email FROM gestor WHERE rm = $1',
@@ -33,6 +43,7 @@ export class GestorRepository {
         a.ra,
         a.nome,
         a.status,
+        a.categoria,
         a.nivel_formacao,
         a.id_turma AS "idTurma",
         EXISTS (
@@ -168,6 +179,7 @@ export class GestorRepository {
         a.ra,
         a.nome,
         a.status,
+        a.categoria,
         a.nivel_formacao,
         a.id_turma AS "idTurma",
         EXISTS (
@@ -315,49 +327,68 @@ export class GestorRepository {
         continue;
       }
 
-      const conflito = await pool.query<AlunoConflitoImportacao>(
-        `SELECT ra, cpf, email_primario
-         FROM aluno
-         WHERE ra = $1 OR cpf = $2 OR email_primario = $3`,
-        [registro.ra, registro.cpf, registro.email_primario],
-      );
+      try {
+        const conflito = await pool.query<AlunoConflitoImportacao>(
+          `SELECT ra, cpf, email_primario
+           FROM aluno
+           WHERE ($1::integer IS NOT NULL AND ra = $1)
+              OR cpf = $2
+              OR email_primario = $3`,
+          [registro.ra, registro.cpf, registro.email_primario],
+        );
 
-      if (conflito.rows.length > 0) {
-        resultado.conflitos.push({
-          ra: registro.ra,
-          motivo: this.identificarMotivoConflito(registro, conflito.rows),
-        });
-        continue;
+        if (conflito.rows.length > 0) {
+          resultado.conflitos.push({
+            ra: registro.ra,
+            motivo: this.identificarMotivoConflito(registro, conflito.rows),
+          });
+          continue;
+        }
+
+        await pool.query(
+          `INSERT INTO aluno (
+            nome,
+            cpf,
+            email_primario,
+            tel_primario,
+            genero,
+            data_nasc,
+            data_ingresso,
+            categoria,
+            status
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+          [
+            registro.nome,
+            registro.cpf,
+            registro.email_primario,
+            registro.tel_primario,
+            registro.genero,
+            registro.data_nasc,
+            registro.data_ingresso,
+            registro.categoria,
+            registro.status,
+          ],
+        );
+
+        resultado.importados += 1;
+      } catch (error) {
+        const erroBanco = error as ErroBanco;
+
+        if (erroBanco.code === '23505') {
+          resultado.conflitos.push({
+            ra: registro.ra,
+            motivo: 'Registro duplicado durante a importacao',
+          });
+          continue;
+        }
+
+        if (this.ehErroBancoTratavel(erroBanco)) {
+          resultado.ignorados += 1;
+          continue;
+        }
+
+        throw error;
       }
-
-      await pool.query(
-        `INSERT INTO aluno (
-          ra,
-          nome,
-          cpf,
-          email_primario,
-          tel_primario,
-          genero,
-          data_nasc,
-          data_ingresso,
-          categoria,
-          status
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
-        [
-          registro.ra,
-          registro.nome,
-          registro.cpf,
-          registro.email_primario,
-          registro.tel_primario,
-          registro.genero,
-          registro.data_nasc,
-          registro.data_ingresso,
-          registro.categoria,
-          registro.status,
-        ],
-      );
-
-      resultado.importados += 1;
     }
 
     return resultado;
@@ -443,30 +474,31 @@ export class GestorRepository {
       throw erro;
     }
 
-    return linhas.slice(1).map((linha) => {
+    return linhas.slice(1).map((linha, indiceRegistro) => {
       const campos = this.parseLinhaCsv(linha).map((campo) => campo.trim());
 
-      if (campos.length < cabecalhoEsperado.length || campos.some((campo) => campo.length === 0)) {
+      if (campos.length < cabecalhoEsperado.length) {
         return null;
       }
 
-      const ra = Number(campos[0]);
-
-      if (!Number.isInteger(ra) || ra <= 0) {
-        return null;
-      }
+      const raTexto = campos[0];
+      const ra =
+        raTexto.length > 0 && Number.isInteger(Number(raTexto)) && Number(raTexto) > 0
+          ? Number(raTexto)
+          : null;
+      const identificadorNaoColetado = indiceRegistro + 1;
 
       return {
         ra,
-        nome: campos[1],
-        cpf: campos[2],
-        email_primario: campos[3],
-        tel_primario: campos[4],
-        genero: campos[5],
-        data_nasc: campos[6],
-        data_ingresso: campos[7],
-        categoria: campos[8],
-        status: campos[9].toLowerCase() === 'true',
+        nome: campos[1] || `naocoletado${identificadorNaoColetado}`,
+        cpf: this.normalizarCpf(campos[2], identificadorNaoColetado),
+        email_primario: this.normalizarEmail(campos[3], identificadorNaoColetado),
+        tel_primario: this.normalizarTelefone(campos[4]),
+        genero: this.normalizarTextoLivre(campos[5]),
+        data_nasc: this.normalizarData(campos[6]),
+        data_ingresso: this.normalizarData(campos[7]),
+        categoria: this.normalizarTextoLivre(campos[8]),
+        status: this.normalizarStatus(campos[9]),
       };
     });
   }
@@ -508,7 +540,7 @@ export class GestorRepository {
     registro: RegistroHistoricoCsv,
     conflitos: AlunoConflitoImportacao[],
   ): string {
-    if (conflitos.some((aluno) => aluno.ra === registro.ra)) {
+    if (registro.ra !== null && conflitos.some((aluno) => aluno.ra === registro.ra)) {
       return 'RA ja cadastrado';
     }
 
@@ -517,5 +549,57 @@ export class GestorRepository {
     }
 
     return 'E-mail ja cadastrado';
+  }
+
+  private normalizarEmail(email: string, identificador: number): string {
+    if (email) {
+      return email;
+    }
+
+    return `${GestorRepository.EMAIL_NAO_COLETADO_PREFIXO}${identificador}`;
+  }
+
+  private normalizarCpf(cpf: string, identificador: number): string {
+    if (cpf) {
+      return cpf;
+    }
+
+    return `${GestorRepository.CPF_NAO_COLETADO_PREFIXO}${identificador}`;
+  }
+
+  private normalizarTelefone(telefone: string): string {
+    return telefone || GestorRepository.TELEFONE_NAO_COLETADO;
+  }
+
+  private normalizarTextoLivre(valor: string): string {
+    return valor || GestorRepository.TEXTO_NAO_COLETADO;
+  }
+
+  private normalizarData(valor: string): string {
+    const valorNormalizado = String(valor || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim();
+
+    if (!valorNormalizado || valorNormalizado.includes('coletado')) {
+      return GestorRepository.DATA_NAO_COLETADA;
+    }
+
+    const dataIsoValida = /^\d{4}-\d{2}-\d{2}$/.test(String(valor).trim());
+
+    if (!dataIsoValida) {
+      return GestorRepository.DATA_NAO_COLETADA;
+    }
+
+    return String(valor).trim();
+  }
+
+  private normalizarStatus(valor: string): boolean {
+    return String(valor || '').toLowerCase() === 'true';
+  }
+
+  private ehErroBancoTratavel(erro: ErroBanco): boolean {
+    return ['22007', '22P02', '23502', '23514'].includes(String(erro.code || ''));
   }
 }

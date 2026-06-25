@@ -2,6 +2,7 @@ import request from 'supertest';
 import pool from '../../database/connection';
 import app from '../../app';
 import { Psicologo } from '../../database/models/psicologo.model';
+import { criarToken, nomeCookieSessao } from '../../auth/token';
 
 jest.mock('../../database/connection', () => ({
   __esModule: true,
@@ -54,10 +55,21 @@ describe('PsicologoRoutes', () => {
     expect(queryMock).not.toHaveBeenCalled();
   });
 
-  it('deve disponibilizar as telas principais da psicologa para teste', async () => {
+  it('deve proteger e disponibilizar as telas principais apenas para psicologa autenticada', async () => {
+    const anonimo = await request(app).get('/psicologa/atendimentos.html');
+    expect(anonimo.status).toBe(302);
+    expect(anonimo.headers.location).toBe('/login.html');
+
+    const token = criarToken({
+      id: psicologo.rm,
+      nome: psicologo.nome,
+      email: psicologo.email ?? '',
+      perfil: 'psicologa',
+    });
+    const cookie = `${nomeCookieSessao}=${token}`;
     const [atendimentos, prontuario] = await Promise.all([
-      request(app).get('/psicologa/atendimentos.html'),
-      request(app).get('/psicologa/prontuario.html'),
+      request(app).get('/psicologa/atendimentos.html').set('Cookie', cookie),
+      request(app).get('/psicologa/prontuario.html').set('Cookie', cookie),
     ]);
 
     expect(atendimentos.status).toBe(200);

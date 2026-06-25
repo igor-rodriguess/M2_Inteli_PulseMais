@@ -201,7 +201,10 @@ export class DashboardRepository {
          al.motivo AS descricao,
          0::int AS total_faltas_modulo,
          0::int AS atividades_consecutivas_nao_entregues,
-         CASE WHEN al.status = true THEN 'ativo' ELSE 'resolvido' END AS status,
+         CASE
+           WHEN LOWER(COALESCE(al.status::text, '')) IN ('true', 'ativo') THEN 'ativo'
+           ELSE 'resolvido'
+         END AS status,
          al.data_inicio::text AS data_alerta,
          al.data_resolucao::text AS data_resolucao
        FROM alerta al
@@ -212,7 +215,10 @@ export class DashboardRepository {
          AND (
            $2::text IS NULL
            OR $2 = 'todos'
-           OR CASE WHEN al.status = true THEN 'ativo' ELSE 'resolvido' END = $2
+           OR CASE
+             WHEN LOWER(COALESCE(al.status::text, '')) IN ('true', 'ativo') THEN 'ativo'
+             ELSE 'resolvido'
+           END = $2
          )
          AND (
            $3::text IS NULL

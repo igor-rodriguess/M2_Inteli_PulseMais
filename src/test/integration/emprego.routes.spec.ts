@@ -87,7 +87,8 @@ describe('EmpregoRoutes', () => {
 
     expect(response.status).toBe(400);
     expect(response.body).toEqual({
-      error: 'Campo obrigatorio ausente: data_encerramento.',
+      success: false,
+      error: 'O corpo da requisição não pode estar vazio.',
     });
     expect(response.text).not.toContain('Cannot PATCH');
     expect(queryMock).not.toHaveBeenCalled();

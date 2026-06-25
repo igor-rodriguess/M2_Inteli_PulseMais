@@ -1,8 +1,34 @@
 (function (window, document) {
   const state = {
     alunos: [],
+    turmas: [],
     termoBusca: '',
   };
+
+  // Espelha a semantica de status do portal do coordenador (filtro server-side):
+  // "Ativos" = ativo/true; "Inativos" = inativo/false. Outros status (formado,
+  // Estavel, etc.) nao entram em nenhum dos dois. Usar o statusAtivo compartilhado
+  // (que so exclui "inativo") fazia o filtro "Ativos" manter quase todos os alunos.
+  const STATUS_ATIVO = ['ativo', 'ativa', 'true', 't', '1'];
+  const STATUS_INATIVO = ['inativo', 'inativa', 'false', 'f', '0'];
+
+  function casaFiltroStatus(status, filtroStatus) {
+    if (!filtroStatus) {
+      return true;
+    }
+
+    const statusNormalizado = window.GestorApp.normalizarTexto(status);
+
+    if (filtroStatus === 'ativo') {
+      return STATUS_ATIVO.includes(statusNormalizado);
+    }
+
+    if (filtroStatus === 'inativo') {
+      return STATUS_INATIVO.includes(statusNormalizado);
+    }
+
+    return true;
+  }
 
   function getIdTurmaInicial() {
     const params = window.GestorApp.getParams();
@@ -41,6 +67,28 @@
     const idTurma = getIdTurmaInicial();
 
     if (campoTurma && idTurma) {
+      campoTurma.value = idTurma;
+    }
+  }
+
+  function preencherOpcoesTurma() {
+    const campoTurma = document.querySelector('[name="id_turma"]');
+    const idTurma = getIdTurmaInicial();
+
+    if (!campoTurma) {
+      return;
+    }
+
+    campoTurma.innerHTML = '<option value="">Todas</option>';
+
+    state.turmas.forEach((turma) => {
+      const option = document.createElement('option');
+      option.value = String(turma.id_turma);
+      option.textContent = turma.nome_turma || `Turma ${turma.id_turma}`;
+      campoTurma.appendChild(option);
+    });
+
+    if (idTurma) {
       campoTurma.value = idTurma;
     }
   }
@@ -105,10 +153,7 @@
       const casaBusca = !termo
         || window.GestorApp.normalizarTexto(aluno.nome).includes(termo)
         || window.GestorApp.normalizarTexto(aluno.ra).includes(termo);
-      const ativo = window.GestorApp.statusAtivo(aluno.status);
-      const casaStatus = !filtroStatus
-        || (filtroStatus === 'ativo' && ativo)
-        || (filtroStatus === 'inativo' && !ativo);
+      const casaStatus = casaFiltroStatus(aluno.status, filtroStatus);
 
       return casaBusca && casaStatus;
     });
@@ -196,6 +241,16 @@
     }
   }
 
+  async function carregarTurmas() {
+    try {
+      const resposta = await window.GestorAPI.listarTurmas();
+      state.turmas = Array.isArray(resposta?.data) ? resposta.data : [];
+      preencherOpcoesTurma();
+    } catch (error) {
+      console.error('[Alunos Gestor] turmas', error);
+    }
+  }
+
   function configurarEventos() {
     const busca = document.querySelector('.busca-input');
     const filtroStatus = document.querySelector('[data-filtro="status"]');
@@ -236,7 +291,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     setBreadcrumb();
-    preencherTurmaInicial();
+    carregarTurmas();
     aplicarBuscaInicial();
     configurarEventos();
     carregarAlunos();

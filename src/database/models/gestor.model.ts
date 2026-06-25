@@ -8,6 +8,7 @@ export interface AlunoGestor {
   ra: number;
   nome: string;
   status: string;
+  categoria?: string;
   nivel_formacao: string;
   idTurma: number;
   frequencia: boolean;
@@ -75,7 +76,7 @@ export interface ArquivoImportacaoCsv {
 }
 
 export interface ConflitoImportacao {
-  ra: number;
+  ra: number | null;
   motivo: string;
 }
 
@@ -86,7 +87,7 @@ export interface ResultadoImportacaoCsv {
 }
 
 export interface RegistroHistoricoCsv {
-  ra: number;
+  ra: number | null;
   nome: string;
   cpf: string;
   email_primario: string;
