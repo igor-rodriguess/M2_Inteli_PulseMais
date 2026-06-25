@@ -104,6 +104,19 @@
     <script src="js/fluxos.js"></script>
     <script>
       lucide.createIcons();
+      
+      const DEFAULT_RM_COORDENADORA = '1001';
+
+      function getRmCoordenadora() {
+        const params = new URLSearchParams(window.location.search);
+        const rmSalvo = params.get('rm')
+          || window.localStorage.getItem('rmCoordenadora')
+          || window.PULSE_COORDENADORA_RM
+          || DEFAULT_RM_COORDENADORA;
+
+        return String(rmSalvo) === '1011' ? DEFAULT_RM_COORDENADORA : rmSalvo;
+      }
+
       const formAluno = document.getElementById("form-aluno");
       formAluno.addEventListener("submit", async function (e) {
         e.preventDefault();
@@ -162,11 +175,11 @@
         };
 
         try {
-          const resp = await fetch("/gestor/1011/alunos", {
+          const rm = getRmCoordenadora();
+          const resp = await fetch(`/coordenadora/${rm}/alunos`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
-              "x-perfil": "coordenadora",
             },
             body: JSON.stringify(payload),
           });
