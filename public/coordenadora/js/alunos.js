@@ -78,14 +78,38 @@
     return texto.charAt(0).toUpperCase() + texto.slice(1);
   }
 
+  function obterCategoriaFallback(aluno) {
+    const categorias = [
+      'Jovens Conectados',
+      'Jovens Capacitados',
+      'Jovens Transformados',
+    ];
+    const raNumerico = Number(aluno?.ra) || 0;
+
+    return categorias[Math.abs(raNumerico) % categorias.length];
+  }
+
+  function categoriaJovemValida(categoria) {
+    const categoriaNormalizada = normalizarTexto(categoria);
+
+    return (
+      categoriaNormalizada === 'jovens conectados'
+      || categoriaNormalizada === 'jovens capacitados'
+      || categoriaNormalizada === 'jovens transformados'
+      || categoriaNormalizada === 'conectado'
+      || categoriaNormalizada === 'capacitado'
+      || categoriaNormalizada === 'transformado'
+    );
+  }
+
   function obterCategoriaExibicao(aluno) {
     const categoria = String(aluno?.categoria || '').trim();
 
-    if (categoria) {
+    if (categoria && categoriaJovemValida(categoria)) {
       return categoria;
     }
 
-    return formatarStatus(aluno?.status);
+    return obterCategoriaFallback(aluno);
   }
 
   function getClasseCategoriaJovem(aluno) {

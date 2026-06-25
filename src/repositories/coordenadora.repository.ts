@@ -1,5 +1,6 @@
 import pool from '../database/connection';
 import { AlunoCoordenadora, AtualizarFrequencia, ComunicadoCoordenadora, Coordenadora, RegistrarEvento, RegistrarFrequencia, RegistrarObservacao, Relatorio } from '../database/models/coordenadora.model';
+import { preencherCategoriaAluno } from '../utils/categoria-aluno';
 
 interface FiltrosAlunoCoordenadora {
   status?: string;
@@ -58,7 +59,7 @@ export class CoordenadoraRepository {
       [rm],
     );
 
-    return result.rows;
+    return result.rows.map(preencherCategoriaAluno);
   }
 
   async listarAlunosComFiltros(
@@ -195,7 +196,7 @@ export class CoordenadoraRepository {
       params,
     );
 
-    return result.rows;
+    return result.rows.map(preencherCategoriaAluno);
   }
 
   private async listarColunasAluno(colunas: string[]): Promise<string[]> {

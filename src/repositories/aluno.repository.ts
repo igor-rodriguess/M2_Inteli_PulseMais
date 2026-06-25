@@ -1,5 +1,6 @@
 import pool from '../database/connection';
 import { Aluno } from '../database/models/aluno.model';
+import { preencherCategoriaAluno } from '../utils/categoria-aluno';
 
 export class AlunoRepository {
   async buscarPorRA(ra: number): Promise<Aluno | null> {
@@ -28,7 +29,9 @@ export class AlunoRepository {
       [ra],
     );
 
-    return result.rows[0] ?? null;
+    const aluno = result.rows[0] ?? null;
+
+    return aluno ? preencherCategoriaAluno(aluno) : null;
   }
 
   async atualizar(ra: number, dados: Partial<Aluno>): Promise<void> {

@@ -48,6 +48,34 @@
     return String(status).charAt(0).toUpperCase() + String(status).slice(1);
   }
 
+  function obterCategoriaFallback(aluno) {
+    const categorias = [
+      "Jovens Conectados",
+      "Jovens Capacitados",
+      "Jovens Transformados",
+    ];
+    const raNumerico = Number(aluno?.ra) || 0;
+
+    return categorias[Math.abs(raNumerico) % categorias.length];
+  }
+
+  function categoriaJovemValida(categoria) {
+    const categoriaNormalizada = String(categoria || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+
+    return (
+      categoriaNormalizada === "jovens conectados"
+      || categoriaNormalizada === "jovens capacitados"
+      || categoriaNormalizada === "jovens transformados"
+      || categoriaNormalizada === "conectado"
+      || categoriaNormalizada === "capacitado"
+      || categoriaNormalizada === "transformado"
+    );
+  }
+
   function setEstadoCarregando() {
     setTexto("perfil-nome", "Carregando aluno...");
     setTexto("perfil-status-texto", "Carregando");
@@ -87,11 +115,16 @@
     setTexto("dp-formacao", aluno.nivel_formacao);
     setTexto("dp-renda", aluno.renda_familiar);
     setTexto("dp-endereco", aluno.endereco);
-    setTexto("jornada-tipo-jovem", aluno.categoria);
+    const categoriaBruta = String(aluno.categoria || "").trim();
+    const categoriaExibicao = categoriaJovemValida(categoriaBruta)
+      ? categoriaBruta
+      : obterCategoriaFallback(aluno);
+
+    setTexto("jornada-tipo-jovem", categoriaExibicao);
 
     const selectTipoJovem = document.getElementById("jornada-tipo-jovem-select");
     if (selectTipoJovem) {
-      const categoriaAtual = String(aluno.categoria || "").trim();
+      const categoriaAtual = categoriaExibicao;
       const existeOpcao = Array.from(selectTipoJovem.options).some((option) => option.value === categoriaAtual);
 
       if (categoriaAtual && !existeOpcao) {
