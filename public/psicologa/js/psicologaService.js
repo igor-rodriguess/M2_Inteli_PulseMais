@@ -21,6 +21,7 @@
     const url = `${API_BASE_URL}${endpoint}${montarQueryString(params)}`;
 
     const response = await fetch(url, {
+      credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
         ...headers,
@@ -51,6 +52,26 @@
     return request(`/psicologa/${rm}/alunos`, {
       params: filtros,
     });
+  }
+
+  async function listarTurmas() {
+    const limit = 100;
+    let page = 1;
+    let todasAsTurmas = [];
+    let total = 0;
+
+    do {
+      const resposta = await request('/gestao/turmas', {
+        params: { page, limit },
+      });
+
+      const turmas = Array.isArray(resposta?.data) ? resposta.data : [];
+      todasAsTurmas = todasAsTurmas.concat(turmas);
+      total = Number(resposta?.pagination?.total || todasAsTurmas.length);
+      page += 1;
+    } while (todasAsTurmas.length < total);
+
+    return todasAsTurmas;
   }
 
   function listarRelatoriosAluno(rm, ra) {
@@ -84,6 +105,7 @@
   window.PsicologaService = {
     buscarPsicologaPorRm,
     listarAlunosAtendidos,
+    listarTurmas,
     listarRelatoriosAluno,
     criarRelatorioAluno,
     atualizarRelatorioAluno,

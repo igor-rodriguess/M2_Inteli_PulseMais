@@ -175,6 +175,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: var(--espaco-2);
+  min-height: 365px;
   text-align: center;
   position: relative;
   transition: box-shadow var(--transicao), transform var(--transicao);
@@ -217,11 +218,16 @@ body {
   text-align: center;
   color: var(--texto-principal);
   line-height: 1.2;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .card-matricula {
   font-size: var(--texto-xs);
   color: var(--texto-secundario);
+  min-height: 18px;
 }
 
 /* ===== SELO DE STATUS (componente .status do DS) ===== */
@@ -247,6 +253,7 @@ body {
   flex-direction: column;
   gap: 4px;
   width: 100%;
+  margin-top: auto;
 }
 
 .aluno-card--loading {
@@ -324,15 +331,40 @@ body {
 
 .atend-rodape {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 12px;
   margin-top: 24px;
   padding-top: 16px;
   border-top: 1px solid var(--cinza-borda);
 }
 
-.atend-mais {
+.atend-paginacao-info {
+  color: var(--texto-secundario);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-semibold);
+}
+
+.atend-paginacao-btn {
+  background: var(--branco);
+  border: 1.5px solid var(--cor-secundaria);
+  border-radius: var(--raio-sm);
   color: var(--cor-secundaria);
-  font-size: var(--texto-base);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--texto-sm);
   font-weight: var(--peso-bold);
-  text-decoration: none;
+  padding: 8px 14px;
+  transition: var(--transicao);
+}
+
+.atend-paginacao-btn:hover:not(:disabled) {
+  background: #e8f1fb;
+}
+
+.atend-paginacao-btn:disabled {
+  border-color: var(--cinza-borda);
+  color: var(--texto-secundario);
+  cursor: not-allowed;
+  opacity: 0.65;
 }

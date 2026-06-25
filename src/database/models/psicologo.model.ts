@@ -8,13 +8,15 @@ export interface Psicologo {
 export interface AlunoAtendido {
   ra: number;
   nome: string;
-  status: string;
+  status: boolean | string;
   id_turma: number;
+  nome_turma?: string;
 }
 
 export interface FiltrosAlunosAtendidos {
   busca?: string;
-  status?: string;
+  id_turma?: number;
+  status?: 'ACTIVE' | 'INACTIVE' | 'ALL';
 }
 
 export interface RegistrarProntuario {
