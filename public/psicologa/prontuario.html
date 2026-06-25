@@ -48,7 +48,6 @@
     <a class="btn-fluxo btn-fluxo--secundario" href="atendimentos.html">
       <i data-lucide="arrow-left"></i> Atendimentos
     </a>
-    <button class="btn-fluxo btn-fluxo--primario" id="btn-novo-registro"><i data-lucide="plus"></i> Novo Registro</button>
   </div>
 
   <div class="prontuario-status" id="prontuario-status" role="status">Carregando atendimento...</div>
@@ -199,7 +198,6 @@
       ordenacaoAtendimentos,
       resumoProntuario,
       editorProntuario,
-      document.getElementById('btn-novo-registro'),
       botaoSalvarProntuario,
       botaoCancelarEdicao,
       botaoEditarRelatorio,
@@ -444,11 +442,6 @@
         definirControlesCarregando(false);
       }
     }
-
-    document.getElementById('btn-novo-registro').addEventListener('click', () => {
-      limparFormulario();
-      resumoProntuario.focus();
-    });
 
     document.getElementById('btn-salvar-prontuario').addEventListener('click', () => {
       if (!raAluno) {

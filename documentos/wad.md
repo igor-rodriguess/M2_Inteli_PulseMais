@@ -5,7 +5,6 @@
 
 # WAD - Web Application Document - Módulo 2 - Inteli
 
-
 ## Grupo NEXUS
 
 #### Nomes dos integrantes do grupo:
@@ -43,23 +42,25 @@
 <br>
 
 
-# <a name="c1"></a>1. Introdução (sprints 1 a 5)
+# <a name="c1"></a>1. Introdução
 
 No Brasil, o acesso desigual à educação de qualidade representa um desafio estrutural, especialmente nas áreas tecnológicas, que exigem infraestrutura, equipamentos e materiais frequentemente inacessíveis para jovens de baixa renda. Esse cenário limita oportunidades de ascensão social, amplia a exclusão digital e reduz as possibilidades de inserção qualificada no mercado de trabalho. Nesse contexto, foi fundada a Pulse Mais, organização sem fins lucrativos que capacita jovens em tecnologia por meio de aulas, materiais didáticos e bolsas de estudo, promovendo inclusão social e formação profissional.
-  
+
  Apesar do impacto social gerado, a organização enfrenta desafios críticos na gestão de seus dados internos. As informações dos alunos encontram-se fragmentadas em múltiplas planilhas, organizadas por projeto e ano, sem integração entre si. Essa estrutura dificulta o acesso rápido às informações, aumenta a dependência do conhecimento individual dos colaboradores e compromete a análise histórica de indicadores de impacto, reduzindo a capacidade da instituição de tomar decisões estratégicas baseadas em dados confiáveis.
-  
+
  Para solucionar esse problema, o grupo Nexus propõe o projeto 'Nexus', uma aplicação web que funcione como uma Single Source of Truth (SSOT) da instituição. A plataforma centralizará os dados de alunos e ex-alunos em um único ambiente, permitindo que docentes e gestores acompanhem a trajetória de cada estudante, desde o ingresso até sua inserção no mercado de trabalho.
 
 Além de otimizar a busca e consulta de informações, a solução também permitirá identificar precocemente riscos de evasão, gerar indicadores consolidados de impacto social e apoiar a elaboração de relatórios mais precisos para parceiros e potenciais doadores. Dessa forma, a plataforma visa contribuir para a eficiência operacional, a sustentabilidade da ONG e a ampliação do impacto social promovido pela Pulse Mais.
 
-# <a name="c2"></a>2. Visão Geral da Aplicação Web (sprint 1)
+# <a name="c2"></a>
 
-## 2.1. Escopo do Projeto (sprints 1 e 4)
+## 2. Visão Geral da Aplicação Web
 
-### 2.1.1. Modelo de 5 Forças de Porter (sprint 1)
+## 2.1. Escopo do Projeto
 
-As Cinco Forças de Porter são utilizadas para analisar a competitividade de um mercado através de cinco dimensões estratégicas. Nesta seção, essa metodologia foi aplicada para compreender o contexto da Pulse Mais e alinhar o desenvolvimento da solução ao seu ambiente competitivo. 
+### 2.1.1. Modelo de 5 Forças de Porter 
+
+As Cinco Forças de Porter são utilizadas para analisar a competitividade de um mercado através de cinco dimensões estratégicas (PORTER, 1980). Nesta seção, essa metodologia foi aplicada para compreender o contexto da Pulse Mais e alinhar o desenvolvimento da solução ao seu ambiente competitivo.
 
 <div align="center">
   <sub>Figura 1 — Modelo de 5 Forças de Porter</sub><br>
@@ -69,25 +70,24 @@ As Cinco Forças de Porter são utilizadas para analisar a competitividade de um
 
 **1. Análise da rivalidade entre concorrentes existentes**
 
-A Pulse Mais concorre com instituições como Instituto PROA, Reprograma e Escola da Nuvem na capacitação tecnológica de jovens em vulnerabilidade. Seu diferencial está em oferecer uma jornada completa de formação técnica, mentoria com profissionais do mercado, apoio psicológico e  (Material Pulse Mais). Segundo a Endeavor (2025) [[1]](#ref1), 80% das 154 iniciativas sociais de formação tecnológica no Brasil focam em cursos de curta duração, sem acompanhamento integral, resultando em uma concorrência moderada.
+A Pulse Mais concorre com instituições como Instituto PROA, Reprograma e Escola da Nuvem na capacitação tecnológica de jovens em vulnerabilidade. Seu diferencial está em oferecer uma jornada completa de formação técnica, mentoria com profissionais do mercado e apoio psicológico, conforme materiais institucionais da organização parceira (PULSE MAIS, 2026). Segundo a Endeavor Brasil (2023), 80% das 154 iniciativas sociais de formação tecnológica no Brasil focam em cursos de curta duração, sem acompanhamento integral, resultando em uma concorrência moderada.
 
 **2. Poder de barganha dos fornecedores**
 
-Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM [2](#refs2). Segundo o Relatório BISC 2024 [3](#refs3), 62% dos investidores sociais preveem reduzir seus aportes, evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto. Nesse contexto, o Dashboard de Impacto Social desenvolvido pelo grupo atua diretamente como resposta a essa pressão: ao centralizar métricas como taxa de empregabilidade, progresso dos alunos e engajamento nas mentorias, a plataforma oferece aos financiadores a transparência e a rastreabilidade que exigem para justificar seus aportes, reduzindo o risco de desligamento e fortalecendo a posição da Pulse Mais nas negociações.
+Em organizações do terceiro setor, fornecedores são compreendidos como financiadores, pois viabilizam a operação. A Pulse Mais depende de parceiros como FIAP, Alura e CLM, conforme materiais institucionais disponibilizados pela organização parceira (PULSE MAIS, 2026). Segundo a Comunitas (2025), 62% dos investidores sociais preveem reduzir seus aportes, evidenciando um cenário desafiador que, aliado à dificuldade de conquistar novos parceiros, resulta em um poder de negociação dos fornecedores alto. Nesse contexto, o Dashboard de Impacto Social desenvolvido pelo grupo atua diretamente como resposta a essa pressão: ao centralizar métricas como taxa de empregabilidade, progresso dos alunos e engajamento nas mentorias, a plataforma oferece aos financiadores a transparência e a rastreabilidade que exigem para justificar seus aportes, reduzindo o risco de desligamento e fortalecendo a posição da Pulse Mais nas negociações.
 
 **3. Poder de barganha dos clientes**
 
-Os clientes são jovens entre 17 e 26 anos, de baixa renda, residentes em regiões periféricas de São Paulo. Pesquisa da Fundação Roberto Marinho e do Itaú Educação e Trabalho (2024) [[4]](#ref4) aponta que 9,8 milhões de jovens estão fora da escola, sendo 78% de famílias com renda de até um salário mínimo evidenciando a fragilidade desse público e sua dependência de iniciativas gratuitas, resultando em um baixo poder de negociação.
+Os clientes são jovens entre 17 e 26 anos, de baixa renda, residentes em regiões periféricas de São Paulo. Pesquisa da Fundação Roberto Marinho e da Fundação Itaú (2024) aponta que 9,8 milhões de jovens estão fora da escola, sendo 78% de famílias com renda de até um salário mínimo evidenciando a fragilidade desse público e sua dependência de iniciativas gratuitas, resultando em um baixo poder de negociação.
 
 **4. Ameaça de novos entrantes**
-A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários, barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos [5](#refs5), e vínculos territoriais com jovens periféricos não se replicam rapidamente. Ademais, a adoção do Dashboard produzido por nossa equipe tende a ampliar essas barreiras no longo prazo: ao sistematizar métricas de empregabilidade e engajamento e automatizar relatórios para financiadores, a Pulse Mais ganha eficiência operacional e credibilidade institucional difíceis de replicar por entrantes sem histórico, tornando-se progressivamente mais resiliente à concorrência.
+A ameaça é baixa. Atuar nesse nicho exige captação de parceiros, metodologia própria e rede de voluntários, barreiras que demandam tempo e investimento. O governo brasileiro exige no mínimo dois anos de existência para que uma ONG solicite recursos públicos (BRASIL, 2014), e vínculos territoriais com jovens periféricos não se replicam rapidamente. Ademais, a adoção do Dashboard produzido por nossa equipe tende a ampliar essas barreiras no longo prazo: ao sistematizar métricas de empregabilidade e engajamento e automatizar relatórios para financiadores, a Pulse Mais ganha eficiência operacional e credibilidade institucional difíceis de replicar por entrantes sem histórico, tornando-se progressivamente mais resiliente à concorrência.
 
 **5. Ameaça de produtos substitutos**
 
-A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuitas em tecnologia  o IBM SkillsBuild oferece mais de 1.000 cursos [[6]](#ref6) e o Google firmou parceria com o CIEE para capacitar jovens de baixa renda [[7]](#ref7). No entanto, nenhuma dessas plataformas oferece apoio psicológico, mentoria e planejamento de carreira, limitando sua capacidade de substituir completamente a Pulse Mais.
+A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuitas em tecnologia: o IBM SkillsBuild oferece mais de 1.000 cursos (IBM, 2025) e o Google firmou parceria com o CIEE para capacitar jovens de baixa renda (CIEE, 2026). No entanto, nenhuma dessas plataformas oferece apoio psicológico, mentoria e planejamento de carreira, limitando sua capacidade de substituir completamente a Pulse Mais.
 
-### 2.1.2. Análise SWOT da Instituição Parceira (sprint 1)
-
+### 2.1.2. Análise SWOT da Instituição Parceira
 <div align="center">
   <sub>Figura 2 — Análise SWOT da Pulse Mais</sub><br>
   <img src="../assets/AnaliseSwot.png" width="600" alt="Análise SWOT da Pulse Mais"><br>
@@ -97,7 +97,7 @@ A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuit
 Entre as ONGs que formam jovens de baixa renda em tecnologia, a Pulse Mais entrega uma jornada completa, com metodologia própria, mentoria de executivos, apoio psicológico e doação de equipamentos, enquanto a maior parte dos concorrentes aposta em cursos curtos e isolados. O resultado aparece na empregabilidade: 75 dos 180 jovens já formados foram contratados, num mercado de tecnologia ainda carente de profissionais qualificados. O ponto fraco, no entanto, é interno. A gestão roda em planilhas soltas, o que dificulta comprovar impacto para financiadores exigentes e fragiliza a ONG diante das formações gratuitas oferecidas em larga escala pelas big techs. É esse gargalo que a plataforma web deste projeto ataca: ao centralizar a jornada do aluno e gerar métricas de impacto, transforma a Fraqueza dos dados fragmentados em Força de governança e converte a Ameaça da exigência por mensuração em Oportunidade de captação junto a financiadores e à agenda ESG.
 
 
-### 2.1.3. Solução (sprints 1 a 5)
+### 2.1.3. Solução 
 
 **1 - Problema a ser resolvido:**
 
@@ -122,7 +122,7 @@ Com o desenvolvimento dessa solução, a equipe pretende facilitar a análise de
 
 O sucesso será medido pela entrega de uma plataforma centralizada que execute todas as funcionalidades do MVP sem erros ou perda de informações. Os critérios incluem: migração de 100% dos dados críticos do Planilhão sem perda de integridade; redução de pelo menos 45% no tempo gasto pela equipe para geração do relatório mensal de impacto; e zero registros duplicados ou inconsistentes após a consolidação das planilhas no banco de dados. A avaliação ocorrerá ao longo do desenvolvimento, por meio de testes e feedbacks com os pontos focais da Pulse Mais a cada sprint.
 
-### 2.1.4. Value Proposition Canvas (sprint 1): 
+### 2.1.4. Value Proposition Canvas:
 
 <div align="center">
   <sub>Figura 3 — Canvas de Proposta de Valor da Pulse Mais</sub><br>
@@ -154,16 +154,16 @@ A solução é uma aplicação web centralizada para gestão da jornada dos jove
 
 b) Aliviadores de Dores
 
-A plataforma substitui as múltiplas planilhas isoladas por um repositório central, onde todos os dados ficam reunidos e atualizados. Segundo Olavsrud (2023), a adoção de uma fonte única de dados reduz inconsistências e erros que surgem quando várias versões da mesma informação coexistem em sistemas diferentes. Conversas e registros que hoje se perdem em WhatsApp passam a ser feitos no prontuário digital, com permissões específicas para informações sensíveis, como observações de saúde mental acessíveis apenas pelo psicólogo. A página individual do aluno reúne em uma única tela seu histórico completo, eliminando o tempo gasto procurando informação em arquivos dispersos. Indicadores de impacto, antes calculados manualmente, passam a ser gerados automaticamente em dashboards, permitindo decisões baseadas em dados reais e não em memória da equipe.
+A plataforma substitui as múltiplas planilhas isoladas por um repositório central, onde todos os dados ficam reunidos e atualizados. Segundo Olavsrud (2021), a adoção de uma fonte única de dados reduz inconsistências e erros que surgem quando várias versões da mesma informação coexistem em sistemas diferentes. Conversas e registros que hoje se perdem em WhatsApp passam a ser feitos no prontuário digital, com permissões específicas para informações sensíveis, como observações de saúde mental acessíveis apenas pelo psicólogo. A página individual do aluno reúne em uma única tela seu histórico completo, eliminando o tempo gasto procurando informação em arquivos dispersos. Indicadores de impacto, antes calculados manualmente, passam a ser gerados automaticamente em dashboards, permitindo decisões baseadas em dados reais e não em memória da equipe.
 
 c) Criadores de Ganho
 
 Com o histórico completo acessível em poucos cliques, o atendimento aos jovens se torna mais próximo e personalizado. Os dashboards facilitam a apresentação de resultados a financiadores e parceiros, fortalecendo a captação de recursos. Filtros de busca permitem identificar rapidamente ex-alunos com potencial para se tornarem mentores ou indicações para vagas, operacionalizando tecnicamente a cultura de give back que sustenta o modelo Pulse Mais e transformando o ex-aluno em multiplicador da rede. Já o Portal do Aluno mantém o vínculo do jovem com a plataforma após a formação e devolve a ele visibilidade sobre a própria jornada, atuando como mitigação direta ao risco de baixa adesão mapeado na matriz de riscos, ao converter o usuário final em participante ativo do sistema.
 
 
-### 2.1.5. Matriz de Riscos do Projeto (sprint 1)
+### 2.1.5. Matriz de Riscos do Projeto
 
-A Matriz de Riscos é uma ferramenta visual utilizada para priorizar os riscos de um projeto com base em duas dimensões: probabilidade, que mede a chance de um risco ocorrer, e impacto, que representa suas consequências caso se concretize (PROJECT MANAGEMENT INSTITUTE, 2017). A combinação dessas dimensões gera uma classificação geral — alta, média ou baixa — representada por cores, facilitando o foco da equipe nos riscos mais críticos e orientando a construção de planos de ação preventivos. No contexto deste projeto, a matriz foi aplicada para avaliar os riscos do desenvolvimento da plataforma da Pulse Mais, considerando desafios técnicos, pedagógicos e de alinhamento com o parceiro. 
+A Matriz de Riscos é uma ferramenta visual utilizada para priorizar os riscos de um projeto com base em duas dimensões: probabilidade, que mede a chance de um risco ocorrer, e impacto, que representa suas consequências caso se concretize (PROJECT MANAGEMENT INSTITUTE, 2017). A combinação dessas dimensões gera uma classificação geral — alta, média ou baixa — representada por cores, facilitando o foco da equipe nos riscos mais críticos e orientando a construção de planos de ação preventivos. No contexto deste projeto, a matriz foi aplicada para avaliar os riscos do desenvolvimento da plataforma da Pulse Mais, considerando desafios técnicos, pedagógicos e de alinhamento com o parceiro.
 
 <div align="center">
   <sub>Figura 4 — Matriz de Riscos — Ameaças</sub><br>
@@ -181,7 +181,7 @@ Trata-se de um risco de natureza acadêmica. Sua probabilidade de ocorrência fo
 
 **3. Risco Tecnológico**
 
-Trata-se de um risco de natureza técnica. Sua probabilidade de ocorrência foi estimada em 50%, pois a stack definida pelo Inteli, HTML/CSS/JavaScript, Node.js e SQL, pode apresentar limitações ao escalar funcionalidades mais sensíveis, como o controle de níveis de acesso entre equipe interna, psicólogo e alunos. O impacto foi classificado como muito alto porque, caso esse risco se concretize, funcionalidades centrais podem ser entregues de forma incompleta ou insegura, comprometendo a confiança da Pulse Mais na plataforma e inviabilizando sua adoção no ambiente real. A combinação desses fatores resulta em uma classificação geral alta, tornando este o risco de maior severidade potencial do projeto. Como plano de ação, a equipe deve definir a arquitetura do banco de dados nas primeiras sprints, realizando testes de integridade desde cedo.   
+Trata-se de um risco de natureza técnica. Sua probabilidade de ocorrência foi estimada em 50%, pois a stack definida pelo Inteli, HTML/CSS/JavaScript, Node.js e SQL, pode apresentar limitações ao escalar funcionalidades mais sensíveis, como o controle de níveis de acesso entre equipe interna, psicólogo e alunos. O impacto foi classificado como muito alto porque, caso esse risco se concretize, funcionalidades centrais podem ser entregues de forma incompleta ou insegura, comprometendo a confiança da Pulse Mais na plataforma e inviabilizando sua adoção no ambiente real. A combinação desses fatores resulta em uma classificação geral alta, tornando este o risco de maior severidade potencial do projeto. Como plano de ação, a equipe deve definir a arquitetura do banco de dados nas primeiras sprints, realizando testes de integridade desde cedo.
 
 **4. Risco de UX**
 
@@ -190,7 +190,7 @@ Trata-se de um risco de natureza de experiência do usuário. Sua probabilidade 
 
 **5. Risco Estratégico**
 
-Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrência foi estimada em 10%, pois a Pulse Mais demonstra clareza sobre suas necessidades e os pontos focais estão bem definidos. No entanto, por se tratar de uma ONG em fase de crescimento, mudanças de prioridade institucional ao longo do semestre não podem ser completamente descartadas. O impacto foi classificado como baixo porque, mesmo que ocorra uma redefinição de escopo, o núcleo do produto (centralização de dados) tende a permanecer relevante independentemente de ajustes pontuais. A combinação desses fatores resulta em uma classificação geral média. Como plano de ação, a equipe deve documentar formalmente o escopo acordado no início do projeto, registrar todas as decisões tomadas nas sprints e comunicar qualquer mudança de direção. 
+Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrência foi estimada em 10%, pois a Pulse Mais demonstra clareza sobre suas necessidades e os pontos focais estão bem definidos. No entanto, por se tratar de uma ONG em fase de crescimento, mudanças de prioridade institucional ao longo do semestre não podem ser completamente descartadas. O impacto foi classificado como baixo porque, mesmo que ocorra uma redefinição de escopo, o núcleo do produto (centralização de dados) tende a permanecer relevante independentemente de ajustes pontuais. A combinação desses fatores resulta em uma classificação geral média. Como plano de ação, a equipe deve documentar formalmente o escopo acordado no início do projeto, registrar todas as decisões tomadas nas sprints e comunicar qualquer mudança de direção.
 
 
 <div align="center">
@@ -219,7 +219,7 @@ Trata-se de uma oportunidade de natureza relacional. Sua probabilidade de ocorr�
 
 Trata-se de uma oportunidade de natureza acadêmica. Sua probabilidade de ocorrência foi estimada em 90%, pois o projeto envolve desafios reais de arquitetura de banco de dados, design de interface e integração entre front-end e back-end em um contexto de produto com usuários reais. O impacto foi classificado como moderado porque, caso essa oportunidade se concretize, os desenvolvedores(nosso grupo) sairão do projeto com experiência prática muito mais sólida do que em projetos puramente hipotéticos, o que impacta diretamente na empregabilidade e maturidade profissional. A combinação desses fatores resulta em uma classificação geral alta. Como plano de ação, a equipe deve registrar aprendizados ao final de cada sprint, documentar decisões técnicas com suas justificativas e encarar cada obstáculo do projeto como parte intencional da formação.
 
-## 2.2. Personas (sprint 1)
+## 2.2. Personas
 Durante essa seção, nossa equipe utilizou o conceito de proto-personas para identificar os perfis de usuários que a plataforma irá atender. Proto-personas são representações hipotéticas construídas com base no conhecimento prévio da equipe e nos dados disponíveis sobre o contexto do projeto, sem necessariamente passar por pesquisas formais com usuários reais (GOTHELF; SEIDEN, 2013). O objetivo desse mapeamento foi identificar os principais perfis, analisando suas dores, necessidades e metas, de forma a criar proximidade com os usuários, direcionar cada funcionalidade a ser desenvolvida e mapear a ideia central do projeto.
 
 ### 2.2.1 Persona - Coordenadora
@@ -258,7 +258,7 @@ Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-## 2.3. User Stories (sprints 1 a 5)
+## 2.3. User Stories
 
 Identificação | US01
 --- | ---
@@ -266,7 +266,7 @@ Persona | Denise Soares
 User Story | “Eu, como coordenadora pedagógica, quero centralizar as informações em uma única plataforma para um melhor gerenciamento da jornada dos alunos.”
 Critério de aceite 1 | CR1: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard, então o sistema exibe os indicadores gerais da instituição, como total de alunos ativos, total de formados e total de jovens empregados.
 Critério de aceite 2 | CR2: Dado que a coordenadora acessa a plataforma, quando ela abre o dashboard então o sistema exibe a quantidade de alunos em cada jornada.
-Critérios INVEST | <ul><li>I: O cadastro e a exibição centralizada podem ser desenvolvidos de forma autônoma, com dados mockados se necessário, de forma que não depende de nenhuma outra US para ser implementada.</li><li>N: Os dados exibidos no dashboard são abertos à discussão, além disso, os detalhes de UI também podem ser negociados.</li><li>V: Entrega valor imediato ao usuário ao eliminar planilhas fragmentadas, dessa forma, os gestores passam a ter visão completa sem retrabalho manual.</li><li>E: A feature possui complexidade baixa, portanto a equipe será capaz de dividi-la bem em tasks objetivas.</li><li>S: Foca apenas no dashboard de visualização central, sem incluir edição, filtros avançados ou perfis detalhados funcionalidades .</li><li>T: Testável pela verificação de se os dados dos alunos aparecem no dashboard e se os contadores por etapa da jornada são exibidos corretamente. 
+Critérios INVEST | <ul><li>I: O cadastro e a exibição centralizada podem ser desenvolvidos de forma autônoma, com dados mockados se necessário, de forma que não depende de nenhuma outra US para ser implementada.</li><li>N: Os dados exibidos no dashboard são abertos à discussão, além disso, os detalhes de UI também podem ser negociados.</li><li>V: Entrega valor imediato ao usuário ao eliminar planilhas fragmentadas, dessa forma, os gestores passam a ter visão completa sem retrabalho manual.</li><li>E: A feature possui complexidade baixa, portanto a equipe será capaz de dividi-la bem em tasks objetivas.</li><li>S: Foca apenas no dashboard de visualização central, sem incluir edição, filtros avançados ou perfis detalhados funcionalidades .</li><li>T: Testável pela verificação de se os dados dos alunos aparecem no dashboard e se os contadores por etapa da jornada são exibidos corretamente.
 
 Identificação | US02
 --- | ---
@@ -274,7 +274,7 @@ Persona | Denise Soares
 User Story | “Eu, como coordenadora pedagógica, quero acessar o dashboard para atualizar os dados dos alunos.”
 Critério de aceite 1 | CR1: Dado que a coordenadora acesse a plataforma, quando ela abre o perfil do aluno então o sistema exibe informações sobre a carreira do aluno.
 Critério de aceite 2 | CR2: Dado que a coordenadora acesse o perfil do aluno, quando ela alterar os dados dos alunos então os novos dados devem ser persistidos no banco e refletidos na visualização do perfil imediatamente.
-Critérios INVEST | <ul><li>I: A funcionalidade de edição de perfil é isolada e não bloqueia outras histórias.</li><li>N: Quais campos são editáveis, a ordem de exibição, validações específicas são todos negociáveis.</li><li>V: Garante que a coordenadora possa corrigir e enriquecer dados sem recorrer a planilhas externas, eliminando o retrabalho.</li><li>E: Esforço técnico necessário para a implementação do formulário de edição com validações e página de perfil.</li><li>S: Cobre apenas visualização e edição de dados pessoais e de carreira, sem incluir histórico de alterações ou upload de documentos.</li><li>T: Pode ser validada conferindo se os dados editados são salvos corretamente, se mensagens de erro aparecem para campos obrigatórios e se a atualização é refletida na interface. 
+Critérios INVEST | <ul><li>I: A funcionalidade de edição de perfil é isolada e não bloqueia outras histórias.</li><li>N: Quais campos são editáveis, a ordem de exibição, validações específicas são todos negociáveis.</li><li>V: Garante que a coordenadora possa corrigir e enriquecer dados sem recorrer a planilhas externas, eliminando o retrabalho.</li><li>E: Esforço técnico necessário para a implementação do formulário de edição com validações e página de perfil.</li><li>S: Cobre apenas visualização e edição de dados pessoais e de carreira, sem incluir histórico de alterações ou upload de documentos.</li><li>T: Pode ser validada conferindo se os dados editados são salvos corretamente, se mensagens de erro aparecem para campos obrigatórios e se a atualização é refletida na interface.
 
 Identificação | US03
 --- | ---
@@ -282,7 +282,7 @@ Persona |  Carlos Sales
 User Story | “Eu, como aluno, quero ter acesso ao meu histórico completo da minha jornada na Pulse Mais para acompanhar a minha trajetória.”
 Critério de aceite 1 | CR1: Dado que o aluno acessa a plataforma, quando abrir seu perfil então poderá ter acesso aos programas nos quais ele participou, com nome, período e status de conclusão.
 Critério de aceite 2 | CR2: Dado que a equipe registrou a situação de empregabilidade do aluno, quando o aluno acessa seu perfil, então o sistema exibe o status atual de empregabilidade.
-Critérios INVEST | <ul><li>I: O portal do aluno consome dados já existentes no sistema e pode ser implementado sem bloquear ou depender de histórias de gestão interna.</li><li>N: O layout da seção, a forma de apresentação do histórico (linha do tempo, lista, cards) e quais informações são destacadas podem ser discutidos com a equipe de design e UX para melhor se adaptar a esse público.</li><li>V: Devolve ao jovem a visibilidade da própria trajetória, aumentando o engajamento com a instituição e facilitando que ele use essas informações em processos seletivos.</li><li>E: A equipe deverá desenvolver a interface de visualização com os dados dos alunos, o que pode ser dividido bem entre a equipe.</li><li>S: É focada exclusivamente na visualização pelo aluno, sem incluir edição de dados de jornada.</li><li>T: Pode ser testada verificando se os programas cursados aparecem com nome, período e status corretos, e se o status de empregabilidade registrado pela equipe é exibido no perfil do aluno. 
+Critérios INVEST | <ul><li>I: O portal do aluno consome dados já existentes no sistema e pode ser implementado sem bloquear ou depender de histórias de gestão interna.</li><li>N: O layout da seção, a forma de apresentação do histórico (linha do tempo, lista, cards) e quais informações são destacadas podem ser discutidos com a equipe de design e UX para melhor se adaptar a esse público.</li><li>V: Devolve ao jovem a visibilidade da própria trajetória, aumentando o engajamento com a instituição e facilitando que ele use essas informações em processos seletivos.</li><li>E: A equipe deverá desenvolver a interface de visualização com os dados dos alunos, o que pode ser dividido bem entre a equipe.</li><li>S: É focada exclusivamente na visualização pelo aluno, sem incluir edição de dados de jornada.</li><li>T: Pode ser testada verificando se os programas cursados aparecem com nome, período e status corretos, e se o status de empregabilidade registrado pela equipe é exibido no perfil do aluno.
 
 Identificação | US04
 --- | ---
@@ -290,7 +290,7 @@ Persona | Carlos Sales
 User Story |  “Eu, como aluno, quero registrar um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário no meu perfil para não perder nenhuma informação importante.”
 Critério de aceite 1 | CR1: Dado que o aluno acessa a plataforma, quando ela editar seu perfil então o sistema possibilitará a opção de colocar mais de um celular e e-mail.
 Critério de aceite 2 | CR2: Dado que um gestor acesse o perfil de um aluno, quando for verificar seus dados, então será exibido o e-mail secundário e o celular secundário, caso o aluno tenha adicionado.
-Critérios INVEST | <ul><li>I: Trata exclusivamente de dados de contato no formulário de perfil, sem depender de histórico, empregabilidade ou saúde mental. </li><li>N: Limites de quantidade de contatos, obrigatoriedade do e-mail secundário podem ser ajustados.</li><li>V: Reduz risco de perda de contato com o jovem, especialmente importante em momentos críticos como oportunidades de emprego, garantindo a eficiência da rede de relacionamento da Pulse Mais. </li><li>E: A complexidade da feature abordada é baixa, portanto o setor de desenvolvimento é capaz de compreender e dividi-la em poucas, porém pontuais tasks.</li><li>S: Consiste apenas na adição de campos de contato secundários. Não inclui qualquer outra lógica além do armazenamento. </li><li>T: Pode ser testada conferindo se os campos secundários aparecem na edição, se os dados são salvos e exibidos corretamente, e se formatos inválidos são rejeitados com mensagem de erro clara. 
+Critérios INVEST | <ul><li>I: Trata exclusivamente de dados de contato no formulário de perfil, sem depender de histórico, empregabilidade ou saúde mental. </li><li>N: Limites de quantidade de contatos, obrigatoriedade do e-mail secundário podem ser ajustados.</li><li>V: Reduz risco de perda de contato com o jovem, especialmente importante em momentos críticos como oportunidades de emprego, garantindo a eficiência da rede de relacionamento da Pulse Mais. </li><li>E: A complexidade da feature abordada é baixa, portanto o setor de desenvolvimento é capaz de compreender e dividi-la em poucas, porém pontuais tasks.</li><li>S: Consiste apenas na adição de campos de contato secundários. Não inclui qualquer outra lógica além do armazenamento. </li><li>T: Pode ser testada conferindo se os campos secundários aparecem na edição, se os dados são salvos e exibidos corretamente, e se formatos inválidos são rejeitados com mensagem de erro clara.
 
 Identificação | US05
 --- | ---
@@ -315,7 +315,7 @@ Identificação | US07
 Persona | Denise Soares
 User Story | "Eu, como coordenadora pedagógica, quero registrar a conquista de emprego de um aluno informando empresa, cargo, data de início e faixa salarial, para que os índices de empregabilidade da instituição sejam atualizados automaticamente e sirvam de base para decisões estratégicas e prestação de contas aos doadores."
 Critério de aceite 1 | CR1: Dado que a coordenadora acessa o perfil de um aluno, quando ela registra um novo emprego, então o sistema salva o registro e atualiza o status do aluno para Empregado.
-Critério de aceite 2 | CR2: Dado que o aluno já possui um emprego ativo registrado, quando a gestora tenta registrar um novo emprego, então o sistema solicita que o emprego anterior seja encerrado antes de adicionar um novo. 
+Critério de aceite 2 | CR2: Dado que o aluno já possui um emprego ativo registrado, quando a gestora tenta registrar um novo emprego, então o sistema solicita que o emprego anterior seja encerrado antes de adicionar um novo.
 Critérios INVEST |<ul><li>I: Opera sobre o perfil do aluno já existente no sistema e atualiza o dashboard por meio de dados já estruturados, sem depender de outros módulos em desenvolvimento. Pode ser construída e testada de forma isolada.</li><li>N: A faixa salarial pode ser tratada como campo opcional em uma primeira entrega, e os marcos de retenção de 3, 6 e 12 meses podem compor uma User Story separada, negociada com o parceiro conforme prioridade.</li><li>V: Permite que a instituição monitore em tempo real quantos jovens estão empregados, fortalecendo a capacidade de prestação de contas para doadores e embasando decisões estratégicas de empregabilidade com dados reais.</li><li>E: O escopo é claro e delimitado.</li><li>S: Focada no registro do vínculo empregatício ativo do aluno. Não inclui o acompanhamento de retenção nos marcos de 3, 6 e 12 meses, o registro de ingresso no ensino superior nem o histórico de empregos anteriores encerrados.</li><li>T: É possível verificar se o sistema bloqueia o envio sem data de início, se impede o registro de um segundo emprego ativo sem encerrar o anterior e se o contador de jovens empregados no dashboard é atualizado imediatamente após o registro.
 
 Identificação | US08
@@ -351,13 +351,12 @@ User Story | "Eu, como aluno ativo na plataforma, quero visualizar um banner de 
 Critério de aceite 1 | CR1: Dado que o aluno acessa seu portal, quando sua frequência estiver abaixo de 95%, então o sistema exibe um banner de alerta visível no topo da página informando a situação.
 Critério de aceite 2 | CR2: Dado que o aluno acessa seu portal, quando sua frequência estiver dentro do limite exigido, então o banner de alerta não é exibido.
 Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de forma isolada utilizando dados mockados de frequência, sem depender da implementação completa do registro de presença.</li><li>N: A posição do banner na tela, o texto exibido e o limiar exato de frequência que dispara o alerta são negociáveis com o parceiro sem alterar a essência da história.</li><li>V: Entrega valor direto ao aluno ao torná-lo consciente da sua situação de frequência, permitindo que ele aja preventivamente antes de atingir o critério de evasão.</li><li>E: A complexidade é baixa, envolvendo apenas a lógica de exibição condicional do banner com base no percentual de frequência já registrado no sistema.</li><li>S: Focada exclusivamente na exibição do alerta de frequência no portal do aluno. Não inclui ações pós-alerta, notificações para o gestor nem histórico de alertas visualizados.</li><li>T: Pode ser testada verificando se o banner aparece corretamente quando a frequência está abaixo de 95% e se não é exibido quando a frequência está dentro do limite exigido.</li></ul>
-# <a name="c3"></a>3. Projeto da Aplicação Web (sprints 1 a 5)
+# <a name="c3"></a>3. Projeto da Aplicação Web 
 
-## 3.1. Requisitos do Sistema (sprints 1 a 5)
+## 3.1. Requisitos do Sistema 
 
-*Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais qualidades. Atualize a cada sprint conforme os requisitos evoluem.*
 
-### 3.1.1. Requisitos Funcionais (sprint 1, refinar até sprint 5)
+### 3.1.1. Requisitos Funcionais 
 
 
 | ID    | Descrição | Prioridade | Status |
@@ -382,7 +381,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF018 | O sistema deve permitir que integrantes autorizados da equipe visualizem, registrem, atualizem e removam anotações qualitativas associadas a um aluno, mantendo a identificação do autor e a data do registro | Média | Parcialmente implementado |
 | RF019 | O sistema deve permitir que gestores e coordenadores marquem alertas de evasão como resolvidos, registrando a data da resolução | Média | Parcialmente implementado |
 
-### 3.1.2. Regras de Negócio (sprint 1, refinar até sprint 5)
+### 3.1.2. Regras de Negócio
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
@@ -402,7 +401,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RN014 | O prontuário de evolução do aluno é imutável após o registro. | RF013 |
 | RN015 | Novas informações ou atualizações clínicas devem ser feitas por meio de novas entradas, nunca editando ou apagando registros anteriores. | RF013 |
 | RN016 | Quando o aluno atingir o critério de alerta de evasão, o sistema enviará uma notificação à equipe gestora para que ela entre em contato. | RF011 |
-| RN017 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico | RF009 | 
+| RN017 | Alunos que receberem o status definitivo de "evadido" são mantidos no banco de dados para composição de histórico | RF009 |
 | RN018 | Alunos que evadem deixam de contabilizar nos indicadores e gráficos de conclusão do dashboard de gestão. | RF010 |
 | RN019 | O cálculo e acompanhamento dos marcos de retenção no emprego (3, 6 e 12 meses) só são ativados e computados pelo sistema se o registro do emprego possuir uma data de início formalmente preenchida. | RF009, RF010 |
 | RN020 | Uma anotação deve estar associada a um aluno existente e possuir autor e conteúdo não vazios. Quando a data não for informada, deve ser utilizada a data atual. | RF018 |
@@ -412,22 +411,22 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 > **Pendência de implementação:** autenticação e autorização por perfil já são aplicadas de forma centralizada. O endpoint de resolução ainda deve bloquear alertas já resolvidos para atender integralmente à RN023.
 
-### 3.1.3. Requisitos Não Funcionais — baseados em ISO/IEC 25010 e FURPS+ (sprints 1 a 5)
+### 3.1.3. Requisitos Não Funcionais — baseados em ISO/IEC 25010 e FURPS+ 
 
 
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
 |--------------------------|-----------|--------------------|---------------|
-| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C, com paleta e tipografia aplicadas às telas reais em HTML/CSS de todos os perfis (diretório `public/`), evidenciadas nas Figuras 81–93 (Seção 4.2).           |
-| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Transações sobre o PostgreSQL via pool de conexões (`src/database/connection.ts`), validadas pela suíte Jest com 36 suítes/330 testes (Seção 5.1) cobrindo retornos 200/201/400/404/409/422/500.         |
+| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C (LAWTON, 2025), com paleta e tipografia aplicadas às telas reais em HTML/CSS de todos os perfis (diretório `public/`), evidenciadas nas Figuras 81–93 (Seção 4.2).           |
+| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID (BARROS, 2016).             |   Transações sobre o PostgreSQL via pool de conexões (`src/database/connection.ts`), validadas pela suíte Jest com 36 suítes/330 testes (Seção 5.1) cobrindo retornos 200/201/400/404/409/422/500.         |
 | DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Minificação de JS/CSS e arquivos estáticos servidos pelo Express (diretório `public`), com tempos dentro do alvo na validação manual (Postman, Figura 94).           |
 | SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First com breakpoints definidos no CSS (diretório `public/`), garantindo responsividade nos perfis aluno, coordenadora, gestor e psicóloga (Figuras 81–93).          |
 | SEG — Segurança          | 	Proteção contra vulnerabilidades       | Proteção contra Top 10 vulnerabilidades.               | Camada de autenticação por sessão (`/auth/*`) e middleware de autorização por perfil, com isolamento do `RelatorioRepository` (Seção 3.2.3.1) para dados de saúde mental e teste de acesso negado 403 (CT-S12, Seção 5.1), seguindo o guia OWASP Top 10.           |
 | CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  Pool de conexões PostgreSQL (`src/database/connection.ts`) reaproveitando conexões sob concorrência, conforme base prevista pela norma ISO/IEC 29119.           |
-| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost), com componentes (cards, menu lateral, tabelas, formulários, modais) padronizados e reaplicados em todas as telas e serviços JS centralizados (`coordenadora-api.js`, `gestor-api.js`, `psicologaService.js`, `aluno-script.js`), conforme Seção 4.2.           |
+| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (FROST, 2016), com componentes (cards, menu lateral, tabelas, formulários, modais) padronizados e reaplicados em todas as telas e serviços JS centralizados (`coordenadora-api.js`, `gestor-api.js`, `psicologaService.js`, `aluno-script.js`), conforme Seção 4.2.           |
 | ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile com Scrum, entregas incrementais versionadas no Git e documentação técnica (RTM e Matriz RF→RN→Endpoint) mantida atualizada conforme o código (Seções 3.1.4 e 3.9).           |
 
 
-### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
+### 3.1.4. Matriz RF → RN → Endpoint
 
 | RF | RN associadas | Endpoint | Método | Status |
 |---|---|---|---|---|
@@ -454,9 +453,9 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE | Implementado |
 | RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH | Implementado |
 
-## 3.2. Arquitetura (sprints 1 a 5)
+## 3.2. Arquitetura
 
-### 3.2.1. Diagrama de Arquitetura (sprints 3 e 4)
+### 3.2.1. Diagrama de Arquitetura 
 
 A arquitetura da plataforma Pulse Mais foi desenvolvida seguindo o padrão de Arquitetura em Camadas (Layered Architecture), com separação entre as camadas de View, Controller e Model. Essa estrutura foi adotada para promover maior organização do sistema, facilitar sua manutenção e permitir a evolução da aplicação de forma escalável. A divisão em camadas garante que cada componente possua responsabilidades bem definidas, reduzindo o acoplamento entre os módulos e tornando o desenvolvimento mais estruturado.
 
@@ -480,7 +479,7 @@ A camada Model concentra os componentes responsáveis pela representação e man
 O banco de dados PostgreSQL atua como repositório central das informações da plataforma, armazenando dados acadêmicos, administrativos e de acompanhamento dos usuários. Dessa forma, o sistema estabelece uma única fonte confiável de dados (Single Source of Truth, SSOT), garantindo consistência e integridade das informações utilizadas pelos diferentes módulos da aplicação.
 
 
-### 3.2.2. Diagrama de Casos de Uso (sprint 1)
+### 3.2.2. Diagrama de Casos de Uso
 
 <div align="center">
   <sub>Figura 11 — Diagrama de Caso de Uso</sub><br>
@@ -489,7 +488,7 @@ O banco de dados PostgreSQL atua como repositório central das informações da 
 </div>
 
 
-### 3.2.3. Diagrama de Classes do Domínio (sprint 2)
+### 3.2.3. Diagrama de Classes do Domínio 
 
 A tabela a seguir descreve cada relação em linguagem acessível, indicando quantos registros de uma entidade podem estar associados a registros de outra. Essa leitura complementa o diagrama de classe do domínio, tornando explícitas as decisões de modelagem que impactam diretamente funcionalidades críticas da plataforma.
 
@@ -503,7 +502,7 @@ A notação utilizada segue o padrão (mínimo, máximo), onde:
 - ..  os dois pontos separando os valores são apenas a forma como a notação UML escreve o intervalo,
   sendo equivalente à vírgula usada na notação de Chen (ex: 0..* = 0,N e 1..* = 1,N)
 
-O diagrama de classes do domínio representa a estrutura estática do sistema, modelando as entidades centrais da plataforma, seus atributos e os relacionamentos entre elas. Segundo Booch, Rumbaugh e Jacobson (2005)³, o diagrama de classes é o artefato mais utilizado na modelagem orientada a objetos, pois descreve o vocabulário do sistema e serve de base tanto para o projeto do banco de dados quanto para a implementação do código.
+O diagrama de classes do domínio representa a estrutura estática do sistema, modelando as entidades centrais da plataforma, seus atributos e os relacionamentos entre elas. Segundo Booch, Rumbaugh e Jacobson (2007), o diagrama de classes é o artefato mais utilizado na modelagem orientada a objetos, pois descreve o vocabulário do sistema e serve de base tanto para o projeto do banco de dados quanto para a implementação do código.
 No contexto da plataforma da Pulse Mais, as classes do domínio refletem as entidades identificadas nos requisitos funcionais: Aluno, Gestor, Psicólogo, Coordenador, Turma, Programa, Aula, Certificado, Alerta, Evento, Mentoria, Empregabilidade e Relatorio. Os relacionamentos entre essas classes seguem as regras de negócio definidas na seção 3.1.2. Cada associação e tipo de entidade está definida corretamente na legenda, assim como sua multiplicidade, e privacidade de atributos.
 
 <div align="center">
@@ -562,9 +561,9 @@ Vale ressaltar que ainda não foi implementado a funcionalidade dos relatórios,
 
 Apresenta o perfil do gestor e é o diagrama mais abrangente. O GestorService depende do GestorRepository, que expõe findAllAlunos() e findAlunoByRa() retornando objetos do tipo AlunoGestor. Essa classe de dados é a mais completa do sistema: além dos campos de identidade, inclui frequência, empregabilidade, empresa, cargo e faixa salarial — tudo que o gestor precisa para analisar o impacto da instituição. Os relacionamentos pertence a e gerenciado por entre AlunoGestor, Turma e Gestor são explicitados na camada Model.
 
-### 3.2.4. Diagrama de Sequência UML (sprint 3)
+### 3.2.4. Diagrama de Sequência UML 
 
-A arquitetura do sistema foi modelada utilizando diagramas de sequência para detalhar a interação entre os componentes e as responsabilidades de cada ator. 
+A arquitetura do sistema foi modelada utilizando diagramas de sequência para detalhar a interação entre os componentes e as responsabilidades de cada ator.
 
 ### 3.2.4.1 - Diagrama de Sequência - Coordenadora
 No fluxo da Coordenadora, o foco principal é a visualização de dados da "Jornada do Aluno". Após a validação de permissões de acesso, o sistema realiza uma série de consultas coordenadas às tabelas de dados pessoais, turmas, frequência e empregabilidade, consolidando essas informações em um objeto único de resposta. Este processo exemplifica uma operação complexa de leitura que garante à coordenação uma visão holística do desempenho estudantil.
@@ -602,15 +601,15 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
+### 3.2.5. Diagrama de Atividades ou Estados
 
 *Ao menos um fluxo relevante em UML ou BPMN. Use a notação da ferramenta escolhida de forma consistente (sem misturar convenções).*
 
-### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
+### 3.2.6. Diagrama de Implantação 
 
 *Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP.*
 
-### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
+### 3.2.7. Padrões de Projeto Aplicados 
 
 A arquitetura da plataforma foi organizada em camadas, seguindo a separação entre rotas, controllers, services, repositories e banco de dados. Este projeto prevê módulos com regras distintas para aluno, coordenador, gestor e psicólogo, a adoção dos padrões abaixo tem como objetivo evitar que regras de negócio, consultas SQL, validação de entrada e respostas HTTP fiquem concentradas nos mesmos arquivos.
 
@@ -638,14 +637,14 @@ A arquitetura da plataforma foi organizada em camadas, seguindo a separação en
 
 Portanto, os padrões escolhidos não foram adotados apenas por formalidade. Eles respondem a necessidades concretas do projeto: centralizar dados antes dispersos em planilhas, proteger informações sensíveis, consolidar indicadores confiáveis, permitir regras de alerta ajustáveis e manter a API organizada para que novos endpoints sejam implementados sem comprometer módulos já existentes.
 
-## 3.3. Wireframes (sprint 2)
-Nessa seção, desenvolvemos os wireframes de baixa fidelidade e wireflows da nossa aplicação web. Wireframes são representações visuais simplificadas de uma interface, que, no desenvolvimento do nosso projeto, foram utilizados para mapear e planejar o layout e a organização dos elementos presentes na nossa plataforma web ainda na fase inicial de desenvolvimento (Aela, 2023). Já os wireflows são diagramas que representam o fluxo de navegação entre as telas, mostrando por onde o usuário passa ao realizar determinadas ações, como cadastro, login, acesso a informações e submissão de dados.
+## 3.3. Wireframes
+Nessa seção, desenvolvemos os wireframes de baixa fidelidade e wireflows da nossa aplicação web. Wireframes são representações visuais simplificadas de uma interface, que, no desenvolvimento do nosso projeto, foram utilizados para mapear e planejar o layout e a organização dos elementos presentes na nossa plataforma web ainda na fase inicial de desenvolvimento (AELA, 2022). Já os wireflows são diagramas que representam o fluxo de navegação entre as telas, mostrando por onde o usuário passa ao realizar determinadas ações, como cadastro, login, acesso a informações e submissão de dados.
 
 As imagens a seguir representam os wireframes e wireflows desenvolvidos no nosso projeto, exibindo as estruturas básicas e as funcionalidades previstas na aplicação. Assim, é possível mapear todas as interações, fluxos, funcionalidades e as informações relevantes de cada seção, validando‑as junto aos parceiros de desenvolvimento antes da implementação em produção.
 
 ### 3.3.1 - Aluno - Desktop
 
-#### Portal do Aluno 
+#### Portal do Aluno
 
 O Portal do Aluno é a área em que alunos e ex‑alunos podem acessar e atualizar suas informações cadastrais. A seguir, é apresentado o wireflow que o usuário percorre ao acessar essa área, desde o login até a navegação entre as telas de dados, jornada e comunicados.
 Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a partir da qual pode navegar para a edição de perfil ou para as demais áreas do portal, Jornada e Comunicados, através do menu lateral presente em todas as telas, garantindo navegação consistente entre as funcionalidades.
@@ -699,7 +698,7 @@ Ao clicar em "Comunicados", o aluno é direcionado para a tela em que é exibido
 ### 3.3.2 - Aluno - Mobile
 
 #### Portal do Aluno
-Após uma longa analise do nosso grupo, criação de personas e mapeamento dos principais usuários da nossa plataforma, notamos que por se tratarem de jovens de baixa renda, os alunos da pulse mais poderiam não ter acesso a um computador para modificar as suas informações, por isso se fez necessário o desenvolvimento de um wireframe que represente a visão dos alunos que farão acesso a plataforma de maneira mobile. Que estão sendo apresentados a seguir. 
+Após uma longa analise do nosso grupo, criação de personas e mapeamento dos principais usuários da nossa plataforma, notamos que por se tratarem de jovens de baixa renda, os alunos da pulse mais poderiam não ter acesso a um computador para modificar as suas informações, por isso se fez necessário o desenvolvimento de um wireframe que represente a visão dos alunos que farão acesso a plataforma de maneira mobile. Que estão sendo apresentados a seguir.
 
 <div align="center">
   <sub>Figura 26 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
@@ -893,13 +892,13 @@ Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e statu
 
 Na tela de comunicados, o gestor visualiza o histórico de publicações anteriores em cards com imagem, título e botão de acesso, podendo localizá-las pelo campo de busca e filtro no topo. Na seção inferior, é possível redigir e publicar um novo comunicado diretamente pelo campo de texto, finalizando com o botão "Postar". Dessa forma, toda a comunicação com os alunos fica centralizada e registrada na plataforma.
 
-## 3.4. Guia de estilos (sprint 3)
+## 3.4. Guia de estilos 
 
-Nesta seção, desenvolvemos o guia de estilos, documento com regras do que pode e não pode ser feito pela marca (CANVA, 2024) reunindo as informações visuais que orientam o desenvolvimento e a manutenção da interface da aplicação, abrangendo os principais elementos que compõem sua identidade visual: paleta de cores, tipografia, iconografia e imagens.
+Nesta seção, desenvolvemos o guia de estilos, documento com regras do que pode e não pode ser feito pela marca (CANVA, 2024), reunindo as informações visuais que orientam o desenvolvimento e a manutenção da interface da aplicação, abrangendo os principais elementos que compõem sua identidade visual: paleta de cores, tipografia, iconografia e imagens.
 
 Para utilizá-lo, o leitor deve consultar cada seção como uma referência a ser seguida, ou seja, os valores, estilos e especificações apresentados não são sugestões, mas padrões a serem respeitados. Ao criar novos componentes ou telas, verifique a paleta de cores definida antes de aplicar qualquer cor, utilize exclusivamente as fontes e pesos tipográficos indicados e siga as diretrizes de iconografia e imagens para manter a coerência visual. Em caso de futuras alterações no projeto, quaisquer modificações devem partir dos padrões aqui estabelecidos, garantindo que a identidade visual da aplicação permaneça uniforme e consistente.
- 
- 
+
+
 ### 3.4.1 Cores
 
 <div align="center">
@@ -910,7 +909,7 @@ Para utilizá-lo, o leitor deve consultar cada seção como uma referência a se
 
 # Cores principais
 
-A paleta de cores da aplicação foi definida com base na identidade visual da Pulse Mais, adotando os tons de azul `#003870` (Deep Navy Blue) e `#0C253D` (Midnight Blue) como cores primárias, conforme especificado no guia visual da marca. Essas tonalidades foram aplicadas nos elementos de maior destaque da interface, como barra de navegação superior, componentes estruturais e áreas institucionais da aplicação, com o objetivo de reforçar a representatividade da marca e fortalecer a identidade visual do produto.
+A paleta de cores da aplicação foi definida com base na identidade visual da Pulse Mais, adotando os tons de azul `#003870` (Deep Navy Blue) e `#0C253D` (Midnight Blue) como cores primárias, conforme especificado no guia visual da marca (PULSE MAIS, 2026). Essas tonalidades foram aplicadas nos elementos de maior destaque da interface, como barra de navegação superior, componentes estruturais e áreas institucionais da aplicação, com o objetivo de reforçar a representatividade da marca e fortalecer a identidade visual do produto.
 
 ## `#003870` — Azul principal institucional (Deep Navy Blue)
 
@@ -992,11 +991,11 @@ A aplicação utiliza exclusivamente a família tipográfica Poppins, fonte geom
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016), onde cada nível tipográfico possui função semântica clara e não é intercambiável com outro, garantindo consistência e previsibilidade para o usuário ao longo de toda a navegação.
+Essa hierarquia segue os princípios do sistema de design atômico (FROST, 2016), onde cada nível tipográfico possui função semântica clara e não é intercambiável com outro, garantindo consistência e previsibilidade para o usuário ao longo de toda a navegação.
 
-### 3.4.3 Iconografia e imagens 
+### 3.4.3 Iconografia e imagens
 
-A iconografia do projeto desempenha um papel essencial na construção da identidade visual da plataforma, tornando a navegação mais intuitiva, organizada e acessível. Para garantir consistência visual e compatibilidade com aplicações web, foi utilizada a biblioteca [Lucide Icons](https://www.figma.com/community/plugin/939567362549682242) disponível no Figma, reconhecida por oferecer ícones modernos, padronizados e de fácil compreensão.
+A iconografia do projeto desempenha um papel essencial na construção da identidade visual da plataforma, tornando a navegação mais intuitiva, organizada e acessível. Para garantir consistência visual e compatibilidade com aplicações web, foi utilizada a biblioteca Material Design Icons disponível no Figma (FIGMA COMMUNITY, 2026), reconhecida por oferecer ícones modernos, padronizados e de fácil compreensão.
 
 <div align="center">
   <sub>Figura 48 — Iconografia da plataforma</sub><br>
@@ -1006,7 +1005,7 @@ A iconografia do projeto desempenha um papel essencial na construção da identi
 
 Os elementos visuais foram selecionados com base em critérios de simplicidade, clareza e coerência com as funcionalidades do sistema, representando áreas como perfil, dashboard, notificações, calendário, documentos e mensagens. Além disso, todos os ícones foram aplicados de forma uniforme em estilo, tamanho e cores, garantindo harmonia visual e uma experiência consistente em todas as telas da plataforma.
 
-## 3.5 Protótipo de alta fidelidade (sprint 3)
+## 3.5 Protótipo de alta fidelidade 
 
 O protótipo de alta fidelidade para plataforma Pulse Mais foi desenvolvido utilizando a ferramenta Figma com o objetivo de representar visualmente a versão final do sistema de forma mais próxima da aplicação real. Durante o processo de prototipação, foram definidos elementos como identidade visual, tipografia, componentes interativos, organização das informações e fluxos de navegação, priorizando usabilidade, acessibilidade e experiência do usuário. As telas desenvolvidas contemplam os diferentes perfis da plataforma, permitindo uma navegação intuitiva e organizada, além de possibilitar a validação das funcionalidades antes da etapa de desenvolvimento. A seguir, são apresentadas algumas imagens demonstrativas do protótipo de alta fidelidade elaborado pela equipe, bem como o link público para acesso ao protótipo completo no Figma: https://www.figma.com/design/b8tL1GIVmP91w0cSl2tS6I/wireframes?node-id=0-1&m=dev&t=dlMHlEUuagufVuaA-1 .
 
@@ -1248,9 +1247,9 @@ A Tela Jornada (Mobile) apresenta ao aluno sua trajetória dentro da Pulse Mais 
 A Tela Comunicados (Mobile) centraliza os avisos, eventos e oportunidades compartilhados pela equipe da Pulse Mais, permitindo que os alunos acompanhem as informações institucionais diretamente pelo celular. Os comunicados são exibidos em formato de cards contendo categoria, título, descrição resumida e acesso aos detalhes completos, além de contar com um campo de busca para facilitar a localização de conteúdos específicos. O layout foi desenvolvido para garantir boa legibilidade em telas menores e proporcionar uma navegação simples e eficiente. Esta tela está diretamente relacionada à US08.
 
 
-## 3.6. Modelagem do banco de dados (sprints 2 e 4)
-Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados. 
-A partir do escopo da PulseMais, dos requisitos funcionais e das User Stories, foram identificadas 11 entidades principais e seus respectivos atributos, além dos relacionamentos entre elas. Nesse contexto, a cardinalidade foi definida para indicar quantas ocorrências de uma entidade podem se relacionar com outra, como em relações do tipo um-para-um (1:1), um-para-muitos (1:N) ou muitos-para-muitos (N:M). 
+## 3.6. Modelagem do banco de dados 
+Nesta seção, foi desenvolvida a modelagem do banco de dados por meio do modelo Entidade–Relacionamento (ER) e do Diagrama de Entidade e Relacionamento (DER), que permitiram representar graficamente as entidades do sistema, seus atributos e seus relacionamentos, servindo de base para a construção do modelo físico do banco de dados.
+A partir do escopo da PulseMais, dos requisitos funcionais e das User Stories, foram identificadas 11 entidades principais e seus respectivos atributos, além dos relacionamentos entre elas. Nesse contexto, a cardinalidade foi definida para indicar quantas ocorrências de uma entidade podem se relacionar com outra, como em relações do tipo um-para-um (1:1), um-para-muitos (1:N) ou muitos-para-muitos (N:M).
 Ainda no DER, também foram definidas as chaves primárias (PK), responsáveis por identificar unicamente cada registro, e as chaves estrangeiras (FK), responsáveis por estabelecer a ligação entre as entidades e estruturar seus relacionamentos. Posteriormente, no modelo físico, essas definições foram implementadas juntamente com os tipos de dados e as restrições de cada atributo, como VARCHAR, NOT NULL e outras constraints, garantindo a integridade referencial, a consistência dos dados e a aderência às regras de negócio do sistema.
 
 Para além da representação visual dos diagramas, esta seção apresenta uma leitura interpretativa das relações entre as entidades do sistema. Compreender a cardinalidade de cada associação é essencial para garantir que o banco de dados reflita com fidelidade as regras de negócio da Pulse Mais, evitando inconsistências.
@@ -1325,12 +1324,12 @@ A tabela a seguir descreve cada relação em linguagem acessível, indicando qua
   </tbody>
 </table>
 
-### 3.6.1. Modelo Entidade-Relacionamento (ER) (sprint 2)
+### 3.6.1. Modelo Entidade-Relacionamento (ER) 
 
-Nessa seção desenvolvemos o Modelo ER Conceitual, responsável por representar de forma abstrata a estrutura do banco de dados e as regras de negócio do sistema. (DevMedia, 2026)
+Nessa seção desenvolvemos o Modelo ER Conceitual, responsável por representar de forma abstrata a estrutura do banco de dados e as regras de negócio do sistema (DEVMEDIA, [s. d.]).
 
 O modelo foi elaborado a partir da identificação das entidades, atributos e relacionamentos necessários para atender aos requisitos levantados, servindo como base para as etapas posteriores da modelagem.
-Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dados se relacionam dentro do sistema, facilitando a compreensão da estrutura geral do banco de dados antes da implementação técnica. 
+Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dados se relacionam dentro do sistema, facilitando a compreensão da estrutura geral do banco de dados antes da implementação técnica.
 
 <div align="center">
   <sub>Figura 70 — Modelo de Entidade-Relacionamento (ER)</sub><br>
@@ -1338,7 +1337,7 @@ Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dado
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
-### 3.6.2. Diagrama Entidade-Relacionamento (DER) (sprint 2)
+### 3.6.2. Diagrama Entidade-Relacionamento (DER) 
 
 Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o modelo conceitual e o físico, onde a estrutura dos dados é organizada de forma técnica e próxima da implementação. Ele detalha atributos, chaves primárias (PK), chaves estrangeiras (FK), cardinalidades e já considera princípios de normalização mas sem depender de um SGBD específico.
 
@@ -1350,7 +1349,7 @@ Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o mod
 
 No diagrama desenvolvido, o modelo gira em torno da entidade Aluno, que se relaciona com as demais entidades do sistema. Um aluno pertence a uma Turma (gerenciada por um Coordenador), frequenta Aulas (agrupadas nas turmas via contem) e pode participar de Eventos. Seu progresso acadêmico é registrado em um Relatório, acompanhado por um Psicólogo, e sua inserção no mercado é rastreada em Empregabilidade. Alertas podem ser gerados para o aluno e são visíveis ao Gestor. Por fim, ao concluir o percurso, o aluno recebe um Certificado.
 
-### 3.6.3. Modelo Relacional e Modelo Físico (sprints 2 e 4)
+### 3.6.3. Modelo Relacional e Modelo Físico 
 
 Nessa seção desenvolvemos o Modelo Relacional e o Modelo Físico que representam as etapas finais do processo de modelagem do banco de dados. Ambos os modelos consolidam as decisões conceituais e lógicas estabelecidas no Modelo ER Conceitual (seção 3.6.1) e no Diagrama Entidade-Relacionamento (seção 3.6.2), traduzindo-as em uma estrutura concreta, executável e reproduzível. A implementação foi realizada integralmente em PostgreSQL, por meio de um arquivo de migração DDL que define todas as tabelas, restrições e índices do sistema.
 
@@ -1592,7 +1591,7 @@ CREATE INDEX idx_relatorio_psicologo   ON Relatorio(id_psicologo);
 ```
 
 
-### 3.6.4. Consultas SQL e lógica proposicional (sprint 2)
+### 3.6.4. Consultas SQL e lógica proposicional 
 ## Introdução
 
 As consultas SQL são comandos usados para se comunicar com um banco de dados, permitindo buscar, atualizar ou remover informações armazenadas em tabelas. Toda vez que você faz login em um sistema, pesquisa um produto ou consulta um extrato, há consultas sendo executadas nos bastidores para encontrar exatamente o que você precisa.
@@ -1683,20 +1682,20 @@ Essa consulta SQL é utilizada para excluir os registros de notificações do si
 | **Expressão lógica proposicional** | $A \land B$ |
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-## 3.7 WebAPI e endpoints (sprints 3 e 4)
+## 3.7 WebAPI e endpoints 
 
 Nesta seção, apresentamos a documentação da Web API e dos endpoints que serão implementados no backend do sistema. O objetivo desta documentação é estabelecer um contrato claro entre o frontend e o backend, definindo as rotas, os dados esperados e as respostas de cada operação, servindo como guia tanto para o desenvolvimento quanto para futuras manutenções do sistema.
 
-A Web API (Application Programming Interface) é um conjunto de regras e protocolos que permite a comunicação entre sistemas por meio da web, definindo como as requisições e respostas devem ser estruturadas (Fielding, 2000). A API do presente projeto segue o padrão REST, utilizando o formato JSON para troca de dados.
+A Web API (Application Programming Interface) é um conjunto de regras e protocolos que permite a comunicação entre sistemas por meio da web, definindo como as requisições e respostas devem ser estruturadas (FIELDING, 2000). A API do presente projeto segue o padrão REST, utilizando o formato JSON para troca de dados.
 
-Os endpoints são os pontos de acesso disponibilizados pela API, cada um representa uma URL específica que o sistema expõe para receber requisições e retornar respostas, mapeando as operações que o usuário pode realizar, como consultar, registrar ou atualizar dados (Richardson; Ruby, 2007).
+Os endpoints são os pontos de acesso disponibilizados pela API, cada um representa uma URL específica que o sistema expõe para receber requisições e retornar respostas, mapeando as operações que o usuário pode realizar, como consultar, registrar ou atualizar dados (RICHARDSON; RUBY, 2007).
 
 Foram mapeados os endpoints referentes aos requisitos funcionais RF001 a RF019, mantendo cada operação vinculada às regras de negócio e aos casos de teste correspondentes.
 [Ver documentação WebAPI](https://documentacao-html-29cc8c.pages.git.inteli.edu.br/)
 
 # RF001 - Perfil do Aluno (Visualização e edição dos próprios dados)
 
-> **RF001:** O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos. 
+> **RF001:** O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos.
 
 ---
 
@@ -1962,15 +1961,15 @@ Authorization: Bearer <token>
   "tel_secundario": "9272-4002",
   "cep": "00893-000",
   "endereco": "Rua Eusébio Mattoso, 1",
-  "renda_familiar": "R$: 1610,00", 
+  "renda_familiar": "R$: 1610,00",
     "empregabilidade": {
       "empresa": "Tech Corp",
       "cargo": "Desenvolvedor",
-      "faixa_salarial": "R$: 3000,00", 
+      "faixa_salarial": "R$: 3000,00",
       "nivel_formacao": "Ensino Superior"
     }
 
-}; 
+};
 
 ```
 
@@ -1988,7 +1987,7 @@ Authorization: Bearer <token>
 
 ## RF003 - Acesso Coordenadora
 
-> **RF003:** O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos Alto Planejado. 
+> **RF003:** O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos Alto Planejado.
 
 ### `GET /coordenadora/:rm`
 
@@ -2031,12 +2030,12 @@ Authorization: Bearer <token>
 ```
 ### `GET/coordenadora/:rm/alunos`
 
-**descrição:** Lista todos os alunos vinculados à turma da coordenadora. 
+**descrição:** Lista todos os alunos vinculados à turma da coordenadora.
 
-**Headers:** 
+**Headers:**
 
 ```
-Content-Type: application/json 
+Content-Type: application/json
 Authorization: Bearer <token>
 
 ```
@@ -2070,44 +2069,44 @@ Authorization: Bearer <token>
   }
 ]
 ```
- 
+
 `404 Not Found`
 ```json
 { "error": "Nenhum aluno encontrado." }
 ```
- 
+
 `500 Internal Server Error`
 ```json
 { "error": "Erro interno ao buscar alunos." }
 ```
 ---
- 
+
 ### `POST /coordenadora/:rm/alunos/:ra/frequencias`
- 
+
 **Descrição:** Registra a frequência de um aluno em uma aula.
- 
+
 **Headers:**
- 
+
 ```
 Content-Type: application/json
 Authorization: Bearer <token>
 ```
- 
+
 **Path Params:**
- 
+
 | Param | Tipo | Descrição |
 |---|---|---|
 | `rm` | integer | RM da coordenadora |
 | `ra` | integer | RA do aluno |
- 
+
 **Request Body:**
- 
+
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
 | `id_aula` | integer | Sim | ID da aula |
 | `data` | string | Sim | Data da aula (YYYY-MM-DD) |
 | `frequencia` | boolean | Sim | true = presente, false = ausente |
- 
+
 ```json
 {
   "id_aula": 10,
@@ -2115,97 +2114,97 @@ Authorization: Bearer <token>
   "frequencia": true
 }
 ```
- 
+
 `201 Created`
 ```json
 { "message": "Frequência registrada com sucesso." }
 ```
- 
+
 `400 Bad Request`
 ```json
 { "error": "Campos obrigatórios ausentes." }
 ```
- 
+
 `500 Internal Server Error`
 ```json
 { "error": "Erro interno ao registrar frequência." }
 ```
- 
+
 ---
- 
+
 ### `PATCH /coordenadora/:rm/alunos/:ra/frequencias/:id_aula`
- 
+
 **Descrição:** Corrige a frequência de um aluno em uma aula já registrada.
- 
+
 **Headers:**
- 
+
 ```
 Content-Type: application/json
 Authorization: Bearer <token>
 ```
- 
+
 **Path Params:**
- 
+
 | Param | Tipo | Descrição |
 |---|---|---|
 | `rm` | integer | RM da coordenadora |
 | `ra` | integer | RA do aluno |
 | `id_aula` | integer | ID da aula |
- 
+
 **Request Body:**
- 
+
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
 | `frequencia` | boolean | Sim | true = presente, false = ausente |
- 
+
 ```json
 {
   "frequencia": false
 }
 ```
- 
+
 `200 OK`
 ```json
 { "message": "Frequência atualizada com sucesso." }
 ```
- 
+
 `404 Not Found`
 ```json
 { "error": "Frequência não encontrada." }
 ```
- 
+
 `500 Internal Server Error`
 ```json
 { "error": "Erro interno ao atualizar frequência." }
 ```
- 
+
 ---
 ### `POST /coordenadora/:rm/alunos/:ra/observações`
- 
+
 **Descrição:** Registra uma observação qualitativa sobre um aluno.
- 
+
 **Headers:**
- 
+
 ```
 Content-Type: application/json
 Authorization: Bearer <token>
 ```
- 
+
 **Path Params:**
- 
+
 | Param | Tipo | Descrição |
 |---|---|---|
 | `rm` | integer | RM da coordenadora |
 | `ra` | integer | RA do aluno |
- 
+
 **Request Body:**
- 
+
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
 | `info_simplificada` | string | Sim | Resumo da observação |
 | `observacoes` | string | Não | Observações detalhadas |
 | `data` | string | Sim | Data da observação (YYYY-MM-DD) |
- 
+
 ```json
 {
   "info_simplificada": "Aluno demonstrou evolução significativa.",
@@ -2213,50 +2212,50 @@ Authorization: Bearer <token>
   "data": "2026-05-25"
 }
 ```
- 
+
 `201 Created`
 ```json
 { "message": "Observação registrada com sucesso." }
 ```
- 
+
 `400 Bad Request`
 ```json
 { "error": "Campos obrigatórios ausentes." }
 ```
- 
+
 `500 Internal Server Error`
 ```json
 { "error": "Erro interno ao registrar observação." }
 ```
- 
+
 ---
- 
+
 ### `POST /coordenadora/:rm/eventos`
- 
+
 **Descrição:** Registra um novo evento Alto Planejado.
- 
+
 **Headers:**
- 
+
 ```
 Content-Type: application/json
 Authorization: Bearer <token>
 ```
- 
+
 **Path Params:**
- 
+
 | Param | Tipo | Descrição |
 |---|---|---|
 | `rm` | integer | RM da coordenadora |
- 
+
 **Request Body:**
- 
+
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
 | `tema` | string | Sim | Tema do evento |
 | `sede` | string | Sim | Local do evento |
 | `data` | string | Sim | Data do evento (YYYY-MM-DD) |
 | `categoria` | string | Sim | Categoria do evento |
- 
+
 ```json
 {
   "tema": "Workshop de Empregabilidade",
@@ -2265,17 +2264,17 @@ Authorization: Bearer <token>
   "categoria": "Alto Planejado"
 }
 ```
- 
+
 `201 Created`
 ```json
 { "message": "Evento registrado com sucesso." }
 ```
- 
+
 `400 Bad Request`
 ```json
 { "error": "Campos obrigatórios ausentes." }
 ```
- 
+
 `500 Internal Server Error`
 ```json
 { "error": "Erro interno ao registrar evento." }
@@ -3972,30 +3971,30 @@ Authorization: Bearer <token>
 }
 ```
 # RF015 — Filtragem de alunos
- 
+
 > **RF015:** O sistema deve permitir filtrar alunos por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero.
- 
+
 ---
- 
+
 ## `GET /gestor/:rm/alunos/filtros`
- 
+
 **Descrição:** Retorna a listagem de alunos vinculados ao gestor, permitindo aplicar filtros por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero.
- 
+
 **Headers:**
- 
+
 ```
 Content-Type: application/json
 Authorization: Bearer <token>
 ```
- 
+
 **Path Params:**
- 
+
 | Param | Tipo | Descrição |
 |---|---|---|
 | `rm` | integer | RM do gestor |
- 
+
 **Query Params:**
- 
+
 | Param | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
 | `idade_min` | integer | Não | Idade mínima do aluno (calculada a partir de `data_nasc`) |
@@ -4006,11 +4005,11 @@ Authorization: Bearer <token>
 | `eventos_min` | integer | Não | Quantidade mínima de eventos participados |
 | `eventos_max` | integer | Não | Quantidade máxima de eventos participados |
 | `genero` | string | Não | Gênero do aluno |
- 
+
 **Body:** Não se aplica.
- 
+
 **Responses:**
- 
+
 `200 OK`
 ```json
 {
@@ -4032,21 +4031,21 @@ Authorization: Bearer <token>
   ]
 }
 ```
- 
+
 `400 Bad Request`
 ```json
 {
   "error": "Parametros de filtro invalidos."
 }
 ```
- 
+
 `403 Forbidden`
 ```json
 {
   "error": "Acesso nao autorizado para filtrar alunos."
 }
 ```
- 
+
 `500 Internal Server Error`
 ```json
 {
@@ -4056,24 +4055,24 @@ Authorization: Bearer <token>
 ---
 
 ## `GET /coordenadora/:rm/alunos/filtros`
- 
+
 **Descrição:** Retorna a listagem de alunos vinculados à coordenadora, permitindo aplicar filtros por idade, situação de empregabilidade, turma, localização residencial, quantidade de eventos participados ou gênero.
- 
+
 **Headers:**
- 
+
 ```
 Content-Type: application/json
 Authorization: Bearer <token>
 ```
- 
+
 **Path Params:**
- 
+
 | Param | Tipo | Descrição |
 |---|---|---|
 | `rm` | integer | RM da coordenadora |
- 
+
 **Query Params:**
- 
+
 | Param | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
 | `idade_min` | integer | Não | Idade mínima do aluno (calculada a partir de `data_nasc`) |
@@ -4084,11 +4083,11 @@ Authorization: Bearer <token>
 | `eventos_min` | integer | Não | Quantidade mínima de eventos participados |
 | `eventos_max` | integer | Não | Quantidade máxima de eventos participados |
 | `genero` | string | Não | Gênero do aluno |
- 
+
 **Body:** Não se aplica.
- 
+
 **Responses:**
- 
+
 `200 OK`
 ```json
 {
@@ -4110,30 +4109,30 @@ Authorization: Bearer <token>
   ]
 }
 ```
- 
+
 `400 Bad Request`
 ```json
 {
   "error": "Parametros de filtro invalidos."
 }
 ```
- 
+
 `403 Forbidden`
 ```json
 {
   "error": "Acesso nao autorizado para filtrar alunos."
 }
 ```
- 
+
 `500 Internal Server Error`
 ```json
 {
   "error": "Erro interno ao filtrar alunos."
 }
 ```
- 
 
-## RF016 — Comunicados 
+
+## RF016 — Comunicados
 
 > **RF016:** O sistema pode oferecer um canal para que professores e gestores enviem e-mails informativos e convites de eventos para alunos com e-mail cadastrado e status ativo ou ex-aluno.
 
@@ -4203,7 +4202,7 @@ Content-Type: application/json
 
 ---
 
-## RF017 — Importação CSV  
+## RF017 — Importação CSV
 
 > **RF016:** O sistema pode permitir a importação de arquivos CSV seguindo um modelo de colunas definido pela plataforma, marcando os registros importados como migrados e alertando o gestor em caso de conflito com dados já existentes, sem sobrescrever automaticamente.
 
@@ -4558,7 +4557,7 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 | RF018 | `/anotacoes/:id` | DELETE | Remove anotação qualitativa |
 | RF019 | `/gestao/alertas/:id/resolver` | PATCH | Marca alerta de evasão como resolvido |
 
-## 3.8. Autenticação, Autorização e Resiliência (sprint 5)
+## 3.8. Autenticação, Autorização e Resiliência
 
 ### 3.8.1. Autenticação
 
@@ -4574,9 +4573,9 @@ O middleware do back-end valida a sessão antes das rotas funcionais e aplica au
 
 ### 3.8.4. Estratégias de Resiliência
 
-*Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.).*
+Não se aplica.
 
-## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
+## 3.9. Matriz de Rastreabilidade (RTM) 
 
 
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Status | Evidência |
@@ -4620,7 +4619,7 @@ O middleware do back-end valida a sessão antes das rotas funcionais e aplica au
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
-## 4.1. Primeira versão da aplicação web (sprint 3)
+## 4.1. Primeira versão da aplicação web 
 
 A sprint 3 foi a primeira entrega funcional do projeto e teve como foco o back-end da aplicação. O time configurou o servidor em Node.js com TypeScript, modelou o banco PostgreSQL conforme a seção 3.6 e implementou 9 dos 10 requisitos funcionais previstos à época da sprint 3 (posteriormente refinados e expandidos para os 19 RFs da seção 3.1.1). A arquitetura segue o padrão MVC em camadas (routes → controller → service → repository → model), usa Jest para os testes automatizados e Git para versionamento.
 
@@ -4741,7 +4740,7 @@ Outra dificuldade, também resolvida durante a sprint, foi um bug no schema da t
 A sprint 4 continua o trabalho em cinco frentes: implementar o RF010 (Dashboard de Indicadores), com as agregações previstas na seção 3.1.4; iniciar a integração com o front-end, aplicando o Guia de Estilos da seção 3.4 e o Protótipo de Alta Fidelidade da seção 3.5; consolidar os testes de integração automatizados, conforme a seção 5.1; atualizar a documentação técnica (RTM, Matriz RF→RN→Endpoint e diagramas de sequência) para refletir o código que de fato foi implementado; e preparar a infraestrutura para a camada de autenticação prevista na sprint 5.
 
 
-## 4.2. Segunda versão da aplicação web (sprint 4)
+## 4.2. Segunda versão da aplicação web 
 
 A sprint 4 consolidou a passagem da segunda versão para uma aplicação web navegável e integrada. Na sprint 3, o projeto já possuía a base em Node.js, TypeScript, PostgreSQL e a maior parte dos endpoints transacionais. Dessa forma, o foco foi concluir o dashboard que havia ficado pendente, conectar telas reais aos endpoints, ampliar os fluxos por perfil de usuário e validar o comportamento da API por testes manuais e automatizados.
 
@@ -4916,7 +4915,7 @@ A integração entre o back-end e o front-end também apresentou desafios import
 
 Por fim, a resolução de conflitos de merge exigiu atenção especial da equipe. Como vários integrantes atuaram simultaneamente em arquivos de HTML, CSS, JavaScript e documentação, ocorreram conflitos entre diferentes versões dos mesmos componentes e páginas. A solução desses conflitos demandou análise manual das alterações, comparação entre implementações e validação conjunta das correções, assegurando tanto a integridade funcional quanto a consistência visual da aplicação antes da integração final ao repositório.
 
-### (d) Próximos passos (sprint 5)
+### (d) Próximos passos
 
 Na Sprint 5, os próximos passos consistem em concluir a implementação da autenticação e do controle de sessão, garantindo a validação segura de credenciais, além de aplicar mecanismos de autorização por perfil nas rotas sensíveis. Também será realizada a revisão dos fluxos que manipulam dados restritos, com foco em prontuários, anotações e alertas.
 
@@ -4926,15 +4925,86 @@ Entre as funcionalidades previstas, destacam-se a implementação da tela de cad
 
 Por fim, a documentação será atualizada com registros da aplicação em funcionamento, evidenciando os principais fluxos do sistema, incluindo dashboard, portal do aluno, gestão de turmas e alunos, comunicados, importação de dados, prontuário psicológico e execução da suíte de testes.
 
-## 4.3. Versão final da aplicação web (sprint 5)
+## 4.3. Versão final da aplicação web
 
-A versão final substitui o acesso demonstrativo por autenticação real para aluno, coordenadora, gestor e psicóloga. A entrada comum ocorre em `/login.html`, com validação de e-mail ou RA/RM e senha no banco. A sessão assinada é mantida em cookie protegido, e um middleware central impede tanto o acesso sem autenticação quanto a consulta de dados de outro usuário ou de módulos incompatíveis com o perfil. As senhas iniciais foram migradas para hashes bcrypt e os identificadores fixos deixaram de definir autorização no front-end.
+A sprint 5 concluiu a implementação da camada de autenticação e autorização, entregando a versão final funcional da plataforma. O foco principal foi substituir o acesso demonstrativo por sessões reais por perfil e centralizar o controle de acesso no back-end, conforme previsto na seção 3.8 do WAD.
 
-O principal refinamento em relação à Sprint 4 foi transferir a confiança do navegador para o back-end: a seleção de perfil e os valores de `localStorage` servem apenas à navegação, enquanto a identidade efetiva vem da sessão validada. Como evolução futura, recomenda-se implementar troca obrigatória da senha inicial e revogação centralizada de sessões antes do prazo de expiração.
+### (a) O que foi refinado/adicionado desde a Sprint 4
+
+**Autenticação e sessão**
+
+A entrada unificada ocorre em `/login.html` — a rota raiz (`/`) redireciona automaticamente para essa página. O back-end expõe três endpoints de autenticação: `POST /auth/login` valida as credenciais (e-mail ou RA/RM e senha) e emite o cookie de sessão; `GET /auth/me` retorna os dados do usuário autenticado a partir do cookie existente; `POST /auth/logout` apaga o cookie e encerra a sessão.
+
+<div align="center">
+  <sub>Figura 95 — Tela de Login com autenticação real implementada na Sprint 5</sub><br>
+  <img src="../assets/secao4_3/telaLogin.jpeg" width="85%" alt="Tela de Login com autenticação real"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+O cookie de sessão (nome `nexus_session`) é configurado com `httpOnly: true`, `sameSite: strict` e `secure` ativado em ambiente de produção, com validade de 8 horas. Seu conteúdo é um token HMAC‑SHA256 gerado no arquivo `token.ts`, que serializa os dados do usuário (id, nome, e‑mail e perfil) e os assina com a variável de ambiente `AUTH_SECRET`, definida no `.env.example`. Não há dependência de `express-session`: a criação e a validação do token são inteiramente realizadas pela aplicação.
+
+As senhas são armazenadas e verificadas com o algoritmo bcrypt (custo 12) por meio da extensão `pgcrypto` do PostgreSQL, com a expressão `crypt(senha, gen_salt('bf', 12))`. A geração do hash e a comparação ocorrem no banco de dados; nenhuma biblioteca bcrypt é utilizada na camada Node.js. A senha inicial de cada usuário é provisionada automaticamente por triggers de banco definidos na migration `003_provisionar_credenciais.sql`, seguindo o padrão `Nexus@<RA ou RM>`.
+
+**Controle de acesso — RN003 e RN005**
+
+Dois middlewares centrais, registrados globalmente em `app.ts` antes de todas as rotas de negócio, implementam as regras de controle de acesso. A RN003 determina que "caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação"; a RN005 restringe o acesso aos dados de saúde mental exclusivamente ao perfil psicóloga. Ambas são atendidas pelos seguintes middlewares:
+
+- `exigirAutenticacao` — retorna HTTP 401 para qualquer requisição sem cookie válido ou com token expirado.
+- `autorizarRota` — retorna HTTP 403 quando o perfil autenticado tenta acessar um recurso que não lhe pertence (ex.: aluno consultando o RA de outro aluno) ou um módulo incompatível com seu perfil (ex.: perfil `aluno` acessando rotas de `/gestor` ou `/psicologa`). O middleware também protege as páginas HTML de cada perfil: usuários sem sessão ativa são redirecionados para `/login.html`.
+
+<div align="center">
+  <sub>Figura 96 — Middlewares exigirAutenticacao e autorizarRota registrados globalmente em app.ts</sub><br>
+  <img src="../assets/secao4_3/authMiddleware.jpeg" width="85%" alt="Middlewares de autenticação e autorização em app.ts"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+As rotas `GET /health` e `GET /health/db` são registradas antes dos middlewares de autenticação e permanecem públicas, permitindo monitoramento externo sem credenciais.
+
+**Cadastro de aluno**
+
+O cadastro de novos alunos é realizado via `POST /gestor/:rm/alunos`. O endpoint valida os campos obrigatórios `nome`, `cpf` e `email_primario`, retornando HTTP 400 em caso de ausência. Registros com CPF ou e-mail já existentes no banco são rejeitados com HTTP 409. A senha inicial é gerada automaticamente pelo trigger do banco no momento da inserção.
+
+**Alertas e anotações**
+
+As rotas de anotações (`GET /alunos/:ra/anotacoes` e `POST /alunos/:ra/anotacoes`) passam pelos dois middlewares de controle de acesso, atendendo à RN003. A resolução de alertas ocorre via `PATCH /gestao/alertas/:id/resolver`; o endpoint retorna HTTP 404 caso o alerta não exista.
+
+**Infraestrutura**
+
+A conexão com o PostgreSQL utiliza `Pool` da biblioteca `pg` (arquivo `connection.ts`), com no máximo 10 conexões simultâneas, idle timeout de 30 segundos e connection timeout de 10 segundos. O SSL é controlado pela variável `DB_SSL` (presente no `.env.example`) e é ativado automaticamente em produção ou quando a connection string aponta para um host Supabase. As operações de escrita nas rotas de negócio utilizam `pool.query()` individuais sem transação explícita; transações com `BEGIN/COMMIT/ROLLBACK` são empregadas exclusivamente no script de migração de banco de dados (`migration.ts`).
+
+**Front-end e autorização**
+
+O `localStorage` armazena o identificador do usuário (RA ou RM) e o perfil (`perfilAcesso`) para orientar a navegação entre telas e a construção das URLs de API. Nenhum desses valores, porém, influencia a autorização das requisições ao servidor — essa decisão é tomada exclusivamente com base no cookie de sessão validado pelo back-end. A identidade efetiva do usuário vem sempre do token assinado; qualquer adulteração do `localStorage` não concede acesso adicional.
+
+**Testes automatizados**
+
+A camada de autenticação foi coberta por testes de integração com Jest e Supertest. Os cenários CT-AUTH01 a CT-AUTH05 validam: criação de sessão com credenciais válidas (200), rejeição com senha inválida (401), retorno correto de `/auth/me` a partir do cookie (200), bloqueio de requisição sem sessão (401) e bloqueio de acesso ao RA de outro aluno autenticado (403). Esses casos cobrem diretamente as regras RN001 e RN003.
+
+### (b) O que não foi concluído
+
+O endpoint `PATCH /gestao/alertas/:id/resolver` não bloqueia a operação quando o alerta já se encontra resolvido: o `UPDATE` é executado sem filtrar por `status`, o que faz com que uma segunda chamada ao mesmo alerta retorne HTTP 200 em vez de um erro semântico. O comportamento correto seria adicionar a cláusula `AND status = true` (ou `AND data_resolucao IS NULL`) na query do repositório, retornando HTTP 409 para o caso de conflito.
+
+Não foram implementados mecanismos de revogação centralizada de sessões antes do prazo de expiração de 8 horas. Uma vez emitido, o token não pode ser invalidado individualmente pelo servidor sem manutenção de uma lista de revogação (blocklist). Isso significa que, após um logout, o cookie removido no navegador não invalida o token caso ele seja reutilizado de outro contexto antes de expirar.
+
+Também não foi implementada a troca obrigatória da senha inicial no primeiro acesso, o que permite que usuários continuem utilizando o padrão `Nexus@<RA ou RM>` indefinidamente.
+
+### (c) Dificuldades técnicas enfrentadas
+
+**Gestão de sessão sem biblioteca de terceiros**
+
+A principal decisão técnica da sprint foi implementar o mecanismo de sessão sem dependência de `express-session` ou de uma biblioteca JWT convencional. O time optou por um token HMAC-SHA256 customizado no arquivo `token.ts`, o que exigiu atenção especial à validação criptográfica com `crypto.timingSafeEqual` — para evitar timing attacks na comparação de assinaturas — e ao controle de expiração via campo `exp` no payload. A abordagem aumentou o controle sobre o ciclo de vida do token, mas demandou testes adicionais para garantir que os casos de token inválido, expirado ou adulterado fossem tratados corretamente em todos os perfis.
+
+**Integração do middleware com rotas já existentes**
+
+Registrar os middlewares `exigirAutenticacao` e `autorizarRota` globalmente em `app.ts` exigiu reordenamento cuidadoso das rotas. Rotas que precisam permanecer públicas — como `GET /health`, `GET /health/db`, `/login.html` e os assets estáticos de login — precisaram ser declaradas antes da aplicação dos middlewares, caso contrário retornariam 401 para usuários não autenticados tentando acessar a própria tela de login.
+
+**Compatibilidade do autorizarRota com múltiplos padrões de URL**
+
+O middleware `autorizarRota` precisou tratar diferentes prefixos de rota para um mesmo perfil (ex.: `/alunos/:ra` e `/aluno/:ra` para aluno; `/psicologa/:rm` e `/psicologo/alunos/` para psicóloga), o que gerou casos de borda durante os testes de integração: alguns endpoints retornavam 403 indevidamente por diferença de prefixo entre a rota registrada e o padrão esperado pelo middleware, demandando ajustes nos regexes internos do `autorizarRota`.
 
 # <a name="c5"></a>5. Testes
 
-## 5.1. Relatório de testes de integração de endpoints automatizados (sprint 4)
+## 5.1. Relatório de testes de integração de endpoints automatizados
 
 ### 5.1.1. Estratégia de Testes
 
@@ -5470,11 +5540,11 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 | RF018 | CT-G26-OK, CT-G26-404 | — | `DELETE /anotacoes/:id` | Integration/E2E |
 | RF019 | CT-G27-OK, CT-G27-400, CT-G27-404 | RN023 | `PATCH /gestao/alertas/:id/resolver` | Integration/E2E |
 
-## 5.2. Testes de usabilidade (sprint 5)
+## 5.2. Testes de usabilidade 
 
 ### 5.2.1. Relatório de testes de guerrilha
 
-Os testes de usabilidade constituem uma metodologia de pesquisa em UX Design que, por meio de abordagens qualitativas e quantitativas, avalia as interações e os comportamentos do usuário ao executar tarefas em uma plataforma digital. Segundo Jakob Nielsen (2000), testes com cinco usuários são suficientes para revelar a grande maioria dos problemas críticos de uma interface. O objetivo central é identificar obstáculos de navegação e design, descobrir oportunidades de melhoria e aprofundar o entendimento sobre o comportamento real dos usuários diante do sistema.
+Os testes de usabilidade constituem uma metodologia de pesquisa em UX Design que, por meio de abordagens qualitativas e quantitativas, avalia as interações e os comportamentos do usuário ao executar tarefas em uma plataforma digital. Segundo Nielsen (2000), testes com cinco usuários são suficientes para revelar a grande maioria dos problemas críticos de uma interface. O objetivo central é identificar obstáculos de navegação e design, descobrir oportunidades de melhoria e aprofundar o entendimento sobre o comportamento real dos usuários diante do sistema.
 
 Os testes foram realizados presencialmente com estudantes do Instituto de Tecnologia e Liderança (Inteli) em 16 de junho de 2026, durante sessão conduzida pela equipe Nexus. Para garantir representatividade dos diferentes perfis da plataforma, cada participante recebeu previamente uma persona detalhada, assumindo o papel de um dos quatro tipos de usuário: Aluno, Coordenadora, Gestor ou Psicóloga. Os resultados foram coletados por meio de fichas de observação estruturadas, com três categorias de resposta: S (Sucesso), quando o participante concluiu a tarefa sem erros ou hesitações significativas; P (Parcial), quando concluiu com dificuldade ou resultado incompleto; e N (Não concluiu), quando houve bloqueio total.
 
@@ -5553,19 +5623,19 @@ A análise abaixo considera os registros da planilha de teste de casos críticos
 
 ---
 
-**Coordenadora.** No perfil da coordenadora, o erro mais crítico é a integração de comunicados. A planilha registra falhas como erro ao publicar evento, erro ao cadastrar comunicado, erro de banco de dados e problema de integração do sistema. Além disso, os eventos manuais reforçam que o comunicado da coordenadora não funciona e que a imagem do comunicado não aparece. Esse problema tem alta prioridade porque comunicados são um canal de integração entre equipe e alunos ativos. Também apareceram falhas ou dificuldades em registro de frequência e validação de data futura, incluindo menções a "id da aula", dificuldade para localizar o local de registro e caso em que a regra de bloqueio "não funcionou". Outro ponto recorrente é a confusão nos filtros e a inconsistência de dados, especialmente gênero e critérios de filtragem. 
+**Coordenadora.** No perfil da coordenadora, o erro mais crítico é a integração de comunicados. A planilha registra falhas como erro ao publicar evento, erro ao cadastrar comunicado, erro de banco de dados e problema de integração do sistema. Além disso, os eventos manuais reforçam que o comunicado da coordenadora não funciona e que a imagem do comunicado não aparece. Esse problema tem alta prioridade porque comunicados são um canal de integração entre equipe e alunos ativos. Também apareceram falhas ou dificuldades em registro de frequência e validação de data futura, incluindo menções a "id da aula", dificuldade para localizar o local de registro e caso em que a regra de bloqueio "não funcionou". Outro ponto recorrente é a confusão nos filtros e a inconsistência de dados, especialmente gênero e critérios de filtragem.
 
 **Visão para a Sprint 5:** a coordenadora precisa receber uma experiência de gestão transacional: tudo que for criado, publicado, filtrado ou registrado deve retornar confirmação clara, validar regras de negócio e persistir corretamente no banco. Os filtros precisam ser ajustados para se tornarem verdadeiramente funcionais. A criação de comunicados deve ocorrer sem erros.
 
 ---
 
-**Gestor.** No perfil de gestor, os erros se concentram em filtros, dashboard, alertas e anotações. A planilha registra filtros e refresh sem funcionamento, dificuldade para encontrar alertas de evasão por aluno inativo e falhas nas combinações de filtro por gênero e empregabilidade. As tarefas de alertas de evasão foram concluídas parcialmente em todos os testes preenchidos, o que torna esse fluxo crítico. Os eventos manuais complementam a gravidade: botão de alerta para o gestor não funciona, não existe indicação para que o gestor clique no card para acessar os alunos com risco de evasão e os indicadores não filtram por tempo. Também foram registrados problemas nas anotações do gestor, incluindo impossibilidade de adicionar e falha de funcionamento. 
+**Gestor.** No perfil de gestor, os erros se concentram em filtros, dashboard, alertas e anotações. A planilha registra filtros e refresh sem funcionamento, dificuldade para encontrar alertas de evasão por aluno inativo e falhas nas combinações de filtro por gênero e empregabilidade. As tarefas de alertas de evasão foram concluídas parcialmente em todos os testes preenchidos, o que torna esse fluxo crítico. Os eventos manuais complementam a gravidade: botão de alerta para o gestor não funciona, não existe indicação para que o gestor clique no card para acessar os alunos com risco de evasão e os indicadores não filtram por tempo. Também foram registrados problemas nas anotações do gestor, incluindo impossibilidade de adicionar e falha de funcionamento.
 
 **Visão para a Sprint 5:** transformar o dashboard do gestor em uma camada executiva confiável, com indicadores que venham da mesma fonte de dados, obedeçam aos filtros de período e permitam investigação rápida de frequência, evasão, empregabilidade e histórico permitido por perfil. Também é necessário corrigir a área de anotações para que o gestor consiga adicionar informações ao perfil do aluno.
 
 ---
 
-**Psicóloga.** No perfil de psicóloga, a planilha mostra menos falhas funcionais do que nos demais perfis, mas indica dificuldade para encontrar a lista de alunos com status "atenção" em um dos testes. O fluxo de registro de observação foi concluído, porém os eventos manuais indicam um problema importante de rastreabilidade: a anotação precisa apresentar quem fez o registro. Como prontuários e observações psicológicas envolvem dados sensíveis, a prioridade não está apenas em "funcionar", mas em garantir autoria, imutabilidade, controle de acesso e clareza de status. 
+**Psicóloga.** No perfil de psicóloga, a planilha mostra menos falhas funcionais do que nos demais perfis, mas indica dificuldade para encontrar a lista de alunos com status "atenção" em um dos testes. O fluxo de registro de observação foi concluído, porém os eventos manuais indicam um problema importante de rastreabilidade: a anotação precisa apresentar quem fez o registro. Como prontuários e observações psicológicas envolvem dados sensíveis, a prioridade não está apenas em "funcionar", mas em garantir autoria, imutabilidade, controle de acesso e clareza de status.
 
 **Visão para a Sprint 5:** a transformação esperada é consolidar o prontuário como um registro auditável onde cada anotação deve exibir autor, data, perfil responsável e conteúdo permitido apenas ao público autorizado.
 
@@ -5593,7 +5663,7 @@ Os problemas identificados nos testes foram classificados em uma escala de prior
 
 Os testes indicam que a Sprint 5 deve priorizar a estabilização operacional em quatro frentes: confiabilidade dos fluxos críticos, consistência dos dados, rastreabilidade das ações e validação por perfil. Comunicados, alertas, frequência e anotações devem funcionar de ponta a ponta, com persistência correta e feedback visual. Dashboards e importações devem aplicar filtros e validações consistentes, enquanto as anotações devem exibir autoria, perfil, data e horário, respeitando as permissões e a separação entre registros clínicos e operacionais.
 
-Os principais critérios de aceite são: publicação e visualização de comunicados com imagem; exibição de alertas de baixa frequência; filtros e indicadores gerenciais funcionais; consulta de frequência e tratamento de alertas de evasão; anotações com autoria visível; bloqueio de frequência em data futura; e rejeição ou sinalização de dados inválidos. 
+Os principais critérios de aceite são: publicação e visualização de comunicados com imagem; exibição de alertas de baixa frequência; filtros e indicadores gerenciais funcionais; consulta de frequência e tratamento de alertas de evasão; anotações com autoria visível; bloqueio de frequência em data futura; e rejeição ou sinalização de dados inválidos.
 
 Assim, a Sprint 5 passa de uma etapa de acabamento para uma entrega operacional confiável.
 
@@ -5638,7 +5708,7 @@ A pontuação individual de cada participante e a média geral estão na tabela 
 
 <div align="center">
   <sub>Figura 99 — Pontuação SUS por participante</sub><br>
-  <img src="./assets/sus_resultados.png" width="100%" alt="Gráfico de barras com a pontuação SUS de cada participante, a média obtida e a média de referência"><br>
+  <img src="../assets/sus_resultados.png" width="100%" alt="Gráfico de barras com a pontuação SUS de cada participante, a média obtida e a média de referência"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -5680,13 +5750,13 @@ Como prioridade imediata, destacam-se os itens de severidade 4 e 3, que envolvem
 
 
 
-# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
+# <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing 
 
 ## 6.1 Resumo Executivo
 
 A Pulse Mais é uma organização do terceiro setor que prepara jovens das periferias de São Paulo para o mercado de tecnologia. Hoje, os dados de seus alunos vivem espalhados em planilhas separadas por projeto e ano, o que trava a consulta ao histórico, gera retrabalho e dificulta comprovar impacto a quem financia a operação. A Nexus nasce para resolver esse gargalo: uma aplicação web que reúne a trajetória de cada jovem — da entrada na formação à inserção no trabalho — em uma única base de dados.
 
-O problema não é só da Pulse Mais. O Brasil tem cerca de 879 mil organizações da sociedade civil ativas (IPEA, 2023), e apenas cerca de um terço delas declara ter estrutura de tecnologia (Cetic.br, 2022) — tudo isso num momento em que os financiadores cobram mais transparência e evidências de resultado. Identificou-se, portanto, espaço real para soluções que organizem dados e gerem indicadores de impacto.
+O problema não é só da Pulse Mais. O Brasil tem cerca de 879 mil organizações da sociedade civil ativas (INSTITUTO DE PESQUISA ECONÔMICA APLICADA, 2023), e apenas cerca de um terço delas declara ter estrutura de tecnologia (CETIC.BR, 2022) — tudo isso num momento em que os financiadores cobram mais transparência e evidências de resultado. Identificou-se, portanto, espaço real para soluções que organizem dados e gerem indicadores de impacto.
 
 O diferencial da Nexus está em ser feita sob medida. Em vez de um software genérico, igual para todos, ela parte da modelagem do banco de dados e dos fluxos reais da instituição e entrega a cada perfil — gestor, coordenação, psicólogo e aluno — apenas a visão de que precisa. O objetivo estratégico é tirar a gestão da Pulse Mais da dependência de planilhas e da memória de cada colaborador e, no futuro, oferecer a mesma ferramenta a outras ONGs que enfrentam o mesmo problema.
 
@@ -5696,22 +5766,22 @@ O diferencial da Nexus está em ser feita sob medida. Em vez de um software gen�
 
 *a) Visão Geral do Setor (até 250 palavras)*
 
-A Nexus atende a Pulse Mais, organização do terceiro setor voltada a inserir jovens periféricos na área de tecnologia. Esse setor tem peso real na economia: as organizações da sociedade civil respondem por 4,27% do PIB, cerca de R$ 423 bilhões em 2022, e ocupam por volta de 6 milhões de postos de trabalho (Sitawi; Fipe, 2023).
+A Nexus atende a Pulse Mais, organização do terceiro setor voltada a inserir jovens periféricos na área de tecnologia. Esse setor tem peso real na economia: as organizações da sociedade civil respondem por 4,27% do PIB, cerca de R$ 423 bilhões em 2022, e ocupam por volta de 6 milhões de postos de trabalho (SITAWI FINANÇAS DO BEM; FIPE, 2023).
 
-No campo tecnológico, o atraso ainda é grande. Boa parte das ONGs administra beneficiários e projetos em planilhas, arquivos soltos e conversas de WhatsApp, em parte porque apenas cerca de um terço delas declara ter área ou serviço estruturado de TI (Cetic.br, 2022). O resultado é dificuldade para dar transparência, analisar resultados e comprovar impacto — justamente o que os financiadores passaram a exigir.
+No campo tecnológico, o atraso ainda é grande. Boa parte das ONGs administra beneficiários e projetos em planilhas, arquivos soltos e conversas de WhatsApp, em parte porque apenas cerca de um terço delas declara ter área ou serviço estruturado de TI (CETIC.BR, 2022). O resultado é dificuldade para dar transparência, analisar resultados e comprovar impacto — justamente o que os financiadores passaram a exigir.
 
 
-No plano regulatório, o setor segue o Marco Regulatório das Organizações da Sociedade Civil (Lei nº 13.019/2014), que cobra prestação de contas e governança nas parcerias com o poder público (Brasil, 2014). Observou-se que esse conjunto de exigências reforça a necessidade de plataformas capazes de manter os dados íntegros e rastreáveis — espaço em que a Nexus se encaixa.
+No plano regulatório, o setor segue o Marco Regulatório das Organizações da Sociedade Civil (Lei nº 13.019/2014), que cobra prestação de contas e governança nas parcerias com o poder público (BRASIL, 2014). Observou-se que esse conjunto de exigências reforça a necessidade de plataformas capazes de manter os dados íntegros e rastreáveis — espaço em que a Nexus se encaixa.
 
 *b) Tamanho e Crescimento do Mercado (até 250 palavras)*
 
-O terceiro setor brasileiro cresce de forma consistente. O Mapa das OSCs registrou 879.326 organizações ativas em 2023, contra 815.677 em 2021 — alta de 7,8% em dois anos (IPEA, 2023). Em peso econômico, suas atividades equivalem a 4,27% do PIB, cerca de R$ 423 bilhões em 2022, e geram por volta de 6 milhões de empregos (Sitawi; Fipe, 2023).
+O terceiro setor brasileiro cresce de forma consistente. O Mapa das OSCs registrou 879.326 organizações ativas em 2023, contra 815.677 em 2021 — alta de 7,8% em dois anos (INSTITUTO DE PESQUISA ECONÔMICA APLICADA, 2023). Em peso econômico, suas atividades equivalem a 4,27% do PIB, cerca de R$ 423 bilhões em 2022, e geram por volta de 6 milhões de empregos (SITAWI FINANÇAS DO BEM; FIPE, 2023).
 
-O dinheiro que circula no setor também aumentou. A pesquisa BISC apontou R$ 6,2 bilhões em investimento social corporativo em 2024, crescimento real de 19,4% sobre 2023 (Comunitas, 2025), e o Censo GIFE 2024–2025 mediu R$ 5,8 bilhões em investimento social privado, o segundo maior valor da série histórica (GIFE, 2025). Há, porém, um detalhe que define a oportunidade da Nexus: esse recurso está concentrado em poucos grandes financiadores. Concluiu-se que, nesse arranjo, ganha vantagem na disputa por verba a organização que consegue demonstrar resultado com dados confiáveis — e é essa comprovação que a plataforma ajuda a produzir.
+O dinheiro que circula no setor também aumentou. A pesquisa BISC apontou R$ 6,2 bilhões em investimento social corporativo em 2024, crescimento real de 19,4% sobre 2023 (COMUNITAS, 2025), e o Censo GIFE 2024–2025 mediu R$ 5,8 bilhões em investimento social privado, o segundo maior valor da série histórica (GIFE, 2025). Há, porém, um detalhe que define a oportunidade da Nexus: esse recurso está concentrado em poucos grandes financiadores. Concluiu-se que, nesse arranjo, ganha vantagem na disputa por verba a organização que consegue demonstrar resultado com dados confiáveis — e é essa comprovação que a plataforma ajuda a produzir.
 
 *c) Tendências de Mercado (até 300 palavras)*
 
-Três movimentos vêm redesenhando a forma como as ONGs operam. O primeiro é tecnológico. Organizações que dependiam de planilhas e processos manuais estão sendo empurradas para sistemas integrados e para uma governança de dados mais séria, pressão que aumenta com o avanço da inteligência artificial e a mudança no perfil das competências exigidas pelo trabalho (Fórum Econômico Mundial, 2025). O baixo nível de estruturação de TI no setor (Cetic.br, 2022) mostra o tamanho do espaço a ser ocupado por ferramentas como a Nexus.
+Três movimentos vêm redesenhando a forma como as ONGs operam. O primeiro é tecnológico. Organizações que dependiam de planilhas e processos manuais estão sendo empurradas para sistemas integrados e para uma governança de dados mais séria, pressão que aumenta com o avanço da inteligência artificial e a mudança no perfil das competências exigidas pelo trabalho (FÓRUM ECONÔMICO MUNDIAL, 2025). O baixo nível de estruturação de TI no setor (CETIC.BR, 2022) mostra o tamanho do espaço a ser ocupado por ferramentas como a Nexus.
 
 
 O segundo é comportamental. Cresceu a cobrança por transparência e por evidências de impacto, e medir resultado deixou de ser diferencial para virar exigência de quem financia. Em resposta, muitas organizações passaram a usar dashboards e relatórios para mostrar, com números, o valor do que entregam — um dos motivos por trás da alta contínua do investimento social privado (GIFE, 2025).
@@ -5723,15 +5793,15 @@ O terceiro é mercadológico. A captação de recursos migrou para o digital: do
 
 *a) Segmentação de Mercado (até 250 palavras)*
 
-A segmentação parte do mercado em que a aplicação se insere: o terceiro setor de capacitação tecnológica de jovens. O problema social que sustenta esse mercado é grande — o IBGE estima 8,9 milhões de jovens fora da escola e do trabalho no país (IBGE, 2025), e o Fórum Econômico Mundial projeta que 39% das habilidades profissionais precisarão de atualização até 2030 (Fórum Econômico Mundial, 2025). Dentro dele, a Endeavor mapeou 154 iniciativas de formação em tecnologia, das quais 80% se limitam a cursos de curta duração (Endeavor, 2023). A Pulse Mais ocupa o subsegmento minoritário da jornada completa, que une formação, mentoria e apoio psicológico — e é esse acompanhamento de longo prazo que a plataforma precisa registrar.
+A segmentação parte do mercado em que a aplicação se insere: o terceiro setor de capacitação tecnológica de jovens. O problema social que sustenta esse mercado é grande — o IBGE estima 8,9 milhões de jovens fora da escola e do trabalho no país (INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA, 2025), e o Fórum Econômico Mundial projeta que 39% das habilidades profissionais precisarão de atualização até 2030 (FÓRUM ECONÔMICO MUNDIAL, 2025). Dentro dele, a Endeavor Brasil mapeou 154 iniciativas de formação em tecnologia, das quais 80% se limitam a cursos de curta duração (ENDEAVOR BRASIL, 2023). A Pulse Mais ocupa o subsegmento minoritário da jornada completa, que une formação, mentoria e apoio psicológico — e é esse acompanhamento de longo prazo que a plataforma precisa registrar.
 
-A Nexus atende dois segmentos. O principal é institucional: a equipe da Pulse Mais, que em 2025 acompanhou 605 jovens e presta contas a financiadores cada vez mais exigentes quanto à comprovação de resultados, num cenário de recursos concentrados em poucos grandes doadores (Censo GIFE, 2024–2025). O segundo são os usuários finais — jovens de 17 a 26 anos, de baixa renda, das periferias de São Paulo — que acessam o Portal do Aluno. Identificou-se ainda um terceiro segmento em potencial para o futuro: ONGs de perfil parecido, que sofrem com a mesma fragmentação de dados e poderiam adotar a plataforma numa expansão.
+A Nexus atende dois segmentos. O principal é institucional: a equipe da Pulse Mais, que em 2025 acompanhou 605 jovens e presta contas a financiadores cada vez mais exigentes quanto à comprovação de resultados, num cenário de recursos concentrados em poucos grandes doadores (GIFE, 2025). O segundo são os usuários finais — jovens de 17 a 26 anos, de baixa renda, das periferias de São Paulo — que acessam o Portal do Aluno. Identificou-se ainda um terceiro segmento em potencial para o futuro: ONGs de perfil parecido, que sofrem com a mesma fragmentação de dados e poderiam adotar a plataforma numa expansão.
 
 *b) Perfil do Público-Alvo (até 250 palavras)*
 
-O público principal é a equipe interna da Pulse Mais — gestão, coordenação de programas e atendimento psicológico —, uma estrutura enxuta descrita na ficha técnica do Relatório de Atividades 2025. No dia a dia, esse grupo administra planilhas separadas por projeto e ano e troca informações críticas por WhatsApp, o que gera retrabalho e prende o conhecimento na memória de cada pessoa. Suas necessidades são concretas: achar rápido o histórico de um jovem, identificar cedo quem corre risco de evadir — prioridade declarada no Eixo Impacto dos Desafios de 2026 da instituição — e montar relatórios de impacto sem perder horas consolidando dados.
+O público principal é a equipe interna da Pulse Mais — gestão, coordenação de programas e atendimento psicológico —, uma estrutura enxuta descrita na ficha técnica do Relatório de Atividades 2025 (PULSE MAIS, 2026). No dia a dia, esse grupo administra planilhas separadas por projeto e ano e troca informações críticas por WhatsApp, o que gera retrabalho e prende o conhecimento na memória de cada pessoa. Suas necessidades são concretas: achar rápido o histórico de um jovem, identificar cedo quem corre risco de evadir — prioridade declarada no Eixo Impacto dos Desafios de 2026 da instituição (PULSE MAIS, 2026) — e montar relatórios de impacto sem perder horas consolidando dados.
 
-O público secundário são alunos e ex-alunos: jovens de 17 a 26 anos, de baixa renda, das periferias de São Paulo, perfil coerente com os 8,9 milhões de jovens sem estudo e trabalho no país (IBGE, 2025). A doação de 46 computadores em 2025 mostra que muitos sequer têm acesso fácil a equipamento. Eles veem a tecnologia como caminho de mobilidade social e valorizam mentoria e pertencimento à rede, como relatam depoimentos do mesmo relatório. São usuários de smartphone, acostumados a WhatsApp — o que justifica a interface responsiva do Portal —, e querem atualizar o próprio cadastro, ver a trajetória e ter um canal para voltar como mentores, sustentando a cultura de give back.
+O público secundário são alunos e ex-alunos: jovens de 17 a 26 anos, de baixa renda, das periferias de São Paulo, perfil coerente com os 8,9 milhões de jovens sem estudo e trabalho no país (INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA, 2025). A doação de 46 computadores em 2025 mostra que muitos sequer têm acesso fácil a equipamento. Eles veem a tecnologia como caminho de mobilidade social e valorizam mentoria e pertencimento à rede, como relatam depoimentos do mesmo relatório (PULSE MAIS, 2026). São usuários de smartphone, acostumados a WhatsApp — o que justifica a interface responsiva do Portal —, e querem atualizar o próprio cadastro, ver a trajetória e ter um canal para voltar como mentores, sustentando a cultura de give back.
 
 
 ## 6.4 Posicionamento
@@ -5739,24 +5809,24 @@ O público secundário são alunos e ex-alunos: jovens de 17 a 26 anos, de baixa
 *a) Proposta de Valor Única (até 250 palavras)*
 
 A Nexus reúne num só lugar toda a trajetória do jovem atendido pela Pulse Mais — do primeiro cadastro à entrada no mercado de trabalho. Com isso, encerra a dependência das planilhas fragmentadas que hoje atrasam a operação e enfraquecem a prestação de contas da organização.
- 
+
 O ganho central é deixar de perder tempo. Identificou-se que a equipe gasta horas juntando informações espalhadas em arquivos isolados, sem histórico integrado nem indicadores prontos. A Nexus resolve isso ao manter frequência, jornada acadêmica, empregabilidade, saúde mental e comunicados na mesma base, com acesso controlado por perfil para proteger o que é sensível.
- 
+
 O valor muda conforme quem usa. O gestor ganha dashboards que agilizam a prestação de contas. A coordenação enxerga cedo o risco de evasão e age antes que o jovem abandone o programa. O psicólogo tem um prontuário digital reservado só a ele. E o aluno passa a acompanhar a própria jornada e a se sentir parte do processo.
- 
+
 Concluiu-se que a proposta de valor da Nexus é uma só: tirar a gestão da Pulse Mais do modo reativo, preso às planilhas, e colocá-la para funcionar a partir de dados confiáveis — o que melhora tanto a eficiência interna quanto a capacidade de captar recursos.
 
 *b) Posicionamento e Diferenciação (até 250 palavras)*
 
 A Nexus se posiciona como o sistema central de gestão da Pulse Mais: uma solução de impacto social feita sob medida para ONGs de capacitação tecnológica que precisam comprovar resultados a financiadores exigentes e não têm equipe técnica para manter sistemas complexos.
- 
+
 Os concorrentes diretos são sistemas genéricos de gestão escolar, como Classapp e Escola Digital. Eles cobrem funções educacionais básicas, mas não foram pensados para uma ONG — com vários perfis de acesso, prontuário psicológico sigiloso e indicadores voltados à captação de doadores. Como concorrentes indiretos aparecem as planilhas de Google Sheets e Excel, hoje usadas pela própria Pulse Mais, e plataformas de CRM social como o Salesforce Nonprofit, cujo custo de implantação e licenciamento não cabe no orçamento do terceiro setor.
- 
+
 A marca se apoia em três atributos: confiabilidade, acessibilidade e foco no impacto. O azul institucional passa seriedade, e a interface responsiva garante que jovens sem computador consigam usar o Portal pelo celular.
- 
+
 Almeja-se que gestores, coordenadores e financiadores enxerguem a Nexus como um ativo estratégico da Pulse Mais, ligado à transparência e ao impacto social — e não como mais uma ferramenta operacional.
 
-## 6.5 Estratégia de Marketing 
+## 6.5 Estratégia de Marketing
 
 *a) Produto/Serviço (até 200 palavras)*
 
@@ -5769,7 +5839,7 @@ A diferença para as planilhas e para ferramentas genéricas está no que elas n
 
 A Nexus adota custo zero de licenciamento. Por ser um projeto acadêmico feito para uma organização sem fins lucrativos, não há cobrança pela aplicação; os custos se resumem à hospedagem em nuvem e ao banco PostgreSQL, mantidos em planos gratuitos ou baratos.
 
-A escolha vem das análises anteriores. As Cinco Forças de Porter (seção 2.1.1) mostraram o alto poder de barganha dos financiadores, num setor em que o recurso está concentrado em poucos grandes doadores (Censo GIFE, 2024–2025); qualquer mensalidade de software pesaria sobre a sustentabilidade da ONG. Também não há como repassar custo ao público atendido, que depende de iniciativas gratuitas. Na prática, o que a Pulse Mais "paga" é o esforço de adoção — migrar as planilhas e treinar a equipe —, reduzido pelos scripts de importação e por uma interface desenhada a partir do trabalho real da instituição. Em troca, economiza horas de relatório e ganha capacidade de comprovar impacto, o que fortalece a captação.
+A escolha vem das análises anteriores. As Cinco Forças de Porter (seção 2.1.1) mostraram o alto poder de barganha dos financiadores, num setor em que o recurso está concentrado em poucos grandes doadores (GIFE, 2025); qualquer mensalidade de software pesaria sobre a sustentabilidade da ONG. Também não há como repassar custo ao público atendido, que depende de iniciativas gratuitas. Na prática, o que a Pulse Mais "paga" é o esforço de adoção — migrar as planilhas e treinar a equipe —, reduzido pelos scripts de importação e por uma interface desenhada a partir do trabalho real da instituição. Em troca, economiza horas de relatório e ganha capacidade de comprovar impacto, o que fortalece a captação.
 
 
 *c) Praça (Distribuição) (até 200 palavras)*
@@ -5788,7 +5858,7 @@ Para fora, a plataforma abastece a comunicação institucional: os números do d
 
 ## 6.6 Business Model Canvas
 
-O Business Model Canvas, proposto por Osterwalder e Pigneur (2010), é uma ferramenta estratégica utilizada para representar a lógica de criação, entrega e captura de valor de um negócio por meio de nove blocos fundamentais. Neste projeto, o Canvas foi elaborado para representar o funcionamento da plataforma Nexus, desenvolvida para apoiar a gestão da jornada dos jovens atendidos pela Pulse Mais. A análise ajudou a entender como a Nexus gera valor, de que recursos depende e quais atividades a sustentam. O modelo foi construído tratando a plataforma como uma solução digital própria — voltada a centralizar dados, acompanhar a trajetória dos jovens atendidos pela organização e apoiar decisões com base em informação confiável e atualizada.
+O Business Model Canvas, proposto por Osterwalder e Pigneur (2011), é uma ferramenta estratégica utilizada para representar a lógica de criação, entrega e captura de valor de um negócio por meio de nove blocos fundamentais. Neste projeto, o Canvas foi elaborado para representar o funcionamento da plataforma Nexus, desenvolvida para apoiar a gestão da jornada dos jovens atendidos pela Pulse Mais. A análise ajudou a entender como a Nexus gera valor, de que recursos depende e quais atividades a sustentam. O modelo foi construído tratando a plataforma como uma solução digital própria — voltada a centralizar dados, acompanhar a trajetória dos jovens atendidos pela organização e apoiar decisões com base em informação confiável e atualizada.
 
 <div align="center">
   <sub>Figura 99 — Business Model Canvas</sub><br>
@@ -5833,46 +5903,77 @@ As parcerias associadas à Nexus abrangem tanto aspectos tecnológicos quanto in
 A estrutura de custos da Nexus é orientada à manutenção da qualidade, confiabilidade e disponibilidade da solução. Os custos tecnológicos incluem hospedagem em nuvem, banco de dados, ferramentas de desenvolvimento, monitoramento e mecanismos de segurança da informação. Os custos operacionais abrangem manutenção evolutiva da plataforma, suporte aos usuários, gestão da qualidade dos dados e atividades relacionadas ao desenvolvimento contínuo da solução. Já os custos administrativos envolvem treinamentos, documentação técnica, governança das informações institucionais e adequação às exigências da LGPD. Essa estrutura garante a continuidade operacional da plataforma e assegura seu alinhamento às necessidades estratégicas da Pulse Mais, permitindo que a organização utilize dados confiáveis para potencializar seu impacto social.
 
 
-# <a name="c7"></a>7. Conclusões e trabalhos futuros (sprint 5)
+# <a name="c7"></a>
 
-*Escreva de que formas a solução da aplicação web atingiu os objetivos descritos na seção 2 deste documento. Indique pontos fortes e pontos a melhorar de maneira geral.*
+## 7. Conclusões e trabalhos futuros 
 
-*Relacione os pontos de melhorias evidenciados nos testes com planos de ações para serem implementadas. O grupo não precisa implementá-las, pode deixar registrado aqui o plano para ações futuras*
+Ao longo das cinco sprints, a solução da aplicação web desenvolvida avançou de forma consistente em relação aos objetivos que foram planejados e descritos na seção 2, ao substituir o cenário de múltiplas planilhas dispersas por uma plataforma centralizada integrada a um banco de dados relacional, capaz de registrar e consultar informações de dados pessoais dos alunos, jornada, frequência, empregabilidade, entrega de atividades e atendimentos psicológicos dos jovens atendidos pela Pulse Mais. Essa centralização permite que gestores, coordenação e psicólogos acessem, em poucos cliques, o histórico completo de cada aluno e indicadores consolidados, tornando possível mapear alunos em risco de evasão, formados, capacitados e empregados, reduzindo retrabalho, aumentando a transparência e apoiando a tomada de decisão baseada em dados para comunicação com financiadores e parceiros, consolidando tudo em uma única plataforma institucional da Pulse Mais.
 
-*Relacione também quaisquer outras ideias que o grupo tenha para melhorias futuras*
+Essa entrega responde diretamente aos critérios de sucesso definidos na seção 2.1.3 o banco de dados centralizado com integridade referencial elimina a duplicidade que as planilhas geraram, e o dashboard com indicadores automáticos reduz diretamente o tempo de geração do relatório mensal de impacto meta de 45% de redução que fica condicionada à implantação com dados reais da instituição, etapa que extrapola o escopo acadêmico do MVP mas está tecnicamente viabilizada pela arquitetura entregue.
 
-# <a name="c8"></a>8. Referências (sprints 1 a 5)
+Como pontos fortes gerais, destacam-se a criação de dashboards institucionais que sintetizam informações como número de alunos ativos, formados e empregados; o Portal do Aluno, que devolve visibilidade da própria trajetória ao jovem e fortalece o vínculo pós-formação; e o módulo de prontuário digital com controle de acesso específico para psicólogos, alinhado à necessidade de registrar dados sensíveis de forma segura. Além disso, funcionalidades como filtros avançados de alunos, registro estruturado de conquistas de emprego, alertas de risco de evasão e importação de dados via CSV fortalecem o papel da plataforma como repositório único e confiável de informações, transformando o antigo cenário de dados fragmentados em uma base mais organizada e estratégica para a ONG. Vale destacar que o Risco de Engajamento mapeado na seção 2.1.5, com 90% de probabilidade estimada, se materializou ao longo do projeto e foi contornado com comunicação ativa e materiais objetivos para facilitar as validações com os pontos focais da Pulse Mais.
 
-Lawton, Shawn. Web Content – WCAG 2. W3C, 20 Outubro 2025. Disponível em: https://www.w3.org/. Acesso em 23 abr. 2026
+Por outro lado, os testes realizados ao longo do desenvolvimento — documentados na seção 5 e as validações internas evidenciaram pontos de melhoria que exigem planos de ação específicos antes de uma implantação em produção. Entre eles, destaca-se a necessidade de aprofundar a camada de autenticação e segurança, englobando desde a autenticação por perfil até a implementação de medidas de cibersegurança que garantam uma proteção mais robusta de todos os dados pessoais dos alunos e da Pulse Mais, funcionalidades que foram priorizadas para uma etapa posterior ao MVP dado o escopo e o tempo disponíveis ao longo das sprints. Somam-se a isso a necessidade de refinar elementos de interface em fluxos mais complexos, como a implementação de mais filtros que possibilitem a melhor exploração dos dados gerados, a ampliação de feedbacks visuais e mensagens de erro, para que coordenadores e alunos compreendam com clareza o resultado de cada ação. Como plano de ação futuro, propõe-se consolidar uma arquitetura de permissões por papel com testes de acesso sistemáticos; evoluir o fluxo de importação de dados com telas dedicadas para tratamento de conflitos antes da gravação definitiva; e conduzir novas rodadas de testes de usabilidade em contextos posteriores, priorizando ajustes em formulários, filtros e telas de alertas de evasão e frequência.
 
-Barros, Pedro. O que é ACID?. Medium, 4 maio 2016. Disponível em: https://medium.com/opensanca/o-que-%C3%A9-acid-59b11a81e2c6. Acesso em 28 abr 2026
+Além dessas melhorias identificadas durante o desenvolvimento, vislumbram-se outras oportunidades de evolução para ciclos futuros do projeto. Uma delas é o desenvolvimento de modelos preditivos para analisar dados históricos de frequência, engajamento e empregabilidade, permitindo sinalizar possíveis gaps e perfis de risco com antecedência e apoiando de forma mais sofisticada as decisões estratégicas da Pulse Mais. Outra é a ampliação do escopo de personas contempladas, incorporando explicitamente a persona "Mentor", já presente na lógica de give back da Pulse Mais, com um módulo dedicado para cadastro, agendamento e registro de sessões de mentoria, bem como pareamento entre mentores e alunos a partir de filtros da base de dados. Também se sugerem futuras implementações como relatórios exportáveis para apresentações a financiadores, métricas adicionais de impacto como retenção em emprego e ingresso em ensino superior, envio de notificações por e-mail diretamente da plataforma, integração e agendamento de eventos pelo Google Calendar e, em etapas posteriores, outros canais, além de evoluções de performance e escalabilidade da aplicação, de forma que a solução possa se consolidar, no longo prazo, como espinha dorsal da operação de dados da Pulse Mais.
 
-Booch, Grady; Rumbaugh, James; Jacobson, Ivar. UML: Guia do Usuário ed. 3, 2007. Disponível em: https://www.kufunda.net/publicdocs/UML%20Essencial%20(Martin%20Fowler).pdf. Acesso em 08 mai. 2026.
 
-DevMedia. MER e DER: Modelagem de Banco de Dados. Disponível em: https://www.devmedia.com.br/mer-e-der-modelagem-de-bancos-de-dados/14332#:~:text=O%20Modelo%20Entidade%20Relacionamento%20(tamb%C3%A9m,elas%20se%20relacionam%20entre%20si%20(. Acesso em 07 mai 2026.
+# <a name="c8"></a>8. Referências
 
-FROST, Brad. Atomic Design. Brad Frost, 2016. Disponível em: https://atomicdesign.bradfrost.com. Acesso em: mai. 2026.
+AELA. Wireframe: o que é, para que serve e como criar. Aela, 2022. Disponível em: <https://aelaschool.com/designvisual/wireframe-o-que-e-para-que-serve/>. Acesso em: 24 jun. 2026.
 
-BRASIL. Lei nº 13.019, de 31 de julho de 2014. Marco Regulatório das Organizações da Sociedade Civil (MROSC). Brasília: Presidência da República, 2014. Disponível em: http://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019.htm. Acesso em: jun. 2026.
+BARROS, Pedro. O que é ACID? Medium, 4 maio 2016. Disponível em: <https://medium.com/opensanca/o-que-%C3%A9-acid-59b11a81e2c6>. Acesso em: 28 abr. 2026.
 
-CETIC.BR. TIC Organizações Sem Fins Lucrativos 2022. São Paulo: Comitê Gestor da Internet no Brasil, 2022. Disponível em: https://cetic.br/. Acesso em: jun. 2026.
+BOOCH, Grady; RUMBAUGH, James; JACOBSON, Ivar. UML: guia do usuário. 3. ed. Rio de Janeiro: Elsevier, 2007. Disponível em: <https://www.kufunda.net/publicdocs/UML%20Essencial%20(Martin%20Fowler).pdf>. Acesso em: 8 maio 2026.
 
-COMUNITAS. Benchmarking do Investimento Social Corporativo (BISC) 2024. São Paulo: Comunitas, 2025. Disponível em: https://bisc.org.br/. Acesso em: jun. 2026.
+BRASIL. Lei nº 13.019, de 31 de julho de 2014. Marco Regulatório das Organizações da Sociedade Civil (MROSC). Brasília, DF: Presidência da República, 2014. Disponível em: <http://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019.htm>. Acesso em: 24 jun. 2026.
 
-ENDEAVOR BRASIL. Futuros possíveis: profissionais de tecnologia em empresas e organizações. São Paulo: Endeavor, 2023. Disponível em: https://endeavor.org.br/estudos/capital-humano/futuros-possiveis-profissionais-de-tecnologia-em-empresas-e-organizacoes/. Acesso em: jun. 2026.
+CANVA. Como criar um guia de estilo de marca. Canva, 2024. Disponível em: <https://www.canva.com/pt_br/aprenda/guia-estilo-marca/>. Acesso em: 24 jun. 2026.
 
-FÓRUM ECONÔMICO MUNDIAL (WEF). Future of Jobs Report 2025. Genebra: World Economic Forum, 2025. Disponível em: https://reports.weforum.org/docs/WEF_Future_of_Jobs_2025_Press_Release_PTBR.pdf. Acesso em: jun. 2026.
+CETIC.BR. TIC Organizações Sem Fins Lucrativos 2022. São Paulo: Comitê Gestor da Internet no Brasil, 2022. Disponível em: <https://cetic.br/>. Acesso em: 24 jun. 2026.
 
-GIFE. Censo GIFE 2024–2025: Investimento Social Privado atinge R$ 5,8 bilhões. São Paulo: GIFE, 2025. Disponível em: https://gife.org.br/especial-redegife-investimento-social-privado-atinge-r5-8-bilhoes-censogife-2024-2025/. Acesso em: jun. 2026.
+CIEE. Google.org e CIEE oferecem 70 mil bolsas gratuitas para jovens em tecnologia. São Paulo: CIEE, 2026. Disponível em: <https://portal.ciee.org.br/>. Acesso em: 24 jun. 2026.
 
-INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA (IBGE). Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua): jovens que não estudam nem trabalham. Rio de Janeiro: IBGE, 2025. Disponível em: https://www.ibge.gov.br/. Acesso em: jun. 2026.
+COMUNITAS. Benchmarking do Investimento Social Corporativo (BISC) 2024. São Paulo: Comunitas, 2025. Disponível em: <https://bisc.org.br/>. Acesso em: 24 jun. 2026.
 
-INSTITUTO DE PESQUISA ECONÔMICA APLICADA (IPEA). Mapa das Organizações da Sociedade Civil: Brasil tem 879.326 organizações ativas até 2023. Brasília: Ipea, 2023. Disponível em: https://mapaosc.ipea.gov.br/post/186/mapa-brasil-tem-879.326-organizacoes-ativas-ate-2023. Acesso em: jun. 2026.
+DEVMEDIA. MER e DER: modelagem de banco de dados. DevMedia, [s. d.]. Disponível em: <https://www.devmedia.com.br/mer-e-der-modelagem-de-bancos-de-dados/14332>. Acesso em: 7 maio 2026.
+
+ENDEAVOR BRASIL. Futuros possíveis: profissionais de tecnologia em empresas e organizações. São Paulo: Endeavor, 2023. Disponível em: <https://endeavor.org.br/estudos/capital-humano/futuros-possiveis-profissionais-de-tecnologia-em-empresas-e-organizacoes/>. Acesso em: 24 jun. 2026.
+
+FIELDING, Roy Thomas. Architectural styles and the design of network-based software architectures. 2000. Tese (Doutorado em Information and Computer Science) — University of California, Irvine, Irvine, 2000. Disponível em: <https://ics.uci.edu/~fielding/pubs/dissertation/top.htm>. Acesso em: 24 jun. 2026.
+
+FIGMA COMMUNITY. Material Design Icons. Figma, 2026. Disponível em: <https://www.figma.com/community/file/1014241558898418245>. Acesso em: 24 jun. 2026.
+
+FÓRUM ECONÔMICO MUNDIAL. Future of Jobs Report 2025. Genebra: World Economic Forum, 2025. Disponível em: <https://reports.weforum.org/docs/WEF_Future_of_Jobs_2025_Press_Release_PTBR.pdf>. Acesso em: 24 jun. 2026.
+
+FROST, Brad. Atomic Design. [S. l.]: Brad Frost, 2016. Disponível em: <https://atomicdesign.bradfrost.com>. Acesso em: 24 jun. 2026.
+
+FUNDAÇÃO ROBERTO MARINHO; FUNDAÇÃO ITAÚ. Juventudes fora da escola. Rio de Janeiro: Fundação Roberto Marinho, 2024. Disponível em: <https://www.frm.org.br/>. Acesso em: 24 jun. 2026.
+
+GIFE. Censo GIFE 2024-2025: investimento social privado atinge R$ 5,8 bilhões. São Paulo: GIFE, 2025. Disponível em: <https://gife.org.br/especial-redegife-investimento-social-privado-atinge-r5-8-bilhoes-censogife-2024-2025/>. Acesso em: 24 jun. 2026.
+
+GOTHELF, Jeff; SEIDEN, Josh. Lean UX: applying lean principles to improve user experience. Sebastopol: O'Reilly Media, 2013.
+
+IBM. IBM SkillsBuild. Armonk: IBM, 2025. Disponível em: <https://skillsbuild.org/>. Acesso em: 24 jun. 2026.
+
+INSTITUTO BRASILEIRO DE GEOGRAFIA E ESTATÍSTICA. Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua): jovens que não estudam nem trabalham. Rio de Janeiro: IBGE, 2025. Disponível em: <https://www.ibge.gov.br/>. Acesso em: 24 jun. 2026.
+
+INSTITUTO DE PESQUISA ECONÔMICA APLICADA. Mapa das Organizações da Sociedade Civil: Brasil tem 879.326 organizações ativas até 2023. Brasília, DF: Ipea, 2023. Disponível em: <https://mapaosc.ipea.gov.br/post/186/mapa-brasil-tem-879.326-organizacoes-ativas-ate-2023>. Acesso em: 24 jun. 2026.
+
+LAWTON, Shawn. Web Content: WCAG 2. W3C, 20 out. 2025. Disponível em: <https://www.w3.org/>. Acesso em: 23 abr. 2026.
+
+NIELSEN, Jakob. Why you only need to test with 5 users. Nielsen Norman Group, 19 mar. 2000. Disponível em: <https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/>. Acesso em: 24 jun. 2026.
+
+OLAVSRUD, Thor. What is a single source of truth? CIO, 2021. Disponível em: <https://www.cio.com/article/189056/what-is-a-single-source-of-truth.html>. Acesso em: 24 jun. 2026.
 
 OSTERWALDER, Alexander; PIGNEUR, Yves. Business Model Generation: inovação em modelos de negócios. Rio de Janeiro: Alta Books, 2011.
 
-SITAWI FINANÇAS DO BEM; FIPE. A importância do Terceiro Setor para o PIB no Brasil. São Paulo: Sitawi, 2023. Disponível em: https://info.sitawi.net/terceiro-setor-pib-brasil. Acesso em: jun. 2026.
+PORTER, Michael E. Competitive strategy: techniques for analyzing industries and competitors. New York: Free Press, 1980.
 
-# <a name="c9"></a>Anexos
+PROJECT MANAGEMENT INSTITUTE. A guide to the Project Management Body of Knowledge (PMBOK Guide). 6. ed. Newtown Square: Project Management Institute, 2017.
 
-*Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
+PULSE MAIS. Materiais institucionais disponibilizados para o Projeto Nexus. São Paulo: Pulse Mais, 2026.
+
+RICHARDSON, Leonard; RUBY, Sam. RESTful web services. Sebastopol: O'Reilly Media, 2007.
+
+SITAWI FINANÇAS DO BEM; FIPE. A importância do Terceiro Setor para o PIB no Brasil. São Paulo: Sitawi, 2023. Disponível em: <https://info.sitawi.net/terceiro-setor-pib-brasil>. Acesso em: 24 jun. 2026.

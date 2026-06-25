@@ -73,6 +73,24 @@
 
   </main>
 
+  <div class="psi-modal" id="modal-selecionar-aluno" hidden>
+    <div class="psi-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="titulo-selecionar-aluno" style="max-width:480px;width:100%">
+      <div class="psi-modal-icone"><i data-lucide="file-plus"></i></div>
+      <h2 id="titulo-selecionar-aluno">Selecionar aluno para relatório</h2>
+      <p>Escolha o aluno para o qual deseja adicionar um novo registro de atendimento.</p>
+      <input
+        type="text"
+        id="modal-busca-aluno"
+        placeholder="Buscar aluno por nome ou matrícula..."
+        style="width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid var(--color-border,#d1d5db);border-radius:8px;font-size:14px;margin-bottom:12px;font-family:inherit"
+      >
+      <div id="modal-lista-alunos" style="max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
+      <div class="psi-modal-acoes" style="margin-top:16px">
+        <button type="button" class="btn-fluxo btn-fluxo--secundario" id="fechar-modal-aluno">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="js/psicologaService.js"></script>
   <script>
@@ -295,15 +313,68 @@
 
     buscaAlunos.addEventListener('input', aplicarFiltros);
     filtroStatus.addEventListener('change', () => carregarAtendimentos(obterFiltros()));
-    document.getElementById('btn-adicionar-relatorio').addEventListener('click', () => {
-      if (alunosAtendidos.length === 0) {
-        definirEstado('Carregue ou filtre um aluno antes de adicionar um relatório.', 'vazio');
+    const modalSelecionarAluno = document.getElementById('modal-selecionar-aluno');
+    const modalBuscaAluno = document.getElementById('modal-busca-aluno');
+    const modalListaAlunos = document.getElementById('modal-lista-alunos');
+
+    function renderizarAlunosModal(filtro = '') {
+      const termo = filtro.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const alunosFiltrados = alunosAtendidos.filter((aluno) => {
+        const nome = normalizarTexto(aluno.nome);
+        const ra = normalizarTexto(String(aluno.ra || ''));
+        return nome.includes(termo) || ra.includes(termo);
+      });
+
+      modalListaAlunos.innerHTML = '';
+
+      if (alunosFiltrados.length === 0) {
+        modalListaAlunos.innerHTML = '<p style="text-align:center;color:#6b7280;font-size:14px;padding:16px 0">Nenhum aluno encontrado.</p>';
         return;
       }
 
-      definirEstado('Selecione um aluno em "Mais informações" para adicionar o relatório no prontuário.', 'info');
-      listaAtendimentos.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+      alunosFiltrados.forEach((aluno) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.cssText = 'display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--color-border,#e5e7eb);border-radius:8px;background:#fff;cursor:pointer;text-align:left;font-family:inherit;font-size:14px;transition:background .15s';
+        btn.onmouseenter = () => { btn.style.background = '#f3f4f6'; };
+        btn.onmouseleave = () => { btn.style.background = '#fff'; };
+
+        const statusVisual = obterStatusVisual(aluno.status);
+        btn.innerHTML = `
+          <span style="width:36px;height:36px;border-radius:50%;background:#e5e7eb;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <i data-lucide="user" style="width:18px;height:18px"></i>
+          </span>
+          <span style="flex:1;min-width:0">
+            <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></strong>
+            <small style="color:#6b7280">Matrícula: ${aluno.ra || '-'}</small>
+          </span>
+          <span class="status ${statusVisual.classe}" style="font-size:11px"></span>
+        `;
+        btn.querySelector('strong').textContent = aluno.nome || 'Aluno sem nome';
+        btn.querySelector('.status').textContent = statusVisual.texto;
+
+        btn.addEventListener('click', () => {
+          modalSelecionarAluno.hidden = true;
+          window.location.href = `prontuario.html?rm=${encodeURIComponent(rmPsicologa)}&ra=${encodeURIComponent(aluno.ra)}&novo=1`;
+        });
+
+        modalListaAlunos.appendChild(btn);
+      });
+
+      lucide.createIcons();
+    }
+
+    function abrirModalSelecionarAluno() {
+      modalBuscaAluno.value = '';
+      renderizarAlunosModal();
+      modalSelecionarAluno.hidden = false;
+      modalBuscaAluno.focus();
+    }
+
+    document.getElementById('btn-adicionar-relatorio').addEventListener('click', abrirModalSelecionarAluno);
+    document.getElementById('fechar-modal-aluno').addEventListener('click', () => { modalSelecionarAluno.hidden = true; });
+    modalSelecionarAluno.addEventListener('click', (e) => { if (e.target === modalSelecionarAluno) modalSelecionarAluno.hidden = true; });
+    modalBuscaAluno.addEventListener('input', () => renderizarAlunosModal(modalBuscaAluno.value));
     carregarAtendimentos(obterFiltros());
   </script>
 
