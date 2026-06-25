@@ -5631,6 +5631,13 @@ A pontuação individual de cada participante e a média geral estão na tabela 
 | Vitor | 87,5 | A+ |
 | **Média geral** | **88,4** | **A+** |
 
+<div align="center">
+  <sub>Figura 99 — Pontuação SUS por participante</sub><br>
+  <img src="./assets/sus_resultados.png" width="100%" alt="Gráfico de barras com a pontuação SUS de cada participante, a média obtida e a média de referência"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
 
 Para entender de onde vem o resultado, a tabela abaixo detalha a proporção de respostas favoráveis em cada afirmação. Considera-se favorável a concordância nos itens positivos (notas 4 ou 5) e a discordância nos itens negativos (notas 1 ou 2).
 
