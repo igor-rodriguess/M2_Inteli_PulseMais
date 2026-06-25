@@ -89,8 +89,11 @@
     return 'pill-neutro';
   }
 
+  const STATUS_ATIVO_LISTA = ['ativo', 'ativa', 'true', 't', '1'];
+
   function statusAtivo(status) {
-    return getClasseStatus(status) !== 'pill-inativo';
+    const normalizado = normalizarTexto(status);
+    return STATUS_ATIVO_LISTA.includes(normalizado);
   }
 
   function recriarIcones() {

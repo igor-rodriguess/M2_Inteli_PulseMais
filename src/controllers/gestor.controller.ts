@@ -214,10 +214,6 @@ export class GestorController {
 
       const alunos = await this.gestorService.filtrarAlunos(rm, filtros);
 
-      if (alunos.length === 0) {
-        return res.status(404).json({ error: 'Nenhum aluno encontrado.' });
-      }
-
       return res.status(200).json(alunos);
     } catch {
       return res.status(500).json({ error: 'Erro interno ao filtrar alunos.' });

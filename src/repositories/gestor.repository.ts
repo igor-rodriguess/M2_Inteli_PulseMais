@@ -142,12 +142,6 @@ export class GestorRepository {
       indice += 1;
     }
 
-    if (filtros.empregabilidade !== undefined) {
-      condicoes.push(`e.cargo ILIKE $${indice}`);
-      params.push(`%${filtros.empregabilidade}%`);
-      indice += 1;
-    }
-
     if (filtros.id_turma !== undefined) {
       condicoes.push(`a.id_turma = $${indice}`);
       params.push(filtros.id_turma);
@@ -173,6 +167,18 @@ export class GestorRepository {
     }
 
     const where = condicoes.join(' AND ');
+
+    // Filtro de empregabilidade é aplicado dentro do LATERAL para não converter
+    // o LEFT JOIN em INNER JOIN implícito (o que excluiria alunos sem emprego).
+    const lateralFiltroEmpregabilidade =
+      filtros.empregabilidade !== undefined
+        ? `AND emprego.cargo ILIKE $${indice}`
+        : '';
+
+    if (filtros.empregabilidade !== undefined) {
+      params.push(`%${filtros.empregabilidade}%`);
+      indice += 1;
+    }
 
     const result = await pool.query<AlunoGestor>(
       `SELECT
@@ -201,10 +207,12 @@ export class GestorRepository {
         SELECT emprego.id_emprego, emprego.empresa, emprego.cargo, emprego.faixa_salarial
         FROM empregabilidade emprego
         WHERE emprego.id_aluno = a.ra
+          ${lateralFiltroEmpregabilidade}
         ORDER BY emprego.data_inicio DESC, emprego.id_emprego DESC
         LIMIT 1
       ) e ON true
       WHERE ${where}
+        ${filtros.empregabilidade !== undefined ? 'AND e.id_emprego IS NOT NULL' : ''}
       ORDER BY a.ra`,
       params,
     );
