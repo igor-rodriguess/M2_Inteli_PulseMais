@@ -533,7 +533,7 @@ Cobre as operações do aluno e da sua jornada na instituição. O AlunoControll
 
 #### Coordenador
 <div align="center">
-  <sub>Figura 14 — Diagrama de Classes Arquitetural Coordenador</sub><br>
+  <sub>Figura 14 — Diagrama de Classes Arquitetural Coordenadora</sub><br>
   <img src="../assets/diagramaDeClassesArquiteturalCoordenadora.png" width="100%" alt="Diagrama de Classes Arquitetural Coordenador"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -552,7 +552,7 @@ Vale ressaltar que ainda não foi implementado a funcionalidade dos relatórios,
 
 #### Gestor
 <div align="center">
-  <sub>Figura 16 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
+  <sub>Figura 16 — Diagrama de Classes Arquitetural Gestor</sub><br>
   <img src="../assets/diagramaDeClassesArquiteturalGestor.png" width="100%" alt="Diagrama de Classes Arquitetural Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
@@ -836,7 +836,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro
 
 <div align="center">
   <sub>Figura 40 — Wireframe do Dashboard do Gestor</sub><br>
-  <img src="../assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard do Gestor" width="600"><br>
+  <img src="../assets/gestorDashboard.png" alt="Wireframe do Dashboard do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1072,7 +1072,7 @@ As seis telas apresentadas cobrem o fluxo completo de navegação da Coordenador
 
 <div align="center">
   <sub>Figura 54 — Protótipo de Alta da Coordenadora Pedagógica - Dashboard</sub><br>
-  <img src="../assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraDashboard.png" alt="Protótipo de Alta da Coordenadora Pedagógica - Dashboard" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1082,7 +1082,7 @@ O Dashboard de Impacto é a primeira tela que a Coordenadora Pedagógica vê ap�
 
 <div align="center">
   <sub>Figura 55 — Protótipo de Alta da Coordenadora Pedagógica - Turmas</sub><br>
-  <img src="../assets/prototipoCoordenadoraTurmas.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraTurmas.png" alt="Protótipo de Alta da Coordenadora Pedagógica - Turmas" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1092,7 +1092,7 @@ A Tela de Turmas funciona como ponto de partida para o acompanhamento dos grupos
 
 <div align="center">
   <sub>Figura 56 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Geral</sub><br>
-  <img src="../assets/prototipoCoordenadoraTurmaGeral.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraTurmaGeral.png" alt="Protótipo de Alta da Coordenadora Pedagógica - Turmas Geral" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1102,7 +1102,7 @@ Acessada pela seção "Geral" na Tela de Turmas, essa visão reúne todos os alu
 
 <div align="center">
   <sub>Figura 57 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Específica</sub><br>
-  <img src="../assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Protótipo de Alta da Coordenadora Pedagógica - Turmas Específica" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1113,7 +1113,7 @@ Ao selecionar uma turma específica, a Coordenadora chega à listagem dos alunos
 
 <div align="center">
   <sub>Figura 58 — Protótipo de Alta da Coordenadora Pedagógica - Perfil do Aluno Individual</sub><br>
-  <img src="../assets/prototipoCoordenadoraPerfilIndividual.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraPerfilIndividual.png" alt="Protótipo de Alta da Coordenadora Pedagógica - Perfil do Aluno Individual" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1124,7 +1124,7 @@ A Tela de Perfil Individual abre quando a Coordenadora seleciona um aluno na lis
 
 <div align="center">
   <sub>Figura 59 — Protótipo de Alta da Coordenadora Pedagógica - Comunicados</sub><br>
-  <img src="../assets/prototipoCoordenadoraComunicados.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraComunicados.png" alt="Protótipo de Alta da Coordenadora Pedagógica - Comunicados" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1138,7 +1138,7 @@ O protótipo de alta fidelidade desenvolvido para a psicóloga tem como objetivo
 
 <div align="center">
   <sub>Figura 60 — Protótipo de Alta da piscóloga - lista geral de alunos</sub><br>
-  <img src="../assets/prototiposAluno/protótipoAltaFidelidadePiscologa1.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototiposAluno/protótipoAltaFidelidadePiscologa1.png" alt="Protótipo de Alta da Psicóloga - lista geral de alunos" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1148,7 +1148,7 @@ A Tela de Listagem de Alunos foi desenvolvida para fornecer à psicóloga uma vi
 
 <div align="center">
   <sub>Figura 61 — Protótipo de Alta da piscóloga - Visualização específica de um aluno</sub><br>
-  <img src="../assets/prototiposAluno/protótipoAltaFidelidadePiscologa2.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototiposAluno/protótipoAltaFidelidadePiscologa2.png" alt="Protótipo de Alta da Psicóloga - Visualização específica de um aluno" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1163,7 +1163,7 @@ O protótipo do aluno foi desenvolvido com o objetivo de oferecer uma experiênc
 
 <div align="center">
   <sub>Figura 62 — Protótipo de Alta do Aluno - Meus Dados</sub><br>
-  <img src="../assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno1.png" alt="Protótipo de Alta do Aluno - Meus Dados" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1173,7 +1173,7 @@ A Tela Meus Dados foi desenvolvida para centralizar as principais informações 
 
 <div align="center">
   <sub>Figura 63 — Protótipo de Alta do Aluno - Altera Dados</sub><br>
-  <img src="../assets/prototiposAluno/prototipoAluno2.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno2.png" alt="Protótipo de Alta do Aluno - Altera Dados" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1183,7 +1183,7 @@ A Tela Alteração de Dados permite que o aluno atualize suas informações de c
 
 <div align="center">
   <sub>Figura 64 — Protótipo de Alta do Aluno - Jornada</sub><br>
-  <img src="../assets/prototiposAluno/prototipoAluno3.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno3.png" alt="Protótipo de Alta do Aluno - Jornada" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1193,7 +1193,7 @@ A Tela Jornada foi criada para apresentar ao aluno seu histórico completo dentr
 
 <div align="center">
   <sub>Figura 65 — Protótipo de Alta do Aluno - Comunicados</sub><br>
-  <img src="../assets/prototiposAluno/prototipoAluno4.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno4.png" alt="Protótipo de Alta do Aluno - Comunicados" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1207,7 +1207,7 @@ O protótipo mobile do aluno foi desenvolvido para garantir acesso às principai
 
 <div align="center">
   <sub>Figura 66 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
-  <img src="../assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileDados.png" alt="Protótipo Portal do Aluno Mobile - Meus Dados" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1217,7 +1217,7 @@ A Tela Meus Dados (Mobile) foi desenvolvida para permitir que o aluno visualize 
 
 <div align="center">
   <sub>Figura 67 — Wireframe Portal do Aluno Mobile — Meus Dados Editar</sub><br>
-  <img src="../assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Protótipo Portal do Aluno Mobile - Meus Dados Editar" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1227,7 +1227,7 @@ A Tela Editar Dados (Mobile) permite que o aluno atualize suas informações de 
 
 <div align="center">
   <sub>Figura 68 — Wireframe Portal do Aluno - Jornada</sub><br>
-  <img src="../assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileJornada.png" alt="Protótipo Portal do Aluno Mobile - Jornada" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1238,7 +1238,7 @@ A Tela Jornada (Mobile) apresenta ao aluno sua trajetória dentro da Pulse Mais 
 
 <div align="center">
   <sub>Figura 69 — Wireframe Portal do Aluno - Comunicados</sub><br>
-  <img src="../assets/prototipoMobile/prototipoMobileComunicados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileComunicados.png" alt="Protótipo Portal do Aluno Mobile - Comunicados" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
