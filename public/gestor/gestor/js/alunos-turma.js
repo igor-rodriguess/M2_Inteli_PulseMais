@@ -217,9 +217,11 @@
     setEstado('Carregando alunos...', 'carregando');
 
     try {
-      state.alunos = temFiltros
+      const resposta = temFiltros
         ? await window.GestorAPI.filtrarAlunos(rm, filtros)
         : await window.GestorAPI.listarAlunos(rm);
+
+      state.alunos = Array.isArray(resposta) ? resposta : [];
 
       if (!Array.isArray(state.alunos)) {
         throw new Error('A API retornou um formato invalido para a lista de alunos.');
@@ -272,8 +274,11 @@
     btnLimpar?.addEventListener('click', () => {
       formulario.reset();
       if (filtroStatus) filtroStatus.value = '';
+      // Restaurar id_turma da URL antes de qualquer leitura do formulário
       preencherTurmaInicial();
-      carregarAlunos();
+      // Usar setTimeout(0) garante que o DOM atualizou o valor do select
+      // antes de getFiltrosApi() ler via FormData
+      setTimeout(() => carregarAlunos(), 0);
     });
   }
 
