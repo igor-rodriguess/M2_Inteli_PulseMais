@@ -5649,6 +5649,24 @@ Para entender de onde vem o resultado, a tabela abaixo detalha a proporção de 
 
 A média de 88,4 posiciona a Nexus na faixa A+, bem acima da referência de 68. Sete dos oito participantes (88%) avaliaram o sistema acima dessa média, e 86% do total de respostas foram favoráveis. Os pontos mais fortes foram a confiança ao usar a plataforma e a baixa necessidade de aprendizado prévio, ambos com 100% de respostas favoráveis, o que indica uma curva de aprendizado curta. Os indicadores de facilidade de uso, intenção de uso recorrente e simplicidade também ficaram altos, em 88%. O retorno mais fraco foi a percepção de integração entre as funções, com 62%, em linha com a única nota próxima à referência (67,5), puxada pela impressão de que o sistema exigiria apoio técnico e seria trabalhoso. Esses pontos coincidem com as dificuldades de navegação e de uso dos filtros observadas na seção 5.2.1, o que mostra que o atrito se concentra na descoberta de funcionalidades, e não na lógica geral do sistema. No conjunto, o resultado confirma que a plataforma é fácil de adotar e sustenta a proposta de substituir as planilhas dispersas da Pulse Mais; as correções dos pontos identificados estão priorizadas na seção 5.2.3.
 
+### 5.2.3. Priorização das melhorias detectadas
+
+A partir das dificuldades e falhas registradas nos testes de guerrilha (seção 5.2.1) e dos pontos de menor concordância identificados no SUS (seção 5.2.2), a equipe consolidou os problemas de usabilidade em uma lista priorizada por criticidade. A classificação segue a escala de severidade de 0 a 4, em que 0 indica um item sem importância e 4 um problema catastrófico, que deve ser corrigido antes da disponibilização do produto. A equipe não precisa implementar todas as correções nesta etapa; o objetivo é registrar a priorização e direcionar os próximos esforços para o que é mais crítico.
+
+| Severidade | Ponto de melhoria | Onde foi observado | Ação proposta |
+|:---:|---|---|---|
+| **4 – Catastrófico** | O sistema permite registrar presença em data futura, violando a regra de negócio RN006 (que deveria bloquear a ação). | Coordenadora — tarefa EDGE de registro de frequência | Implementar a validação de data no backend e no formulário, bloqueando datas futuras antes de salvar. |
+| **3 – Grave** | Os filtros de busca de alunos não filtram corretamente (ex.: não localizam alunos inativos) e às vezes exigem recarregar a página. | Gestor — tarefas 4 e 5; Coordenadora — tarefa 7 | Revisar a lógica de filtragem e a atualização da lista sem necessidade de refresh manual. |
+| **3 – Grave** | Falha ao publicar comunicado: a ação não conclui ("não está publicando" / erro de integração). | Coordenadora — tarefa 6 | Corrigir a integração responsável pela publicação e exibir feedback claro de sucesso ou erro. |
+| **3 – Grave** | O banner de alerta de frequência não funciona como esperado / não está implementado corretamente. | Aluno — tarefa 5 | Concluir a implementação do alerta de frequência (<95%) e validar a exibição do banner. |
+| **2 – Simples** | A lista de alunos é de difícil localização na navegação. | Psicóloga — tarefa 1; percepção geral no SUS (integração: 62%) | Dar mais destaque ao acesso à lista de alunos no menu principal. |
+| **2 – Simples** | Ausência de botão "voltar" (seta) na tela de Jornada, o que confunde o retorno do usuário. | Aluno — tarefa 3 | Incluir botão de retorno explícito nas telas internas do Portal do Aluno. |
+| **2 – Simples** | Localização pouco intuitiva de certos dados (alertas e área de registros), gerando demora para encontrá-los. | Gestor — tarefa 4; Coordenadora — tarefa 4 | Reorganizar a hierarquia visual desses dados e rotular as seções com mais clareza. |
+| **1 – Cosmético** | Alguns botões de ação são pouco evidentes (ex.: edição de telefone no perfil do aluno). | Aluno — tarefa 2 | Aumentar o contraste e a visibilidade dos botões de ação secundários. |
+
+Como prioridade imediata, destacam-se os itens de severidade 4 e 3, que envolvem regras de negócio e funcionalidades centrais (validação de data, filtros, publicação de comunicados e alerta de frequência). Os itens de severidade 2 e 1, relacionados à descoberta de funcionalidades e à clareza visual, podem ser tratados em iterações seguintes, conforme a disponibilidade da equipe.
+
+
 
 # <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
