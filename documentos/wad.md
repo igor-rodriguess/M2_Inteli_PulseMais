@@ -5631,7 +5631,7 @@ A pontuação individual de cada participante e a média geral estão na tabela 
 
 <div align="center">
   <sub>Figura 99 — Pontuação SUS por participante</sub><br>
-  <img src="./assets/sus_resultados.png" width="100%" alt="Gráfico de barras com a pontuação SUS de cada participante, a média obtida e a média de referência"><br>
+  <img src="../assets/sus_resultados.png" width="100%" alt="Gráfico de barras com a pontuação SUS de cada participante, a média obtida e a média de referência"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
