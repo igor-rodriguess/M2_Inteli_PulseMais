@@ -194,7 +194,10 @@
     },
 
     registrarObservacao(rm, ra, dados) {
-      return post(`/coordenadora/${rm}/alunos/${ra}/observa%C3%A7%C3%B5es`, dados);
+      return post(
+        `/coordenadora/${rm}/alunos/${ra}/observacoes`,
+        dados,
+      );
     },
 
     registrarFrequencia(rm, ra, dados) {

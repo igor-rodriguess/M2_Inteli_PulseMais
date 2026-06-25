@@ -1,8 +1,8 @@
-import pool from '../../config/databaseTeste';
+import pool from '../../database/connection';
 import { AlunoCoordenadora, Coordenadora } from '../../database/models/coordenadora.model';
 import { CoordenadoraRepository } from '../../repositories/coordenadora.repository';
 
-jest.mock('../../config/databaseTeste', () => ({
+jest.mock('../../database/connection', () => ({
   __esModule: true,
   default: {
     query: jest.fn(),

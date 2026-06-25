@@ -1,4 +1,4 @@
-import pool from '../config/databaseTeste';
+import pool from '../database/connection';
 
 const CODIGOS_SCHEMA_ALERTA_TOLERAVEIS = new Set([
   '42P01', // undefined_table

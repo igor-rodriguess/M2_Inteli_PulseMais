@@ -1,6 +1,6 @@
 import request from 'supertest';
 import * as fs from 'fs/promises';
-import pool from '../../config/databaseTeste';
+import pool from '../../database/connection';
 import app from '../../app';
 import { Aluno } from '../../database/models/aluno.model';
 
@@ -10,7 +10,7 @@ jest.mock('fs/promises', () => ({
   unlink: jest.fn(),
 }));
 
-jest.mock('../../config/databaseTeste', () => ({
+jest.mock('../../database/connection', () => ({
   __esModule: true,
   default: {
     query: jest.fn(),
