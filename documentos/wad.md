@@ -422,28 +422,30 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-| RF | RN associadas | Endpoint | Método |
-|---|---|---|---|
-| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH |
-| RF002, RF003 | RN001, RN003, RN004 | `/gestao/alunos` e `/gestao/alunos/:id` | GET, POST, PATCH |
-| RF001–RF004 | RN001, RN003 | `/auth/login`, `/auth/logout` e `/auth/me` | POST, GET |
-| RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT |
-| RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST |
-| RF007 | — | `/aluno/:ra/jornada` e `/aluno/:ra/certificados` | GET |
-| RF008 | RN006, RN012, RN013 | `/gestao/alunos/:ra/frequencia/aulas` | GET, POST |
-| RF008 | RN006 | `/gestao/alunos/:ra/frequencia/eventos` | POST |
-| RF008 | RN012 | `/gestao/turmas/:id/frequencia` | GET |
-| RF009 | RN007, RN008, RN009, RN017, RN019 | `/gestao/alunos/:ra/emprego` e `/gestao/alunos/:ra/emprego/:id_emprego` | GET, POST, PATCH |
-| RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET |
-| RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET |
-| RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET |
-| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologo/alunos/:id/prontuario` | GET, POST |
-| RF015 | — | `/gestao/alunos?filtros` | GET |
-| RF016 | RN003 | `/gestao/comunicados` | POST |
-| RF017 | RN003 | `/gestao/importacao` | POST |
-| RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST |
-| RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE |
-| RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH |
+| RF | RN associadas | Endpoint | Método | Status |
+|---|---|---|---|---|
+| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH | Implementado |
+| RF002, RF003 | RN001, RN004 | `/gestor/:rm/alunos`, `/gestor/:rm/alunos/:ra`, `/coordenadora/:rm/alunos` | GET | Implementado |
+| RF002, RF003 | RN001, RN003 | `/gestao/alunos` (cadastro de aluno) | POST | Implementado |
+| RF004 | RN001, RN003, RN005 | `/psicologa/:rm`, `/psicologa/:rm/alunos`, `/psicologa/:rm/alunos/:ra/relatorios`, `/psicologa/:rm/alunos/:ra/relatorios/:id_relatorio` | GET, POST, PATCH | Implementado |
+| RF004 | RN001, RN003 | `/auth/login`, `/auth/logout`, `/auth/me` (camada de autenticação por sessão) | POST, GET | Implementado |
+| RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT | Implementado |
+| RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST | Implementado |
+| RF007 | — | `/aluno/:ra/jornada` e `/aluno/:ra/certificados` | GET | Implementado |
+| RF008 | RN006, RN012, RN013 | `/gestao/alunos/:ra/frequencia/aulas` | GET, POST | Implementado |
+| RF008 | RN006 | `/gestao/alunos/:ra/frequencia/eventos` | POST | Implementado |
+| RF008 | RN012 | `/gestao/turmas/:id/frequencia` | GET | Implementado |
+| RF009 | RN007, RN008, RN009, RN017, RN019 | `/gestao/alunos/:ra/emprego` e `/gestao/alunos/:ra/emprego/:id_emprego` | GET, POST, PATCH | Implementado |
+| RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET | Implementado |
+| RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET | Implementado |
+| RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET | Implementado |
+| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologa/:rm/alunos/:ra/relatorios` | GET, POST | Implementado |
+| RF015 | — | `/gestao/alunos?filtros` | GET | Implementado |
+| RF016 | RN003 | `/gestao/comunicados` | POST | Implementado |
+| RF017 | RN003 | `/gestao/importacao` | POST | Implementado |
+| RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST | Implementado |
+| RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE | Implementado |
+| RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH | Implementado |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -4569,16 +4571,16 @@ O middleware do back-end valida a sessão antes das rotas funcionais e aplica au
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
+
 | Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Status | Evidência |
 |---|---|---|---|---|---|---|---|---|---|
-| Todos os perfis | RF001–RF004 | RN001, RN003 | `POST`, `GET` | `/auth/login`, `/auth/me`, `/auth/logout` | Login | US01–US04 | CT-AUTH01–CT-AUTH05 | Implementado | Credencial válida cria sessão; senha inválida retorna 401; ausência de sessão retorna 401; acesso a outro usuário/perfil retorna 403 |
 | Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno/:ra` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Implementado | CT-A01 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Aluno | RF005 | RN010, RN011 | `PATCH` | `/aluno/:ra` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Implementado | CT-A02 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Implementado | CT-A03 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Aluno | RF007 | — | `GET` | `/aluno/:ra/certificados` | Portal do Aluno — Jornada | US03 | CT-A04 | Implementado | CT-A04 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Aluno | RF011, RF012 | RN012, RN016 | `GET` | `/aluno/:ra/alertas` | Portal do Aluno — Alertas | US11 | CT-A05 | Implementado | CT-A05 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Gestor, Coordenador | RF002, RF003 | RN001, RN004 | `GET` | `/gestor/:rm/alunos` e `/coordenadora/:rm/alunos` | Lista de Alunos | US01, US02, US06 | CT-G01 | Implementado | CT-G01 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
-| Gestor, Coordenador | RF002, RF003 | RN001 | `POST` | `/gestao/alunos` (cadastro de aluno) | Lista de Alunos — Cadastro | US02 | CT-G02 (planejado) | **Pendente (Sprint 5)** | Endpoint ainda não implementado — sem evidência |
+| Gestor, Coordenador | RF002, RF003 | RN001 | `POST` | `/gestao/alunos` (cadastro de aluno) | Lista de Alunos — Cadastro | US02 | CT-G02 | Implementado | CT-G02 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
 | Gestor, Coordenador | RF002, RF003 | RN004 | `GET` | `/gestor/:rm/alunos/:ra` | Perfil do Aluno (Gestão) | US02 | CT-G03 | Implementado | CT-G03 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Coordenador | RF006 | RN001 | `GET` | `/gestao/turmas` | Gestão de Turmas | US01 | CT-G04 | Implementado | CT-G04 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Coordenador | RF006 | RN001 | `POST` | `/gestao/turmas` | Gestão de Turmas — Nova Turma | US01 | CT-G05 | Implementado | CT-G05 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
@@ -4601,11 +4603,13 @@ O middleware do back-end valida a sessão antes das rotas funcionais e aplica au
 | Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Implementado | CT-G20 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Implementado | CT-G21 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
 | Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Implementado | CT-G22 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
-| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Implementado (autorização por perfil pendente — Sprint 5) | CT-G23 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
-| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Implementado (autorização por perfil pendente — Sprint 5) | CT-G24 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
-| Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Implementado (autorização por perfil pendente — Sprint 5) | CT-G25 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
-| Gestor, Coordenador | RF018 | RN022 | `DELETE` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G26 | Implementado (autorização por perfil pendente — Sprint 5) | CT-G26 aprovado (Jest, Seção 5.1); remoção conferida no banco (Seção 4.2) |
-| Gestor, Coordenador | RF011, RF019 | RN023 | `PATCH` | `/gestao/alertas/:id/resolver` | Alertas de Evasão | US09 | CT-G27 | Implementado (bloqueio de alerta já resolvido pendente — Sprint 5) | CT-G27 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
+| Aluno, Gestor | RF004 | RN001, RN003 | `POST` | `/auth/login` e `/auth/logout` | Tela de Login | US01–US11 | CT-AU01 | Implementado | CT-AU01 aprovado (Jest, Seção 5.1); sessão validada no Postman (Fig. 94) |
+| Aluno, Gestor | RF004 | RN001, RN003, RN005 | `GET` | `/auth/me` | Tela de Login | US01–US11 | CT-AU02 | Implementado | CT-AU02 aprovado (Jest, Seção 5.1); perfil retornado conforme sessão (Fig. 94) |
+| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Implementado | CT-G23 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Implementado | CT-G24 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Implementado | CT-G25 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
+| Gestor, Coordenador | RF018 | RN022 | `DELETE` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G26 | Implementado | CT-G26 aprovado (Jest, Seção 5.1); remoção conferida no banco (Seção 4.2) |
+| Gestor, Coordenador | RF011, RF019 | RN023 | `PATCH` | `/gestao/alertas/:id/resolver` | Alertas de Evasão | US09 | CT-G27 | Implementado | CT-G27 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2.) |
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
