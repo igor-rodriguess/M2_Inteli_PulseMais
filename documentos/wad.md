@@ -5588,7 +5588,86 @@ Assim, a Sprint 5 passa de uma etapa de acabamento para uma entrega operacional 
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
-*Posicione aqui o relatório dos testes SUS realizados.*
+
+
+Para complementar os testes de guerrilha com uma medida quantitativa, a equipe aplicou o System Usability Scale (SUS), questionário de dez afirmações proposto por Brooke (1996) que resume a usabilidade percebida de um sistema em uma pontuação de 0 a 100. O instrumento foi escolhido pela aplicação rápida e por permitir a comparação com uma referência já consolidada na literatura.
+
+O questionário foi aplicado em 16 de junho de 2026, de forma presencial, na mesma sessão dos testes de guerrilha (seção 5.2.1). Cada participante respondeu logo após concluir as tarefas do seu perfil, para que a avaliação refletisse a experiência recém-vivida. Os avaliadores foram oito estudantes da turma T28 do Inteli, de diferentes grupos de projeto, que assumiram os papéis de gestor, coordenador, psicólogo e aluno. Por se tratar de avaliadores que simularam esses perfis, e não de usuários finais da Pulse Mais, os resultados indicam tendências de usabilidade que ainda devem ser confirmadas junto à equipe da organização.
+
+As dez afirmações, respondidas em escala de 1 (discordo totalmente) a 5 (concordo totalmente), foram as seguintes:
+
+| Nº | Afirmação |
+|----|-----------|
+| 1 | Eu usaria esse sistema com frequência. |
+| 2 | Achei o sistema desnecessariamente complexo. |
+| 3 | Achei o sistema fácil de usar. |
+| 4 | Precisaria de apoio técnico para conseguir usar. |
+| 5 | As funções do sistema estão bem integradas. |
+| 6 | Há muita inconsistência no sistema. |
+| 7 | A maioria das pessoas aprenderia a usar rapidamente. |
+| 8 | Achei o sistema muito trabalhoso de usar. |
+| 9 | Me senti confiante ao usar o sistema. |
+| 10 | Precisei aprender muita coisa antes de conseguir usar. |
+
+No cálculo, cada afirmação é convertida em uma contribuição de 0 a 4 (descontando a alternância entre os itens positivos e negativos), e a soma é multiplicada por 2,5. Como referência de interpretação, Sauro e Lewis (2016) apontam 68 como a média histórica do SUS, e notas a partir de 84,1 correspondem à faixa mais alta da escala (A+), associada a uma experiência excelente.
+
+A pontuação individual de cada participante e a média geral estão na tabela a seguir.
+
+| Participante | SUS (0–100) | Classificação |
+|--------------|:-----------:|---------------|
+| Felipe | 85,0 | A+ |
+| Nicolas | 95,0 | A+ |
+| Felipe Strada | 67,5 | C |
+| Lucas Delmirio | 95,0 | A+ |
+| Bruno | 95,0 | A+ |
+| Julia | 95,0 | A+ |
+| Dominique | 87,5 | A+ |
+| Vitor | 87,5 | A+ |
+| **Média geral** | **88,4** | **A+** |
+
+<div align="center">
+  <sub>Figura 99 — Pontuação SUS por participante</sub><br>
+  <img src="./assets/sus_resultados.png" width="100%" alt="Gráfico de barras com a pontuação SUS de cada participante, a média obtida e a média de referência"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+
+Para entender de onde vem o resultado, a tabela abaixo detalha a proporção de respostas favoráveis em cada afirmação. Considera-se favorável a concordância nos itens positivos (notas 4 ou 5) e a discordância nos itens negativos (notas 1 ou 2).
+
+| Afirmação | Respostas favoráveis |
+|-----------|:--------------------:|
+| Sentiu-se confiante ao usar o sistema (item 9) | 100% |
+| Não precisou aprender muita coisa antes de usar (item 10) | 100% |
+| Usaria o sistema com frequência (item 1) | 88% |
+| Achou o sistema fácil de usar (item 3) | 88% |
+| A maioria das pessoas aprenderia rapidamente (item 7) | 88% |
+| Não achou o sistema complexo (item 2) | 88% |
+| Não precisaria de apoio técnico (item 4) | 88% |
+| Não achou o sistema trabalhoso (item 8) | 88% |
+| Não percebeu inconsistências (item 6) | 75% |
+| Considera as funções bem integradas (item 5) | 62% |
+
+A média de 88,4 posiciona a Nexus na faixa A+, bem acima da referência de 68. Sete dos oito participantes (88%) avaliaram o sistema acima dessa média, e 86% do total de respostas foram favoráveis. Os pontos mais fortes foram a confiança ao usar a plataforma e a baixa necessidade de aprendizado prévio, ambos com 100% de respostas favoráveis, o que indica uma curva de aprendizado curta. Os indicadores de facilidade de uso, intenção de uso recorrente e simplicidade também ficaram altos, em 88%. O retorno mais fraco foi a percepção de integração entre as funções, com 62%, em linha com a única nota próxima à referência (67,5), puxada pela impressão de que o sistema exigiria apoio técnico e seria trabalhoso. Esses pontos coincidem com as dificuldades de navegação e de uso dos filtros observadas na seção 5.2.1, o que mostra que o atrito se concentra na descoberta de funcionalidades, e não na lógica geral do sistema. No conjunto, o resultado confirma que a plataforma é fácil de adotar e sustenta a proposta de substituir as planilhas dispersas da Pulse Mais; as correções dos pontos identificados estão priorizadas na seção 5.2.3.
+
+### 5.2.3. Priorização das melhorias detectadas
+
+A partir das dificuldades e falhas registradas nos testes de guerrilha (seção 5.2.1) e dos pontos de menor concordância identificados no SUS (seção 5.2.2), a equipe consolidou os problemas de usabilidade em uma lista priorizada por criticidade. A classificação segue a escala de severidade de 0 a 4, em que 0 indica um item sem importância e 4 um problema catastrófico, que deve ser corrigido antes da disponibilização do produto. A equipe não precisa implementar todas as correções nesta etapa; o objetivo é registrar a priorização e direcionar os próximos esforços para o que é mais crítico.
+
+| Severidade | Ponto de melhoria | Onde foi observado | Ação proposta |
+|:---:|---|---|---|
+| **4 – Catastrófico** | O sistema permite registrar presença em data futura, violando a regra de negócio RN006 (que deveria bloquear a ação). | Coordenadora — tarefa EDGE de registro de frequência | Implementar a validação de data no backend e no formulário, bloqueando datas futuras antes de salvar. |
+| **3 – Grave** | Os filtros de busca de alunos não filtram corretamente (ex.: não localizam alunos inativos) e às vezes exigem recarregar a página. | Gestor — tarefas 4 e 5; Coordenadora — tarefa 7 | Revisar a lógica de filtragem e a atualização da lista sem necessidade de refresh manual. |
+| **3 – Grave** | Falha ao publicar comunicado: a ação não conclui ("não está publicando" / erro de integração). | Coordenadora — tarefa 6 | Corrigir a integração responsável pela publicação e exibir feedback claro de sucesso ou erro. |
+| **3 – Grave** | O banner de alerta de frequência não funciona como esperado / não está implementado corretamente. | Aluno — tarefa 5 | Concluir a implementação do alerta de frequência (<95%) e validar a exibição do banner. |
+| **2 – Simples** | A lista de alunos é de difícil localização na navegação. | Psicóloga — tarefa 1; percepção geral no SUS (integração: 62%) | Dar mais destaque ao acesso à lista de alunos no menu principal. |
+| **2 – Simples** | Ausência de botão "voltar" (seta) na tela de Jornada, o que confunde o retorno do usuário. | Aluno — tarefa 3 | Incluir botão de retorno explícito nas telas internas do Portal do Aluno. |
+| **2 – Simples** | Localização pouco intuitiva de certos dados (alertas e área de registros), gerando demora para encontrá-los. | Gestor — tarefa 4; Coordenadora — tarefa 4 | Reorganizar a hierarquia visual desses dados e rotular as seções com mais clareza. |
+| **1 – Cosmético** | Alguns botões de ação são pouco evidentes (ex.: edição de telefone no perfil do aluno). | Aluno — tarefa 2 | Aumentar o contraste e a visibilidade dos botões de ação secundários. |
+
+Como prioridade imediata, destacam-se os itens de severidade 4 e 3, que envolvem regras de negócio e funcionalidades centrais (validação de data, filtros, publicação de comunicados e alerta de frequência). Os itens de severidade 2 e 1, relacionados à descoberta de funcionalidades e à clareza visual, podem ser tratados em iterações seguintes, conforme a disponibilidade da equipe.
+
+
 
 # <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
