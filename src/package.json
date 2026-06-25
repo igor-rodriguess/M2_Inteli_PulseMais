@@ -6,8 +6,8 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/app.js",
-    "dev": "ts-node-dev --respawn --transpile-only src/app.ts",
-    "migrate": "ts-node src/database/migration.ts",
+    "dev": "ts-node-dev --respawn --transpile-only app.ts",
+    "migrate": "ts-node database/migration.ts",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"

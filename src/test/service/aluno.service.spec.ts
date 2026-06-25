@@ -87,11 +87,11 @@ describe('AlunoService', () => {
 
     expect(fs.mkdir).toHaveBeenCalled();
     expect(fs.writeFile).toHaveBeenCalledWith(
-      path.resolve(process.cwd(), 'public', 'aluno', 'uploads', '1-1719230000000.png'),
+      path.resolve(process.cwd(), 'view', 'aluno', 'uploads', '1-1719230000000.png'),
       Buffer.from('aGVsbG8=', 'base64'),
     );
     expect(fs.unlink).toHaveBeenCalledWith(
-      path.resolve(process.cwd(), 'public', 'aluno', 'uploads', '1-antiga.png'),
+      path.resolve(process.cwd(), 'view', 'aluno', 'uploads', '1-antiga.png'),
     );
     expect(repository.atualizar).toHaveBeenCalledWith(1, {
       foto: '/aluno/uploads/1-1719230000000.png',
