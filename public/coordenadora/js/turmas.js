@@ -85,14 +85,17 @@
     subtitulo.textContent = `Acompanhe o progresso de ${totalTurmas} turmas · ${totalAlunos} alunos no total`;
   }
 
-  function renderizarTurmas(lista) {
+  function renderizarTurmas(lista, totalAlunosGeral) {
     const listaTurmas = document.querySelector(".lista-turmas");
 
     if (!listaTurmas) return;
 
     listaTurmas.innerHTML = "";
 
-    const totalAlunos = lista.reduce((total, turma) => total + Number(turma.total_alunos || 0), 0);
+    const totalAlunos =
+      totalAlunosGeral !== undefined && totalAlunosGeral !== null
+        ? Number(totalAlunosGeral || 0)
+        : lista.reduce((total, turma) => total + Number(turma.total_alunos || 0), 0);
     const totalTurmas = lista.length;
 
     listaTurmas.appendChild(criarLinhaGeral(totalAlunos, totalTurmas));
@@ -173,7 +176,7 @@
         return;
       }
 
-      renderizarTurmas(turmas);
+      renderizarTurmas(turmas, resposta?.summary?.total_alunos_geral);
     } catch (error) {
       console.error("[Turmas Coordenadora]", error);
       renderizarEstado("Não foi possível carregar as turmas.");
