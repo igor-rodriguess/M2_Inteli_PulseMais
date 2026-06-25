@@ -347,7 +347,6 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 ## 3.1. Requisitos do Sistema 
 
-*Esta seção formaliza o que o sistema deve fazer, sob quais regras e com quais qualidades. Atualize a cada sprint conforme os requisitos evoluem.*
 
 ### 3.1.1. Requisitos Funcionais 
 
@@ -4566,7 +4565,7 @@ O middleware do back-end valida a sessão antes das rotas funcionais e aplica au
 
 ### 3.8.4. Estratégias de Resiliência
 
-*Descreva as estratégias aplicadas no tratamento de falhas de rede: timeout, retry com backoff exponencial, circuit breaker e idempotência em operações críticas (`PUT`, `DELETE`, operações de pagamento etc.).*
+Não se aplica.
 
 ## 3.9. Matriz de Rastreabilidade (RTM) 
 
