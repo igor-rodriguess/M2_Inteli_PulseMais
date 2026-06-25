@@ -118,6 +118,42 @@
     }
   }
 
+  async function realizarLogout() {
+    const botao = document.getElementById('logoutButton');
+    const estavaDesabilitado = botao?.disabled;
+
+    if (botao) {
+      botao.disabled = true;
+    }
+
+    try {
+      const response = await fetch('/auth/logout', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+
+      if (!response.ok && response.status !== 204) {
+        throw new Error('Nao foi possivel encerrar a sessao.');
+      }
+
+      localStorage.removeItem('rmGestor');
+      localStorage.removeItem('perfilAcesso');
+      sessionStorage.removeItem('rmGestor');
+      sessionStorage.removeItem('perfilAcesso');
+
+      window.location.href = '/login.html';
+    } catch (error) {
+      console.error('[Gestor] logout', error);
+      window.alert(error.message || 'Nao foi possivel encerrar a sessao.');
+    } finally {
+      if (botao) {
+        botao.disabled = Boolean(estavaDesabilitado);
+      }
+    }
+  }
+
   window.GestorApp = {
     getParams,
     getRmGestor,
@@ -132,5 +168,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     preencherGestorLogado();
     recriarIcones();
+    document.getElementById('logoutButton')?.addEventListener('click', realizarLogout);
   });
 })(window, document);
