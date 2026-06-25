@@ -4,6 +4,7 @@ const prototypeStudent = {
   status: 'ativo',
   turma: 'Turma 1',
   ingresso: '2024',
+  foto: '',
   email_primario: '',
   email_secundario: '',
   tel_primario: '',
@@ -17,20 +18,32 @@ const prototypeStudent = {
   cpf: '',
 };
 
+const FORMATOS_FOTO_PERMITIDOS = ['image/png', 'image/jpeg', 'image/webp'];
+const TAMANHO_MAXIMO_FOTO_BYTES = 2 * 1024 * 1024;
+
 let alunoAtual = null;
 let comunicadosAtuais = [];
+let ultimoElementoFocado = null;
+
+function formatarPercentual(valor) {
+  const numero = Number(valor);
+
+  if (!Number.isFinite(numero)) return '0%';
+
+  return `${numero.toLocaleString('pt-BR', {
+    minimumFractionDigits: Number.isInteger(numero) ? 0 : 1,
+    maximumFractionDigits: 1,
+  })}%`;
+}
 
 function byId(id) {
   return document.getElementById(id);
 }
 
 function getRaAluno() {
-  const params = new URLSearchParams(window.location.search);
-
-  return params.get('ra')
-    || localStorage.getItem('alunoRa')
+  return localStorage.getItem('alunoRa')
     || localStorage.getItem('raAluno')
-    || '101';
+    || '';
 }
 
 function formatarData(valor) {
@@ -69,6 +82,37 @@ function setAllText(selector, value) {
   });
 }
 
+function atualizarFeedbackFoto(mensagem = '', tipo = 'info') {
+  const feedback = byId('photoFeedback');
+  if (!feedback) return;
+
+  feedback.textContent = mensagem;
+  feedback.dataset.tipo = tipo;
+}
+
+function atualizarRotuloBotaoFoto(temFoto) {
+  const texto = temFoto ? 'Alterar foto de perfil' : 'Adicionar foto de perfil';
+  byId('changePhotoButton')?.setAttribute('aria-label', texto);
+  byId('changePhotoButtonEdit')?.setAttribute('aria-label', texto);
+}
+
+function renderAvatar(foto) {
+  document.querySelectorAll('[data-avatar-slot]').forEach((slot) => {
+    const imagem = slot.querySelector('.avatar-imagem');
+    if (!(imagem instanceof HTMLImageElement)) return;
+
+    if (foto) {
+      imagem.src = foto;
+      slot.classList.add('tem-foto');
+    } else {
+      imagem.removeAttribute('src');
+      slot.classList.remove('tem-foto');
+    }
+  });
+
+  atualizarRotuloBotaoFoto(Boolean(foto));
+}
+
 function renderStudent(student = prototypeStudent) {
   const data = { ...prototypeStudent, ...student };
   const turma = data.id_turma ? `Turma ${data.id_turma}` : data.turma;
@@ -96,7 +140,7 @@ function renderStudent(student = prototypeStudent) {
   setValue('editPhone', data.tel_primario);
   setValue('editPhone2', data.tel_secundario);
 
-  setAllText('.student-chip span', `Olá, ${String(data.nome || 'Aluno').split(' ')[0]}`);
+  setAllText('.student-chip span', `Ola, ${String(data.nome || 'Aluno').trim()}`);
   setAllText('.perfil-tags .perfil-tag:first-child', turma);
   setAllText('.perfil-tags .perfil-tag:nth-child(2)', ingresso ? `Ingresso: ${ingresso}` : '');
   setAllText('.perfil-status', data.status || '');
@@ -109,6 +153,8 @@ function renderStudent(student = prototypeStudent) {
     if (element.querySelector('strong')) return;
     element.textContent = `RA: ${data.ra}`;
   });
+
+  renderAvatar(data.foto);
 }
 
 function selectScreen(screenName) {
@@ -118,6 +164,33 @@ function selectScreen(screenName) {
   const button = document.querySelector(`[data-screen="${screenName}"]`);
   if (screen) screen.classList.add('active');
   if (button) button.classList.add('active');
+}
+
+function abrirModalComunicado(notice) {
+  const modal = byId('noticeModal');
+  if (!modal || !notice) return;
+
+  ultimoElementoFocado = document.activeElement;
+  setText('noticeModalType', notice.tipo || 'Comunicado');
+  setText('noticeModalTitle', notice.tema || notice.titulo || 'Comunicado');
+  setText('noticeModalDate', formatarData(notice.data));
+  setText('noticeModalLocation', notice.sede || 'Pulse Mais');
+  setText('noticeModalDescription', notice.descricao || notice.conteudo || 'Sem detalhes adicionais para este comunicado.');
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  byId('noticeModalClose')?.focus();
+  window.lucide?.createIcons();
+}
+
+function fecharModalComunicado() {
+  const modal = byId('noticeModal');
+  if (!modal || modal.hidden) return;
+
+  modal.hidden = true;
+  document.body.style.overflow = '';
+  if (ultimoElementoFocado instanceof HTMLElement) {
+    ultimoElementoFocado.focus();
+  }
 }
 
 function renderNotices(items = comunicadosAtuais) {
@@ -130,8 +203,8 @@ function renderNotices(items = comunicadosAtuais) {
     return;
   }
 
-  container.innerHTML = items.map(notice => `
-    <article class="event-card">
+  container.innerHTML = items.map((notice, index) => `
+    <article class="event-card" data-notice-index="${index}" tabindex="0" role="button" aria-label="Abrir comunicado ${notice.tema || notice.titulo || 'Comunicado'}">
       <div class="event-image pulsar"><strong>${notice.tipo || 'Comunicado'}</strong><span>${formatarData(notice.data)}</span><small>${notice.sede || 'Pulse Mais'}</small></div>
       <div class="event-content">
         <span class="event-deadline">${formatarData(notice.data)}</span>
@@ -141,6 +214,21 @@ function renderNotices(items = comunicadosAtuais) {
       </div>
     </article>
   `).join('');
+
+  container.querySelectorAll('.event-card').forEach((card) => {
+    const abrir = () => {
+      const index = Number(card.getAttribute('data-notice-index'));
+      abrirModalComunicado(items[index]);
+    };
+
+    card.addEventListener('click', abrir);
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        abrir();
+      }
+    });
+  });
 }
 
 function renderJornada(jornada) {
@@ -154,16 +242,16 @@ function renderJornada(jornada) {
     ...aulas.map((aula) => ({
       titulo: aula.tema,
       data: aula.data,
-      status: aula.frequencia ? 'Concluído' : 'Em andamento',
+      status: aula.frequencia ? 'Concluido' : 'Em andamento',
       classe: aula.frequencia ? 'concluido' : 'andamento',
-      descricao: aula.frequencia ? 'Presença registrada no backend.' : 'Aula registrada sem presença.',
+      descricao: aula.frequencia ? 'Presenca registrada no backend.' : 'Aula registrada sem presenca.',
     })),
     ...certificados.map((certificado) => ({
       titulo: certificado.nome,
       data: certificado.data,
-      status: 'Concluído',
+      status: 'Concluido',
       classe: 'concluido',
-      descricao: 'Certificado disponível na jornada do aluno.',
+      descricao: 'Certificado disponivel na jornada do aluno.',
     })),
   ].sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
 
@@ -186,6 +274,28 @@ function renderJornada(jornada) {
     </li>
   `).join('');
 
+  window.lucide?.createIcons();
+}
+
+function renderAlertaFrequencia(alerta) {
+  const banner = byId('alertaFrequencia');
+  const titulo = byId('alertaFrequenciaTitulo');
+  const mensagem = byId('alertaFrequenciaMensagem');
+  const percentual = byId('alertaFrequenciaPercentual');
+  const limite = byId('alertaFrequenciaLimite');
+
+  if (!banner || !titulo || !mensagem || !percentual || !limite) return;
+
+  if (!alerta?.exibir_banner) {
+    banner.hidden = true;
+    return;
+  }
+
+  titulo.textContent = 'Sua frequencia esta abaixo do limite definido pela instituicao.';
+  mensagem.textContent = alerta.mensagem || 'Procure a equipe pedagogica para regularizar sua situacao.';
+  percentual.textContent = formatarPercentual(alerta.frequencia_percentual);
+  limite.textContent = formatarPercentual(alerta.limite_frequencia_percentual);
+  banner.hidden = false;
   window.lucide?.createIcons();
 }
 
@@ -215,6 +325,19 @@ async function carregarJornada() {
   }
 }
 
+async function carregarAlertasFrequencia() {
+  const ra = getRaAluno();
+
+  try {
+    const response = await fetch(`/aluno/${encodeURIComponent(ra)}/alertas`);
+    if (!response.ok) throw new Error('Alertas indisponiveis');
+    renderAlertaFrequencia(await response.json());
+  } catch (error) {
+    console.error('[Aluno] carregar alertas de frequencia', error);
+    renderAlertaFrequencia(null);
+  }
+}
+
 async function carregarComunicados() {
   try {
     const response = await fetch('/coordenadora/1001/eventos');
@@ -228,8 +351,24 @@ async function carregarComunicados() {
   }
 }
 
-async function salvarEdicao() {
+async function salvarDados(dados, mensagemErroPadrao) {
   const ra = alunoAtual?.ra || getRaAluno();
+  const response = await fetch(`/alunos/${encodeURIComponent(ra)}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(dados),
+  });
+
+  if (!response.ok) {
+    const erro = await response.json().catch(() => ({}));
+    throw new Error(erro.error || mensagemErroPadrao);
+  }
+}
+
+async function salvarEdicao() {
   const botao = byId('saveEditButton');
   const textoOriginal = botao?.textContent || 'Salvar';
   const dados = {
@@ -245,20 +384,7 @@ async function salvarEdicao() {
   }
 
   try {
-    const response = await fetch(`/alunos/${encodeURIComponent(ra)}`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify(dados),
-    });
-
-    if (!response.ok) {
-      const erro = await response.json().catch(() => ({}));
-      throw new Error(erro.error || 'Nao foi possivel salvar.');
-    }
-
+    await salvarDados(dados, 'Nao foi possivel salvar.');
     renderStudent({ ...alunoAtual, ...dados });
     selectScreen('dados');
   } catch (error) {
@@ -272,19 +398,126 @@ async function salvarEdicao() {
   }
 }
 
+function validarArquivoFoto(arquivo) {
+  if (!arquivo) {
+    throw new Error('Selecione uma imagem para continuar.');
+  }
+
+  if (!FORMATOS_FOTO_PERMITIDOS.includes(arquivo.type)) {
+    throw new Error('Formato de foto invalido. Envie PNG, JPG ou WEBP.');
+  }
+
+  if (arquivo.size > TAMANHO_MAXIMO_FOTO_BYTES) {
+    throw new Error('A foto excede o tamanho maximo de 2 MB.');
+  }
+}
+
+function lerArquivoComoDataUrl(arquivo) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('Nao foi possivel ler o arquivo selecionado.'));
+    reader.readAsDataURL(arquivo);
+  });
+}
+
+async function salvarFoto(arquivo) {
+  validarArquivoFoto(arquivo);
+  atualizarFeedbackFoto('Salvando foto...', 'info');
+
+  const foto = await lerArquivoComoDataUrl(arquivo);
+  await salvarDados({ foto }, 'Nao foi possivel salvar a foto.');
+  renderStudent({ ...alunoAtual, foto });
+  atualizarFeedbackFoto('Foto salva com sucesso.', 'sucesso');
+}
+
+function abrirSeletorFoto() {
+  atualizarFeedbackFoto('');
+  byId('profilePhotoInput')?.click();
+}
+
+async function lidarComMudancaDeFoto(event) {
+  const input = event.target;
+  const arquivo = input.files?.[0];
+
+  try {
+    await salvarFoto(arquivo);
+  } catch (error) {
+    console.error('[Aluno] salvar foto', error);
+    atualizarFeedbackFoto(error.message || 'Nao foi possivel salvar a foto.', 'erro');
+  } finally {
+    input.value = '';
+  }
+}
+
+async function realizarLogout() {
+  const botao = byId('logoutButton');
+  const estavaDesabilitado = botao?.disabled;
+
+  if (botao) {
+    botao.disabled = true;
+  }
+
+  try {
+    const response = await fetch('/auth/logout', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+      },
+    });
+
+    if (!response.ok && response.status !== 204) {
+      throw new Error('Nao foi possivel encerrar a sessao.');
+    }
+
+    localStorage.removeItem('alunoRa');
+    localStorage.removeItem('raAluno');
+    localStorage.removeItem('perfilAcesso');
+    sessionStorage.removeItem('alunoRa');
+    sessionStorage.removeItem('raAluno');
+    sessionStorage.removeItem('perfilAcesso');
+
+    window.location.href = '/login.html';
+  } catch (error) {
+    console.error('[Aluno] logout', error);
+    window.alert(error.message || 'Nao foi possivel encerrar a sessao.');
+  } finally {
+    if (botao) {
+      botao.disabled = Boolean(estavaDesabilitado);
+    }
+  }
+}
+
 function configurarEventos() {
   document.querySelectorAll('.nav-item').forEach(button => {
+    if (button.id === 'logoutButton') return;
     button.addEventListener('click', () => selectScreen(button.dataset.screen));
   });
 
   byId('editProfileButton')?.addEventListener('click', () => selectScreen('editar'));
   byId('cancelEditButton')?.addEventListener('click', () => selectScreen('dados'));
   byId('saveEditButton')?.addEventListener('click', salvarEdicao);
+  byId('changePhotoButton')?.addEventListener('click', abrirSeletorFoto);
+  byId('changePhotoButtonEdit')?.addEventListener('click', abrirSeletorFoto);
+  byId('profilePhotoInput')?.addEventListener('change', lidarComMudancaDeFoto);
+  byId('logoutButton')?.addEventListener('click', realizarLogout);
+  byId('noticeModalClose')?.addEventListener('click', fecharModalComunicado);
+  byId('noticeModal')?.addEventListener('click', (event) => {
+    if (event.target?.dataset?.modalClose === 'true') {
+      fecharModalComunicado();
+    }
+  });
 
   byId('searchNotice')?.addEventListener('input', event => {
     const query = event.target.value.trim().toLowerCase();
     const filtered = comunicadosAtuais.filter(notice => `${notice.tema || ''} ${notice.sede || ''} ${notice.descricao || ''}`.toLowerCase().includes(query));
     renderNotices(query ? filtered : comunicadosAtuais);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      fecharModalComunicado();
+    }
   });
 }
 
@@ -292,6 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
   configurarEventos();
   carregarAluno();
   carregarJornada();
+  carregarAlertasFrequencia();
   carregarComunicados();
   window.lucide?.createIcons();
 });

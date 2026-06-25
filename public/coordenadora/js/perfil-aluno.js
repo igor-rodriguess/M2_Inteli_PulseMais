@@ -1,12 +1,12 @@
 (function (window, document) {
-  const TEXTO_VAZIO = 'Nao informado';
+  const TEXTO_VAZIO = "Nao informado";
   let alunoAtual = null;
 
   function getParams() {
     const params = new URLSearchParams(window.location.search);
 
     return {
-      ra: params.get('ra') || window.localStorage.getItem('alunoSelecionadoRa'),
+      ra: params.get("ra") || window.localStorage.getItem("alunoSelecionadoRa"),
     };
   }
 
@@ -27,7 +27,7 @@
       return String(valor);
     }
 
-    return data.toLocaleDateString('pt-BR');
+    return data.toLocaleDateString("pt-BR");
   }
 
   function formatarAno(valor) {
@@ -49,55 +49,53 @@
   }
 
   function setEstadoCarregando() {
-    setTexto('perfil-nome', 'Carregando aluno...');
-    setTexto('perfil-status-texto', 'Carregando');
-    setTexto('perfil-ra', 'RA: --');
-    setTexto('perfil-turma-tag', 'Turma');
-    setTexto('perfil-ingresso-tag', 'Ingresso');
+    setTexto("perfil-nome", "Carregando aluno...");
+    setTexto("perfil-status-texto", "Carregando");
+    setTexto("perfil-ra", "RA: --");
+    setTexto("perfil-turma-tag", "Turma");
+    setTexto("perfil-ingresso-tag", "Ingresso");
   }
 
   function setEstadoErro(mensagem) {
-    setTexto('perfil-nome', mensagem);
-    setTexto('perfil-status-texto', 'Erro');
-    setTexto('perfil-ra', 'RA: --');
-    setTexto('perfil-turma-tag', 'Nao carregado');
-    setTexto('perfil-ingresso-tag', 'Nao carregado');
+    setTexto("perfil-nome", mensagem);
+    setTexto("perfil-status-texto", "Erro");
+    setTexto("perfil-ra", "RA: --");
+    setTexto("perfil-turma-tag", "Nao carregado");
+    setTexto("perfil-ingresso-tag", "Nao carregado");
   }
 
   function preencherAluno(aluno) {
     alunoAtual = aluno;
     const turma = aluno.id_turma ? `Turma ${aluno.id_turma}` : TEXTO_VAZIO;
-    const ingresso = aluno.data_ingresso
-      ? `Ingresso: ${formatarAno(aluno.data_ingresso)}`
-      : 'Ingresso nao informado';
+    const ingresso = aluno.data_ingresso ? `Ingresso: ${formatarAno(aluno.data_ingresso)}` : "Ingresso nao informado";
 
-    document.title = `${aluno.nome || 'Aluno'} - Coordenadora | Pulse Mais`;
+    document.title = `${aluno.nome || "Aluno"} - Coordenadora | Pulse Mais`;
 
-    setTexto('perfil-nome', aluno.nome);
-    setTexto('perfil-ra', aluno.ra ? `RA: ${aluno.ra}` : 'RA: --');
-    setTexto('perfil-status-texto', normalizarStatus(aluno.status));
-    setTexto('perfil-turma-tag', turma);
-    setTexto('perfil-ingresso-tag', ingresso);
+    setTexto("perfil-nome", aluno.nome);
+    setTexto("perfil-ra", aluno.ra ? `RA: ${aluno.ra}` : "RA: --");
+    setTexto("perfil-status-texto", normalizarStatus(aluno.status));
+    setTexto("perfil-turma-tag", turma);
+    setTexto("perfil-ingresso-tag", ingresso);
 
-    setTexto('contato-email-primario', aluno.email_primario);
-    setTexto('contato-email-secundario', aluno.email_secundario);
-    setTexto('contato-telefone-primario', aluno.tel_primario);
-    setTexto('contato-telefone-secundario', aluno.tel_secundario);
+    setTexto("contato-email-primario", aluno.email_primario);
+    setTexto("contato-email-secundario", aluno.email_secundario);
+    setTexto("contato-telefone-primario", aluno.tel_primario);
+    setTexto("contato-telefone-secundario", aluno.tel_secundario);
 
-    setTexto('dp-turma', aluno.id_turma ? String(aluno.id_turma) : TEXTO_VAZIO);
-    setTexto('dp-genero', aluno.genero);
-    setTexto('dp-formacao', aluno.nivel_formacao);
-    setTexto('dp-renda', aluno.renda_familiar);
-    setTexto('dp-endereco', aluno.endereco);
+    setTexto("dp-turma", aluno.id_turma ? String(aluno.id_turma) : TEXTO_VAZIO);
+    setTexto("dp-genero", aluno.genero);
+    setTexto("dp-formacao", aluno.nivel_formacao);
+    setTexto("dp-renda", aluno.renda_familiar);
+    setTexto("dp-endereco", aluno.endereco);
 
-    window.localStorage.setItem('alunoSelecionadoRa', String(aluno.ra));
+    window.localStorage.setItem("alunoSelecionadoRa", String(aluno.ra));
   }
 
   async function carregarAluno() {
     const { ra } = getParams();
 
     if (!ra) {
-      setEstadoErro('Aluno nao informado');
+      setEstadoErro("Aluno nao informado");
       return;
     }
 
@@ -107,8 +105,8 @@
       const aluno = await window.CoordenadoraAPI.buscarAlunoPorRa(ra);
       preencherAluno(aluno);
     } catch (error) {
-      console.error('[Perfil Aluno Coordenadora]', error);
-      setEstadoErro('Nao foi possivel carregar o aluno');
+      console.error("[Perfil Aluno Coordenadora]", error);
+      setEstadoErro("Nao foi possivel carregar o aluno");
     }
   }
 
@@ -122,5 +120,5 @@
     },
   };
 
-  document.addEventListener('DOMContentLoaded', carregarAluno);
+  document.addEventListener("DOMContentLoaded", carregarAluno);
 })(window, document);

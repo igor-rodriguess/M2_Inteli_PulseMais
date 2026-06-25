@@ -62,7 +62,11 @@ class JornadaController {
 
       const alertas = await service.getAlertas(ra);
       res.status(200).json({ ra: aluno.ra, nome: aluno.nome, ...alertas });
-    } catch {
+    } catch (error) {
+      console.error('[JornadaController] Falha ao buscar alertas do aluno', {
+        ra: req.params.ra,
+        error,
+      });
       res.status(500).json({ error: 'Erro interno ao buscar alertas do aluno.' });
     }
   }

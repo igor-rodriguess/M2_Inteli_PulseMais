@@ -1,12 +1,13 @@
 /* Lista de turmas */
 
-.pagina-cabecalho { margin-bottom: var(--espaco-5); }
+.pagina-cabecalho {
+  margin-bottom: var(--espaco-5);
+}
 .pagina-subtitulo {
   font-size: var(--texto-sm);
   color: var(--texto-secundario);
   margin-top: var(--espaco-1);
 }
-
 
 /* ===== Busca e filtros ===== */
 .filtros {
@@ -26,7 +27,9 @@
   flex: 1;
   min-width: 220px;
 }
-.busca:focus-within { border-color: var(--cor-secundaria); }
+.busca:focus-within {
+  border-color: var(--cor-secundaria);
+}
 .busca .lucide {
   color: var(--texto-secundario);
   width: 20px;
@@ -50,7 +53,6 @@
   cursor: pointer;
 }
 
-
 /* ===== Lista de turmas (linhas horizontais) ===== */
 .lista-turmas {
   display: flex;
@@ -65,11 +67,15 @@
   border: 1px solid var(--cinza-borda);
   border-radius: var(--raio-md);
   box-shadow: var(--sombra-sm);
-  overflow: hidden;            /* respeita os cantos arredondados na ponta da marca */
+  overflow: hidden; /* respeita os cantos arredondados na ponta da marca */
   color: var(--texto-principal);
-  transition: box-shadow var(--transicao), transform var(--transicao);
+  transition:
+    box-shadow var(--transicao),
+    transform var(--transicao);
 }
-.turma-linha[hidden] { display: none; }
+.turma-linha[hidden] {
+  display: none;
+}
 .turma-linha:hover {
   box-shadow: var(--sombra-md);
   transform: translateY(-2px);
@@ -85,7 +91,6 @@
   text-align: center;
 }
 
-
 /* Marca colorida: retângulo vertical que preenche a altura da linha */
 .turma-marca {
   width: 72px;
@@ -96,11 +101,18 @@
   color: var(--branco);
   flex-shrink: 0;
 }
-.turma-marca--azul-escuro { background-color: var(--cor-primaria-escura); }
-.turma-marca--azul        { background-color: var(--cor-primaria); }
-.turma-marca--verde       { background-color: var(--sucesso); }
-.turma-marca--amarelo     { background-color: var(--alerta); }
-
+.turma-marca--azul-escuro {
+  background-color: var(--cor-primaria-escura);
+}
+.turma-marca--azul {
+  background-color: var(--cor-primaria);
+}
+.turma-marca--verde {
+  background-color: var(--sucesso);
+}
+.turma-marca--amarelo {
+  background-color: var(--alerta);
+}
 
 .turma-detalhes {
   padding: var(--espaco-4) var(--espaco-5);
@@ -123,6 +135,15 @@
   flex-wrap: wrap;
   margin: 0;
 }
-.turma-info > span { display: flex; align-items: center; gap: 4px; }
-.turma-info .lucide { width: 16px; height: 16px; }
-.turma-info-separador { opacity: 0.5; }
+.turma-info > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.turma-info .lucide {
+  width: 16px;
+  height: 16px;
+}
+.turma-info-separador {
+  opacity: 0.5;
+}

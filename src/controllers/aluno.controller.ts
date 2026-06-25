@@ -16,6 +16,11 @@ const camposAtualizaveis = new Set([
   'renda_familiar',
 ]);
 
+const errosValidacao = new Set([
+  'Formato de foto invalido. Envie PNG, JPG ou WEBP.',
+  'A foto excede o tamanho maximo de 2 MB.',
+]);
+
 export class AlunoController {
   constructor(private readonly alunoService: AlunoService) {}
 
@@ -68,8 +73,12 @@ export class AlunoController {
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Erro inesperado';
 
-      if (message === 'Aluno não encontrado.') {
+      if (message === 'Aluno nao encontrado.') {
         return res.status(404).json({ error: message });
+      }
+
+      if (errosValidacao.has(message)) {
+        return res.status(400).json({ error: message });
       }
 
       return res.status(500).json({ error: 'Erro interno ao tentar alterar dados.' });
