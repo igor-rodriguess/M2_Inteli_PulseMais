@@ -5,6 +5,7 @@
     alunos: [],
     turmas: [],
     termoBusca: '',
+    categoriaJovem: '',
     carregando: false,
   };
 
@@ -267,13 +268,8 @@
 
   function setControlesCarregando(carregando) {
     const formulario = document.getElementById('filtros-alunos');
-    const filtroStatus = document.querySelector('.filtro-select');
 
     state.carregando = carregando;
-
-    if (filtroStatus) {
-      filtroStatus.disabled = carregando;
-    }
 
     if (formulario) {
       Array.from(formulario.elements).forEach((elemento) => {
@@ -316,16 +312,16 @@
 
   function getAlunosFiltradosPorBusca() {
     const termo = normalizarTexto(state.termoBusca);
-
-    if (!termo) {
-      return state.alunos;
-    }
+    const categoriaJovem = normalizarTexto(state.categoriaJovem);
 
     return state.alunos.filter((aluno) => {
       const nome = normalizarTexto(aluno.nome);
       const ra = normalizarTexto(aluno.ra);
+      const categoriaAluno = normalizarTexto(formatarCategoriaCard(aluno));
+      const casaBusca = !termo || nome.includes(termo) || ra.includes(termo);
+      const casaCategoria = !categoriaJovem || categoriaAluno === categoriaJovem;
 
-      return nome.includes(termo) || ra.includes(termo);
+      return casaBusca && casaCategoria;
     });
   }
 
@@ -355,14 +351,8 @@
   }
 
   function getFiltrosApi() {
-    const filtroStatus = document.querySelector('.filtro-select');
     const formulario = document.getElementById('filtros-alunos');
-    const status = filtroStatus ? filtroStatus.value : '';
     const filtros = {};
-
-    if (status) {
-      filtros.status = status;
-    }
 
     if (!formulario) {
       return filtros;
@@ -433,7 +423,7 @@
 
   function configurarEventos() {
     const busca = document.querySelector('.busca-input');
-    const filtroStatus = document.querySelector('.filtro-select');
+    const filtroCategoriaJovem = document.getElementById('filtro-categoria-jovem');
     const formulario = document.getElementById('filtros-alunos');
     const btnLimpar = document.getElementById('btn-limpar-filtros');
 
@@ -444,8 +434,11 @@
       });
     }
 
-    if (filtroStatus) {
-      filtroStatus.addEventListener('change', carregarAlunos);
+    if (filtroCategoriaJovem) {
+      filtroCategoriaJovem.addEventListener('change', () => {
+        state.categoriaJovem = filtroCategoriaJovem.value;
+        renderizarAlunos();
+      });
     }
 
     if (formulario) {
@@ -458,8 +451,13 @@
     if (btnLimpar && formulario) {
       btnLimpar.addEventListener('click', () => {
         formulario.reset();
-        if (filtroStatus) {
-          filtroStatus.value = '';
+        if (filtroCategoriaJovem) {
+          filtroCategoriaJovem.value = '';
+        }
+        state.termoBusca = '';
+        state.categoriaJovem = '';
+        if (busca) {
+          busca.value = '';
         }
         preencherTurmaInicial();
         carregarAlunos();
