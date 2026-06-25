@@ -987,11 +987,11 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
 
 ### 3.4.3 Iconografia e imagens 
 
-A iconografia do projeto desempenha um papel essencial na construção da identidade visual da plataforma, tornando a navegação mais intuitiva, organizada e acessível. Para garantir consistência visual e compatibilidade com aplicações web, foi utilizada a biblioteca [Material Design Icons](https://www.figma.com/community/file/1014241558898418245) disponível no Figma, reconhecida por oferecer ícones modernos, padronizados e de fácil compreensão.
+A iconografia do projeto desempenha um papel essencial na construção da identidade visual da plataforma, tornando a navegação mais intuitiva, organizada e acessível. Para garantir consistência visual e compatibilidade com aplicações web, foi utilizada a biblioteca [Lucide Icons](https://www.figma.com/community/plugin/939567362549682242) disponível no Figma, reconhecida por oferecer ícones modernos, padronizados e de fácil compreensão.
 
 <div align="center">
   <sub>Figura 48 — Iconografia da plataforma</sub><br>
-  <img src="./assets/iconografia.png" alt="Iconografia da plataforma" width="1100"><br>
+  <img src="../assets/iconografia.png" alt="Iconografia da plataforma" width="1100"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4754,6 +4754,8 @@ Também foram adicionados e refinados fluxos complementares relacionados aos RF0
 **Implementação do protótipo de alta fidelidade em HTML/CSS**
 
 Durante a sprint 4, parte importante do trabalho foi transformar o protótipo de alta fidelidade em telas reais desenvolvidas com HTML, CSS e JavaScript. A equipe buscou manter a identidade visual definida anteriormente no guia de estilos, preservando elementos como paleta de cores, tipografia, cards de indicadores, navegação lateral, tabelas de alunos, formulários, abas e modais. Com isso, o protótipo deixou de ser apenas uma referência visual estática e passou a compor uma interface navegável dentro da aplicação.
+
+Houve uma mudança na seleção dos ícones, em que o grupo decidiu alterar a biblioteca, a fim de elementos mais simples e limpos, que permitem que o site seja mais fácil de utilizar. A iconografia atualizada está documentada na seção 3.4 de Guia de Estilos.
 
 Além das telas previstas no protótipo, também foi criada uma tela de login para funcionar como ponto inicial de entrada no sistema. Essa tela ainda não representa a autenticação definitiva da plataforma, planejada para a sprint 5, mas já organiza a experiência de acesso e prepara a separação dos fluxos por perfil de usuário.
 
