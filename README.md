@@ -89,12 +89,12 @@ g04/
 │   ├── outros/
 │   ├── rascunhos/
 │   └── wad.md
-├── public/
-│   ├── aluno/
-│   ├── coordenadora/
-│   ├── gestor/
-│   └── psicologa/
 ├── src/
+│   ├── view/
+│   │   ├── aluno/
+│   │   ├── coordenadora/
+│   │   ├── gestor/
+│   │   └── psicologa/
 │   ├── config/
 │   ├── controllers/
 │   ├── database/
@@ -103,14 +103,14 @@ g04/
 │   ├── routes/
 │   ├── services/
 │   ├── test/
-│   └── index.html
-├── app.ts
-├── server.ts
-├── jest.config.ts
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-├── .env.example
+│   ├── index.html
+│   ├── app.ts
+│   ├── server.ts
+│   ├── jest.config.ts
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.json
+│   └── .env.example
 ├── .gitattributes
 ├── .gitignore
 └── README.md
@@ -118,7 +118,7 @@ g04/
 
 Na raiz do projeto, a pasta `assets/` reúne imagens e recursos gerais utilizados no README. A pasta `documentos/` concentra a documentação do projeto, incluindo o `wad.md`, documentos complementares, rascunhos e recursos visuais como diagramas, wireframes e imagens de apoio.
 
-A pasta `public/` contém as interfaces da aplicação, separadas pelos perfis de uso: aluno, coordenadora, gestor e psicóloga. Já a pasta `src/` reúne o back-end da plataforma, organizado em rotas, controllers, services, repositories, middlewares, conexão com banco de dados, configurações e testes automatizados.
+A pasta `src/` reúne o back-end da plataforma, organizado em rotas, controllers, services, repositories, middlewares, conexão com banco de dados, configurações e testes automatizados. A pasta `view/`, dentro do `src/` contém as interfaces da aplicação, separadas pelos perfis de uso: aluno, coordenadora, gestor e psicóloga. 
 
 O arquivo `app.ts` configura a aplicação Express, registra middlewares, rotas e também inicializa o servidor quando executado diretamente pelos scripts do projeto. O `server.ts` funciona como um ponto de entrada alternativo para importar o app e subir o servidor. Os arquivos `package.json`, `package-lock.json`, `tsconfig.json` e `jest.config.ts` controlam dependências, scripts, TypeScript e testes. O `.env.example` apresenta as variáveis de ambiente esperadas. O `.gitignore` define quais arquivos e pastas não devem ser versionados, como `node_modules/`, `dist/`, arquivos `.env`, logs e relatórios de cobertura. Já o `.gitattributes` auxilia na normalização dos arquivos de texto dentro do Git.
 
