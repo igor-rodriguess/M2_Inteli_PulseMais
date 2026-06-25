@@ -987,7 +987,7 @@ Essa hierarquia segue os princípios do sistema de design atômico (FROST, 2016)
 
 ### 3.4.3 Iconografia e imagens
 
-A iconografia do projeto desempenha um papel essencial na construção da identidade visual da plataforma, tornando a navegação mais intuitiva, organizada e acessível. Para garantir consistência visual e compatibilidade com aplicações web, foi utilizada a biblioteca Material Design Icons disponível no Figma (FIGMA COMMUNITY, 2026), reconhecida por oferecer ícones modernos, padronizados e de fácil compreensão.
+A iconografia do projeto desempenha um papel essencial na construção da identidade visual da plataforma, tornando a navegação mais intuitiva, organizada e acessível. Para garantir consistência visual e compatibilidade com aplicações web, foi utilizada a biblioteca Lucide Icons disponível no Figma (FIGMA COMMUNITY, 2026), reconhecida por oferecer ícones modernos, padronizados e de fácil compreensão.
 
 <div align="center">
   <sub>Figura 48 — Iconografia da plataforma</sub><br>
@@ -5934,7 +5934,7 @@ ENDEAVOR BRASIL. Futuros possíveis: profissionais de tecnologia em empresas e o
 
 FIELDING, Roy Thomas. Architectural styles and the design of network-based software architectures. 2000. Tese (Doutorado em Information and Computer Science) — University of California, Irvine, Irvine, 2000. Disponível em: <https://ics.uci.edu/~fielding/pubs/dissertation/top.htm>. Acesso em: 24 jun. 2026.
 
-FIGMA COMMUNITY. Material Design Icons. Figma, 2026. Disponível em: <https://www.figma.com/community/file/1014241558898418245>. Acesso em: 24 jun. 2026.
+FIGMA COMMUNITY. Lucide Icons. Figma, 2026. Disponível em: <https://www.figma.com/community/plugin/939567362549682242>. Acesso em: 24 jun. 2026.
 
 FÓRUM ECONÔMICO MUNDIAL. Future of Jobs Report 2025. Genebra: World Economic Forum, 2025. Disponível em: <https://reports.weforum.org/docs/WEF_Future_of_Jobs_2025_Press_Release_PTBR.pdf>. Acesso em: 24 jun. 2026.
 
