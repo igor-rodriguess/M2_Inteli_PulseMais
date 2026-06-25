@@ -42,7 +42,7 @@ No Brasil, o acesso desigual à educação de qualidade representa um desafio es
   
  Apesar do impacto social gerado, a organização enfrenta desafios críticos na gestão de seus dados internos. As informações dos alunos encontram-se fragmentadas em múltiplas planilhas, organizadas por projeto e ano, sem integração entre si. Essa estrutura dificulta o acesso rápido às informações, aumenta a dependência do conhecimento individual dos colaboradores e compromete a análise histórica de indicadores de impacto, reduzindo a capacidade da instituição de tomar decisões estratégicas baseadas em dados confiáveis.
   
- Para solucionar esse problema, a equipe Nexus propõe o desenvolvimento de uma aplicação web que funcione como uma Single Source of Truth (SSOT) da instituição. A plataforma centralizará os dados de alunos e ex-alunos em um único ambiente, permitindo que docentes e gestores acompanhem a trajetória de cada estudante, desde o ingresso até sua inserção no mercado de trabalho.
+ Para solucionar esse problema, o grupo Nexus propõe o projeto 'Nexus', uma aplicação web que funcione como uma Single Source of Truth (SSOT) da instituição. A plataforma centralizará os dados de alunos e ex-alunos em um único ambiente, permitindo que docentes e gestores acompanhem a trajetória de cada estudante, desde o ingresso até sua inserção no mercado de trabalho.
 
 Além de otimizar a busca e consulta de informações, a solução também permitirá identificar precocemente riscos de evasão, gerar indicadores consolidados de impacto social e apoiar a elaboração de relatórios mais precisos para parceiros e potenciais doadores. Dessa forma, a plataforma visa contribuir para a eficiência operacional, a sustentabilidade da ONG e a ampliação do impacto social promovido pela Pulse Mais.
 
@@ -56,7 +56,7 @@ As Cinco Forças de Porter são utilizadas para analisar a competitividade de um
 
 <div align="center">
   <sub>Figura 1 — Modelo de 5 Forças de Porter</sub><br>
-  <img src="./assets/cincoForcas.png" width="100%" alt="Modelo de 5 Forças de Porter"><br>
+  <img src="../assets/cincoForcas.png" width="100%" alt="Modelo de 5 Forças de Porter"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -83,7 +83,7 @@ A ameaça varia de baixa a moderada. IBM e Google expandiram formações gratuit
 
 <div align="center">
   <sub>Figura 2 — Análise SWOT da Pulse Mais</sub><br>
-  <img src="./assets/AnaliseSwot.png" width="600" alt="Análise SWOT da Pulse Mais"><br>
+  <img src="../assets/AnaliseSwot.png" width="600" alt="Análise SWOT da Pulse Mais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -119,7 +119,7 @@ O sucesso será medido pela entrega de uma plataforma centralizada que execute t
 
 <div align="center">
   <sub>Figura 3 — Canvas de Proposta de Valor da Pulse Mais</sub><br>
-  <img src="./assets/proposta-de-valor.png" width="600" alt="Canvas de Proposta de Valor da Pulse Mais"><br>
+  <img src="../assets/proposta-de-valor.png" width="600" alt="Canvas de Proposta de Valor da Pulse Mais"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -160,7 +160,7 @@ A Matriz de Riscos é uma ferramenta visual utilizada para priorizar os riscos d
 
 <div align="center">
   <sub>Figura 4 — Matriz de Riscos — Ameaças</sub><br>
-  <img src="./assets/matrizAmeacas.png" width="600" alt="Matriz de Riscos — Ameaças"><br>
+  <img src="../assets/matrizAmeacas.png" width="600" alt="Matriz de Riscos — Ameaças"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -188,7 +188,7 @@ Trata-se de um risco de natureza organizacional. Sua probabilidade de ocorrênci
 
 <div align="center">
   <sub>Figura 5 — Matriz de Riscos — Oportunidades</sub><br>
-  <img src="./assets/matrizOportunidades.png" width="600" alt="Matriz de Riscos — Oportunidades"><br>
+  <img src="../assets/matrizOportunidades.png" width="600" alt="Matriz de Riscos — Oportunidades"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -220,7 +220,7 @@ Denise trabalha na Pulse Mais como coordenadora pedagógica. É responsável pel
 
 <div align="center">
   <sub>Figura 6 — Persona Coordenadora</sub><br>
-  <img src="./assets/personacoordenadora.png" width="70%" alt="Persona Coordenadora"><br>
+  <img src="../assets/personacoordenadora.png" width="70%" alt="Persona Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -229,7 +229,7 @@ Mariana atua como psicóloga na Pulse Mais. É responsável pelo acompanhamento 
 
 <div align="center">
   <sub>Figura 7 — Persona Psicóloga</sub><br>
-  <img src="./assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
+  <img src="../assets/personaPsicologa.png" width="70%" alt="Persona Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -238,7 +238,7 @@ Carlos é aluno ativo da Pulse Mais. Vem de família de baixa renda e enxerga na
 
 <div align="center">
   <sub>Figura 8 — Persona Aluno</sub><br>
-  <img src="./assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
+  <img src="../assets/personaAluno (2).png" width="70%" alt="Persona Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -247,7 +247,7 @@ Eduardo atua como gestor da Pulse Mais. É responsável pela visão estratégica
 
 <div align="center">
   <sub>Figura 9 — Persona Gestor</sub><br>
-  <img src="./assets/personaGestor (2).png" width="70%" alt="Persona Gestor"><br>
+  <img src="../assets/personaGestor (2).png" width="70%" alt="Persona Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -355,10 +355,10 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 | ID    | Descrição | Prioridade | Status |
 |-------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|--------------|
-| RF001 | O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | Alto | Planejado |
-| RF002 | O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | Alto | Planejado |
-| RF003 | O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos | Alto | Planejado |
-| RF004 | O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos | Alto | Planejado |
+| RF001 | O sistema deve identificar o perfil de estudante com base nas credenciais de login, permitindo que o aluno visualize e edite apenas seus próprios dados cadastrais básicos | Alto | Implementado |
+| RF002 | O sistema deve identificar o perfil de gestor com base nas credenciais de login, concedendo permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | Alto | Implementado |
+| RF003 | O sistema deve identificar o perfil de coordenador com base nas credenciais de login, concedendo permissão para registrar frequências, anotações qualitativas, comunicados e eventos | Alto | Implementado |
+| RF004 | O sistema deve identificar o perfil de psicólogo com base nas credenciais de login, concedendo permissão para registro de prontuários de saúde mental dos alunos | Alto | Implementado |
 | RF005 | O sistema deve permitir que o aluno registre um e-mail primário, um e-mail secundário, um telefone primário e um telefone secundário em seu perfil | Alto | Planejado |
 | RF006 | O sistema deve permitir que coordenadores cadastrem e gerenciem turmas, associando alunos e professores a cada turma e definindo o período de início e encerramento | Alto | Planejado |
 | RF007 | O sistema deve exibir ao aluno, em seu portal, o histórico completo de sua jornada na Pulse Mais, incluindo programas cursados, eventos participados, certificados conquistados e situação de empregabilidade registrada pela equipe | Alto | Planejado |
@@ -379,7 +379,7 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 
 | ID   | Descrição | RF associado |
 |------|-----------|--------------|
-| RN001 | O sistema identifica o perfil do usuário e suas permissões com base na rota de acesso utilizada (Gestor, coordenador, psicólogo e aluno), e não por escolha de cargo | RF001, RF002, RF003 |
+| RN001 | O sistema identifica o usuário e suas permissões pelas credenciais validadas e pela sessão assinada no back-end. O perfil selecionado na interface não concede permissão sem uma credencial correspondente válida. | RF001, RF002, RF003, RF004 |
 | RN002 | Gestores podem visualizar apenas o indicador geral de estabilidade emocional do aluno (ex.: estável / atenção / crítico), sem acesso ao conteúdo das observações clínicas registradas pelo psicólogo | RF014 |
 | RN003 | Caso o usuário tente acessar uma rota sem a permissão correspondente, o sistema deve bloquear a ação e exibir uma mensagem de "Acesso Negado". | RF001, RF002, RF003 |
 | RN004 | O gestor tem a permissão para visualizar frequências, anotações qualitativas e dados de jornada dos alunos | RF002 |
@@ -403,46 +403,49 @@ Critérios INVEST | <ul><li>I: A exibição do banner pode ser desenvolvida de f
 | RN022 | Somente integrantes autorizados da equipe podem consultar, criar, alterar ou excluir anotações. | RF018 |
 | RN023 | Somente alertas ativos podem ser resolvidos. Ao resolver um alerta, o sistema deve alterar seu status e registrar a data de resolução. | RF019 |
 
-> **Pendências de implementação:** os endpoints de anotações e resolução de alertas já estão implementados e testados, porém ainda precisam aplicar autorização por perfil para atender integralmente à RN022. O endpoint de resolução também deve bloquear alertas já resolvidos para atender integralmente à RN023.
+> **Pendência de implementação:** autenticação e autorização por perfil já são aplicadas de forma centralizada. O endpoint de resolução ainda deve bloquear alertas já resolvidos para atender integralmente à RN023.
 
 ### 3.1.3. Requisitos Não Funcionais — baseados em ISO/IEC 25010 e FURPS+ (sprints 1 a 5)
 
+
 | Eixo                     | Requisito | Métrica / Critério | Como atendido |
 |--------------------------|-----------|--------------------|---------------|
-| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C os elementos e o fundo tem que seguir esse padrão para maior legibilidade           |
-| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Implementação de conformidade ISO/IEC 25010 para qualidade de dados.         |
-| DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Otimização de imagens (WebP), minificação de JS/CSS e uso de CDN.           |
-| SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First Design e Breakpoints do Bootstrap/Material UI.          |
-| SEG — Segurança          | 	Proteção contra vulnerabilidades       | Proteção contra Top 10 vulnerabilidades.               | Seguindo o guia de segurança OWASP Top 10.           |
-| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  Testes de carga baseados na norma ISO/IEC 29119 (Software Testing).           |
-| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost).           |
-| ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile utilizando o framework Scrum.           |
+| USAB — Usabilidade       | Palheta de cores       | Contraste entre o primeiro plano e o fundo tem que estar ≥ 5:1         | Baseado no padrão de contraste do W3C, com paleta e tipografia aplicadas às telas reais em HTML/CSS de todos os perfis (diretório `public/`), evidenciadas nas Figuras 81–93 (Seção 4.2).           |
+| CONF — Confiabilidade    | Integridade dos dados       |   Garantia de propriedades ACID.             |   Transações sobre o PostgreSQL via pool de conexões (`src/database/connection.ts`), validadas pela suíte Jest com 36 suítes/330 testes (Seção 5.1) cobrindo retornos 200/201/400/404/409/422/500.         |
+| DES — Desempenho         | Tempo de carregamento da página       | p95 < 2000 ms (2 segundos).         | Minificação de JS/CSS e arquivos estáticos servidos pelo Express (diretório `public`), com tempos dentro do alvo na validação manual (Postman, Figura 94).           |
+| SUP — Suportabilidade    | Responsividade       |Suporte a Viewports de 360px a 1920px.                | Padrão Mobile-First com breakpoints definidos no CSS (diretório `public/`), garantindo responsividade nos perfis aluno, coordenadora, gestor e psicóloga (Figuras 81–93).          |
+| SEG — Segurança          | 	Proteção contra vulnerabilidades       | Proteção contra Top 10 vulnerabilidades.               | Camada de autenticação por sessão (`/auth/*`) e middleware de autorização por perfil, com isolamento do `RelatorioRepository` (Seção 3.2.3.1) para dados de saúde mental e teste de acesso negado 403 (CT-S12, Seção 5.1), seguindo o guia OWASP Top 10.           |
+| CAP — Capacidade         | Escalabilidade       | 	Suporte a carga nominal sem degradação.                |  Pool de conexões PostgreSQL (`src/database/connection.ts`) reaproveitando conexões sob concorrência, conforme base prevista pela norma ISO/IEC 29119.           |
+| REST — Restrições Design | Design System       | 	Consistência visual e de componentes.                | Implementação baseada no Atomic Design (Brad Frost), com componentes (cards, menu lateral, tabelas, formulários, modais) padronizados e reaplicados em todas as telas e serviços JS centralizados (`coordenadora-api.js`, `gestor-api.js`, `psicologaService.js`, `aluno-script.js`), conforme Seção 4.2.           |
+| ORG — Organizacionais    | 	Processo de Dev       | 	Entregas em ciclos iterativos.                | Metodologia Agile com Scrum, entregas incrementais versionadas no Git e documentação técnica (RTM e Matriz RF→RN→Endpoint) mantida atualizada conforme o código (Seções 3.1.4 e 3.9).           |
 
 
 ### 3.1.4. Matriz RF → RN → Endpoint (sprints 3 a 5)
 
-| RF | RN associadas | Endpoint | Método |
-|---|---|---|---|
-| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH |
-| RF002, RF003 | RN001, RN003, RN004 | `/gestao/alunos` e `/gestao/alunos/:id` | GET, POST, PATCH |
-| RF004 | RN001, RN003 | `/auth/login`, `/auth/logout` e `/auth/me` | POST, GET |
-| RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT |
-| RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST |
-| RF007 | — | `/aluno/:ra/jornada` e `/aluno/:ra/certificados` | GET |
-| RF008 | RN006, RN012, RN013 | `/gestao/alunos/:ra/frequencia/aulas` | GET, POST |
-| RF008 | RN006 | `/gestao/alunos/:ra/frequencia/eventos` | POST |
-| RF008 | RN012 | `/gestao/turmas/:id/frequencia` | GET |
-| RF009 | RN007, RN008, RN009, RN017, RN019 | `/gestao/alunos/:ra/emprego` e `/gestao/alunos/:ra/emprego/:id_emprego` | GET, POST, PATCH |
-| RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET |
-| RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET |
-| RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET |
-| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologo/alunos/:id/prontuario` | GET, POST |
-| RF015 | — | `/gestao/alunos?filtros` | GET |
-| RF016 | RN003 | `/gestao/comunicados` | POST |
-| RF017 | RN003 | `/gestao/importacao` | POST |
-| RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST |
-| RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE |
-| RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH |
+| RF | RN associadas | Endpoint | Método | Status |
+|---|---|---|---|---|
+| RF001, RF005 | RN001, RN010, RN011 | `/aluno` | GET, PATCH | Implementado |
+| RF002, RF003 | RN001, RN004 | `/gestor/:rm/alunos`, `/gestor/:rm/alunos/:ra`, `/coordenadora/:rm/alunos` | GET | Implementado |
+| RF002, RF003 | RN001, RN003 | `/gestao/alunos` (cadastro de aluno) | POST | Implementado |
+| RF004 | RN001, RN003, RN005 | `/psicologa/:rm`, `/psicologa/:rm/alunos`, `/psicologa/:rm/alunos/:ra/relatorios`, `/psicologa/:rm/alunos/:ra/relatorios/:id_relatorio` | GET, POST, PATCH | Implementado |
+| RF004 | RN001, RN003 | `/auth/login`, `/auth/logout`, `/auth/me` (camada de autenticação por sessão) | POST, GET | Implementado |
+| RF006 | RN001 | `/gestao/turmas` e `/gestao/turmas/:id` | GET, POST, PUT | Implementado |
+| RF006 | RN001 | `/gestao/turmas/:id/alunos` | POST | Implementado |
+| RF007 | — | `/aluno/:ra/jornada` e `/aluno/:ra/certificados` | GET | Implementado |
+| RF008 | RN006, RN012, RN013 | `/gestao/alunos/:ra/frequencia/aulas` | GET, POST | Implementado |
+| RF008 | RN006 | `/gestao/alunos/:ra/frequencia/eventos` | POST | Implementado |
+| RF008 | RN012 | `/gestao/turmas/:id/frequencia` | GET | Implementado |
+| RF009 | RN007, RN008, RN009, RN017, RN019 | `/gestao/alunos/:ra/emprego` e `/gestao/alunos/:ra/emprego/:id_emprego` | GET, POST, PATCH | Implementado |
+| RF010 | RN009, RN012, RN018, RN019 | `/dashboard`, `/dashboard/frequencia` e `/dashboard/empregabilidade` | GET | Implementado |
+| RF011 | RN012, RN013, RN016 | `/gestao/alertas` | GET | Implementado |
+| RF012 | RN012, RN016 | `/aluno/:ra/alertas` | GET | Implementado |
+| RF013, RF014 | RN002, RN003, RN005, RN014, RN015 | `/psicologa/:rm/alunos/:ra/relatorios` | GET, POST | Implementado |
+| RF015 | — | `/gestao/alunos?filtros` | GET | Implementado |
+| RF016 | RN003 | `/gestao/comunicados` | POST | Implementado |
+| RF017 | RN003 | `/gestao/importacao` | POST | Implementado |
+| RF018 | RN020, RN021, RN022 | `/alunos/:ra/anotacoes` | GET, POST | Implementado |
+| RF018 | RN020, RN021, RN022 | `/anotacoes/:id` | PATCH, DELETE | Implementado |
+| RF019 | RN023 | `/gestao/alertas/:id/resolver` | PATCH | Implementado |
 
 ## 3.2. Arquitetura (sprints 1 a 5)
 
@@ -452,7 +455,7 @@ A arquitetura da plataforma Pulse Mais foi desenvolvida seguindo o padrão de Ar
 
 <div align="center">
   <sub>Figura 10 — Diagrama de Arquitetura em Camadas</sub><br>
-  <img src="./assets/ArquiteturaCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
+  <img src="../assets/ArquiteturaCamadas.png" width="70%" alt="Diagrama de Arquitetura em Camadas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -474,7 +477,7 @@ O banco de dados PostgreSQL atua como repositório central das informações da 
 
 <div align="center">
   <sub>Figura 11 — Diagrama de Caso de Uso</sub><br>
-  <img src="./assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
+  <img src="../assets/diagramaCasodeUso.png" width="70%" alt="Diagrama de Caso de Uso"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -498,7 +501,7 @@ No contexto da plataforma da Pulse Mais, as classes do domínio refletem as enti
 
 <div align="center">
   <sub>Figura 12 — Diagrama de Classes do Domínio</sub><br>
-  <img src="./assets/diagramaClasseDominio.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
+  <img src="../assets/diagramaClasseDominio.png" width="100%" alt="Diagrama de Classes do Domínio"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -518,7 +521,7 @@ Como um Diagrama contendo toda estrutura implementada ficaria muito extenso, foi
 #### Aluno
 <div align="center">
   <sub>Figura 13 — Diagrama de Classes Arquitetural Aluno</sub><br>
-  <img src="./assets/diagramaDeClassesArquiteturalAluno.png" width="100%" alt="Diagrama de Classes Arquitetural Aluno"><br>
+  <img src="../assets/diagramaDeClassesArquiteturalAluno.png" width="100%" alt="Diagrama de Classes Arquitetural Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -527,7 +530,7 @@ Cobre as operações do aluno e da sua jornada na instituição. O AlunoControll
 #### Coordenador
 <div align="center">
   <sub>Figura 14 — Diagrama de Classes Arquitetural Coordenador</sub><br>
-  <img src="./assets/diagramaDeClassesArquiteturalCoordenadora.png" width="100%" alt="Diagrama de Classes Arquitetural Coordenador"><br>
+  <img src="../assets/diagramaDeClassesArquiteturalCoordenadora.png" width="100%" alt="Diagrama de Classes Arquitetural Coordenador"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -536,7 +539,7 @@ Cobre o perfil da coordenadora e os indicadores institucionais. O CoordenadorSer
 #### Psicólogo
 <div align="center">
   <sub>Figura 15 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
-  <img src="./assets/diagramaDeClassesArquiteturalPsicologo.png" width="100%" alt="Diagrama de Classes Arquitetural Psicologo"><br>
+  <img src="../assets/diagramaDeClassesArquiteturalPsicologo.png" width="100%" alt="Diagrama de Classes Arquitetural Psicologo"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -546,7 +549,7 @@ Vale ressaltar que ainda não foi implementado a funcionalidade dos relatórios,
 #### Gestor
 <div align="center">
   <sub>Figura 16 — Diagrama de Classes Arquitetural Psicólogo</sub><br>
-  <img src="./assets/diagramaDeClassesArquiteturalGestor.png" width="100%" alt="Diagrama de Classes Arquitetural Gestor"><br>
+  <img src="../assets/diagramaDeClassesArquiteturalGestor.png" width="100%" alt="Diagrama de Classes Arquitetural Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -561,7 +564,7 @@ No fluxo da Coordenadora, o foco principal é a visualização de dados da "Jorn
 
 <div align="center">
   <sub>Figura 17 — Diagrama de Sequência — Coordenadora</sub><br>
-  <img src="./assets/diagramaSequenciaCoordenadora.png" width="70%" alt="Diagrama de Sequência — Coordenadora"><br>
+  <img src="../assets/diagramaSequenciaCoordenadora.png" width="70%" alt="Diagrama de Sequência — Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -570,7 +573,7 @@ Para a Psicóloga, o sistema prioriza a integridade e o registro de novas inform
 
 <div align="center">
   <sub>Figura 18 — Diagrama de Sequência — Psicóloga</sub><br>
-  <img src="./assets/diagramaSequenciaPsicologa.png" width="70%" alt="Diagrama de Sequência — Psicóloga"><br>
+  <img src="../assets/diagramaSequenciaPsicologa.png" width="70%" alt="Diagrama de Sequência — Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -579,7 +582,7 @@ O fluxo destinado ao Aluno foca na autonomia para a manutenção de seus própri
 
 <div align="center">
   <sub>Figura 19 — Diagrama de Sequência — Aluno</sub><br>
-  <img src="./assets/diagramaSequenciaAluno.png" width="70%" alt="Diagrama de Sequência — Aluno"><br>
+  <img src="../assets/diagramaSequenciaAluno.png" width="70%" alt="Diagrama de Sequência — Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -588,17 +591,17 @@ Por fim, o diagrama do Gestor ilustra a capacidade analítica do sistema ao gera
 
 <div align="center">
   <sub>Figura 20 — Diagrama de Sequência — Gestor</sub><br>
-  <img src="./assets/diagramaSequenciaGestor.png" width="70%" alt="Diagrama de Sequência — Gestor"><br>
+  <img src="../assets/diagramaSequenciaGestor.png" width="70%" alt="Diagrama de Sequência — Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 ### 3.2.5. Diagrama de Atividades ou Estados (sprint 3)
 
-*Ao menos um fluxo relevante em UML ou BPMN. Use a notação da ferramenta escolhida de forma consistente (sem misturar convenções).*
+Não se aplica.
 
 ### 3.2.6. Diagrama de Implantação (sprints 4 e 5)
 
-*Diagrama UML de deployment mostrando nós físicos, artefatos e canais de comunicação. Representa a visão Engineering + Technology do RM-ODP.*
+Não se aplica.
 
 ### 3.2.7. Padrões de Projeto Aplicados (sprints 3 a 5)
 
@@ -642,7 +645,7 @@ Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a p
 
 <div align="center">
   <sub>Figura 21 — Wireflow do Portal do Aluno</sub><br>
-  <img src="./assets/wireframePortalDoAluno.jpeg" alt="Wireflow do Portal do Aluno" width="600"><br>
+  <img src="../assets/wireframePortalDoAluno.jpeg" alt="Wireflow do Portal do Aluno" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -650,7 +653,7 @@ Após o login com RA e senha, o usuário acessa a tela inicial "Meus Dados", a p
 
 <div align="center">
   <sub>Figura 22 — Wireframe Portal do aluno — Dados</sub><br>
-  <img src="./assets/PortalDoAluno-Dados.png" alt="Wireframe Portal do aluno — Dados" width="600"><br>
+  <img src="../assets/PortalDoAluno-Dados.png" alt="Wireframe Portal do aluno — Dados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -660,7 +663,7 @@ Após realizar o login, o aluno é direcionado à tela "Meus Dados", em que fica
 
 <div align="center">
   <sub>Figura 23 — Wireframe Portal do aluno — Edição de dados</sub><br>
-  <img src="./assets/PortalDoAluno-Editar.png" alt="Wireframe Portal do aluno — Edição de dados" width="600"><br>
+  <img src="../assets/PortalDoAluno-Editar.png" alt="Wireframe Portal do aluno — Edição de dados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -670,7 +673,7 @@ Ao clicar em "Editar Perfil", o aluno é direcionado à tela de edição, na qua
 
 <div align="center">
   <sub>Figura 24 — Wireframe Portal do aluno — Jornada</sub><br>
-  <img src="./assets/PortalDoAluno-Jornada.png" alt="Wireframe Portal do aluno — Jornada" width="600"><br>
+  <img src="../assets/PortalDoAluno-Jornada.png" alt="Wireframe Portal do aluno — Jornada" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -680,7 +683,7 @@ Ao clicar em "Jornada" no menu lateral, o aluno é direcionado para a tela em qu
 
 <div align="center">
   <sub>Figura 25 — Wireframe Portal do aluno — Comunicados</sub><br>
-  <img src="./assets/PortalDoAluno-Comunicados.png" alt="Wireframe Portal do aluno — Comunicados" width="600"><br>
+  <img src="../assets/PortalDoAluno-Comunicados.png" alt="Wireframe Portal do aluno — Comunicados" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -693,7 +696,7 @@ Após uma longa analise do nosso grupo, criação de personas e mapeamento dos p
 
 <div align="center">
   <sub>Figura 26 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
-  <img src="./assets/meusDadosMobile.png" alt="Wireframe Portal do Aluno Mobile — Meus Dados" width="30%" height="30%"><br>
+  <img src="../assets/meusDadosMobile.png" alt="Wireframe Portal do Aluno Mobile — Meus Dados" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -703,7 +706,7 @@ Versão mobile da tela "Meus Dados", com o menu de navegação reorganizado hori
 
 <div align="center">
   <sub>Figura 27 — Wireframe Portal do aluno mobile — Edição de perfil</sub><br>
-  <img src="./assets/EditarMobile.png" alt="Wireframe Portal do aluno mobile — Edição de perfil" width="30%" height="30%"><br>
+  <img src="../assets/EditarMobile.png" alt="Wireframe Portal do aluno mobile — Edição de perfil" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -713,7 +716,7 @@ Versão mobile da tela de edição, em que o aluno atualiza seus e-mails e telef
 
 <div align="center">
   <sub>Figura 28 — Wireframe Portal do aluno mobile — Jornada</sub><br>
-  <img src="./assets/jornadaMobile.png" alt="Wireframe Portal do aluno mobile — Jornada" width="30%" height="30%"><br>
+  <img src="../assets/jornadaMobile.png" alt="Wireframe Portal do aluno mobile — Jornada" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -723,7 +726,7 @@ Versão mobile da tela "Jornada", mantendo a linha do tempo vertical com os card
 
 <div align="center">
   <sub>Figura 29 — Wireframe Portal do aluno mobile — Comunicados</sub><br>
-  <img src="./assets/comunicadosMobile.png" alt="Wireframe Portal do aluno mobile — Comunicados" width="30%" height="30%"><br>
+  <img src="../assets/comunicadosMobile.png" alt="Wireframe Portal do aluno mobile — Comunicados" width="30%" height="30%"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -735,7 +738,7 @@ Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá
 
 <div align="center">
   <sub>Figura 30 — Wireflow da Coordenadora</sub><br>
-  <img src="./assets/wireflowCoordenadora.jpeg" alt="Wireflow da Coordenadora" width="600"><br>
+  <img src="../assets/wireflowCoordenadora.jpeg" alt="Wireflow da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -743,7 +746,7 @@ Fluxo completo da página para a Coordenadora Pedagógica, em que usuário terá
 
 <div align="center">
   <sub>Figura 31 — Wireframe do Dashboard da Coordenadora</sub><br>
-  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard da Coordenadora" width="600"><br>
+  <img src="../assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -753,7 +756,7 @@ Caso o usuário seja a coordenadora pedagógica, após realizar o login, ele ser
 
 <div align="center">
   <sub>Figura 32 — Wireframe das Turmas da Coordenadora</sub><br>
-  <img src="./assets/wireframeTurmasCoordenadora.png" alt="Wireframe das Turmas da Coordenadora" width="600"><br>
+  <img src="../assets/wireframeTurmasCoordenadora.png" alt="Wireframe das Turmas da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -763,7 +766,7 @@ Ao clicar em “Turmas”, o coordenador será direcionado para uma área que ap
 
 <div align="center">
   <sub>Figura 33 — Wireframe Alunos da Coordenadora</sub><br>
-  <img src="./assets/wireframeAlunosCoordenadora.png" alt="Wireframe Alunos da Coordenadora" width="600"><br>
+  <img src="../assets/wireframeAlunosCoordenadora.png" alt="Wireframe Alunos da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -773,7 +776,7 @@ Ao selecionar uma turma específica, o sistema exibirá os estudantes correspond
 
 <div align="center">
   <sub>Figura 34 — Wireframe Perfil de aluno da Coordenadora</sub><br>
-  <img src="./assets/wireframePerfilAlunoCoordenadora.png" alt="Wireframe Perfil de aluno da Coordenadora" width="600"><br>
+  <img src="../assets/wireframePerfilAlunoCoordenadora.png" alt="Wireframe Perfil de aluno da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -783,7 +786,7 @@ Após selecionar o perfil de um aluno, o sistema exibirá seus dados, sendo poss
 
 <div align="center">
   <sub>Figura 35 — Wireframe Comunicados da Coordenadora</sub><br>
-  <img src="./assets/wireframeComunicadosCoordenadora.png" alt="Wireframe Comunicados da Coordenadora" width="600"><br>
+  <img src="../assets/wireframeComunicadosCoordenadora.png" alt="Wireframe Comunicados da Coordenadora" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -794,7 +797,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga de
 
 <div align="center">
   <sub>Figura 36 — Wireflow da Psicóloga</sub><br>
-  <img src="./assets/wireflowPsicologa.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
+  <img src="../assets/wireflowPsicologa.jpeg" alt="Wireflow da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -802,7 +805,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão da psicóloga de
 
 <div align="center">
   <sub>Figura 37 — Wireframe lista de alunos da Psicóloga</sub><br>
-  <img src="./assets/wireframeListaAlunosPsicologa.png" alt="Wireframe lista de alunos da Psicóloga" width="600"><br>
+  <img src="../assets/wireframeListaAlunosPsicologa.png" alt="Wireframe lista de alunos da Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alunos é iniciado pela tela de Relatório de Alunos. Nessa interface, é apresentada uma listagem com os estudantes cadastrados, incluindo informações como nome e status. A tela também disponibiliza funcionalidades de organização e busca, como ordenação alfabética, filtro por registros recentes e uma barra de pesquisa, permitindo localizar os alunos de forma rápida e eficiente.
@@ -811,7 +814,7 @@ Caso o usuário seja a psicóloga, o acesso ao módulo de acompanhamento dos alu
 
 <div align="center">
   <sub>Figura 38 — Wireframe Prontuários de alunos Psicóloga</sub><br>
-  <img src="./assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuários de alunos Psicóloga" width="600"><br>
+  <img src="../assets/wireframeProntuariosPsicologa.png" alt="Wireframe Prontuários de alunos Psicóloga" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 Ao selecionar um aluno, a psicóloga é direcionada ao Prontuário do Aluno, onde são exibidas informações pessoais. Essa tela centraliza os dados do acompanhamento psicológico, facilitando o acesso ao histórico de consultas do estudante. Dentro do prontuário, destaca-se a seção de Relatório da Consulta, que apresenta informações detalhadas do atendimento realizado, incluindo data e hora, profissional responsável, motivo da consulta e a análise ou diagnóstico elaborado. Também há a seção de Descrição da Consulta, que permite registrar, de forma estruturada e resumida, o que foi observado durante o atendimento. Essas informações também poderão ficar disponíveis para outros funcionários autorizados. Além disso, há a seção de Principais Tópicos, que resume os pontos mais relevantes discutidos na consulta. Essa visão simplificada auxilia na rápida compreensão do caso.
@@ -821,7 +824,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro
 
 <div align="center">
   <sub>Figura 39 — Wireflow do Gestor</sub><br>
-  <img src="./assets/wireflowGestor.jpeg" alt="Wireflow do Gestor" width="600"><br>
+  <img src="../assets/wireflowGestor.jpeg" alt="Wireflow do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -829,7 +832,7 @@ Na figura abaixo, é apresentado o wireflow referente à visão do gestor dentro
 
 <div align="center">
   <sub>Figura 40 — Wireframe do Dashboard do Gestor</sub><br>
-  <img src="./assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard do Gestor" width="600"><br>
+  <img src="../assets/wireframeDashboardCoordenadora.png" alt="Wireframe do Dashboard do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -839,7 +842,7 @@ Ao realizar o login, o gestor é direcionado para o dashboard principal, que exi
 
 <div align="center">
   <sub>Figura 41 — Wireframe Turmas do Gestor</sub><br>
-  <img src="./assets/gestorTurmas.png" alt="Wireframe Turmas do Gestor" width="600"><br>
+  <img src="../assets/gestorTurmas.png" alt="Wireframe Turmas do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -849,7 +852,7 @@ Ao acessar "Turmas" no menu lateral, o gestor visualiza a lista de turmas cadast
 
 <div align="center">
   <sub>Figura 42 — Wireframe Turma Geral do Gestor</sub><br>
-  <img src="./assets/gestorTurmaGeral.png" alt="Wireframe Turma Geral do Gestor" width="600"><br>
+  <img src="../assets/gestorTurmaGeral.png" alt="Wireframe Turma Geral do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -859,7 +862,7 @@ Ao selecionar "Geral", o gestor visualiza todos os alunos da instituição em um
 
 <div align="center">
   <sub>Figura 43 — Wireframe Turma Específica do Gestor</sub><br>
-  <img src="./assets/gestorTurmaX.png" alt="Wireframe Turma Específica do Gestor" width="600"><br>
+  <img src="../assets/gestorTurmaX.png" alt="Wireframe Turma Específica do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -868,7 +871,7 @@ Ao selecionar uma turma específica, o gestor acessa os alunos pertencentes a el
 #### Perfil do aluno para o Gestor
 <div align="center">
   <sub>Figura 44 — Wireframe Perfil Individual do Gestor</sub><br>
-  <img src="./assets/gestorIndividdual.png" alt="Wireframe Perfil Individual do Gestor" width="600"><br>
+  <img src="../assets/gestorIndividdual.png" alt="Wireframe Perfil Individual do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -877,7 +880,7 @@ Ao clicar em um aluno, o gestor acessa seu perfil completo, com nome, RA e statu
 #### Comunicados para o Gestor
 <div align="center">
   <sub>Figura 45 — Wireframe Comunicados do Gestor</sub><br>
-  <img src="./assets/wireframeGestorComunicados.jpeg" alt="Wireframe Comunicados do Gestor" width="600"><br>
+  <img src="../assets/wireframeGestorComunicados.jpeg" alt="Wireframe Comunicados do Gestor" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -894,7 +897,7 @@ Para utilizá-lo, o leitor deve consultar cada seção como uma referência a se
 
 <div align="center">
   <sub>Figura 46 — Paleta de cores</sub><br>
-  <img src="./assets/paletaDeCores.png" alt="Paleta de cores" width="600"><br>
+  <img src="../assets/paletaDeCores.png" alt="Paleta de cores" width="600"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -978,7 +981,7 @@ A aplicação utiliza exclusivamente a família tipográfica Poppins, fonte geom
 
 <div align="center">
   <sub>Figura 47 — Tipografia da plataforma</sub><br>
-  <img src="./assets/tipografiaPulse.png" alt="Tipografia da plataforma" width="1200"><br>
+  <img src="../assets/tipografiaPulse.png" alt="Tipografia da plataforma" width="1200"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -986,11 +989,11 @@ Essa hierarquia segue os princípios do sistema de design atômico (Frost, 2016)
 
 ### 3.4.3 Iconografia e imagens 
 
-A iconografia do projeto desempenha um papel essencial na construção da identidade visual da plataforma, tornando a navegação mais intuitiva, organizada e acessível. Para garantir consistência visual e compatibilidade com aplicações web, foi utilizada a biblioteca [Material Design Icons](https://www.figma.com/community/file/1014241558898418245) disponível no Figma, reconhecida por oferecer ícones modernos, padronizados e de fácil compreensão.
+A iconografia do projeto desempenha um papel essencial na construção da identidade visual da plataforma, tornando a navegação mais intuitiva, organizada e acessível. Para garantir consistência visual e compatibilidade com aplicações web, foi utilizada a biblioteca [Lucide Icons](https://www.figma.com/community/plugin/939567362549682242) disponível no Figma, reconhecida por oferecer ícones modernos, padronizados e de fácil compreensão.
 
 <div align="center">
   <sub>Figura 48 — Iconografia da plataforma</sub><br>
-  <img src="./assets/iconografia.png" alt="Iconografia da plataforma" width="1100"><br>
+  <img src="../assets/iconografia.png" alt="Iconografia da plataforma" width="1100"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1008,7 +1011,7 @@ O protótipo do gestor foi desenvolvido com o objetivo de centralizar as princip
 
 <div align="center">
   <sub>Figura 49 — Protótipo inicial e dashboard do Gestor</sub><br>
-  <img src="./assets/prototiposGestor/dashboard.png" alt="Protótipo inicial e dashboard do Gestor" width="900"><br>
+  <img src="../assets/prototiposGestor/dashboard.png" alt="Protótipo inicial e dashboard do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1018,7 +1021,7 @@ A Tela de Dashboard do Gestor foi desenvolvida para centralizar os principais in
 ### 3.5.1.2  Tela de turmas do Gestor
 <div align="center">
   <sub>Figura 50 — Protótipo turmas do Gestor</sub><br>
-  <img src="./assets/prototiposGestor/turmas.png" alt="Protótipo turmas do Gestor" width="900"><br>
+  <img src="../assets/prototiposGestor/turmas.png" alt="Protótipo turmas do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1028,7 +1031,7 @@ A Tela de Turmas do Gestor foi criada para organizar visualmente todas as turmas
 ### 3.5.1.3  Tela de turma específica do Gestor
 <div align="center">
   <sub>Figura 51 — Protótipo turma específica do Gestor</sub><br>
-  <img src="./assets/prototiposGestor/turma.png" alt="Protótipo turma específica do Gestor" width="900"><br>
+  <img src="../assets/prototiposGestor/turma.png" alt="Protótipo turma específica do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1038,7 +1041,7 @@ A Tela de Turma Específica apresenta detalhadamente os alunos pertencentes a um
 ### 3.5.1.4  Tela de Perfil Individual do Gestor
 <div align="center">
   <sub>Figura 52 — Protótipo perfil individual do Gestor</sub><br>
-  <img src="./assets/prototiposGestor/perfil.png" alt="Protótipo perfil individual do Gestor" width="900"><br>
+  <img src="../assets/prototiposGestor/perfil.png" alt="Protótipo perfil individual do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1048,7 +1051,7 @@ A Tela de Perfil Individual do Gestor centraliza todas as informações relacion
 ### 3.5.1.5  Tela de Comunicados do Gestor
 <div align="center">
   <sub>Figura 53 — Protótipo comunicados do Gestor</sub><br>
-  <img src="./assets/prototiposGestor/comunicados.png" alt="Protótipo comunicados do Gestor" width="900"><br>
+  <img src="../assets/prototiposGestor/comunicados.png" alt="Protótipo comunicados do Gestor" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1065,7 +1068,7 @@ As seis telas apresentadas cobrem o fluxo completo de navegação da Coordenador
 
 <div align="center">
   <sub>Figura 54 — Protótipo de Alta da Coordenadora Pedagógica - Dashboard</sub><br>
-  <img src="./assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraDashboard.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1075,7 +1078,7 @@ O Dashboard de Impacto é a primeira tela que a Coordenadora Pedagógica vê ap�
 
 <div align="center">
   <sub>Figura 55 — Protótipo de Alta da Coordenadora Pedagógica - Turmas</sub><br>
-  <img src="./assets/prototipoCoordenadoraTurmas.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraTurmas.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1085,7 +1088,7 @@ A Tela de Turmas funciona como ponto de partida para o acompanhamento dos grupos
 
 <div align="center">
   <sub>Figura 56 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Geral</sub><br>
-  <img src="./assets/prototipoCoordenadoraTurmaGeral.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraTurmaGeral.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1095,7 +1098,7 @@ Acessada pela seção "Geral" na Tela de Turmas, essa visão reúne todos os alu
 
 <div align="center">
   <sub>Figura 57 — Protótipo de Alta da Coordenadora Pedagógica - Turmas Específica</sub><br>
-  <img src="./assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraTurmaEspecifica.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1106,7 +1109,7 @@ Ao selecionar uma turma específica, a Coordenadora chega à listagem dos alunos
 
 <div align="center">
   <sub>Figura 58 — Protótipo de Alta da Coordenadora Pedagógica - Perfil do Aluno Individual</sub><br>
-  <img src="./assets/prototipoCoordenadoraPerfilIndividual.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraPerfilIndividual.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1117,7 +1120,7 @@ A Tela de Perfil Individual abre quando a Coordenadora seleciona um aluno na lis
 
 <div align="center">
   <sub>Figura 59 — Protótipo de Alta da Coordenadora Pedagógica - Comunicados</sub><br>
-  <img src="./assets/prototipoCoordenadoraComunicados.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototipoCoordenadoraComunicados.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1131,7 +1134,7 @@ O protótipo de alta fidelidade desenvolvido para a psicóloga tem como objetivo
 
 <div align="center">
   <sub>Figura 60 — Protótipo de Alta da piscóloga - lista geral de alunos</sub><br>
-  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa1.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototiposAluno/protótipoAltaFidelidadePiscologa1.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1141,7 +1144,7 @@ A Tela de Listagem de Alunos foi desenvolvida para fornecer à psicóloga uma vi
 
 <div align="center">
   <sub>Figura 61 — Protótipo de Alta da piscóloga - Visualização específica de um aluno</sub><br>
-  <img src="./assets/prototiposAluno/protótipoAltaFidelidadePiscologa2.png" alt="Tipografia da plataforma" width="900"><br>
+  <img src="../assets/prototiposAluno/protótipoAltaFidelidadePiscologa2.png" alt="Tipografia da plataforma" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1156,7 +1159,7 @@ O protótipo do aluno foi desenvolvido com o objetivo de oferecer uma experiênc
 
 <div align="center">
   <sub>Figura 62 — Protótipo de Alta do Aluno - Meus Dados</sub><br>
-  <img src="./assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno1.png" alt="Prototipo do Aluno 1" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1166,7 +1169,7 @@ A Tela Meus Dados foi desenvolvida para centralizar as principais informações 
 
 <div align="center">
   <sub>Figura 63 — Protótipo de Alta do Aluno - Altera Dados</sub><br>
-  <img src="./assets/prototiposAluno/prototipoAluno2.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno2.png" alt="Prototipo do Aluno 1" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1176,7 +1179,7 @@ A Tela Alteração de Dados permite que o aluno atualize suas informações de c
 
 <div align="center">
   <sub>Figura 64 — Protótipo de Alta do Aluno - Jornada</sub><br>
-  <img src="./assets/prototiposAluno/prototipoAluno3.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno3.png" alt="Prototipo do Aluno 1" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1186,7 +1189,7 @@ A Tela Jornada foi criada para apresentar ao aluno seu histórico completo dentr
 
 <div align="center">
   <sub>Figura 65 — Protótipo de Alta do Aluno - Comunicados</sub><br>
-  <img src="./assets/prototiposAluno/prototipoAluno4.png" alt="Prototipo do Aluno 1" width="900"><br>
+  <img src="../assets/prototiposAluno/prototipoAluno4.png" alt="Prototipo do Aluno 1" width="900"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1200,7 +1203,7 @@ O protótipo mobile do aluno foi desenvolvido para garantir acesso às principai
 
 <div align="center">
   <sub>Figura 66 — Wireframe Portal do Aluno Mobile — Meus Dados</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileDados.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1210,7 +1213,7 @@ A Tela Meus Dados (Mobile) foi desenvolvida para permitir que o aluno visualize 
 
 <div align="center">
   <sub>Figura 67 — Wireframe Portal do Aluno Mobile — Meus Dados Editar</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileDadosEditar.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1220,7 +1223,7 @@ A Tela Editar Dados (Mobile) permite que o aluno atualize suas informações de 
 
 <div align="center">
   <sub>Figura 68 — Wireframe Portal do Aluno - Jornada</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileJornada.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1231,7 +1234,7 @@ A Tela Jornada (Mobile) apresenta ao aluno sua trajetória dentro da Pulse Mais 
 
 <div align="center">
   <sub>Figura 69 — Wireframe Portal do Aluno - Comunicados</sub><br>
-  <img src="./assets/prototipoMobile/prototipoMobileComunicados.png" alt="Prototipo do Aluno 1" width="400"><br>
+  <img src="../assets/prototipoMobile/prototipoMobileComunicados.png" alt="Prototipo do Aluno 1" width="400"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1324,7 +1327,7 @@ Além disso, o Modelo ER Conceitual permitiu organizar e visualizar como os dado
 
 <div align="center">
   <sub>Figura 70 — Modelo de Entidade-Relacionamento (ER)</sub><br>
-  <img src="./assets/diagramaConceitual.jpg" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
+  <img src="../assets/diagramaConceitual.jpg" width="90%" alt="Modelo de Entidade-Relacionamento (ER)"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1334,7 +1337,7 @@ Nessa secção desenvolvemos o DER lógico é a etapa intermediária entre o mod
 
 <div align="center">
   <sub>Figura 71 — Diagrama de Entidades-Relacionais (DER) lógico</sub><br>
-  <img src="./assets/DiagramaLogico.png" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
+  <img src="../assets/DiagramaLogico.png" width="80%" alt="Diagrama de Entidades-Relacionais (DER) lógico"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -1597,10 +1600,9 @@ Esses operadores podem ser combinados com recursos como `JOIN` (que conecta tabe
 
 A importância dessas consultas está em apoiar a **tomada de decisão**: elas permitem identificar problemas, segmentar informações e manter os dados atualizados. Cada consulta apresentada a seguir vem acompanhada de sua **expressão lógica proposicional** e **tabela verdade**, mostrando a estrutura lógica formal por trás de cada comando SQL.
 
-#enzo
 
 Essa consulta SQL é utilizada para buscar informações dos alunos, relacionando dados das tabelas Aluno, Turma, participa e Evento através de múltiplos JOINs. A consulta retorna o nome do aluno, a turma em que ele está matriculado e o tema do evento em que participou. Além disso, aplica condições lógicas utilizando os operadores OR e NOT, selecionando alunos que pertencem à categoria “Risco” ou que participaram de eventos da categoria “Tecnologia”, excluindo aqueles que são ex-alunos. Dessa forma, a consulta permite identificar alunos ativos que possuem relevância para acompanhamento acadêmico e participação em atividades tecnológicas.
-| #1 | Consulta SELECT com múltiplos JOINs e OR + NOT |
+| 1 | Consulta SELECT com múltiplos JOINs e OR + NOT |
 | --- | --- |
 | **Expressão SQL** | SELECT a.nome, t.nome_turma, e.tema FROM Aluno a JOIN Turma t ON a.id_turma = t.id_turma JOIN participa p ON a.ra = p.id_aluno JOIN Evento e ON p.id_evento = e.id_evento WHERE (a.categoria = 'Risco' OR e.categoria = 'Tecnologia') AND NOT (a.ex_aluno = 1); |
 | **Proposições lógicas** | $A$: O aluno é da categoria 'Risco' (a.categoria = 'Risco') <br> $B$: O evento é da categoria 'Tecnologia' (e.categoria = 'Tecnologia') <br> $C$: O aluno é ex-aluno (a.ex_aluno = 1) |
@@ -1609,14 +1611,13 @@ Essa consulta SQL é utilizada para buscar informações dos alunos, relacionand
 
 
 Essa consulta SQL é utilizada para atualizar registros da tabela Alerta. O comando altera o valor do campo status para 1, indicando que o alerta foi ativado. A atualização ocorre apenas para os alunos cujos IDs estejam presentes na lista definida pela cláusula IN. Esse tipo de consulta é útil para realizar atualizações em grupo de forma rápida e eficiente, permitindo ativar alertas de múltiplos alunos ao mesmo tempo sem a necessidade de executar vários comandos separados.
-| #2 | UPDATE com condição IN |
+| 2 | UPDATE com condição IN |
 | --- | --- |
 | **Expressão SQL** | UPDATE Alerta SET status = 1 WHERE id_aluno IN (1, 2, 3); |
 | **Proposições lógicas** | $A$: O ID do aluno está na lista (id_aluno IN (1, 2, 3)) <br> $B$: O status do alerta será ativado (status = 1) |
 | **Expressão lógica proposicional** | $A \rightarrow B$ |
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \rightarrow B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
-#rapha
 
 Em seguida, essa consulta realiza a junção entre as tabelas Aluno, Relatório e Psicólogo com o objetivo de listar informações relacionadas aos atendimentos psicológicos realizados para alunos ativos. A instrução seleciona o nome do aluno, a data do relatório, as observações registradas e o nome do psicólogo responsável. O relacionamento ocorre por meio das chaves estrangeiras id_aluno e id_psicologo, conectando os dados dos alunos aos relatórios e aos profissionais responsáveis. Além disso, a cláusula WHERE filtra apenas os psicólogos cujo cargo seja “clinica” e alunos com status “ativo”, retornando somente os registros que atendem a esses critérios.
 
@@ -1636,11 +1637,10 @@ Para realizar uma atualização na tabela Empregabilidade, alterando o status do
 | **Expressão lógica proposicional** | $A \land \neg B$ |
 | **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$\neg B$</th>  <th>$A \land \neg B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>F</td> <td>F</td> </tr> </tbody> </table> |
 
-#miguel
 
 Esta consulta tem como objetivo identificar alunos em risco de evasão que estão atualmente ativos no programa. A consulta busca alunos cujo status seja "ativo" E que possuam alertas ativos vinculados ao seu registro. É uma consulta crítica para a equipe pedagógica, pois permite o monitoramento proativo de alunos que precisam de intervenção imediata para evitar a desistência do curso.
 
-#5 |  SELECT com WHERE e AND
+5 |  SELECT com WHERE e AND
 --- | ---
 **Expressão SQL** | SELECT * FROM Aluno a, Alerta al WHERE (a.status = 'ativo' AND al.status = TRUE);
 **Proposições lógicas** | $A$: O status do aluno é 'ativo' (a.status = 'ativo') <br> $B$: O status do alerta é verdadeiro (al.status = TRUE)
@@ -1650,18 +1650,13 @@ Esta consulta tem como objetivo identificar alunos em risco de evasão que estã
 
 Esta consulta tem como objetivo buscar alunos cujo nome inicie com a letra "A" OU que possuam e-mail primário do domínio Gmail. É útil para campanhas de comunicação segmentada, permitindo localizar alunos por diferentes critérios de identificação de forma flexível, sem exigir que todas as condições sejam atendidas simultaneamente.
 
-#6 |  SELECT com LIKE e OR
+6 |  SELECT com LIKE e OR
 --- | ---
 **Expressão SQL** | SELECT * FROM Aluno WHERE (nome LIKE 'A%' OR email_primario LIKE '%@gmail.com');
 **Proposições lógicas** | $A$: O nome do aluno começa com 'A' (nome LIKE 'A%') <br> $B$: O e-mail primário pertence ao domínio Gmail (email_primario LIKE '%@gmail.com')
 **Expressão lógica proposicional** | $A \lor B$
 **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \lor B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table>
 
-
-
-
-
-#samuel
 
 Essa consulta SQL é utilizada para buscar os eventos cadastrados no sistema, filtrando os registros na tabela Evento. O filtro retorna todos os campos associados ao evento que atendam aos critérios especificados. Nesse caso, foi aplicado condições lógicas utilizando o operador OR, selecionando os eventos cuja sede seja a FIAP ou a Alest ou aqueles que estão na categoria Palestra. Dessa forma, a consulta permite identificar e concentrar em uma única listagem todas as atividades institucionais de interesse realizadas nessas localidades específicas ou que possuam esse formato de apresentação.
 
@@ -1677,9 +1672,9 @@ Essa consulta SQL é utilizada para excluir os registros de notificações do si
 | 8 | DELETE com condição IN + AND |
 | --- | --- |
 | **Expressão SQL** | DELETE FROM Alerta WHERE tipo IN (‘informativo’, ‘lembrete’) AND status = ‘resolvido’|
-| **Proposições lógicas** | $A$: O tipo do alerta é informativo ou lembrete)  <br> $B$: O status do alerta é resolvido <br> $C$: O alerta será excluído |
-| **Expressão lógica proposicional** | $(A \land B) \rightarrow C$ |
-| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$C$</th> <th>$(A \land B)$</th> <th>$(A \land B) \rightarrow C$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> <td>F</td> <td>V</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
+| **Proposições lógicas** | $A$: O tipo do alerta é informativo ou lembrete <br> $B$: O status do alerta é resolvido |
+| **Expressão lógica proposicional** | $A \land B$ |
+| **Tabela Verdade** | <table> <thead> <tr> <th>$A$</th> <th>$B$</th> <th>$A \land B$</th> </tr> </thead> <tbody> <tr> <td>F</td> <td>F</td> <td>F</td> </tr> <tr> <td>F</td> <td>V</td> <td>F</td> </tr> <tr> <td>V</td> <td>F</td> <td>F</td> </tr> <tr> <td>V</td> <td>V</td> <td>V</td> </tr> </tbody> </table> |
 
 ## 3.7 WebAPI e endpoints (sprints 3 e 4)
 
@@ -1723,7 +1718,7 @@ Authorization: Bearer <token>
   "ra": 1,
   "nome": "Carlos Sales",
   "cpf": "202.090.459-50",
-  "foto": "assets/fotoPerfilCarlosSales.png",
+  "foto": "../assets/fotoPerfilCarlosSales.png",
   "data_nasc": "29-08-2007",
   "idTurma": 1,
   "status": "Capacitado",
@@ -1950,7 +1945,7 @@ Authorization: Bearer <token>
  {
   "ra": 1,
   "nome": "Carlos Sales",
-  "foto": "assets/fotoPerfilCarlosSales.png",
+  "foto": "../assets/fotoPerfilCarlosSales.png",
   "idTurma": 1,
   "status": "Capacitado",
   "genero": "Masculino",
@@ -1969,6 +1964,8 @@ Authorization: Bearer <token>
     }
 
 }; 
+
+```
 
 `404 Not Found`
 ```json
@@ -4558,15 +4555,15 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 
 ### 3.8.1. Autenticação
 
-*Descreva o fluxo de autenticação implementado: persistência de senha com hash bcrypt/argon2 (parâmetros de custo explícitos e justificados), validação de credenciais e criação de sessão. Senhas em texto plano no banco não são aceitas.*
+O login é centralizado em `POST /auth/login` e recebe perfil, e-mail ou chave primária (RA/RM) e senha. As quatro tabelas de persona possuem a coluna `senha_hash`, preenchida pela migração `002_autenticacao.sql`. O hash é gerado com bcrypt pelo `pgcrypto`, usando custo 12; nenhuma senha é persistida ou devolvida em texto plano. Após validar simultaneamente identificador, senha e perfil, o back-end cria a sessão e retorna apenas os dados mínimos do usuário e a tela permitida.
 
 ### 3.8.2. Controle de sessão
 
-*Descreva o controle de sessão baseado em `session id` persistido em tabela própria, com expiração. Se optar por JWT, justifique a escolha explicando os trade-offs (stateless, não revogável, payload exposto).*
+A sessão utiliza um token assinado por HMAC-SHA-256, armazenado em cookie `HttpOnly`, `SameSite=Strict` e `Secure` em produção, com validade de oito horas. A abordagem stateless evita uma consulta de sessão a cada requisição, mas a revogação individual antes da expiração não é imediata; por isso o prazo é limitado e o logout remove o cookie. O payload assinado contém apenas id, nome, e-mail, perfil e expiração, sem senha ou hash. O segredo de assinatura é fornecido por `AUTH_SECRET` e é obrigatório em produção.
 
 ### 3.8.3. Autorização
 
-*Descreva as regras de autorização por rota e por operação, baseadas no perfil do usuário autenticado. A verificação deve ocorrer no backend — o frontend nunca é fonte de verdade para autorização.*
+O middleware do back-end valida a sessão antes das rotas funcionais e aplica autorização por perfil. Alunos só podem consultar ou alterar o RA presente na própria sessão; coordenadoras, gestores e psicólogas acessam apenas os módulos permitidos, e rotas com RM próprio exigem correspondência com a sessão. Tentativas sem sessão retornam 401 e tentativas de acessar outro usuário ou perfil retornam 403. Identificadores enviados por URL, `localStorage` ou cabeçalhos do front-end não são considerados fonte de autorização.
 
 ### 3.8.4. Estratégias de Resiliência
 
@@ -4574,42 +4571,45 @@ O endpoint relacionado ao RF019 está documentado junto ao RF011 em `PATCH /gest
 
 ## 3.9. Matriz de Rastreabilidade (RTM) (sprints 3 a 5)
 
-| Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Evidência |
-|---|---|---|---|---|---|---|---|---|
-| Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/alunos/:ra` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Validar retorno 200 com dados do aluno; 404 para RA inexistente |
-| Aluno | RF005 | RN010, RN011 | `PATCH` | `/alunos/:ra` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Atualizar e-mail/telefone; confirmar bloqueio de campos de jornada/frequência |
-| Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Retornar turmas, aulas, eventos e status de empregabilidade do aluno |
-| Aluno | RF007 | — | `GET` | `/aluno/:ra/certificados` | Portal do Aluno — Jornada | US03 | CT-A04 | Listar certificados conquistados; 404 para RA inexistente |
-| Aluno | RF011, RF012 | RN012, RN016 | `GET` | `/aluno/:ra/alertas` | Portal do Aluno — Alertas | US11 | CT-A05 | Exibir banner de alerta quando frequência < limite; ausência de banner quando dentro do limite |
-| Gestor, Coordenador | RF002, RF003 | RN001, RN004 | `GET` | `/gestor/:rm/alunos` e `/coordenadora/:rm/alunos` | Lista de Alunos | US01, US02, US06 | CT-G01 | Retornar lista paginada; 403 para perfil sem permissão |
-| Gestor, Coordenador | RF002, RF003 | RN001 | `POST` | `/gestao/alunos` | Lista de Alunos — Cadastro | US02 | CT-G02 | Criar aluno; 409 para CPF duplicado; 400 para campos obrigatórios ausentes |
-| Gestor, Coordenador | RF002, RF003 | RN004 | `GET` | `/gestor/:rm/alunos/:ra` | Perfil do Aluno (Gestão) | US02 | CT-G03 | Retornar perfil completo com turma e empregabilidade; 404 para RA inexistente |
-| Coordenador | RF006 | RN001 | `GET` | `/gestao/turmas` | Gestão de Turmas | US01 | CT-G04 | Listar turmas com total de alunos vinculados e paginação |
-| Coordenador | RF006 | RN001 | `POST` | `/gestao/turmas` | Gestão de Turmas — Nova Turma | US01 | CT-G05 | Criar turma; 422 quando `data_fim` anterior a `data_inicio`; 404 coordenador inexistente |
-| Coordenador | RF006 | — | `GET` | `/gestao/turmas/:id` | Gestão de Turmas — Detalhe | US01 | CT-G06 | Retornar turma com lista de alunos vinculados; 404 para ID inexistente |
-| Coordenador | RF006 | — | `PUT` | `/gestao/turmas/:id` | Gestão de Turmas — Editar | US01 | CT-G07 | Substituição completa dos dados; 422 para datas inválidas |
-| Coordenador | RF006 | — | `POST` | `/gestao/turmas/:id/alunos` | Gestão de Turmas — Associar Aluno | US01 | CT-G08 | Associar aluno; 409 para aluno já vinculado; 404 para turma ou aluno inexistente |
-| Coordenador | RF008 | RN006, RN012 | `POST` | `/gestao/alunos/:ra/frequencia/aulas` | Registro de Frequência — Aulas | US09 | CT-G09 | Registrar presença; 422 para data futura (RN006); 409 para registro duplicado |
-| Gestor, Coordenador | RF008 | — | `GET` | `/gestao/alunos/:ra/frequencia/aulas` | Registro de Frequência — Aulas | US09 | CT-G10 | Retornar histórico com percentual de presença |
-| Coordenador | RF008 | RN006 | `POST` | `/gestao/alunos/:ra/frequencia/eventos` | Registro de Frequência — Eventos | US09 | CT-G11 | Registrar participação em evento; 422 para data futura |
-| Gestor, Coordenador | RF008 | RN012 | `GET` | `/gestao/turmas/:id/frequencia` | Dashboard — Frequência por Turma | US09 | CT-G12 | Retornar percentual de presença e flag de alerta por aluno da turma |
-| Coordenador | RF009 | RN007, RN008, RN019 | `POST` | `/gestao/alunos/:ra/emprego` | Registro de Emprego | US07 | CT-G13 | Registrar emprego; 409 se já existir emprego ativo (RN007); marcos de retenção só ativados com `data_inicio` preenchida (RN019) |
-| Coordenador | RF009 | RN007, RN017 | `PATCH` | `/gestao/alunos/:ra/emprego/:id_emprego` | Registro de Emprego — Encerrar | US07 | CT-G14 | Encerrar emprego; 422 para data anterior ao início; registro mantido como histórico (RN017) |
-| Gestor, Coordenador | RF009 | RN009, RN017 | `GET` | `/gestao/alunos/:ra/emprego` | Perfil do Aluno — Empregabilidade | US07 | CT-G15 | Retornar histórico; emprego ativo identificado pela ausência de `data_encerramento`; inativos ignorados nos contadores (RN009) |
-| Gestor, Coordenador | RF010 | RN009, RN018 | `GET` | `/dashboard` | Dashboard — Indicadores Gerais | US01 | CT-G16 | Validar contadores: alunos ativos, formados, empregados e alertas ativos; evadidos excluídos (RN018) |
-| Gestor, Coordenador | RF010 | RN012 | `GET` | `/dashboard/frequencia` | Dashboard — Frequência | US09 | CT-G17 | Retornar frequência consolidada; filtro `apenas_alertas=true` deve retornar só alunos em risco |
-| Gestor, Coordenador | RF010 | RN009, RN019 | `GET` | `/dashboard/empregabilidade` | Dashboard — Empregabilidade | US07 | CT-G18 | Retornar distribuição por faixa salarial e taxas de retenção (3, 6 e 12 meses); marcos só calculados com `data_inicio` preenchida |
-| Gestor, Coordenador | RF011, RF012 | RN012, RN013, RN016 | `GET` | `/gestao/alertas` | Alertas de Evasão | US09 | CT-G19 | Listar alertas ativos gerados automaticamente; filtro por turma; 403 para perfil sem permissão |
-| Psicóloga | RF013 | RN003, RN005, RN014, RN015 | `POST` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Registrar | US05 | CT-P01 | Registrar atendimento; 403 para perfil não-psicólogo (RN003/RN005); registros imutáveis após criação (RN014) |
-| Psicóloga, Gestor | RF013, RF014 | RN002, RN003, RN005 | `GET` | `/psicologo/alunos/:id/prontuario` | Prontuário Psicológico — Visualizar | US05 | CT-P02 | Psicóloga recebe histórico completo; Gestor recebe apenas `info_simplificada` (RN002); 403 para outros perfis |
-| Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Filtrar por idade, gênero, empregabilidade, turma, eventos e `ex_aluno`; retornar lista vazia (não 404) quando nenhum aluno corresponde |
-| Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Disparar e-mail para alunos ativos com e-mail cadastrado; registrar no histórico do portal; 403 para perfil sem permissão |
-| Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Importar CSV válido; conflitos sinalizados sem sobrescrever automaticamente; confirmação explícita do coordenador necessária para salvar |
-| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Listar anotações do aluno; 404 para RA inexistente |
-| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Criar anotação com autor e conteúdo; rejeitar campos obrigatórios ausentes |
-| Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Atualizar anotação existente; rejeitar corpo vazio |
-| Gestor, Coordenador | RF018 | RN022 | `DELETE` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G26 | Remover anotação; 404 para anotação inexistente |
-| Gestor, Coordenador | RF011, RF019 | RN023 | `PATCH` | `/gestao/alertas/:id/resolver` | Alertas de Evasão | US09 | CT-G27 | Resolver alerta e registrar a data de resolução |
+
+| Persona | RF | RN | Método | Endpoint | Tela | US | Teste | Status | Evidência |
+|---|---|---|---|---|---|---|---|---|---|
+| Aluno | RF001, RF005 | RN001, RN010 | `GET` | `/aluno/:ra` | Portal do Aluno — Dados | US03, US04 | CT-A01 | Implementado | CT-A01 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Aluno | RF005 | RN010, RN011 | `PATCH` | `/aluno/:ra` | Portal do Aluno — Editar Perfil | US04 | CT-A02 | Implementado | CT-A02 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
+| Aluno | RF007 | — | `GET` | `/aluno/:ra/jornada` | Portal do Aluno — Jornada | US03 | CT-A03 | Implementado | CT-A03 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Aluno | RF007 | — | `GET` | `/aluno/:ra/certificados` | Portal do Aluno — Jornada | US03 | CT-A04 | Implementado | CT-A04 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Aluno | RF011, RF012 | RN012, RN016 | `GET` | `/aluno/:ra/alertas` | Portal do Aluno — Alertas | US11 | CT-A05 | Implementado | CT-A05 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF002, RF003 | RN001, RN004 | `GET` | `/gestor/:rm/alunos` e `/coordenadora/:rm/alunos` | Lista de Alunos | US01, US02, US06 | CT-G01 | Implementado | CT-G01 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF002, RF003 | RN001 | `POST` | `/gestao/alunos` (cadastro de aluno) | Lista de Alunos — Cadastro | US02 | CT-G02 | Implementado | CT-G02 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Gestor, Coordenador | RF002, RF003 | RN004 | `GET` | `/gestor/:rm/alunos/:ra` | Perfil do Aluno (Gestão) | US02 | CT-G03 | Implementado | CT-G03 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Coordenador | RF006 | RN001 | `GET` | `/gestao/turmas` | Gestão de Turmas | US01 | CT-G04 | Implementado | CT-G04 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Coordenador | RF006 | RN001 | `POST` | `/gestao/turmas` | Gestão de Turmas — Nova Turma | US01 | CT-G05 | Implementado | CT-G05 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Coordenador | RF006 | — | `GET` | `/gestao/turmas/:id` | Gestão de Turmas — Detalhe | US01 | CT-G06 | Implementado | CT-G06 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Coordenador | RF006 | — | `PUT` | `/gestao/turmas/:id` | Gestão de Turmas — Editar | US01 | CT-G07 | Implementado | CT-G07 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
+| Coordenador | RF006 | — | `POST` | `/gestao/turmas/:id/alunos` | Gestão de Turmas — Associar Aluno | US01 | CT-G08 | Implementado | CT-G08 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Coordenador | RF008 | RN006, RN012 | `POST` | `/gestao/alunos/:ra/frequencia/aulas` | Registro de Frequência — Aulas | US09 | CT-G09 | Implementado | CT-G09 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Gestor, Coordenador | RF008 | — | `GET` | `/gestao/alunos/:ra/frequencia/aulas` | Registro de Frequência — Aulas | US09 | CT-G10 | Implementado | CT-G10 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Coordenador | RF008 | RN006 | `POST` | `/gestao/alunos/:ra/frequencia/eventos` | Registro de Frequência — Eventos | US09 | CT-G11 | Implementado | CT-G11 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Gestor, Coordenador | RF008 | RN012 | `GET` | `/gestao/turmas/:id/frequencia` | Dashboard — Frequência por Turma | US09 | CT-G12 | Implementado | CT-G12 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Coordenador | RF009 | RN007, RN008, RN019 | `POST` | `/gestao/alunos/:ra/emprego` | Registro de Emprego | US07 | CT-G13 | Implementado | CT-G13 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Coordenador | RF009 | RN007, RN017 | `PATCH` | `/gestao/alunos/:ra/emprego/:id_emprego` | Registro de Emprego — Encerrar | US07 | CT-G14 | Implementado | CT-G14 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
+| Gestor, Coordenador | RF009 | RN009, RN017 | `GET` | `/gestao/alunos/:ra/emprego` | Perfil do Aluno — Empregabilidade | US07 | CT-G15 | Implementado | CT-G15 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF010 | RN009, RN018 | `GET` | `/dashboard` | Dashboard — Indicadores Gerais | US01 | CT-G16 | Implementado | CT-G16 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF010 | RN012 | `GET` | `/dashboard/frequencia` | Dashboard — Frequência | US09 | CT-G17 | Implementado | CT-G17 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF010 | RN009, RN019 | `GET` | `/dashboard/empregabilidade` | Dashboard — Empregabilidade | US07 | CT-G18 | Implementado | CT-G18 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF011, RF012 | RN012, RN013, RN016 | `GET` | `/gestao/alertas` | Alertas de Evasão | US09 | CT-G19 | Implementado | CT-G19 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Psicóloga | RF013 | RN003, RN005, RN014, RN015 | `POST` | `/psicologa/:rm/alunos/:ra/relatorios` | Prontuário Psicológico — Registrar | US05 | CT-P01 | Implementado | CT-P01 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Psicóloga, Gestor | RF013, RF014 | RN002, RN003, RN005 | `GET` | `/psicologa/:rm/alunos/:ra/relatorios` | Prontuário Psicológico — Visualizar | US05 | CT-P02 | Implementado | CT-P02 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF015 | — | `GET` | `/gestao/alunos?filtros` | Lista de Alunos — Filtros Avançados | US06 | CT-G20 | Implementado | CT-G20 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF016 | — | `POST` | `/gestao/comunicados` | Comunicados | US08 | CT-G21 | Implementado | CT-G21 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Coordenador | RF017 | — | `POST` | `/gestao/importacao` | Importação CSV | US10 | CT-G22 | Implementado | CT-G22 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Aluno, Gestor | RF004 | RN001, RN003 | `POST` | `/auth/login` e `/auth/logout` | Tela de Login | US01–US11 | CT-AU01 | Implementado | CT-AU01 aprovado (Jest, Seção 5.1); sessão validada no Postman (Fig. 94) |
+| Aluno, Gestor | RF004 | RN001, RN003, RN005 | `GET` | `/auth/me` | Tela de Login | US01–US11 | CT-AU02 | Implementado | CT-AU02 aprovado (Jest, Seção 5.1); perfil retornado conforme sessão (Fig. 94) |
+| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `GET` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G23 | Implementado | CT-G23 aprovado (Jest, Seção 5.1); validação no Postman (Fig. 94) |
+| Gestor, Coordenador | RF018 | RN020, RN021, RN022 | `POST` | `/alunos/:ra/anotacoes` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G24 | Implementado | CT-G24 aprovado (Jest, Seção 5.1); registro conferido no banco (Seção 4.2) |
+| Gestor, Coordenador | RF018 | RN020, RN022 | `PATCH` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G25 | Implementado | CT-G25 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2) |
+| Gestor, Coordenador | RF018 | RN022 | `DELETE` | `/anotacoes/:id` | Perfil do Aluno — Anotações da Equipe | US01, US02 | CT-G26 | Implementado | CT-G26 aprovado (Jest, Seção 5.1); remoção conferida no banco (Seção 4.2) |
+| Gestor, Coordenador | RF011, RF019 | RN023 | `PATCH` | `/gestao/alertas/:id/resolver` | Alertas de Evasão | US09 | CT-G27 | Implementado | CT-G27 aprovado (Jest, Seção 5.1); alteração conferida no banco (Seção 4.2.) |
 
 # <a name="c4"></a>4. Desenvolvimento da Aplicação Web
 
@@ -4627,13 +4627,13 @@ O servidor foi montado em Node.js com Express, tendo TypeScript como linguagem p
 
 <div align="center">
   <sub>Figura 72 — Estrutura de pastas do projeto seguindo o padrão MVC</sub><br>
-  <img src="./assets/secao4_1/estruturaPastas.png" width="35%" alt="Estrutura MVC"><br>
+  <img src="../assets/secao4_1/estruturaPastas.png" width="35%" alt="Estrutura MVC"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 73 — Arquivo app.ts com as rotas registradas e health check</sub><br>
-  <img src="./assets/secao4_1/appTs.png" width="85%" alt="app.ts"><br>
+  <img src="../assets/secao4_1/appTs.png" width="85%" alt="app.ts"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4643,7 +4643,7 @@ A conexão com o PostgreSQL usa o driver oficial pg, com um Pool configurado par
 
 <div align="center">
   <sub>Figura 74 — Configuração da conexão com o banco PostgreSQL</sub><br>
-  <img src="./assets/secao4_1/connectionDB.png" width="80%" alt="connection.ts"><br>
+  <img src="../assets/secao4_1/connectionDB.png" width="80%" alt="connection.ts"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4652,19 +4652,19 @@ A modelagem física foi escrita em um script de migração que cria as 14 tabela
 
 <div align="center">
   <sub>Figura 75 — Script de migração (parte 1): tabelas alerta, aluno, aula e certificado</sub><br>
-  <img src="./assets/secao4_1/migrationSQL1.png" width="80%" alt="migration parte 1"><br>
+  <img src="../assets/secao4_1/migrationSQL1.png" width="80%" alt="migration parte 1"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 76 — Script de migração (parte 2): tabelas contem, coordenador, empregabilidade, evento, frequenta e gestor</sub><br>
-  <img src="./assets/secao4_1/migrationSQL2.png" width="80%" alt="migration parte 2"><br>
+  <img src="../assets/secao4_1/migrationSQL2.png" width="80%" alt="migration parte 2"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 77 — Script de migração (parte 3): tabelas participa, psicologo, relatorio e turma</sub><br>
-  <img src="./assets/secao4_1/migrationSQL3.png" width="80%" alt="migration parte 3"><br>
+  <img src="../assets/secao4_1/migrationSQL3.png" width="80%" alt="migration parte 3"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4672,7 +4672,7 @@ A conexão foi validada com um script de teste que roda uma consulta simples e r
 
 <div align="center">
   <sub>Figura 78 — Teste de conexão com o banco bem-sucedido</sub><br>
-  <img src="./assets/secao4_1/testConnection.png" width="80%" alt="Conexão OK"><br>
+  <img src="../assets/secao4_1/testConnection.png" width="80%" alt="Conexão OK"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4697,7 +4697,7 @@ Os endpoints retornam os status HTTP adequados a cada cenário (200 para sucesso
 
 <div align="center">
   <sub>Figura 79 — Endpoints REST implementados na sprint 3</sub><br>
-  <img src="./assets/secao4_1/endpoints.png" width="90%" alt="Tabela de endpoints"><br>
+  <img src="../assets/secao4_1/endpoints.png" width="90%" alt="Tabela de endpoints"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4711,7 +4711,7 @@ A suíte de testes foi montada com Jest e cobre as quatro camadas do back-end: c
 
 <div align="center">
   <sub>Figura 80 — Suíte de testes Jest executada com 26 testes aprovados</sub><br>
-  <img src="./assets/secao4_1/testesJest.png" width="80%" alt="26 testes passando"><br>
+  <img src="../assets/secao4_1/testesJest.png" width="80%" alt="26 testes passando"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4759,6 +4759,8 @@ Também foram adicionados e refinados fluxos complementares relacionados aos RF0
 
 Durante a sprint 4, parte importante do trabalho foi transformar o protótipo de alta fidelidade em telas reais desenvolvidas com HTML, CSS e JavaScript. A equipe buscou manter a identidade visual definida anteriormente no guia de estilos, preservando elementos como paleta de cores, tipografia, cards de indicadores, navegação lateral, tabelas de alunos, formulários, abas e modais. Com isso, o protótipo deixou de ser apenas uma referência visual estática e passou a compor uma interface navegável dentro da aplicação.
 
+Houve uma mudança na seleção dos ícones, em que o grupo decidiu alterar a biblioteca, a fim de elementos mais simples e limpos, que permitem que o site seja mais fácil de utilizar. A iconografia atualizada está documentada na seção 3.4 de Guia de Estilos.
+
 Além das telas previstas no protótipo, também foi criada uma tela de login para funcionar como ponto inicial de entrada no sistema. Essa tela ainda não representa a autenticação definitiva da plataforma, planejada para a sprint 5, mas já organiza a experiência de acesso e prepara a separação dos fluxos por perfil de usuário.
 
 Para documentar essa transformação do protótipo em interface funcional, os prints das telas implementadas serão acompanhados pelas seguintes descrições:
@@ -4767,7 +4769,7 @@ Para documentar essa transformação do protótipo em interface funcional, os pr
 
 <div align="center">
   <sub>Figura 81 — Tela de Login da Plataforma</sub><br>
-  <img src="./assets/secao4_2/telaLogin.png" width="85%" alt="Tela de Login da Plataforma"><br>
+  <img src="../assets/secao4_2/telaLogin.png" width="85%" alt="Tela de Login da Plataforma"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4775,19 +4777,19 @@ Para documentar essa transformação do protótipo em interface funcional, os pr
 
 <div align="center">
   <sub>Figura 82 — Tela de Meus Dados - Aluno</sub><br>
-  <img src="./assets/secao4_2/telaAluno.png" width="85%" alt="Tela de Meus Dados - Aluno"><br>
+  <img src="../assets/secao4_2/telaAluno.png" width="85%" alt="Tela de Meus Dados - Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 83 — Tela de Jornada - Aluno</sub><br>
-  <img src="./assets/secao4_2/telaAluno2.png" width="85%" alt="Tela de Jornada - Aluno"><br>
+  <img src="../assets/secao4_2/telaAluno2.png" width="85%" alt="Tela de Jornada - Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 84 — Tela de Comunicados - Aluno</sub><br>
-  <img src="./assets/secao4_2/telaAluno3.png" width="85%" alt="Tela de Comunicados - Aluno"><br>
+  <img src="../assets/secao4_2/telaAluno3.png" width="85%" alt="Tela de Comunicados - Aluno"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4795,25 +4797,25 @@ Para documentar essa transformação do protótipo em interface funcional, os pr
 
 <div align="center">
   <sub>Figura 85 — Tela de Dashboard - Coordenadora</sub><br>
-  <img src="./assets/secao4_2/telaCoord1.png" width="85%" alt="Tela de Dashboard - Coordenadora"><br>
+  <img src="../assets/secao4_2/telaCoord1.png" width="85%" alt="Tela de Dashboard - Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 86 — Tela de Turmas - Coordenadora</sub><br>
-  <img src="./assets/secao4_2/telaCoord2.png" width="85%" alt="Tela de Turmas - Coordenadora"><br>
+  <img src="../assets/secao4_2/telaCoord2.png" width="85%" alt="Tela de Turmas - Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 87 — Tela de Registros de Frequência de uma turma - Coordenadora</sub><br>
-  <img src="./assets/secao4_2/telaCoord4.png" width="85%" alt="Tela de Registros de Frequência de uma turma - Coordenadora"><br>
+  <img src="../assets/secao4_2/telaCoord4.png" width="85%" alt="Tela de Registros de Frequência de uma turma - Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 88 — Tela de Comunicados - Coordenadora</sub><br>
-  <img src="./assets/secao4_2/telaCoord5.png" width="85%" alt="Tela de Comunicados - Coordenadora"><br>
+  <img src="../assets/secao4_2/telaCoord5.png" width="85%" alt="Tela de Comunicados - Coordenadora"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4821,19 +4823,19 @@ Para documentar essa transformação do protótipo em interface funcional, os pr
 
 <div align="center">
   <sub>Figura 89 — Tela de Dashboard - Gestor</sub><br>
-  <img src="./assets/secao4_2/telaGestor1.png" width="85%" alt="Tela de Dashboard - Gestor"><br>
+  <img src="../assets/secao4_2/telaGestor1.png" width="85%" alt="Tela de Dashboard - Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 90 — Tela de Turmas - Gestor</sub><br>
-  <img src="./assets/secao4_2/telaGestor2.png" width="85%" alt="Tela de Turmas - Gestor"><br>
+  <img src="../assets/secao4_2/telaGestor2.png" width="85%" alt="Tela de Turmas - Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 91 — Tela de Comunicados - Gestor</sub><br>
-  <img src="./assets/secao4_2/telaGestor3.png" width="85%" alt="Tela de Comunicados - Gestor"><br>
+  <img src="../assets/secao4_2/telaGestor3.png" width="85%" alt="Tela de Comunicados - Gestor"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4841,13 +4843,13 @@ Para documentar essa transformação do protótipo em interface funcional, os pr
 
 <div align="center">
   <sub>Figura 92 — Tela de Meus Atendimentos - Psicóloga</sub><br>
-  <img src="./assets/secao4_2/telaPsi.png" width="85%" alt="Tela de Meus Atendimentos - Psicóloga"><br>
+  <img src="../assets/secao4_2/telaPsi.png" width="85%" alt="Tela de Meus Atendimentos - Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 93 — Tela de Registrar Prontuário - Psicóloga</sub><br>
-  <img src="./assets/secao4_2/telaPsi2.png" width="85%" alt="Tela de Registrar Prontuário - Psicóloga"><br>
+  <img src="../assets/secao4_2/telaPsi2.png" width="85%" alt="Tela de Registrar Prontuário - Psicóloga"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4869,7 +4871,7 @@ Para cada requisição, inicialmente foi executado um cenário válido, confirma
 
 <div align="center">
   <sub>Figura 94 — Coleção de testes individuais dos endpoints no Postman, organizada por requisito funcional</sub><br>
-  <img src="./assets/secao4_2/postman-endpoints.svg" width="85%" alt="Coleção de endpoints organizada por requisito funcional no Postman"><br>
+  <img src="../assets/secao4_2/postman-endpoints.svg" width="85%" alt="Coleção de endpoints organizada por requisito funcional no Postman"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -4919,7 +4921,9 @@ Por fim, a documentação será atualizada com registros da aplicação em funci
 
 ## 4.3. Versão final da aplicação web (sprint 5)
 
-*Descreva e ilustre aqui o desenvolvimento da versão final do sistema web, com foco em refatorações, correções finais e na camada de autenticação/autorização entregue. Utilize prints de tela para ilustrar. Indique obrigatoriamente: (a) o que foi refinado ou adicionado desde a sprint 4, (b) pendências remanescentes, (c) dificuldades técnicas enfrentadas.*
+A versão final substitui o acesso demonstrativo por autenticação real para aluno, coordenadora, gestor e psicóloga. A entrada comum ocorre em `/login.html`, com validação de e-mail ou RA/RM e senha no banco. A sessão assinada é mantida em cookie protegido, e um middleware central impede tanto o acesso sem autenticação quanto a consulta de dados de outro usuário ou de módulos incompatíveis com o perfil. As senhas iniciais foram migradas para hashes bcrypt e os identificadores fixos deixaram de definir autorização no front-end.
+
+O principal refinamento em relação à Sprint 4 foi transferir a confiança do navegador para o back-end: a seleção de perfil e os valores de `localStorage` servem apenas à navegação, enquanto a identidade efetiva vem da sessão validada. Como evolução futura, recomenda-se implementar troca obrigatória da senha inicial e revogação centralizada de sessões antes do prazo de expiração.
 
 # <a name="c5"></a>5. Testes
 
@@ -5121,6 +5125,18 @@ Para cada endpoint principal, os quatro cenários-chave são cobertos obrigatori
 | Falha de validação (campo ausente ou formato inválido) | 400 ou 422 |
 | Regra de negócio violada (conflito ou restrição) | 409 ou equivalente |
 | Recurso não encontrado | 404 |
+
+---
+
+#### RF001–RF004 — Autenticação e autorização
+
+| CT | Endpoint | Método | Cenário | Status | RN/RF |
+|---|---|---|---|---|---|
+| CT-AUTH01 | `/auth/login` | POST | E-mail ou RA/RM e senha válidos criam sessão para o perfil correto | 200 | RF001–RF004, RN001 |
+| CT-AUTH02 | `/auth/login` | POST | Senha inválida não cria sessão | 401 | RF001–RF004, RN001 |
+| CT-AUTH03 | `/auth/me` | GET | Cookie assinado retorna somente o usuário autenticado | 200 | RF001–RF004, RN001 |
+| CT-AUTH04 | `/alunos/:ra` | GET | Requisição sem sessão é bloqueada | 401 | RF001, RN003 |
+| CT-AUTH05 | `/alunos/:ra` | GET | Aluno autenticado tenta consultar RA diferente do próprio | 403 | RF001, RN003 |
 
 ---
 
@@ -5362,7 +5378,7 @@ O comando `npm run test` executa todas as suítes Jest configuradas em `jest.con
 
 <div align="center">
   <sub>Figura 95 — Print do terminal de npm run test</sub><br>
-  <img src="./assets/printTest.png" width="80%" alt="Print do output de npm run test"><br>
+  <img src="../assets/printTest.png" width="80%" alt="Print do output de npm run test"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -5374,13 +5390,13 @@ Foram executados 316 testes automatizados utilizando Jest e Supertest, abrangend
 
 <div align="center">
   <sub>Figura 96 — Print do terminal de npm test -- --coverage</sub><br>
-  <img src="./assets/printCoverage1.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
+  <img src="../assets/printCoverage1.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
 <div align="center">
   <sub>Figura 97 — Continuação de print do terminal de npm test -- --coverage</sub><br>
-  <img src="./assets/printCoverage2.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
+  <img src="../assets/printCoverage2.png" width="80%" alt="Print do output de npm test -- --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -5389,7 +5405,7 @@ As Figuras 96 e 97 apresentam o output do terminal, listando todos os módulos d
 
 <div align="center">
   <sub>Figura 98 — Imagem do HTML de npx jest --coverage</sub><br>
-  <img src="./assets/printHtmlCoverage.png" width="80%" alt="Imagem do HTML de npx jest --coverage"><br>
+  <img src="../assets/printHtmlCoverage.png" width="80%" alt="Imagem do HTML de npx jest --coverage"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -5451,11 +5467,211 @@ A tabela abaixo consolida o rastreamento entre os casos de teste, as regras de n
 
 ### 5.2.1. Relatório de testes de guerrilha
 
-*Posicione aqui as tabelas com enunciados de tarefas, etapas e resultados de testes de usabilidade. Ou utilize um link para seu relatório de testes (mantenha o link sempre público para visualização).*
+Os testes de usabilidade constituem uma metodologia de pesquisa em UX Design que, por meio de abordagens qualitativas e quantitativas, avalia as interações e os comportamentos do usuário ao executar tarefas em uma plataforma digital. Segundo Jakob Nielsen (2000), testes com cinco usuários são suficientes para revelar a grande maioria dos problemas críticos de uma interface. O objetivo central é identificar obstáculos de navegação e design, descobrir oportunidades de melhoria e aprofundar o entendimento sobre o comportamento real dos usuários diante do sistema.
+
+Os testes foram realizados presencialmente com estudantes do Instituto de Tecnologia e Liderança (Inteli) em 16 de junho de 2026, durante sessão conduzida pela equipe Nexus. Para garantir representatividade dos diferentes perfis da plataforma, cada participante recebeu previamente uma persona detalhada, assumindo o papel de um dos quatro tipos de usuário: Aluno, Coordenadora, Gestor ou Psicóloga. Os resultados foram coletados por meio de fichas de observação estruturadas, com três categorias de resposta: S (Sucesso), quando o participante concluiu a tarefa sem erros ou hesitações significativas; P (Parcial), quando concluiu com dificuldade ou resultado incompleto; e N (Não concluiu), quando houve bloqueio total.
+
+Vale destacar uma limitação metodológica importante: o público testado possui letramento digital significativamente superior ao do usuário real da Pulse Mais, o que tende a elevar as taxas de sucesso observadas em relação ao que seria obtido com coordenadoras, gestores e psicólogas em contexto real. A atribuição de personas mitiga, mas não elimina esse viés. Os resultados devem ser lidos como indicadores de problemas de base, não como validação definitiva da experiência do usuário final. Recomenda-se uma sessão complementar com usuários reais da instituição. Ao longo do relatório, bugs de implementação (o sistema não executa o comportamento esperado) são tratados separadamente de problemas de usabilidade (o sistema funciona, mas o usuário opera com dificuldade), pois cada categoria exige respostas diferentes da equipe.
+
+[Link para planilha de testes](https://docs.google.com/spreadsheets/d/1v6aWnZqxZut8KyRans9SNplxmpdJwFF_H4VnfYzjsG8/edit?usp=sharing)
+
+#### 5.2.1.1. Relatório de testes por perfil
+
+##### Perfil Aluno
+
+As tarefas do perfil Aluno foram aplicadas a 4 participantes (Felipe, Nicolas, Bruno e Julia) e abrangeram as principais funcionalidades do Portal do Aluno.
+
+Na Tarefa 1, todos os 4 participantes localizaram o e-mail secundário após o login sem nenhuma hesitação. Fluxo aprovado.
+
+Na Tarefa 2, três participantes atualizaram o telefone primário sem dificuldade. Bruno demorou para encontrar o botão de edição, mas concluiu a tarefa. O ícone de lápis tem baixa visibilidade na tela de perfil. Proposta de melhoria: substituir o ícone por um botão textual como "Editar dados".
+
+Na Tarefa 3, Felipe concluiu, mas não conseguiu voltar à tela anterior por falta de botão de retorno. Nicolas obteve resultado Parcial porque o sistema não carregou os dados do programa corretamente, o que é um bug de implementação. Bruno e Julia não tiveram problemas. Proposta de melhoria: adicionar botão de retorno ou breadcrumb na seção de Jornada e corrigir o carregamento dos dados do programa, incluindo tratamento de estado vazio visível ao usuário.
+
+Na Tarefa 4, Felipe ficou em dúvida sobre onde estava antes de encontrar a seção de Comunicados. Os demais concluíram sem dificuldades. Proposta de melhoria: destacar o acesso à seção de Comunicados com badge de novos itens ou posição de maior destaque no menu.
+
+Na Tarefa 5, apenas Felipe conseguiu visualizar o banner de alerta de frequência corretamente. Nicolas, Bruno e Julia obtiveram resultado Parcial porque o banner não estava sendo exibido de forma consistente para todos os usuários. Trata-se de um bug na lógica de exibição do componente, referente a RF012/RN012. Proposta de melhoria: corrigir a lógica condicional no front-end e validar a regra no back-end, com teste automatizado cobrindo o caso de frequência abaixo de 95%.
+
+##### Perfil Coordenadora
+
+As tarefas foram aplicadas a 3 participantes (Eduardo Melquiades, Dominique e Vitor) e cobriram funcionalidades de gestão operacional. Este perfil concentrou os resultados mais críticos da sessão, com duas tarefas de borda com 0% de sucesso e duas tarefas de fluxo principal abaixo de 40%.
+
+Na Tarefa 1, todos os 3 participantes acessaram o dashboard de risco de evasão e consultaram os dados sem hesitações. Fluxo aprovado.
+
+Na Tarefa 2, Dominique teve dificuldade para localizar a seção de registro de frequência na interface. Eduardo e Vitor concluíram sem erros. Proposta de melhoria: adicionar atalho ao registro de frequência no dashboard da coordenadora ou tornar o item de menu mais descritivo.
+
+Na Tarefa 3, nenhum participante completou o registro em data futura e o sistema não bloqueou a operação como deveria. A regra RN006 não está implementada no back-end. Proposta de melhoria: implementar a validação de RN006 e exibir mensagem de erro clara quando a data informada for futura.
+
+Na Tarefa 4, Eduardo e Dominique não localizaram a seção de registro de emprego no perfil do aluno. Apenas Vitor concluiu sem problemas, resultando em taxa de sucesso de 33%. Proposta de melhoria: agrupar as funcionalidades de registro (emprego, frequência, observações) em uma seção dedicada dentro do perfil do aluno, com destaque visual claro.
+
+Na Tarefa 5, nenhum participante conseguiu cadastrar um segundo vínculo empregatício com emprego ativo existente para verificar o bloqueio esperado. As regras RN007 e RN008 não estão implementadas. Proposta de melhoria: implementar o bloqueio no back-end e exibir mensagem orientando o usuário a encerrar o vínculo anterior antes de cadastrar um novo.
+
+Na Tarefa 6, Eduardo e Dominique encontraram erro ao tentar publicar o comunicado, que não estava sendo salvo. Vitor teve problema de integração, mas concluiu com sucesso. Há um bug de persistência no banco de dados, e o feedback de confirmação da ação foi apontado como insuficiente. Proposta de melhoria: corrigir o erro de persistência e implementar mensagem de confirmação após o salvamento, com tratamento de erro visível caso a operação falhe.
+
+Na Tarefa 7, Dominique não concluiu a tarefa e um participante relatou que os filtros estavam confusos, com inconsistência nos dados de gênero cadastrados. Eduardo e Vitor concluíram sem problemas. Proposta de melhoria: revisar os rótulos dos filtros para maior clareza e corrigir os dados de gênero inconsistentes no banco.
+
+##### Perfil Gestor
+
+As tarefas foram aplicadas a 4 participantes (Felipe, Nicolas, Bruno e Julia) e focaram em funcionalidades analíticas e de acompanhamento estratégico. Os fluxos principais tiveram bom desempenho, mas alertas e filtros apresentaram problemas relevantes.
+
+Na Tarefa 1, todos os 4 participantes localizaram o indicador de empregabilidade com sucesso. Felipe observou que os filtros do dashboard não estavam funcionando e que o refresh não atualizava o estado da página. Proposta de melhoria: corrigir os filtros do dashboard e garantir atualização reativa sem necessidade de recarregar a página.
+
+Na Tarefa 2, todos os 4 participantes acessaram o perfil completo de um aluno da Turma 1 sem dificuldades. Felipe notou que o histórico e as anotações não estavam acessíveis a partir dessa tela. Proposta de melhoria: avaliar a inclusão de acesso rápido ao histórico dentro do perfil, respeitando as restrições de permissão (RN002/RN003).
+
+Na Tarefa 3, Felipe e Bruno confirmaram que o sistema exibiu corretamente a restrição de acesso às anotações clínicas. Nicolas acessou o indicador de estabilidade emocional, mas não conseguiu confirmar de forma conclusiva se o bloqueio ao conteúdo das anotações estava funcionando. Proposta de melhoria: tornar a mensagem de acesso restrito mais explícita para o perfil Gestor, eliminando qualquer ambiguidade sobre o que está ou não disponível naquele contexto.
+
+Na Tarefa 4, todos os 4 participantes obtiveram resultado Parcial, com taxa de sucesso pleno de 0%. Felipe não encontrou os alertas porque o aluno estava com status inativo e o filtro não incluía esse caso. Nicolas e Bruno tiveram dificuldade em localizar os alertas na interface. Julia demorou para entender onde estariam. Proposta de melhoria: destacar os alertas de evasão diretamente no dashboard do gestor e corrigir o filtro para incluir alunos independentemente do status.
+
+Na Tarefa 5, Felipe não conseguiu completar a tarefa. Nicolas e Julia concluíram com dificuldade. Apenas Bruno concluiu com sucesso. A combinação simultânea de múltiplos filtros não estava clara na interface. Proposta de melhoria: adicionar chips removíveis para filtros ativos e tornar a aplicação de múltiplos critérios mais intuitiva.
+
+##### Perfil Psicóloga
+
+As tarefas foram aplicadas a 2 participantes (Lucas Delmirio e Felipe Strada) e focaram no fluxo de prontuário e nas regras de restrição de acesso. Por se tratar de uma amostra pequena, os resultados devem ser complementados com reteste.
+
+Na Tarefa 1, Lucas localizou o aluno com status "atenção" em cerca de 1 minuto sem dificuldades. Felipe Strada teve dificuldade para encontrar a lista de alunos dentro do painel da psicóloga. Proposta de melhoria: adicionar atalho direto à lista de alunos na tela inicial da psicóloga.
+
+Na Tarefa 2, ambos os participantes registraram uma nova observação no prontuário sem problemas. Fluxo aprovado.
+
+Na Tarefa 3, Felipe Strada confirmou que o sistema bloqueou corretamente a tentativa de editar e excluir uma observação existente, validando o comportamento de imutabilidade do prontuário (RN014/015). Lucas não realizou a tarefa de forma conclusiva. Proposta de melhoria: validar com ao menos um participante adicional em reteste e garantir que a mensagem de bloqueio seja clara e orientadora.
+
+Na Tarefa 4, nenhum participante executou o cenário de permissão que testaria o bloqueio de acesso do Gestor ao conteúdo do prontuário (RN003/RN005). Esta é uma pendência crítica: a regra é central para a conformidade com a LGPD e com a política de sigilo clínico da plataforma. É obrigatório agendar reteste dedicado para validar esse comportamento antes da entrega final.
+
+
+#### 5.2.1.2. Erros críticos por perfil e visão de transformação para a Sprint 5
+
+A análise abaixo considera os registros da planilha de teste de casos críticos de erros/hesitações persistentes, e também os problemas observados manualmente durante o desenvolvimento e a validação integrada do sistema. A combinação dessas duas fontes foi necessária porque alguns erros não apareceram em todas as sessões da planilha, mas foram recorrentes durante a integração entre front-end, back-end e banco de dados.
+
+**Aluno.** No perfil de aluno, os erros mais relevantes aparecem em três fluxos. O primeiro é o aviso de baixa frequência: em dois dos quatro testes registrados, a tarefa de verificar o banner de alerta foi concluída apenas parcialmente, porque o endpoint utilizado não retornava um aluno com frequência baixa. Ainda assim, a validação manual indicou que o alerta não seria exibido corretamente nesse cenário. Esse problema é crítico para que o aluno consiga visualizar uma possível perda de módulo. O segundo ponto é o fluxo de jornada, em que houve dificuldade de retorno por ausência de seta e um caso em que o participante operou corretamente, mas o sistema não respondeu como esperado. O terceiro ponto envolve comunicados: houve dúvida sobre o caminho correto na planilha e, nos eventos manuais, foi identificado que o comunicado do aluno não estava clicável e que imagens de comunicados não apareciam.
+
+**Visão para a Sprint 5:** a transformação esperada é converter o portal do aluno em uma área de autoconsulta confiável, com alertas de frequência funcionais, comunicados acessíveis e navegação reversível em todas as telas.
+
+---
+
+**Coordenadora.** No perfil da coordenadora, o erro mais crítico é a integração de comunicados. A planilha registra falhas como erro ao publicar evento, erro ao cadastrar comunicado, erro de banco de dados e problema de integração do sistema. Além disso, os eventos manuais reforçam que o comunicado da coordenadora não funciona e que a imagem do comunicado não aparece. Esse problema tem alta prioridade porque comunicados são um canal de integração entre equipe e alunos ativos. Também apareceram falhas ou dificuldades em registro de frequência e validação de data futura, incluindo menções a "id da aula", dificuldade para localizar o local de registro e caso em que a regra de bloqueio "não funcionou". Outro ponto recorrente é a confusão nos filtros e a inconsistência de dados, especialmente gênero e critérios de filtragem. 
+
+**Visão para a Sprint 5:** a coordenadora precisa receber uma experiência de gestão transacional: tudo que for criado, publicado, filtrado ou registrado deve retornar confirmação clara, validar regras de negócio e persistir corretamente no banco. Os filtros precisam ser ajustados para se tornarem verdadeiramente funcionais. A criação de comunicados deve ocorrer sem erros.
+
+---
+
+**Gestor.** No perfil de gestor, os erros se concentram em filtros, dashboard, alertas e anotações. A planilha registra filtros e refresh sem funcionamento, dificuldade para encontrar alertas de evasão por aluno inativo e falhas nas combinações de filtro por gênero e empregabilidade. As tarefas de alertas de evasão foram concluídas parcialmente em todos os testes preenchidos, o que torna esse fluxo crítico. Os eventos manuais complementam a gravidade: botão de alerta para o gestor não funciona, não existe indicação para que o gestor clique no card para acessar os alunos com risco de evasão e os indicadores não filtram por tempo. Também foram registrados problemas nas anotações do gestor, incluindo impossibilidade de adicionar e falha de funcionamento. 
+
+**Visão para a Sprint 5:** transformar o dashboard do gestor em uma camada executiva confiável, com indicadores que venham da mesma fonte de dados, obedeçam aos filtros de período e permitam investigação rápida de frequência, evasão, empregabilidade e histórico permitido por perfil. Também é necessário corrigir a área de anotações para que o gestor consiga adicionar informações ao perfil do aluno.
+
+---
+
+**Psicóloga.** No perfil de psicóloga, a planilha mostra menos falhas funcionais do que nos demais perfis, mas indica dificuldade para encontrar a lista de alunos com status "atenção" em um dos testes. O fluxo de registro de observação foi concluído, porém os eventos manuais indicam um problema importante de rastreabilidade: a anotação precisa apresentar quem fez o registro. Como prontuários e observações psicológicas envolvem dados sensíveis, a prioridade não está apenas em "funcionar", mas em garantir autoria, imutabilidade, controle de acesso e clareza de status. 
+
+**Visão para a Sprint 5:** a transformação esperada é consolidar o prontuário como um registro auditável onde cada anotação deve exibir autor, data, perfil responsável e conteúdo permitido apenas ao público autorizado.
+
+---
+
+#### 5.2.1.3. Classificação dos problemas identificados
+
+Os problemas identificados nos testes foram classificados em uma escala de prioridade de 0 a 4, considerando impacto, gravidade e urgência de correção.
+
+| Perfil | Erro crítico consolidado | Impacto | Prioridade Sprint 5 |
+| --- | --- | --- | --- |
+| Coordenadora | Criação/publicação de comunicados inconsistente | Coordenadora não consegue acionar alunos ativos | 4 |
+| Gestor | Filtros, refresh e indicadores inconsistentes | Decisão gerencial baseada em dado incompleto | 4 |
+| Gestor | Alertas de evasão parcialmente funcionais | Risco de evasão pode não ser tratado a tempo | 4 |
+| Psicóloga | Autoria das anotações não exibida | Prontuário perde rastreabilidade e auditabilidade | 4 |
+| Aluno | Aviso de baixa frequência falha ou aparece parcialmente | Aluno perde visibilidade sobre risco de frequência | 3 |
+| Aluno | Comunicados com problemas de clique e imagem | Comunicação institucional não chega de forma confiável ao aluno | 3 |
+| Coordenadora | Registro de frequência e validações incompletas | Frequência pode ser registrada com erro ou sem bloqueio de regra | 3 |
+| Coordenadora | Filtros e dados importados inconsistentes | Segmentação de alunos perde confiabilidade | 3 |
+| Gestor | Anotações e frequência indisponíveis ou sem funcionamento | Gestor perde visão operacional do acompanhamento | 3 |
+| Aluno | Navegação de jornada/programas pouco clara | Acesso ao histórico formativo fica confuso | 2 |
+| Psicóloga | Lista/status de alunos pouco encontrável | Psicóloga demora para localizar alunos em atenção | 2 |
+
+**Conclusão dos testes:**
+
+Os testes indicam que a Sprint 5 deve priorizar a estabilização operacional em quatro frentes: confiabilidade dos fluxos críticos, consistência dos dados, rastreabilidade das ações e validação por perfil. Comunicados, alertas, frequência e anotações devem funcionar de ponta a ponta, com persistência correta e feedback visual. Dashboards e importações devem aplicar filtros e validações consistentes, enquanto as anotações devem exibir autoria, perfil, data e horário, respeitando as permissões e a separação entre registros clínicos e operacionais.
+
+Os principais critérios de aceite são: publicação e visualização de comunicados com imagem; exibição de alertas de baixa frequência; filtros e indicadores gerenciais funcionais; consulta de frequência e tratamento de alertas de evasão; anotações com autoria visível; bloqueio de frequência em data futura; e rejeição ou sinalização de dados inválidos. 
+
+Assim, a Sprint 5 passa de uma etapa de acabamento para uma entrega operacional confiável.
 
 ### 5.2.2. Relatório de testes SUS (System Usability Scale)
 
-*Posicione aqui o relatório dos testes SUS realizados.*
+
+
+Para complementar os testes de guerrilha com uma medida quantitativa, a equipe aplicou o System Usability Scale (SUS), questionário de dez afirmações proposto por Brooke (1996) que resume a usabilidade percebida de um sistema em uma pontuação de 0 a 100. O instrumento foi escolhido pela aplicação rápida e por permitir a comparação com uma referência já consolidada na literatura.
+
+O questionário foi aplicado em 16 de junho de 2026, de forma presencial, na mesma sessão dos testes de guerrilha (seção 5.2.1). Cada participante respondeu logo após concluir as tarefas do seu perfil, para que a avaliação refletisse a experiência recém-vivida. Os avaliadores foram oito estudantes da turma T28 do Inteli, de diferentes grupos de projeto, que assumiram os papéis de gestor, coordenador, psicólogo e aluno. Por se tratar de avaliadores que simularam esses perfis, e não de usuários finais da Pulse Mais, os resultados indicam tendências de usabilidade que ainda devem ser confirmadas junto à equipe da organização.
+
+As dez afirmações, respondidas em escala de 1 (discordo totalmente) a 5 (concordo totalmente), foram as seguintes:
+
+| Nº | Afirmação |
+|----|-----------|
+| 1 | Eu usaria esse sistema com frequência. |
+| 2 | Achei o sistema desnecessariamente complexo. |
+| 3 | Achei o sistema fácil de usar. |
+| 4 | Precisaria de apoio técnico para conseguir usar. |
+| 5 | As funções do sistema estão bem integradas. |
+| 6 | Há muita inconsistência no sistema. |
+| 7 | A maioria das pessoas aprenderia a usar rapidamente. |
+| 8 | Achei o sistema muito trabalhoso de usar. |
+| 9 | Me senti confiante ao usar o sistema. |
+| 10 | Precisei aprender muita coisa antes de conseguir usar. |
+
+No cálculo, cada afirmação é convertida em uma contribuição de 0 a 4 (descontando a alternância entre os itens positivos e negativos), e a soma é multiplicada por 2,5. Como referência de interpretação, Sauro e Lewis (2016) apontam 68 como a média histórica do SUS, e notas a partir de 84,1 correspondem à faixa mais alta da escala (A+), associada a uma experiência excelente.
+
+A pontuação individual de cada participante e a média geral estão na tabela a seguir.
+
+| Participante | SUS (0–100) | Classificação |
+|--------------|:-----------:|---------------|
+| Felipe | 85,0 | A+ |
+| Nicolas | 95,0 | A+ |
+| Felipe Strada | 67,5 | C |
+| Lucas Delmirio | 95,0 | A+ |
+| Bruno | 95,0 | A+ |
+| Julia | 95,0 | A+ |
+| Dominique | 87,5 | A+ |
+| Vitor | 87,5 | A+ |
+| **Média geral** | **88,4** | **A+** |
+
+<div align="center">
+  <sub>Figura 99 — Pontuação SUS por participante</sub><br>
+  <img src="./assets/sus_resultados.png" width="100%" alt="Gráfico de barras com a pontuação SUS de cada participante, a média obtida e a média de referência"><br>
+  <sup>Fonte: Autores, 2026.</sup>
+</div>
+
+
+
+Para entender de onde vem o resultado, a tabela abaixo detalha a proporção de respostas favoráveis em cada afirmação. Considera-se favorável a concordância nos itens positivos (notas 4 ou 5) e a discordância nos itens negativos (notas 1 ou 2).
+
+| Afirmação | Respostas favoráveis |
+|-----------|:--------------------:|
+| Sentiu-se confiante ao usar o sistema (item 9) | 100% |
+| Não precisou aprender muita coisa antes de usar (item 10) | 100% |
+| Usaria o sistema com frequência (item 1) | 88% |
+| Achou o sistema fácil de usar (item 3) | 88% |
+| A maioria das pessoas aprenderia rapidamente (item 7) | 88% |
+| Não achou o sistema complexo (item 2) | 88% |
+| Não precisaria de apoio técnico (item 4) | 88% |
+| Não achou o sistema trabalhoso (item 8) | 88% |
+| Não percebeu inconsistências (item 6) | 75% |
+| Considera as funções bem integradas (item 5) | 62% |
+
+A média de 88,4 posiciona a Nexus na faixa A+, bem acima da referência de 68. Sete dos oito participantes (88%) avaliaram o sistema acima dessa média, e 86% do total de respostas foram favoráveis. Os pontos mais fortes foram a confiança ao usar a plataforma e a baixa necessidade de aprendizado prévio, ambos com 100% de respostas favoráveis, o que indica uma curva de aprendizado curta. Os indicadores de facilidade de uso, intenção de uso recorrente e simplicidade também ficaram altos, em 88%. O retorno mais fraco foi a percepção de integração entre as funções, com 62%, em linha com a única nota próxima à referência (67,5), puxada pela impressão de que o sistema exigiria apoio técnico e seria trabalhoso. Esses pontos coincidem com as dificuldades de navegação e de uso dos filtros observadas na seção 5.2.1, o que mostra que o atrito se concentra na descoberta de funcionalidades, e não na lógica geral do sistema. No conjunto, o resultado confirma que a plataforma é fácil de adotar e sustenta a proposta de substituir as planilhas dispersas da Pulse Mais; as correções dos pontos identificados estão priorizadas na seção 5.2.3.
+
+### 5.2.3. Priorização das melhorias detectadas
+
+A partir das dificuldades e falhas registradas nos testes de guerrilha (seção 5.2.1) e dos pontos de menor concordância identificados no SUS (seção 5.2.2), a equipe consolidou os problemas de usabilidade em uma lista priorizada por criticidade. A classificação segue a escala de severidade de 0 a 4, em que 0 indica um item sem importância e 4 um problema catastrófico, que deve ser corrigido antes da disponibilização do produto. A equipe não precisa implementar todas as correções nesta etapa; o objetivo é registrar a priorização e direcionar os próximos esforços para o que é mais crítico.
+
+| Severidade | Ponto de melhoria | Onde foi observado | Ação proposta |
+|:---:|---|---|---|
+| **4 – Catastrófico** | O sistema permite registrar presença em data futura, violando a regra de negócio RN006 (que deveria bloquear a ação). | Coordenadora — tarefa EDGE de registro de frequência | Implementar a validação de data no backend e no formulário, bloqueando datas futuras antes de salvar. |
+| **3 – Grave** | Os filtros de busca de alunos não filtram corretamente (ex.: não localizam alunos inativos) e às vezes exigem recarregar a página. | Gestor — tarefas 4 e 5; Coordenadora — tarefa 7 | Revisar a lógica de filtragem e a atualização da lista sem necessidade de refresh manual. |
+| **3 – Grave** | Falha ao publicar comunicado: a ação não conclui ("não está publicando" / erro de integração). | Coordenadora — tarefa 6 | Corrigir a integração responsável pela publicação e exibir feedback claro de sucesso ou erro. |
+| **3 – Grave** | O banner de alerta de frequência não funciona como esperado / não está implementado corretamente. | Aluno — tarefa 5 | Concluir a implementação do alerta de frequência (<95%) e validar a exibição do banner. |
+| **2 – Simples** | A lista de alunos é de difícil localização na navegação. | Psicóloga — tarefa 1; percepção geral no SUS (integração: 62%) | Dar mais destaque ao acesso à lista de alunos no menu principal. |
+| **2 – Simples** | Ausência de botão "voltar" (seta) na tela de Jornada, o que confunde o retorno do usuário. | Aluno — tarefa 3 | Incluir botão de retorno explícito nas telas internas do Portal do Aluno. |
+| **2 – Simples** | Localização pouco intuitiva de certos dados (alertas e área de registros), gerando demora para encontrá-los. | Gestor — tarefa 4; Coordenadora — tarefa 4 | Reorganizar a hierarquia visual desses dados e rotular as seções com mais clareza. |
+| **1 – Cosmético** | Alguns botões de ação são pouco evidentes (ex.: edição de telefone no perfil do aluno). | Aluno — tarefa 2 | Aumentar o contraste e a visibilidade dos botões de ação secundários. |
+
+Como prioridade imediata, destacam-se os itens de severidade 4 e 3, que envolvem regras de negócio e funcionalidades centrais (validação de data, filtros, publicação de comunicados e alerta de frequência). Os itens de severidade 2 e 1, relacionados à descoberta de funcionalidades e à clareza visual, podem ser tratados em iterações seguintes, conforme a disponibilidade da equipe.
+
+
 
 # <a name="c6"></a>6. Estudo de Mercado e Plano de Marketing (sprint 4)
 
@@ -5569,7 +5785,7 @@ O Business Model Canvas, proposto por Osterwalder e Pigneur (2010), é uma ferra
 
 <div align="center">
   <sub>Figura 99 — Business Model Canvas</sub><br>
-  <img src="./assets/BusinessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
+  <img src="../assets/BusinessModelCanvas.png" width="600" alt="Business Model Canvas"><br>
   <sup>Fonte: Autores, 2026.</sup>
 </div>
 
@@ -5652,4 +5868,4 @@ SITAWI FINANÇAS DO BEM; FIPE. A importância do Terceiro Setor para o PIB no Br
 
 # <a name="c9"></a>Anexos
 
-*Inclua aqui quaisquer complementos para seu projeto, como diagramas, imagens, tabelas etc. Organize em sub-tópicos utilizando headings menores (use ## ou ### para isso)*
+Não se aplica.

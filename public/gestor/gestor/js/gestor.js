@@ -1,17 +1,10 @@
 (function (window, document) {
-  const DEFAULT_RM_GESTOR = '2001';
-
   function getParams() {
     return new URLSearchParams(window.location.search);
   }
 
   function getRmGestor() {
-    const params = getParams();
-
-    return params.get('rm')
-      || window.localStorage.getItem('rmGestor')
-      || window.PULSE_GESTOR_RM
-      || DEFAULT_RM_GESTOR;
+    return window.localStorage.getItem('rmGestor') || '';
   }
 
   function normalizarTexto(valor) {
@@ -25,6 +18,26 @@
   function formatarStatus(status) {
     if (typeof status === 'boolean') {
       return status ? 'Ativo' : 'Inativo';
+    }
+
+    const statusNormalizado = normalizarTexto(status);
+
+    if (
+      statusNormalizado === 'formado'
+      || statusNormalizado === 'capacitado'
+      || statusNormalizado === 'concluido'
+      || statusNormalizado === 'concluida'
+      || statusNormalizado === 'egresso'
+    ) {
+      return 'Formado';
+    }
+
+    if (statusNormalizado === 'true') {
+      return 'Ativo';
+    }
+
+    if (statusNormalizado === 'false') {
+      return 'Inativo';
     }
 
     const texto = String(status || '').trim();
@@ -44,6 +57,7 @@
     const statusNormalizado = normalizarTexto(status);
 
     if (
+      statusNormalizado === 'true' ||
       statusNormalizado === 'ativo'
       || statusNormalizado === 'ativa'
       || statusNormalizado === 'capacitado'
@@ -53,12 +67,23 @@
     }
 
     if (
+      statusNormalizado === 'false' ||
       statusNormalizado === 'inativo'
       || statusNormalizado === 'inativa'
       || statusNormalizado === 'evadido'
       || statusNormalizado === 'desligado'
     ) {
       return 'pill-inativo';
+    }
+
+    if (
+      statusNormalizado === 'formado'
+      || statusNormalizado === 'capacitado'
+      || statusNormalizado === 'concluido'
+      || statusNormalizado === 'concluida'
+      || statusNormalizado === 'egresso'
+    ) {
+      return 'pill-neutro';
     }
 
     return 'pill-neutro';
@@ -83,8 +108,8 @@
 
     try {
       const gestor = await window.GestorAPI.buscarGestor(getRmGestor());
-      const primeiroNome = String(gestor.nome || 'Gestor').split(' ')[0];
-      card.innerHTML = `Ola, Gestor<br>${primeiroNome}`;
+      const nomeCompleto = String(gestor.nome || 'Gestor').trim();
+      card.innerHTML = `Ola, ${nomeCompleto}<br>Gestor`;
     } catch (error) {
       if (error && error.status === 404) {
         window.localStorage.removeItem('rmGestor');

@@ -9,7 +9,6 @@
   margin-bottom: var(--espaco-6);
 }
 
-
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -24,11 +23,18 @@
   letter-spacing: 0.03em;
   flex-shrink: 0;
 }
-.breadcrumb a { color: var(--texto-secundario); }
-.breadcrumb a:hover { color: var(--cor-primaria); }
-.breadcrumb-sep { color: var(--texto-secundario); }
-.breadcrumb-atual { color: var(--texto-principal); }
-
+.breadcrumb a {
+  color: var(--texto-secundario);
+}
+.breadcrumb a:hover {
+  color: var(--cor-primaria);
+}
+.breadcrumb-sep {
+  color: var(--texto-secundario);
+}
+.breadcrumb-atual {
+  color: var(--texto-principal);
+}
 
 .busca {
   display: flex;
@@ -41,7 +47,9 @@
   flex: 1;
   min-width: 220px;
 }
-.busca:focus-within { border-color: var(--cor-secundaria); }
+.busca:focus-within {
+  border-color: var(--cor-secundaria);
+}
 .busca-input {
   border: none;
   outline: none;
@@ -56,7 +64,6 @@
   height: 20px;
 }
 
-
 .filtro-select {
   background-color: var(--branco);
   border: 1px solid var(--cinza-borda);
@@ -66,6 +73,46 @@
   color: var(--texto-principal);
   cursor: pointer;
   min-width: 160px;
+}
+
+.btn-dropdown {
+  position: relative;
+}
+
+.btn-dropdown-menu {
+  position: absolute;
+  top: calc(100% + var(--espaco-2));
+  right: 0;
+  z-index: 10;
+  min-width: 220px;
+  background-color: var(--branco);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--raio-sm);
+  box-shadow: var(--sombra-md);
+  padding: var(--espaco-2) 0;
+}
+
+.btn-dropdown-menu[hidden] {
+  display: none;
+}
+
+.btn-dropdown-item {
+  display: flex;
+  align-items: center;
+  width: 90%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: var(--espaco-3) var(--espaco-4);
+  color: var(--texto-principal);
+  font-size: var(--texto-sm);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-dropdown-item:hover,
+.btn-dropdown-item:focus {
+  background-color: var(--cinza-fundo);
 }
 
 .filtros-avancados {
@@ -128,7 +175,9 @@
   font-weight: var(--peso-medio);
   min-height: 40px;
   padding: 0 var(--espaco-4);
-  transition: background-color var(--transicao), border-color var(--transicao);
+  transition:
+    background-color var(--transicao),
+    border-color var(--transicao);
 }
 
 .btn-filtro:hover {
@@ -154,7 +203,6 @@
   opacity: 0.62;
 }
 
-
 /* ===== Grade de cards de aluno ===== */
 .alunos-grade {
   display: grid;
@@ -174,13 +222,14 @@
   gap: var(--espaco-2);
   text-align: center;
   color: var(--texto-principal);
-  transition: box-shadow var(--transicao), transform var(--transicao);
+  transition:
+    box-shadow var(--transicao),
+    transform var(--transicao);
 }
 .aluno-card:hover {
   box-shadow: var(--sombra-md);
   transform: translateY(-2px);
 }
-
 
 .aluno-avatar {
   width: 44px;
@@ -197,7 +246,6 @@
   color: var(--texto-secundario);
 }
 
-
 /* Selos de situação */
 .pill {
   display: inline-block;
@@ -209,9 +257,18 @@
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
-.pill-ativo   { background-color: var(--sucesso-fundo); color: var(--sucesso); }
-.pill-inativo { background-color: var(--erro-fundo);    color: var(--erro); }
-.pill-neutro  { background-color: var(--cinza-fundo);   color: var(--texto-secundario); }
+.pill-ativo {
+  background-color: var(--sucesso-fundo);
+  color: var(--sucesso);
+}
+.pill-inativo {
+  background-color: var(--erro-fundo);
+  color: var(--erro);
+}
+.pill-neutro {
+  background-color: var(--cinza-fundo);
+  color: var(--texto-secundario);
+}
 
 .alunos-estado {
   align-items: center;
@@ -262,5 +319,7 @@
 }
 
 @keyframes estado-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }

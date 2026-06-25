@@ -1,4 +1,11 @@
-import pool from '../config/databaseTeste';
+import pool from '../database/connection';
+
+const CODIGOS_SCHEMA_ALERTA_TOLERAVEIS = new Set([
+  '42P01', // undefined_table
+  '42703', // undefined_column
+  '42883', // undefined_function/operator mismatch
+  '42804', // datatype mismatch
+]);
 
 class JornadaRepository {
   async findAluno(ra: number) {
@@ -93,26 +100,45 @@ class JornadaRepository {
       ? parseFloat(((presencas / total_aulas) * 100).toFixed(1))
       : 0;
 
-    const alertasRes = await pool.query(
-      `SELECT
-         id_alerta,
-         'frequencia' AS tipo,
-         CASE WHEN status = true THEN 'ativo' ELSE 'resolvido' END AS status,
-         COALESCE(motivo, 'Frequencia abaixo do limite exigido.') AS descricao,
-         data_inicio::text AS data_alerta
-       FROM alerta
-       WHERE id_aluno = $1
-         AND (
-           tipo = 1
-           OR LOWER(COALESCE(motivo, '')) LIKE '%frequ%'
-         )
-       ORDER BY data_inicio DESC, id_alerta DESC`,
-      [ra]
-    );
+    let alertas = [];
+
+    try {
+      const alertasRes = await pool.query(
+        `SELECT
+           id_alerta,
+           'frequencia' AS tipo,
+           CASE
+             WHEN LOWER(COALESCE(status::text, '')) IN ('true', 'ativo') THEN 'ativo'
+             ELSE 'resolvido'
+           END AS status,
+           COALESCE(motivo, 'Frequencia abaixo do limite exigido.') AS descricao,
+           data_inicio::text AS data_alerta
+         FROM alerta
+         WHERE id_aluno = $1
+           AND (
+             tipo = 1
+             OR LOWER(COALESCE(motivo, '')) LIKE '%frequ%'
+           )
+         ORDER BY data_inicio DESC, id_alerta DESC`,
+        [ra]
+      );
+
+      alertas = alertasRes.rows;
+    } catch (error: any) {
+      if (!CODIGOS_SCHEMA_ALERTA_TOLERAVEIS.has(error?.code)) {
+        throw error;
+      }
+
+      console.warn('[JornadaRepository] Alertas indisponiveis por incompatibilidade de schema.', {
+        ra,
+        code: error?.code,
+        message: error?.message,
+      });
+    }
 
     return {
       frequencia_percentual: frequenciaPercentual,
-      alertas: alertasRes.rows,
+      alertas,
     };
   }
 }

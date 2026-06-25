@@ -121,6 +121,12 @@ router.post('/gestor/importacao', arquivoCsvMultipart, (req, res, next) => {
   controller.importarHistoricoCsv(req, res).catch(next);
 });
 
+// POST /gestor/:rm/alunos - cadastra um novo aluno
+router.post('/gestor/:rm/alunos', (req, res, next) => {
+  console.log('[ROUTE] POST /gestor/:rm/alunos - Requisicao recebida', { rm: req.params.rm, body: req.body });
+  controller.cadastrarAluno(req, res).catch(next);
+});
+
 // GET /gestor/:rm - RF002
 router.get('/gestor/:rm', (req, res, next) => {
   console.log('[ROUTE] GET /gestor/:rm - Requisicao recebida', { rm: req.params.rm });

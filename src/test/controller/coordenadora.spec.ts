@@ -357,7 +357,7 @@ describe('CoordenadoraController', () => {
     });
   });
 
-  // POST /coordenadora/:rm/alunos/:ra/observações
+  // POST /coordenadora/:rm/alunos/:ra/observacoes
 
   it('deve retornar 201 quando registrar observacao com sucesso', async () => {
     const service = makeService();

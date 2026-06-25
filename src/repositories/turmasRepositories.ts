@@ -1,4 +1,4 @@
-import pool from '../config/databaseTeste';
+import pool from '../database/connection';
 import { DadosTurma } from '../database/models/turma.model';
 
 class TurmasRepository {

@@ -1,4 +1,4 @@
-import pool from '../config/databaseTeste';
+import pool from '../database/connection';
 import { Anotacao, AtualizarAnotacao, NovaAnotacao } from '../database/models/anotacao.model';
 
 export class AnotacaoRepository {

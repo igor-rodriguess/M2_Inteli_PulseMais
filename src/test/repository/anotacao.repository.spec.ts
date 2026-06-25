@@ -1,7 +1,7 @@
-import pool from '../../config/databaseTeste';
+import pool from '../../database/connection';
 import { AnotacaoRepository } from '../../repositories/anotacao.repository';
 
-jest.mock('../../config/databaseTeste', () => ({
+jest.mock('../../database/connection', () => ({
   __esModule: true,
   default: { query: jest.fn() },
 }));
