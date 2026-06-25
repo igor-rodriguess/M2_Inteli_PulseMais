@@ -19,7 +19,7 @@
     <div class="app">
       <!-- Barra lateral -->
       <aside class="sidebar">
-        <img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo" />
+        <a href="dashboard.html" aria-label="Pulse Mais"><img src="img/logo-pulse.svg" alt="Pulse Mais" class="sidebar-logo" /></a>
         <div class="sidebar-user">
           <span class="sidebar-user-avatar"><i data-lucide="circle-user"></i></span>
           <div class="sidebar-user-info">
@@ -32,6 +32,10 @@
           <a href="turmas.html" class="nav-link"><i data-lucide="users"></i> Turmas</a>
           <a href="registros.html" class="nav-link"><i data-lucide="clipboard-check"></i> Registros</a>
           <a href="comunicados.html" class="nav-link ativo"><i data-lucide="message-square-dot"></i> Comunicados</a>
+          <button type="button" id="logoutButton" class="nav-link nav-link-logout" aria-label="Sair da conta">
+            <i data-lucide="log-out"></i>
+            Sair
+          </button>
         </nav>
       </aside>
 
